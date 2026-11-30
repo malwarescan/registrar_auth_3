@@ -3,7 +3,19 @@ import { getSiteUrl, jsonLdString, ORG_ID, WEBSITE_ID, OG_IMAGE } from "@/lib/si
 
 export { getSiteUrl, jsonLdString };
 
+/** Strip [label](url) to label for JSON-LD text. */
+const plain = (t: string) => t.replace(/\[([^\]]+)\]\([^)\s]+\)/g, "$1");
+
+/** Visible Q&A pairs: explicit FAQs plus question sections flagged faq (heading + first paragraph). */
+export function guideFaqs(guide: Guide): { q: string; a: string }[] {
+  return [
+    ...(guide.sections ?? []).filter((s) => s.faq).map((s) => ({ q: s.heading, a: plain(s.paragraphs[0]) })),
+    ...guide.faqs,
+  ];
+}
+
 export function guideJsonLd(guide: Guide) {
+  const faqs = guideFaqs(guide);
   const siteUrl = getSiteUrl();
   const url = `${siteUrl}/guides/${guide.slug}`;
   const org = { "@id": ORG_ID() };
@@ -35,13 +47,13 @@ export function guideJsonLd(guide: Guide) {
         author: org,
         publisher: org,
       },
-      ...(guide.faqs.length > 0
+      ...(faqs.length > 0
         ? [
             {
               "@type": "FAQPage",
               "@id": `${url}#faq`,
               isPartOf: { "@id": url },
-              mainEntity: guide.faqs.map((f) => ({
+              mainEntity: faqs.map((f) => ({
                 "@type": "Question",
                 name: f.q,
                 acceptedAnswer: { "@type": "Answer", text: f.a },
