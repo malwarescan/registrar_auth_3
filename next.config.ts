@@ -12,6 +12,14 @@ const withPWA = withPWAInit({
 
 const nextConfig: NextConfig = {
   turbopack: {},
+  async rewrites() {
+    return {
+      // Markdown twin of harness-layout guides (see app/guides-md/[slug]/route.ts).
+      beforeFiles: [{ source: "/guides/:slug.md", destination: "/guides-md/:slug" }],
+      afterFiles: [],
+      fallback: [],
+    };
+  },
   async redirects() {
     return [
       {

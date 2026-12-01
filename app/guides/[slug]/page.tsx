@@ -5,6 +5,10 @@ import { PageShell } from "@/components/layout/PageShell";
 import { GUIDES, getGuide } from "@/lib/guides/guides";
 import { SIGNAL_MODEL } from "@/lib/guides/signal-model";
 import { guideJsonLd } from "@/lib/guides/schema";
+import type { Guide, MicroTable } from "@/lib/guides/guides";
+import { REGISTRARS, REGISTRAR_ORDER, fmtDate, registrarRows } from "@/lib/guides/facts";
+import { hasMarkdown } from "@/lib/guides/markdown";
+import { CopyPageButton } from "@/components/ui/CopyPageButton";
 import { getSiteUrl, jsonLdString, ogBase, SITE_NAME } from "@/lib/site";
 
 type PageProps = {
@@ -25,7 +29,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title: guide.metaTitle,
     description: guide.metaDescription,
-    alternates: { canonical: url },
+    alternates: {
+      canonical: url,
+      ...(hasMarkdown(guide) ? { types: { "text/markdown": `${url}.md` } } : {}),
+    },
     openGraph: {
       ...ogBase(),
       title: guide.metaTitle,
@@ -62,6 +69,133 @@ function Inline({ text }: { text: string }) {
   );
 }
 
+function SimpleTable({ columns, rows, caption }: { columns: string[]; rows: string[][]; caption?: string }) {
+  return (
+    <div className="overflow-x-auto">
+      <table className="w-full min-w-[560px] border-collapse text-sm">
+        {caption && <caption className={`mb-2 text-left text-xs ${muted}`}>{caption}</caption>}
+        <thead>
+          <tr className="border-b border-[var(--outline-variant)] text-left">
+            {columns.map((col) => (
+              <th key={col} scope="col" className="py-2 pr-3 font-semibold">{col}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((row) => (
+            <tr key={row[0]} className="border-b border-[var(--outline-variant)] align-top">
+              {row.map((c, i) =>
+                i === 0 ? (
+                  <th key={i} scope="row" className="py-2 pr-3 text-left font-medium">{c}</th>
+                ) : (
+                  <td key={i} className="py-2 pr-3">{c}</td>
+                )
+              )}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+/** ✓/✗ micro-table: the capability cell is "Capability — one-line caption". */
+function Micro({ table }: { table: MicroTable }) {
+  return (
+    <div className="overflow-x-auto">
+      <table className="w-full min-w-[480px] border-collapse text-sm">
+        <caption className={`mb-2 text-left text-xs ${muted}`}>{table.caption}</caption>
+        <thead>
+          <tr className="border-b border-[var(--outline-variant)] text-left">
+            {table.columns.map((col) => (
+              <th key={col} scope="col" className="py-2 pr-3 font-semibold">{col}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {table.rows.map((row) => {
+            const [cap, ...cells] = row;
+            const [name, note] = cap.split(" — ");
+            return (
+              <tr key={cap} className="border-b border-[var(--outline-variant)] align-top">
+                <th scope="row" className="py-2 pr-3 text-left font-medium">
+                  {name}
+                  {note && <span className={`block text-xs font-normal ${muted}`}>{note}</span>}
+                </th>
+                {cells.map((c, i) => (
+                  <td key={i} className="py-2 pr-3">{c}</td>
+                ))}
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+function RegistrarTable({ guide }: { guide: Guide }) {
+  const rt = guide.registrarTable!;
+  const { rows, sources } = registrarRows(rt.columns);
+  return (
+    <section className="space-y-3" id="registrars">
+      <h2 className={h2}>{rt.heading}</h2>
+      <p className="leading-relaxed">{rt.intro}</p>
+      <div className="overflow-x-auto">
+        <table className="w-full min-w-[720px] border-collapse text-sm">
+          <caption className={`mb-2 text-left text-xs ${muted}`}>{rt.caption}</caption>
+          <thead>
+            <tr className="border-b border-[var(--outline-variant)] text-left align-bottom">
+              <th scope="col" className="py-2 pr-3 font-semibold">Registrar</th>
+              {rt.columns.map((c) => (
+                <th key={c.label} scope="col" className="py-2 pr-3 font-semibold">
+                  {c.label}
+                  <span className={`block text-xs font-normal ${muted}`}>{c.caption}</span>
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((row) => (
+              <tr key={row[0]} className="border-b border-[var(--outline-variant)] align-top">
+                {row.map((c, i) =>
+                  i === 0 ? (
+                    <th key={i} scope="row" className="py-2 pr-3 text-left font-medium">{c}</th>
+                  ) : (
+                    <td key={i} className="py-2 pr-3">{c}</td>
+                  )
+                )}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <h3 className="font-semibold">Who each registrar is for</h3>
+      <ul className="list-disc space-y-2 pl-6">
+        {REGISTRAR_ORDER.map((k) => {
+          const r = REGISTRARS[k];
+          return (
+            <li key={k}>
+              <strong>{r.name}</strong> (IANA ID {r.ianaId}). <em>Who it&apos;s for:</em> {r.whoFor}{" "}
+              <em>Who it isn&apos;t for:</em> {r.whoNotFor}
+            </li>
+          );
+        })}
+      </ul>
+      <details className={`text-sm ${muted}`}>
+        <summary className="cursor-pointer">Sources for this table</summary>
+        <ul className="mt-2 list-disc space-y-1 pl-6">
+          {sources.map((s) => (
+            <li key={s.url}>
+              <a href={s.url} rel="noopener" className="underline">{s.label}</a>, checked {fmtDate(s.checked)}
+            </li>
+          ))}
+        </ul>
+      </details>
+    </section>
+  );
+}
+
 export default async function GuidePage({ params }: PageProps) {
   const { slug } = await params;
   const guide = getGuide(slug);
@@ -92,7 +226,88 @@ export default async function GuidePage({ params }: PageProps) {
           <p className={`text-xs ${muted}`}>
             Updated <time dateTime={guide.dateModified}>{guide.dateModified}</time> · {SITE_NAME}
           </p>
+          {hasMarkdown(guide) && (
+            <div className="flex flex-wrap items-center gap-3 text-xs">
+              <CopyPageButton mdHref={`/guides/${guide.slug}.md`} />
+              <a href={`/guides/${guide.slug}.md`} className={link}>View as Markdown</a>
+            </div>
+          )}
         </header>
+
+        {guide.disclosure && (
+          <aside aria-label="Ownership disclosure" className={`${card} bg-[var(--surface-container-low)] text-sm`}>
+            <strong>Disclosure:</strong> {guide.disclosure}
+          </aside>
+        )}
+
+        {guide.shortVersion && (
+          <section className="space-y-3" id="short-version">
+            <h2 className={h2}>{guide.shortVersion.heading}</h2>
+            <SimpleTable columns={guide.shortVersion.columns} rows={guide.shortVersion.rows} caption={guide.shortVersion.caption} />
+            <ul className="list-disc space-y-1 pl-6">
+              {guide.shortVersion.picks.map((p) => (
+                <li key={p}>{p}</li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        {guide.options && guide.options.length > 0 && (
+          <section className="space-y-4" id="options">
+            <h2 className={h2}>{guide.optionsHeading}</h2>
+            {guide.optionsIntro && <p className={muted}>{guide.optionsIntro}</p>}
+            {guide.options.map((o) => (
+              <article key={o.id} id={o.id} className={`${card} space-y-3`}>
+                <h3 className="text-lg font-bold">{o.name}</h3>
+                <dl className="grid gap-2 text-sm sm:grid-cols-2">
+                  {o.chips.map((c) => (
+                    <div key={c.label} className="rounded-[var(--radius-md)] bg-[var(--surface-container-low)] px-3 py-2">
+                      <dt className="font-semibold">{c.label}</dt>
+                      <dd>{c.value}</dd>
+                    </div>
+                  ))}
+                  <div className="rounded-[var(--radius-md)] bg-[var(--surface-container-low)] px-3 py-2">
+                    <dt className="font-semibold">Who it&apos;s for</dt>
+                    <dd>{o.whoFor}</dd>
+                  </div>
+                  <div className="rounded-[var(--radius-md)] bg-[var(--surface-container-low)] px-3 py-2">
+                    <dt className="font-semibold">Who it isn&apos;t for</dt>
+                    <dd>{o.whoNotFor}</dd>
+                  </div>
+                </dl>
+                <h4 className="font-semibold">What is it?</h4>
+                <p className="leading-relaxed"><Inline text={o.what} /></p>
+                <h4 className="font-semibold">Key capabilities</h4>
+                <ul className="list-disc space-y-1 pl-6">
+                  {o.capabilities.map((c) => (
+                    <li key={c.lead}><strong>{c.lead}</strong> <Inline text={c.text} /></li>
+                  ))}
+                </ul>
+                <h4 className="font-semibold">{o.compareHeading}</h4>
+                <Micro table={o.compare} />
+                <h4 className="font-semibold">Main differences</h4>
+                <ul className="list-disc space-y-1 pl-6">
+                  {o.differences.map((x) => (
+                    <li key={x}>{x}</li>
+                  ))}
+                </ul>
+                {o.similarities && o.similarities.length > 0 && (
+                  <>
+                    <h4 className="font-semibold">Main similarities</h4>
+                    <ul className="list-disc space-y-1 pl-6">
+                      {o.similarities.map((x) => (
+                        <li key={x}>{x}</li>
+                      ))}
+                    </ul>
+                  </>
+                )}
+                <p><strong>Bottom line:</strong> {o.bottomLine}</p>
+              </article>
+            ))}
+          </section>
+        )}
+
+        {guide.registrarTable?.placement === "afterOptions" && <RegistrarTable guide={guide} />}
 
         {guide.sections?.map((sec) => (
           <section key={sec.heading} className="space-y-3">
@@ -213,6 +428,17 @@ export default async function GuidePage({ params }: PageProps) {
             <p className="font-medium">{guide.example.verdict}</p>
           </section>
         )}
+
+        {guide.registrarTable?.placement === "afterExample" && <RegistrarTable guide={guide} />}
+
+        {guide.closing?.map((sec) => (
+          <section key={sec.heading} className="space-y-3">
+            <h2 className={h2}>{sec.heading}</h2>
+            {sec.paragraphs.map((para) => (
+              <p key={para} className="leading-relaxed"><Inline text={para} /></p>
+            ))}
+          </section>
+        ))}
 
         {guide.signalNotes && guide.signalNotes.length > 0 && (
         <section className="space-y-3">

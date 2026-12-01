@@ -1,0 +1,354 @@
+import type { Guide } from "../guides";
+import { DROPCATCH_PRICE, NS_PRICE as P, SRC, fmtDate, toLinks, type Source } from "../facts";
+
+/** [label](url) for inline prose. */
+const a = (label: string, s: Source) => `[${label}](${s.url})`;
+const d = (s: Source) => fmtDate(s.checked);
+
+const HISTORY = "how-to-check-a-used-domains-history-before-buying";
+
+export const ALTERNATIVES_GUIDE: Guide = {
+  slug: "alternatives-when-the-domain-name-you-want-is-taken",
+  question: "What can I do when the domain name I want is taken?",
+  metaTitle: "Domain Name Taken? Buy It, Backorder It or Pick an Alternative (2026)",
+  metaDescription:
+    "When the domain you want is taken, you can buy it from the owner, backorder it, register another extension or modify the name. What each path costs, where it fails and when to use it, with prices and ICANN timelines and their check dates.",
+  answer: [
+    `When the domain name you want is taken, you have four realistic options: buy it from its owner, backorder it in case it expires, register the same name in another extension, or modify the name. A fifth, a UDRP complaint, is only for trademark owners facing a bad-faith registration. A taken .com is normal, and checking it costs nothing: look the domain up in ${a("ICANN Lookup", SRC.icannLookup)} for its registrar, expiry date and status, then visit the domain to see whether it is in use, parked or for sale.`,
+    `The catch is choosing the wrong path. Pay a broker or seller before you have set a walk-away price and you can overpay for a name you could have replaced. Wait on a backorder and you may wait for nothing: under ICANN rules an expired .com, .net or .org can take up to about 80 days to be released, and the owner can renew for most of that time (${a("ICANN registrant FAQ", SRC.icannRenewalFaq)}). Settle for a weak workaround, such as a variation of a name an active business already uses, and your visitors may end up at that business.`,
+    "This guide compares your realistic options when a domain is taken—buying it, backordering it, switching extensions, or modifying the name—what each path costs, where it fails, and when to use it.",
+  ],
+  disclosure:
+    "NameMog is run by NameSilo. NameSilo sells domain registrations and runs the NameSilo Marketplace and the catch.club backorder service described on this page. NameSilo's rows follow the same rule as everyone else's: a cell shows a value only when an official page supports it, with the date we checked it, and otherwise says \"Not verified\".",
+  datePublished: "2026-11-04",
+  dateModified: "2026-11-30",
+  shortVersion: {
+    heading: "The short version",
+    caption: `Costs are shown only where an official page states them; dates are when we checked. NameSilo prices: ${d(P.netRegister.source)}. DropCatch's price: ${DROPCATCH_PRICE.value} (no official page states it).`,
+    columns: ["Option", "Typical cost & timeline", "Biggest risk", "Who it's for"],
+    rows: [
+      [
+        "Buy it from the owner",
+        `The owner's asking price. On the NameSilo Marketplace the seller pays a ${P.marketplaceCommission.value} commission and buy-now sales are delivered immediately for most sales; a transfer in from another registrar takes ${P.transferDays.value} at NameSilo.`,
+        "Paying before you know your walk-away price; some owners will not sell at any price.",
+        "Brands that need the exact name and can pay a market price.",
+      ],
+      [
+        "Backorder it",
+        `Pay only if the catch succeeds: catch.club charges a ${P.catchClubFee.value}; DropCatch's price is ${DROPCATCH_PRICE.value.toLowerCase()}. Release can take up to about 80 days after expiry.`,
+        "The owner renews, the registrar sells the name before deletion, or another service catches it first.",
+        "Buyers who can wait and already have an available fallback name.",
+      ],
+      [
+        "Switch extensions",
+        `The registration price. At NameSilo: .net ${P.netRegister.value}, .co ${P.coRegister.value}, .io ${P.ioRegister.value} for the first year. An available name registers at checkout.`,
+        `A business on the .com gets your type-in visitors; renewals can cost more than year one (.io renews at ${P.ioRenew.value}).`,
+        "Brands that reach customers through links, ads or app-store pages.",
+      ],
+      [
+        "Modify the name",
+        `The registration price of any available name (a .com was ${P.comRegister.value} at NameSilo).`,
+        "A variation that looks like a copy of an active business in your field.",
+        "Founders who want a .com now and can live with a prefix, suffix or reordering.",
+      ],
+      [
+        "File a UDRP complaint (trademark only)",
+        "Fees are set by the dispute-resolution provider and are not covered here.",
+        "Fails if the name was registered before your trademark existed or without bad faith.",
+        "Trademark owners facing cybersquatting.",
+      ],
+    ],
+    picks: [
+      "Buy it when the name is listed or parked with an offer form and the price is under your walk-away number.",
+      "Backorder it when the domain is unused, close to expiry and you have an available alternative ready.",
+      "Switch extensions when nobody in your field owns the .com and your traffic doesn't depend on people typing the name.",
+      "Modify the name when you want a .com today and the taken name belongs to someone outside your field.",
+      "File a UDRP complaint only when the name copies your trademark in bad faith, and only after talking to a trademark lawyer.",
+    ],
+  },
+  optionsHeading: "Your options, compared",
+  optionsIntro:
+    "Each option below follows the same layout: who it suits, who it doesn't, what it is, what it does, how it compares with its closest alternative, and the bottom line. ✓ and ✗ describe how the option works; they are not ratings.",
+  options: [
+    {
+      id: "buy",
+      name: "Buy the domain from its owner",
+      chips: [{ label: "Similar to", value: "Buying any second-hand asset: the seller sets the price" }],
+      whoFor: "Brands that need the exact name, can pay a market price, and are dealing with a domain that is listed for sale or parked with an offer form.",
+      whoNotFor: "Anyone on a fixed small budget, or buying from an owner who runs an active business on the name.",
+      what: `Buying means paying the current owner to transfer the registration to you, either at a listed buy-now price, through an auction or offer, or through a broker who contacts the owner for you. NameSilo sends domains it does not list to its "Try to Buy" broker service through its partner Saw.com (${a("NameSilo blog", SRC.nsBlogTaken)}).`,
+      capabilities: [
+        { lead: "Instant delivery on buy-now listings.", text: `On the NameSilo Marketplace, buy-now domains are delivered immediately for most sales, auctions accept proxy bids and some sales offer payment plans (${a("NameSilo Marketplace", SRC.nsMarketplace)}, checked ${d(SRC.nsMarketplace)}).` },
+        { lead: "The seller pays the commission.", text: `NameSilo charges sellers ${P.marketplaceCommission.value}, with no minimums and no listing fees; the buyer pays the listed price.` },
+        { lead: "A broker hides who is buying.", text: "Useful when the owner's details are redacted or when revealing your company would raise the price. The broker's fee is not published in NameSilo's post, so ask first." },
+        { lead: "Transfer afterwards if you like.", text: `With the seller's authorization code you can move the domain; NameSilo says transfers in complete within ${P.transferDays.value} and add a year to the expiry date (${a("NameSilo transfers", SRC.nsTransfers)}).` },
+      ],
+      compareHeading: "How does buying compare with backordering?",
+      compare: {
+        caption: "How each path works, not a rating.",
+        columns: ["Capability", "Buy", "Backorder"],
+        rows: [
+          ["Works while the owner still holds the domain — no waiting for expiry", "✓", "✗"],
+          ["Price known before you commit — listed or negotiated price", "✓", "✗ (auction if contested)"],
+          ["You pay nothing if it fails — no domain, no charge", "✓ (no deal, no payment)", "✓"],
+          ["Result is certain once you pay — the domain is yours", "✓", "✗ (a catch can fail)"],
+        ],
+      },
+      differences: [
+        "Buying works on a domain someone is holding; a backorder works only if the owner lets it drop.",
+        "Buying costs whatever the owner asks; a backorder has a published fee but no guarantee.",
+      ],
+      similarities: ["Both can end in an auction against other buyers."],
+      bottomLine: "Buy when the domain is listed or parked with an offer form and the price is under your walk-away number. Set that number before you contact anyone.",
+    },
+    {
+      id: "backorder",
+      name: "Backorder the domain",
+      chips: [{ label: "Similar to", value: "A standing order that only fills if the name is released" }],
+      whoFor: "Buyers who can wait, are watching an unused domain close to its expiry date, and already have an available fallback name.",
+      whoNotFor: "Anyone launching soon, or watching a domain that an active business uses and will almost certainly renew.",
+      what: `A backorder asks a catching service to try to register a domain the moment the registry releases it. NameSilo's backorder platform is ${a("catch.club", { url: "https://catch.club/", label: "catch.club", checked: "2026-11-30" })}; the wider mechanics, other services and their prices are on ${a("urlsnatcher's backorder guide", { url: "https://urlsnatcher.com/guides/what-is-a-domain-backorder", label: "urlsnatcher", checked: "2026-11-30" })}.`,
+      capabilities: [
+        { lead: "Pay on success.", text: `catch.club charges a ${P.catchClubFee.value}, and nothing if the catch fails, but you must prefund your account (${a("NameSilo blog, 15 January 2026", SRC.nsBlogBackorders)}). DropCatch also charges only on success; its current price is ${DROPCATCH_PRICE.value.toLowerCase()} on an official DropCatch page, so we do not quote it.` },
+        { lead: "Contested names go to auction.", text: "When several catch.club users backorder the same domain and it is caught, they enter a private auction that typically runs three to seven days." },
+        { lead: "Slow by design.", text: "An expired gTLD domain passes through a grace period of up to 45 days, a 30-day redemption period and 5 days of pending delete before release." },
+        { lead: "Other registrars compete.", text: "Dynadot also takes backorders on pending-delete domains, with a $5 spending requirement (" + a("Dynadot help", SRC.ddBackorder) + `, checked ${d(SRC.ddBackorder)}); if another service catches the name, your backorder fails.` },
+      ],
+      compareHeading: "How does backordering compare with buying?",
+      compare: {
+        caption: "How each path works, not a rating.",
+        columns: ["Capability", "Backorder", "Buy"],
+        rows: [
+          ["Published fee — before you commit", `✓ (catch.club: ${P.catchClubFee.value})`, "✗ (owner's price)"],
+          ["Needs the owner to let it expire — renewal ends the attempt", "✓", "✗"],
+          ["Requires contacting the owner — directly or via a broker", "✗", "✓ (unless listed)"],
+          ["Typical wait — from today", "Up to ~80 days after expiry", "Same day for buy-now listings"],
+        ],
+      },
+      differences: [
+        "A backorder never requires a conversation with the owner; buying usually does.",
+        "A backorder's fee is published; whether it ever charges you depends on the owner, the registrar and rival catchers.",
+      ],
+      bottomLine: "Backorder an unused domain near its expiry date, and keep building on an available alternative while you wait. Treat a catch as a bonus, not a plan.",
+    },
+    {
+      id: "extension",
+      name: "Register the same name in another extension",
+      chips: [{ label: "Similar to", value: "Keeping your name and changing the ending" }],
+      whoFor: "Brands that reach customers through links, ads or app-store pages, where nobody in their field owns the .com.",
+      whoNotFor: "Businesses whose customers hear the name and type it, when a company in the same field owns the .com.",
+      what: `Registering another extension keeps the name and changes the ending, for example .net, .co or .io instead of .com. Each extension has its own price and its own registry rules; tld.reviews compares registrars for ${a(".io", { url: "https://tld.reviews/tlds/io", label: ".io", checked: "2026-11-30" })} and ${a(".co", { url: "https://tld.reviews/tlds/co", label: ".co", checked: "2026-11-30" })}.`,
+      capabilities: [
+        { lead: "Fastest path.", text: "An available name registers at checkout, with no owner to negotiate with." },
+        { lead: "Known price.", text: `At NameSilo: .net ${P.netRegister.value}, .co ${P.coRegister.value}, .io ${P.ioRegister.value} for the first year (checked ${d(P.netRegister.source)}).` },
+        { lead: "Check the renewal, not just year one.", text: `In NameSilo's price list .io renewed at ${P.ioRenew.value} and .co at ${P.coRenew.value}, against ${P.comRenew.value} for .com and ${P.netRenew.value} for .net (NameSilo API price list, 5 November 2026).` },
+        { lead: "Country-code rules differ.", text: "Extensions such as .io and .co follow their registry's rules, not ICANN's gTLD expiry timeline." },
+      ],
+      compareHeading: "How does switching extensions compare with modifying the name?",
+      compare: {
+        caption: "How each path works, not a rating.",
+        columns: ["Capability", "Other extension", "Modified name"],
+        rows: [
+          ["Keeps the exact name — the word people remember", "✓", "✗"],
+          ["Keeps the .com — the default people type", "✗", "✓ (if available)"],
+          ["Risk of sending type-in visitors to the .com owner — when they share your field", "✓ (high)", "✗ (lower)"],
+          ["First-year price at NameSilo", `.net ${P.netRegister.value}`, `.com ${P.comRegister.value}`],
+        ],
+      },
+      differences: [
+        "Another extension keeps the name and gives up the .com; a modified name keeps the .com and gives up the exact name.",
+      ],
+      bottomLine: "Switch extensions when nobody in your field owns the .com and your traffic doesn't depend on people typing the name. Compare renewal prices before you commit.",
+    },
+    {
+      id: "modify",
+      name: "Modify the name",
+      chips: [{ label: "Similar to", value: "Keeping the .com and adjusting the words" }],
+      whoFor: "Founders who want a .com today and can live with a prefix, suffix, reordering or added place name.",
+      whoNotFor: "Anyone whose variation would sit next to an active business in the same field; customers and trademark law may treat the two as the same.",
+      what: "Modifying the name keeps the word that carries the meaning and changes the rest: a prefix such as get or try, a suffix such as hq or app, reordered words, or a place. The guide to finding a domain similar to a taken one covers six methods.",
+      capabilities: [
+        { lead: "Bulk checks.", text: `NameMog scores every available variation against the same query; investors and AI agents can check availability in bulk through the ${a("NameSilo MCP server", SRC.nsMcp)}, which exposes NameSilo's 80+ domain API methods.` },
+        { lead: "Same price as any new name.", text: `A .com was ${P.comRegister.value} at NameSilo (checked ${d(P.comRegister.source)}).` },
+        { lead: "Copy risk.", text: "A variation that differs by one prefix from an active brand in your field reads as a copy." },
+        { lead: "Free to try.", text: "NameSilo's own search suggests variations when a name is taken." },
+      ],
+      compareHeading: "How does modifying the name compare with switching extensions?",
+      compare: {
+        caption: "How each path works, not a rating.",
+        columns: ["Capability", "Modified name", "Other extension"],
+        rows: [
+          ["Keeps the .com — the default people type", "✓", "✗"],
+          ["Keeps the exact name — the word people remember", "✗", "✓"],
+          ["Needs a trademark check — before you build on it", "✓", "✓"],
+        ],
+      },
+      differences: ["A modified name trades exactness for the .com; another extension trades the .com for exactness."],
+      bottomLine: "Modify the name when you want a .com today and the taken name belongs to someone outside your field. Avoid variations that sit next to an active brand.",
+    },
+    {
+      id: "udrp",
+      name: "File a UDRP complaint (trademark owners only)",
+      chips: [{ label: "Similar to", value: "A dispute process, not a purchase" }],
+      whoFor: "Trademark owners whose mark was registered as a domain in bad faith, such as cybersquatting.",
+      whoNotFor: "Anyone who simply wants the same name for a new business, or whose trademark postdates the registration.",
+      what: `The Uniform Domain-Name Dispute-Resolution Policy is a complaint process that every ICANN-accredited registrar must follow. A trademark owner files with an approved dispute-resolution provider, or brings a case in court (${a("ICANN UDRP", SRC.icannUdrp)}).`,
+      capabilities: [
+        { lead: "Covers abusive registrations only.", text: "Wanting the name is not enough; the complaint must show bad faith." },
+        { lead: "Applies at every accredited registrar.", text: "Registrars must follow the policy." },
+        { lead: "Needs legal advice.", text: "Talk to a trademark lawyer before you file." },
+      ],
+      compareHeading: "How does a UDRP complaint compare with buying?",
+      compare: {
+        caption: "How each path works, not a rating.",
+        columns: ["Capability", "UDRP complaint", "Buy"],
+        rows: [
+          ["Needs a trademark — registered rights in the name", "✓", "✗"],
+          ["Needs the owner's agreement — to sell or transfer", "✗", "✓"],
+        ],
+      },
+      differences: ["UDRP is a legal remedy against bad faith; buying is a voluntary deal."],
+      bottomLine: "Use UDRP only against bad-faith registrations of your trademark. For every other taken domain, buy, backorder or choose an alternative.",
+    },
+  ],
+  registrarTable: {
+    heading: "Where can you buy, backorder and protect the name you end up with?",
+    intro:
+      "Whatever path you choose, the name ends up at a registrar. This checklist uses the same four capabilities for each registrar, including NameSilo. ✓ means an official page states it; \"Not verified\" means we could not confirm it from an official page, not that the feature is missing.",
+    caption: "Rows in alphabetical order. Each cell comes from the official page listed under the table, with the date we checked it.",
+    placement: "afterOptions",
+    columns: [
+      { key: "aftermarket", label: "Marketplace or backorder access", caption: "buy listed names or catch expiring ones" },
+      { key: "ownNameservers", label: "Own nameservers allowed", caption: "point the domain at any DNS host" },
+      { key: "postLoginCheck", label: "Extra check before domain changes after login", caption: "stops a hijacked session changing the domain" },
+      { key: "freePrivacy", label: "Free WHOIS privacy", caption: "your details hidden at no charge" },
+    ],
+  },
+  sections: [
+    {
+      heading: "How do I find out who owns a taken domain and when it expires?",
+      faq: true,
+      paragraphs: [
+        `To find out who owns a taken domain and when it expires, search it in ${a("ICANN Lookup", SRC.icannLookup)}, which returns the registrar, the creation and expiry dates and status codes over RDAP. The owner's name and email are often redacted, so the lookup usually tells you where the domain is registered and when it expires, but not who holds it.`,
+        `When the owner's details are redacted, visit the domain itself. A taken domain usually shows a live business, a parked page with ads, or a for-sale page. A parked page often has an offer form; NameSilo's free parking pages, for example, let owners add a form that collects purchase offers (${a("NameSilo domain parking", SRC.nsParking)}). The [guide to finding out who owns a domain](/guides/how-to-find-out-who-owns-a-domain) covers contact relays and disclosure requests.`,
+      ],
+    },
+    {
+      heading: "How much does a .net cost at NameSilo if the .com I want is taken?",
+      faq: true,
+      paragraphs: [
+        `If the .com you want is taken, a .net cost ${P.netRegister.value} for the first year at NameSilo on ${d(P.netRegister.source)}, and renewed at ${P.netRenew.value} a year in NameSilo's API price list of 5 November 2026. On the same dates a .co cost ${P.coRegister.value} (renewing at ${P.coRenew.value}) and a .io ${P.ioRegister.value} (renewing at ${P.ioRenew.value}); a .com was ${P.comRegister.value} on ${a("NameSilo's pricing page", SRC.nsPricing)}.`,
+        "A different extension works best when most customers reach you through links, ads or an app-store page. It works worst when a business in your field owns the .com, because people who hear your name will type .com and land on that business. Prices change, so check the price in your cart, and check the trademark register in your country before you build on the name.",
+      ],
+    },
+    {
+      heading: "How do I find an available variation of a taken domain name?",
+      paragraphs: [
+        "To find an available variation of a taken domain name, keep the word that carries the meaning and change the rest: add a short prefix such as get or try, add a suffix such as hq or app, reorder the words, or add a place. The [guide to finding a domain similar to a taken one](/guides/how-to-find-a-domain-name-similar-to-a-taken-one) covers six methods and which variants look like copies.",
+        `NameSilo's own search also suggests variations when a name is taken (${a("NameSilo blog, 28 January 2026", SRC.nsBlogTaken)}).`,
+      ],
+    },
+    {
+      heading: "Can I buy a domain name that someone else already owns?",
+      faq: true,
+      paragraphs: [
+        `You can buy a domain name that someone else owns if the owner is willing to sell. If it is listed with a buy-now price you can buy it straight away; on the NameSilo Marketplace, buy-now domains are delivered immediately for most sales (${a("NameSilo Marketplace", SRC.nsMarketplace)}, checked ${d(SRC.nsMarketplace)}).`,
+        `Before you contact an owner or bid, set a walk-away price: add the cost of your best alternative to what the exact name would save you, such as type-in visitors and the cost of renaming later. Before you pay, also [check the domain's history](/guides/${HISTORY}) for spam, malware or a blocklist entry you would inherit.`,
+      ],
+    },
+    {
+      heading: "What commission does the NameSilo Marketplace charge when a domain sells?",
+      faq: true,
+      paragraphs: [
+        `The NameSilo Marketplace charges the seller a ${P.marketplaceCommission.value} commission when a domain sells, with no minimums and no listing fees, and the buyer pays the listed price (${a("NameSilo Marketplace", SRC.nsMarketplace)}, checked ${d(SRC.nsMarketplace)}).`,
+      ],
+    },
+    {
+      heading: "Can NameSilo contact the owner of a domain that isn't listed for sale?",
+      paragraphs: [
+        `Yes. For domains not listed in its marketplace, NameSilo offers a "Try to Buy" broker service through its partner Saw.com, according to ${a("NameSilo's blog post of 28 January 2026", SRC.nsBlogTaken)}. A broker contacts the owner for you, negotiates the price and handles the transfer. The broker's fee is not published in that post, so ask for it before you start.`,
+      ],
+    },
+    {
+      heading: "What happens after I buy a domain held at another registrar?",
+      paragraphs: [
+        `After you buy a domain held at another registrar, you can keep it there or transfer it using the authorization code from the seller. NameSilo says transfers to NameSilo complete automatically within ${P.transferDays.value}, and the transfer adds one year to the existing expiry date unless the domain was renewed at the previous registrar shortly before (${a("NameSilo domain transfers", SRC.nsTransfers)}, checked ${d(SRC.nsTransfers)}).`,
+        `Domain investors who buy names to resell can park them at NameSilo for free, keep 100% of ad revenue (a Google AdSense account is required) and show an offer form on the parked page (${a("NameSilo domain parking", SRC.nsParking)}).`,
+      ],
+    },
+    {
+      heading: "How long after a domain expires can the owner still renew it?",
+      paragraphs: [
+        `After a .com, .net or .org domain expires, the owner can usually renew it during the registrar's auto-renew grace period, which ICANN describes as 1 to 45 days set by each registrar (${a("ICANN: 5 things registrants should know about the ERRP", SRC.icannErrp)}). Registrars must send at least two renewal reminders, about one month and one week before expiry, under the ${a("Expired Registration Recovery Policy", SRC.icannErrpPolicy)}, so an expiry date alone is a weak signal that a domain will become available.`,
+      ],
+    },
+    {
+      heading: "How long is the redemption grace period after an expired domain is deleted?",
+      faq: true,
+      paragraphs: [
+        `The redemption grace period lasts 30 days after an expired .com, .net or .org domain is deleted, and the previous owner can still restore the domain during it. If it is not restored, the domain spends 5 days in pending delete and is then released for registration first come, first served (${a("ICANN registrant FAQ", SRC.icannRenewalFaq)}, checked ${d(SRC.icannRenewalFaq)}).`,
+        "Added to an auto-renew grace period of up to 45 days, a gTLD domain can take up to about 80 days from its expiry date to become available. Many valuable domains never get there because the owner renews them or the registrar sells them before deletion.",
+      ],
+    },
+    {
+      heading: "What happens when several people backorder the same expiring domain at catch.club?",
+      faq: true,
+      paragraphs: [
+        `When several people backorder the same expiring domain at catch.club and catch.club catches it, those users enter a private auction, which typically runs three to seven days, and the bidding decides who registers the domain. If only one person backordered it, that person gets it for a ${P.catchClubFee.value}, and nobody pays if the catch fails (${a("NameSilo blog, 15 January 2026", SRC.nsBlogBackorders)}).`,
+        "A backorder is not a guarantee. Other services run their own catches for the same drop, and if one of them gets the domain, catch.club users have no recourse. Keep an available alternative ready while you wait.",
+      ],
+    },
+    {
+      heading: "What can I do if someone registered my trademark as a domain name in bad faith?",
+      paragraphs: [
+        `If someone registered your trademark as a domain name in bad faith, you can file a complaint under the Uniform Domain-Name Dispute-Resolution Policy (UDRP), which all ICANN-accredited registrars must follow (${a("ICANN UDRP", SRC.icannUdrp)}). Wanting the same name for a new business is not enough, and a domain registered before your trademark existed rarely qualifies. Talk to a trademark lawyer before you file.`,
+      ],
+    },
+    {
+      heading: "Which option should I pick when my domain name is taken?",
+      paragraphs: [
+        "Pick the option from what the taken domain is doing. If an active business in your field uses it, choose a new name rather than a variation. If it is listed for sale under your walk-away price, buy it. If it is parked with an offer form, make an offer or use a broker. If it is unused and close to its expiry date, place a backorder and keep an available alternative ready. If it is none of these, register a different extension or a variation.",
+      ],
+    },
+  ],
+  conditions: {
+    heading: "When this answer changes",
+    paragraphs: [
+      "The expiry timeline on this page applies to generic top-level domains such as .com, .net and .org, which follow ICANN policy. Country-code domains such as .io and .co follow their own registry rules, so check the registry's renewal and deletion policy for those.",
+      "Registrar terms vary. Each registrar sets its own auto-renew grace period, renewal fees after expiry and redemption fees. Prices and capabilities on this page were checked on the dates shown and may have changed since.",
+    ],
+  },
+  nextStep: {
+    text: "Enter the taken name or a description of your business to see which variations and other extensions are available, with their NameSilo prices and scores.",
+    links: [{ href: "/", label: "Search available alternatives" }],
+  },
+  faqs: [],
+  sources: toLinks(ALTERNATIVES_SOURCES_LIST()),
+  related: [
+    "how-to-find-out-who-owns-a-domain",
+    "how-to-find-a-domain-name-similar-to-a-taken-one",
+    HISTORY,
+    "how-to-shortlist-domain-names-for-a-new-company",
+  ],
+};
+
+/** Sources shown under the guide (registrar-table sources are added by the page from facts.ts). Hoisted function. */
+function ALTERNATIVES_SOURCES_LIST(): Source[] {
+  return [
+  SRC.icannLookup,
+  SRC.icannRenewalFaq,
+  SRC.icannErrp,
+  SRC.icannErrpPolicy,
+  SRC.icannUdrp,
+  SRC.nsPricing,
+  SRC.nsApiPrices,
+  SRC.nsMarketplace,
+  SRC.nsBlogTaken,
+  SRC.nsBlogBackorders,
+  SRC.nsTransfers,
+  SRC.nsParking,
+  SRC.nsMcp,
+  SRC.dropcatch,
+  SRC.ddBackorder,
+  ];
+}
