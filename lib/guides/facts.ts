@@ -72,7 +72,7 @@ export const SRC = {
   ncTotp: { url: "https://www.namecheap.com/support/knowledgebase/article.aspx/9253/45/how-can-i-enabledisable-twofactor-authentication/", label: "Namecheap KB: two-factor authentication (authenticator app is one option; tld.reviews capture)", checked: "2026-09-10" },
 
   // Backorder evidence (urlsnatcher research)
-  dropcatch: { url: "https://www.dropcatch.com/hiw/overview", label: "DropCatch: How it works (backorder price $59, depends on the TLD; confirmed in a browser)", checked: "2026-11-11" },
+  dropcatch: { url: "https://www.dropcatch.com/hiw/overview", label: "DropCatch: How it works (charged only on success; current price not verified on an official page)", checked: "2026-11-30" },
 } satisfies Record<string, Source>;
 
 /* ------------------------------------------------------------- price facts */
@@ -92,7 +92,7 @@ export const NS_PRICE = {
   transferDays: { value: "5 to 7 days", source: SRC.nsTransfers },
 } satisfies Record<string, Fact>;
 
-export const DROPCATCH_PRICE: Fact = { value: "$59, depending on the TLD", source: SRC.dropcatch };
+export const DROPCATCH_PRICE: Fact = { value: "Not verified", source: SRC.dropcatch };
 
 /* -------------------------------------------------------- registrar facts */
 

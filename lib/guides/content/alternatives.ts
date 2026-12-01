@@ -24,7 +24,7 @@ export const ALTERNATIVES_GUIDE: Guide = {
   dateModified: "2026-11-30",
   shortVersion: {
     heading: "The short version",
-    caption: `Costs are shown only where an official page states them; dates are when we checked. NameSilo prices: ${d(P.netRegister.source)}. DropCatch: ${d(DROPCATCH_PRICE.source!)}.`,
+    caption: `Costs are shown only where an official page states them; dates are when we checked. NameSilo prices: ${d(P.netRegister.source)}. DropCatch's price: ${DROPCATCH_PRICE.value} (no official page states it).`,
     columns: ["Option", "Typical cost & timeline", "Biggest risk", "Who it's for"],
     rows: [
       [
@@ -35,7 +35,7 @@ export const ALTERNATIVES_GUIDE: Guide = {
       ],
       [
         "Backorder it",
-        `Pay only if the catch succeeds: catch.club charges a ${P.catchClubFee.value}; DropCatch lists ${DROPCATCH_PRICE.value}. Release can take up to about 80 days after expiry.`,
+        `Pay only if the catch succeeds: catch.club charges a ${P.catchClubFee.value}; DropCatch's price is ${DROPCATCH_PRICE.value.toLowerCase()}. Release can take up to about 80 days after expiry.`,
         "The owner renews, the registrar sells the name before deletion, or another service catches it first.",
         "Buyers who can wait and already have an available fallback name.",
       ],
@@ -109,7 +109,7 @@ export const ALTERNATIVES_GUIDE: Guide = {
       whoNotFor: "Anyone launching soon, or watching a domain that an active business uses and will almost certainly renew.",
       what: `A backorder asks a catching service to try to register a domain the moment the registry releases it. NameSilo's backorder platform is ${a("catch.club", { url: "https://catch.club/", label: "catch.club", checked: "2026-11-30" })}; the wider mechanics, other services and their prices are on ${a("urlsnatcher's backorder guide", { url: "https://urlsnatcher.com/guides/what-is-a-domain-backorder", label: "urlsnatcher", checked: "2026-11-30" })}.`,
       capabilities: [
-        { lead: "Pay on success.", text: `catch.club charges a ${P.catchClubFee.value}, and nothing if the catch fails, but you must prefund your account (${a("NameSilo blog, 15 January 2026", SRC.nsBlogBackorders)}). DropCatch lists ${DROPCATCH_PRICE.value} (checked ${d(DROPCATCH_PRICE.source!)}).` },
+        { lead: "Pay on success.", text: `catch.club charges a ${P.catchClubFee.value}, and nothing if the catch fails, but you must prefund your account (${a("NameSilo blog, 15 January 2026", SRC.nsBlogBackorders)}). DropCatch also charges only on success; its current price is ${DROPCATCH_PRICE.value.toLowerCase()} on an official DropCatch page, so we do not quote it.` },
         { lead: "Contested names go to auction.", text: "When several catch.club users backorder the same domain and it is caught, they enter a private auction that typically runs three to seven days." },
         { lead: "Slow by design.", text: "An expired gTLD domain passes through a grace period of up to 45 days, a 30-day redemption period and 5 days of pending delete before release." },
         { lead: "Other registrars compete.", text: "Dynadot also takes backorders on pending-delete domains, with a $5 spending requirement (" + a("Dynadot help", SRC.ddBackorder) + `, checked ${d(SRC.ddBackorder)}); if another service catches the name, your backorder fails.` },
