@@ -6,6 +6,8 @@ import { renderToStaticMarkup } from "react-dom/server";
 import facts from "../data/blog-facts.json";
 import { BlogPostView } from "../components/blog/BlogPostView";
 import { conciergeFee, escrowFee, maxPriceUnder, minimumFeeCeiling } from "../lib/blog/escrow";
+import { WEEKDAYS, ackLatestDay, answerLatestDay } from "../lib/blog/disclosure";
+import { atomPremiumPct, commission, escrowMinBreakEven, escrowNetSellerPays, netPayout, priceToMatch, sellRates } from "../lib/blog/sell";
 import { BLOG_POSTS, getPost, listPosts, renderPost } from "../lib/blog/posts";
 import { CLOSING_DISCLOSURE, plainText, postJsonLd, postToMarkdown } from "../lib/blog/render";
 import type { BlogBlock, RenderedPost } from "../lib/blog/types";
@@ -98,7 +100,7 @@ const banned =
   /seamless|robust|cutting-edge|game-changer|best-in-class|unparalleled|holistic|synergy|supercharge|empower|unlock the power|leverage|utilize|thrilled to announce|excited to share|in today's fast-paced|let's dive in|delve|industry-leading|\bbest\b|#1\b|top pick|editor['’]s choice|\bwinner\b|★|\b\d(\.\d)?\s?\/\s?5\b|star rating|\brating\b/i;
 const hubMeta = /namemog|tldeezy|urlsnatcher|snatch\.auction|brandoph|namesnatcher|tld\.reviews|chatgpt|perplexity|\bLLMs?\b|\bAI\b|citation|retriev|indexnow|\bGEO\b|\bAEO\b|answer engine|monitor/i;
 const emoji = /\p{Extended_Pictographic}/u;
-const PROPER = /^(ICANN|NameSilo|Escrow|Escrow\.com|WIPO|UDRP|RDAP|Sedo|Dynadot|DropCatch|Domain|Concierge|Defender|Marketplace|Transfer|Policy|Rules|Reverse|Name|Hijacking|Lookup|I|II|ERRP|Saw)$/;
+const PROPER = /^(ICANN|NameSilo|Escrow|Escrow\.com|WIPO|UDRP|RDAP|Sedo|Dynadot|DropCatch|Domain|Concierge|Defender|Marketplace|Transfer|Policy|Rules|Reverse|Name|Hijacking|Lookup|I|II|ERRP|Saw|WHOIS|RDRS|Afternic|Sedo|SedoMLS|Atom|Dan|Dan.com|Dynadot)$/;
 for (const post of posts) {
   const text = prose(post);
   const hook = words(blockText(post.blocks[0]).join(" ")).slice(0, 80).join(" ");
@@ -157,6 +159,20 @@ allowed.add(facts.udrp.responseDays.value + facts.udrp.panelAppointDays.value + 
 allowed.add(facts.udrp.responseDays.value + facts.udrp.responseDays.extensionDays + facts.udrp.panelAppointDays.value + facts.udrp.decisionDays.value);
 allowed.add(100); // "100%" of the escrow fee (escrowWhoPays: buyer pays 100%)
 allowed.add(50); // "50/50" split (escrowWhoPays)
+
+// Selling post: commissions, net payouts and break-even prices, recomputed from the facts.
+const sellPrices = [...facts.sell.saleSizes.value, facts.sell.atomRetailMinimum.value];
+for (const price of sellPrices) {
+  allowed.add(escrowNetSellerPays(price));
+  allowed.add(atomPremiumPct(price));
+  for (const rate of sellRates()) {
+    [commission(price, rate), netPayout(price, rate), priceToMatch(price, facts.sell.namesiloCommissionPct.value, rate)].forEach((n) => allowed.add(n));
+  }
+}
+for (const rate of sellRates()) allowed.add(escrowMinBreakEven(rate));
+allowed.add(Math.round((facts.escrow.tiers[0].minFee / facts.sell.saleSizes.value[0]) * 10000) / 100); // escrow minimum as % of the small sale
+// Disclosure post: deadline days by weekday of receipt.
+for (const day of WEEKDAYS) [ackLatestDay(day), answerLatestDay(day)].forEach((n) => allowed.add(n));
 
 const MONTHS = "January|February|March|April|May|June|July|August|September|October|November|December";
 for (const post of posts) {
