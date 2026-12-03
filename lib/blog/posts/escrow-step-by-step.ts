@@ -17,7 +17,8 @@ export const escrowStepByStepPost: BlogPost = {
   archetype: "explainer_guide",
   primaryChannel: "seo_aeo",
   datePublished: "2026-12-03",
-  status: "draft",
+  status: "approved",
+  approval: { by: "site owner (in chat: \"publish all of them now\")", date: "2026-12-03" },
   critic: { date: "2026-12-03", passes: 2, result: "clean on pass 2 (pass 1: 8 findings fixed)" },
   evidence: {
     trigger:
