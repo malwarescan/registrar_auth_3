@@ -9,6 +9,8 @@ import { conciergeFee, escrowFee, maxPriceUnder, minimumFeeCeiling } from "../li
 import { WEEKDAYS, ackLatestDay, answerLatestDay } from "../lib/blog/disclosure";
 import { atomPremiumPct, commission, escrowMinBreakEven, escrowNetSellerPays, netPayout, priceToMatch, sellRates } from "../lib/blog/sell";
 import { BLOG_POSTS, getPost, listPosts, renderPost } from "../lib/blog/posts";
+import { adsensePublisherShare, premiumComputed } from "../lib/blog/premium";
+import priceSnapshot from "../data/namesilo-prices.json";
 import { CLOSING_DISCLOSURE, plainText, postJsonLd, postToMarkdown } from "../lib/blog/render";
 import type { BlogBlock, RenderedPost } from "../lib/blog/types";
 import { buildLlmsTxt } from "../lib/llms";
@@ -100,7 +102,7 @@ const banned =
   /seamless|robust|cutting-edge|game-changer|best-in-class|unparalleled|holistic|synergy|supercharge|empower|unlock the power|leverage|utilize|thrilled to announce|excited to share|in today's fast-paced|let's dive in|delve|industry-leading|\bbest\b|#1\b|top pick|editor['’]s choice|\bwinner\b|★|\b\d(\.\d)?\s?\/\s?5\b|star rating|\brating\b/i;
 const hubMeta = /namemog|tldeezy|urlsnatcher|snatch\.auction|brandoph|namesnatcher|tld\.reviews|chatgpt|perplexity|\bLLMs?\b|\bAI\b|citation|retriev|indexnow|\bGEO\b|\bAEO\b|answer engine|monitor/i;
 const emoji = /\p{Extended_Pictographic}/u;
-const PROPER = /^(ICANN|NameSilo|Escrow|Escrow\.com|WIPO|UDRP|RDAP|Sedo|Dynadot|DropCatch|Domain|Concierge|Defender|Marketplace|Transfer|Policy|Rules|Reverse|Name|Hijacking|Lookup|I|II|ERRP|Saw|WHOIS|RDRS|Afternic|Sedo|SedoMLS|Atom|Dan|Dan.com|Dynadot)$/;
+const PROPER = /^(ICANN|NameSilo|Escrow|Escrow\.com|WIPO|UDRP|RDAP|Sedo|Dynadot|DropCatch|Domain|Concierge|Defender|Marketplace|Transfer|Policy|Rules|Reverse|Name|Hijacking|Lookup|I|II|ERRP|Saw|WHOIS|RDRS|Afternic|Sedo|SedoMLS|Atom|Dan|Dan.com|Dynadot|Radix|Identity|Digital|Google|Registry|AdSense|Sedo|Bodis)$/;
 for (const post of posts) {
   const text = prose(post);
   const hook = words(blockText(post.blocks[0]).join(" ")).slice(0, 80).join(" ");
@@ -173,6 +175,17 @@ for (const rate of sellRates()) allowed.add(escrowMinBreakEven(rate));
 allowed.add(Math.round((facts.escrow.tiers[0].minFee / facts.sell.saleSizes.value[0]) * 10000) / 100); // escrow minimum as % of the small sale
 // Disclosure post: deadline days by weekday of receipt.
 for (const day of WEEKDAYS) [ackLatestDay(day), answerLatestDay(day)].forEach((n) => allowed.add(n));
+
+// Premium post: 10-year costs and break-even prices; parking post: AdSense share per illustrative spend.
+premiumComputed().forEach((n) => allowed.add(n));
+for (const pctShare of [facts.parking.adsenseContentSharePct.value, facts.parking.adsenseContentSharePct.googleAdsBuyersPct])
+  allowed.add(adsensePublisherShare(facts.parking.exampleAdSpend.value, pctShare));
+// Standard renewals in the premium post must equal the repo's NameSilo price snapshot.
+for (const [tld, value] of Object.entries(facts.premium.nsRenew).filter(([k]) => k !== "note" && k !== "source"))
+  assert(`premium renewal .${tld} = data/namesilo-prices.json`, (priceSnapshot.prices as Record<string, { renew: string }>)[tld]?.renew === (value as number).toFixed(2));
+for (const [tld, value] of Object.entries(facts.premium.nsRegister).filter(([k]) => k !== "source"))
+  assert(`premium registration .${tld} = data/namesilo-prices.json`, (priceSnapshot.prices as Record<string, { register: string }>)[tld]?.register === (value as number).toFixed(2));
+assert("snapshot date = nsPriceSnapshot source date", priceSnapshot.checked === facts.sources.nsPriceSnapshot.checked);
 
 const MONTHS = "January|February|March|April|May|June|July|August|September|October|November|December";
 for (const post of posts) {

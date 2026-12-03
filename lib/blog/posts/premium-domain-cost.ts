@@ -1,0 +1,197 @@
+import { escrowFee } from "../escrow";
+import { FACTS, cite, fmtDate, pct, usd } from "../facts";
+import { aftermarketCost, aftermarketEquivalent, registryOneTimeCost, registryRecurringCost } from "../premium";
+import type { BlogPost } from "../types";
+
+const P = FACTS.premium;
+const E = FACTS.escrow;
+const S = FACTS.sell;
+const first = E.tiers[0];
+const round2 = (n: number) => Math.round(n * 100) / 100;
+
+export const premiumDomainCostPost: BlogPost = {
+  slug: "premium-domain-price-renewal-10-year-cost",
+  title: "A 'premium' domain: who set the price, what it renews at, and the 10-year cost against a standard name",
+  description:
+    "Registry premium or aftermarket premium: how to tell which one a price is, the ICANN contract rule that decides whether a premium renews at the premium price, what Radix, Identity Digital and Google Registry publish, and a computed 10-year cost for the same price under each model.",
+  archetype: "explainer_guide",
+  primaryChannel: "seo_aeo",
+  datePublished: "2026-12-04",
+  status: "approved",
+  approval: { by: "site owner (in chat: \"ok continue\" / \"work autonomously\")", date: "2026-12-04" },
+  critic: { date: "2026-12-04", passes: 10, result: "clean on pass 10 (passes 1-9: 16, 9, 4, 2, 2, 3, 2, 2 and 1 findings across both posts, all fixed)" },
+  evidence: {
+    trigger:
+      "Searchers ask why some domains are premium, why they cost so much and whether they are worth it; the answers they get stop at 'short names cost more' and never separate a registry's price tier from a seller's asking price, or say what each costs to keep.",
+    numbers: [
+      { label: "Example price used in the 10-year tables", value: "$5,000", source: "Illustrative input equal to the $5,000/year price point in Radix's H1 2026 premiums report; costs computed from data/blog-facts.json", date: "2026-12-04" },
+    ],
+    rejectedAlternatives: [
+      { option: "Answer 'are premium domains worth it' with a verdict", why: "Worth depends on the buyer's plans, which no official page can source; the post gives the cost rule and the 10-year arithmetic instead." },
+      { option: "Quote premium renewal prices per registry", why: "Radix, Identity Digital and Google Registry give premium prices to registrars on rate cards or through EPP, not on a public page; the renewal rule of each stays Not verified." },
+      { option: "Use another registrar's renewal prices for the standard-name comparison", why: "The repo holds a dated NameSilo price snapshot; mixing registrars would change two inputs at once." },
+    ],
+    artifacts: ["data/blog-facts.json", "data/namesilo-prices.json", "citations/tld_hubs/analysis/namemog-blog-2026-12-04/manifest.jsonl"],
+  },
+  build: () => {
+    const price = P.examplePrice.value;
+    const years = P.horizonYears.value;
+    const renewals = P.horizonYears.renewals;
+    const com = P.nsRenew.com;
+    const tech = P.nsRenew.tech;
+    const fee = escrowFee(price);
+    const asOf = fmtDate(FACTS.sources.nsPriceSnapshot.checked);
+    const [p1, p2, p3] = P.radixPricePoints.value;
+    const R = P.baseRaRenewal;
+    return {
+      sources: [
+        "icannBaseRa", "icannComRa", "radixPolicies", "radixPremiums", "radixReport", "idPriceCategories", "idEppCharge", "idPremiumCatalog",
+        "googleAppPricing", "googleDevPricing", "icannLookup", "escrowFees", "escrowWhoPays", "sedoBuy", "atomCommission", "afternicSell", "nsPriceSnapshot",
+      ],
+      blocks: [
+        {
+          type: "p",
+          text: `A premium domain is priced one of two ways: a registry premium is an unregistered name the registry has put in a higher price tier, and an aftermarket premium is a registered name its current holder is selling. What it renews at decides the long-run cost: under section ${R.section} of ${cite("ICANN's base registry agreement", "icannBaseRa")}, a registry on that agreement must charge registrars uniform renewal prices unless you expressly agreed to a higher renewal at registration (your registrar sets its retail renewal separately), so over ${years} years a ${usd(price)} registry premium that renews at ${usd(price)} costs ${usd(registryRecurringCost(price, years))}, while a ${usd(price)} aftermarket .com bought through Escrow.com costs ${usd(aftermarketCost(price, years, com, 1), true)} (you pay the escrow fee, then ${renewals} renewals at ${usd(com)}). The ${cite(".com registry agreement", "icannComRa")} caps the registry's price for every new and renewal .com year, so a .com priced in the thousands is a seller's price, not a registry tier.`,
+        },
+
+        { type: "h2", id: "answer-by-situation", text: "Answer by situation" },
+        {
+          type: "table",
+          caption: `Pick the row that matches where the price comes from. Costs use a ${usd(price)} price and NameSilo's standard renewals as of ${asOf}.`,
+          columns: ["Your situation", "What to do", "Why (sourced)", "Check first"],
+          rows: [
+            [
+              "The name is unregistered and a registrar quotes a premium price for it",
+              `It is a registry premium. Find the renewal price before paying. Cost: the quoted price for year 1, then either the extension's uniform renewal (${usd(registryOneTimeCost(price, years, tech), true)} over ${years} years for a ${usd(price)} .tech at NameSilo's ${usd(tech)} standard renewal) or a higher renewal you agreed to at registration; if that renewal equals the ${usd(price)} premium price, ${years} years is ${usd(registryRecurringCost(price, years))}.`,
+              `Section ${R.section}: "${R.quotes.uniform}", except where "${R.quotes.exception}" (${cite("base registry agreement", "icannBaseRa")}).`,
+              "The renewal line at checkout and in the registration agreement. A higher renewal that was disclosed and agreed to is allowed; one that wasn't is not.",
+            ],
+            [
+              "The name is registered and listed for sale",
+              `It is an aftermarket premium. Buy through the marketplace checkout or escrow. Cost: the asking price once (plus ${usd(fee)} at Escrow.com on ${usd(price)} if you pay the whole fee), then standard renewals: ${usd(aftermarketCost(price, years, com, 1), true)} over ${years} years for a .com.`,
+              `${cite("ICANN Lookup", "icannLookup")} shows a registrar and creation date for a registered name. Escrow.com charges ${pct(first.ratePct)} with a ${usd(first.minFee, true)} minimum up to ${usd(first.upTo)}, split as the parties agree (${cite("Escrow.com fees", "escrowFees")}, ${cite("who pays", "escrowWhoPays")}).`,
+              `This name's renewal price at your registrar. Section ${R.section} lets a higher renewal stand when the first registrant agreed to it, and the agreement doesn't say what happens to that renewal after a sale.`,
+            ],
+            [
+              "A .com priced in the hundreds or thousands",
+              `Treat it as a seller's asking price and negotiate or walk away. Cost: the asking price plus any escrow fee you agree to pay, then ${usd(com)} a year at NameSilo.`,
+              `Section ${P.comPriceCap.section} of the ${cite(".com registry agreement", "icannComRa")} caps the registry's price for each annual increment of a new and renewal registration at the Maximum Price of section ${P.comPriceCap.capSection}, set there at US ${usd(P.comPriceCap.baseMaxPrice, true)} and raisable on the terms of section 7.3(d)(ii) and (iii), offered to all accredited registrars; the word "premium" doesn't appear in the agreement.`,
+              "That the listing is on a marketplace or with a broker you can verify.",
+            ],
+            [
+              "A premium .tech, .online or .store name (Radix)",
+              `Ask the registrar for this name's renewal price in writing before you pay. Cost: Radix's H1 2026 report counts ${p1.registrations + p2.registrations + p3.registrations} of its ${P.radixPricePoints.newPremiumRegistrations} new premium registrations at ${usd(p1.perYear)}, ${usd(p2.perYear)} or ${usd(p3.perYear)} a year, and doesn't publish the prices of the rest; at ${usd(p1.perYear)} a year, ${years} years is ${usd(registryRecurringCost(p1.perYear, years))}.`,
+              `${cite("Radix's policies", "radixPolicies")}: "${P.radixPricingTiers.value}". Its ${cite("H1 2026 report", "radixReport")} counts ${p1.registrations} registrations at ${usd(p1.perYear)}/year, ${p2.registrations} at ${usd(p2.perYear)}/year and ${p3.registrations} at ${usd(p3.perYear)}/year.`,
+              "Whether the renewal shown is the tier price or the extension's standard renewal; no Radix page we could read states it per tier.",
+            ],
+            [
+              "A premium name in an Identity Digital or Google Registry extension (such as .app or .dev)",
+              `Read the renewal price at checkout; no public page we could read from either registry states what a premium name renews at. Cost: the premium price the registry gives registrars (Google Registry by rate card, Identity Digital through EPP), which no public page we could read lists; NameSilo's standard .app renewal was ${usd(P.nsRenew.app)} and .dev ${usd(P.nsRenew.dev)}.`,
+              `Google Registry defines premium names as ones that "carry an annual registration fee that is greater than the standard domain registration fee" (${cite(".app", "googleAppPricing")}, ${cite(".dev", "googleDevPricing")}). Identity Digital shows registrars a premium name's price through an EPP domain check (${cite("help center", "idPriceCategories")}), and its EPP spec carries a separate renewal charge per name (${cite("charge extension", "idEppCharge")}).`,
+              "The renewal amount next to the registration amount at checkout. Premium renewal pricing for both registries is Not verified.",
+            ],
+          ],
+        },
+
+        { type: "h2", id: "what-you-need-to-decide", text: "What you need to decide" },
+        {
+          type: "list",
+          items: [
+            `**Registered or not.** Look the name up in ${cite("ICANN Lookup", "icannLookup")}. No registration record means any premium price is the registry's; a registrar, creation date and expiry date mean someone holds it and the price is theirs.`,
+            "**Who quoted the price.** A registrar's premium price for an available name comes from a registry tier, plus any registrar markup (Not verified); a marketplace listing, a parked page with a price or a broker shows the holder's asking price.",
+            "**This name's renewal price.** Not the extension's advertised renewal: the amount your registrar will charge for this specific name next year.",
+            `**How long you'll keep it.** A one-time price and a recurring price diverge every year; the tables below use ${years} years.`,
+            `**Fees on an aftermarket purchase.** Who pays the escrow fee (buyer, seller or 50/50), and whether the marketplace checkout already covers it.`,
+          ],
+        },
+
+        { type: "h2", id: "walkthrough", text: "Step by step: from a premium price to a 10-year number" },
+        {
+          type: "list",
+          ordered: true,
+          items: [
+            `**Look the name up (free, a minute).** ICANN Lookup tells you whether the name is registered. Unregistered plus a premium price means a registry premium; registered plus a price means an aftermarket listing.`,
+            `**For a registry premium, read the renewal line before paying (free, at checkout).** Section ${R.section} makes uniform renewal pricing the default and allows a higher renewal only with your express agreement after clear and conspicuous disclosure; the stated purpose is "${R.quotes.purpose}".`,
+            `**For an aftermarket name, price the purchase (asking price plus fees).** Escrow.com's fee on ${usd(price)} is ${usd(fee)} (${pct(first.ratePct)}, ${usd(first.minFee, true)} minimum); a marketplace checkout's buyer-side fee varies by marketplace, and Sedo's is Not verified.`,
+            `**Confirm this name's renewal price (free, before paying).** Ask the registrar or seller in writing. A registry may also raise uniform renewal prices with at least ${P.baseRaRenewalNoticeDays.value} days' notice to registrars, or ${P.baseRaRenewalNoticeDays.shortNoticeDays} days in limited cases (section ${P.baseRaRenewalNoticeDays.section}).`,
+            `**Add up ${years} years (a minute).** First-year price, plus fees, plus ${renewals} renewals at the renewal price you confirmed. Use the tables below for a ${usd(price)} name.`,
+            `**Renew ahead of a noticed increase if your registrar offers it (periods of 1 to ${P.baseRaRenewAtCurrentPrice.maxYears} years).** Section ${P.baseRaRenewAtCurrentPrice.section} requires registries to offer registrars renewals at the current price, before a noticed increase, for 1 to ${P.baseRaRenewAtCurrentPrice.maxYears} years at the registrar's discretion; whether you get that option is your registrar's choice.`,
+          ],
+        },
+
+        { type: "h2", id: "ten-year-cost", text: "What 10 years cost under each pricing model" },
+        {
+          type: "p",
+          text: `The same ${usd(price)} price, held ${years} years: the first year plus ${renewals} renewals. Renewals are NameSilo's standard prices from its API on ${asOf}: ${usd(com)} for .com and ${usd(tech)} for .tech. The aftermarket rows assume the name arrives with its current year paid and you renew it ${renewals} times; the standard column is a .com registered at ${usd(com)} and renewed at ${usd(com)}.`,
+        },
+        {
+          type: "table",
+          caption: `Cumulative cost of a ${usd(price)} name by year held. Computed from the fee and price records under Sources.`,
+          columns: ["Year", "Standard .com, no premium", "Aftermarket .com, you pay the Escrow.com fee", "Aftermarket .com, fee split 50/50", "Aftermarket .com, price only (no buyer-side fee)", "Registry premium, renews at the uniform .tech price", "Registry premium, renews at the premium price"],
+          rows: P.checkpointYears.value.map((y) => [
+            String(y),
+            usd(round2(y * com), true),
+            usd(aftermarketCost(price, y, com, 1), true),
+            usd(aftermarketCost(price, y, com, 0.5), true),
+            usd(aftermarketCost(price, y, com, 0), true),
+            usd(registryOneTimeCost(price, y, tech), true),
+            usd(registryRecurringCost(price, y), true),
+          ]),
+        },
+        {
+          type: "p",
+          text: `In year 1 the aftermarket purchase costs more, by the escrow fee. From year 2 the recurring premium costs more, and by year ${years} it is ${usd(registryRecurringCost(price, years))} against ${usd(aftermarketCost(price, years, com, 1), true)}. A registry premium that renews at the uniform .tech price ends at ${usd(registryOneTimeCost(price, years, tech), true)} against ${usd(aftermarketCost(price, years, com, 1), true)}: ${renewals} × ${usd(round2(tech - com), true)} = ${usd(round2(renewals * (tech - com)), true)} more in renewals, less the ${usd(fee)} escrow fee, a gap of ${usd(round2(registryOneTimeCost(price, years, tech) - aftermarketCost(price, years, com, 1)), true)}.`,
+        },
+        {
+          type: "table",
+          caption: `Break-even: the one-time aftermarket .com price (you pay the whole Escrow.com fee, then ${usd(com)} renewals) that costs the same over ${years} years as a recurring registry premium at Radix's published price points.`,
+          columns: ["Recurring premium, per year", `${years}-year cost of the recurring premium`, "Aftermarket .com price with the same 10-year cost", "Escrow.com fee at that price"],
+          rows: P.radixPricePoints.value.map((pt) => {
+            const eq = aftermarketEquivalent(pt.perYear, years, com);
+            return [usd(pt.perYear), usd(registryRecurringCost(pt.perYear, years)), usd(eq, true), usd(escrowFee(eq), true)];
+          }),
+        },
+
+        { type: "h2", id: "what-would-change-this-answer", text: "What would change this answer" },
+        {
+          type: "list",
+          items: [
+            `**A country-code extension.** Section ${R.section} is in the base agreement for generic extensions; .io, .co and other country codes renew under their registry's own terms, which are Not verified here.`,
+            `**A registry changes a tier.** Radix says a Pricing Tier's price "may be updated from time to time at Radix's discretion subject to the terms established in the registry-registrar agreement", which isn't on any Radix page we could read.`,
+            `**Renewal price increases.** A registry can raise uniform renewal prices after at least ${P.baseRaRenewalNoticeDays.value} days' notice to registrars, or ${P.baseRaRenewalNoticeDays.shortNoticeDays} days in the limited cases section ${P.baseRaRenewalNoticeDays.section} sets out; NameSilo's prices above are from ${asOf}.`,
+            "**Registrar markup on premium names.** The tables use the registry's premium price as the price you pay; what a registrar adds on top of a registry premium is Not verified.",
+            `**Paying by card or PayPal.** Escrow.com adds ${pct(E.cardOrPaypalExtraPct.value)} for card or PayPal in its $0 to ${usd(E.cardOrPaypalMaxAmount.value)} tier (${usd(round2((price * E.cardOrPaypalExtraPct.value) / 100), true)} on ${usd(price)}); the tables assume a wire or another method without that fee, and a US buyer: Escrow.com adds ${usd(E.intlWireBuyerFee.value, true)} when a buyer outside the US pays by international wire, whoever pays the escrow fee.`,
+            `**Who pays the escrow fee.** Escrow.com lets the buyer pay 100%, the seller pay 100%, or a 50/50 split, which moves the aftermarket rows by up to ${usd(fee)} on ${usd(price)}.`,
+          ],
+        },
+
+        { type: "h2", id: "questions", text: "Questions about premium domain prices" },
+        {
+          type: "faq",
+          items: [
+            {
+              question: "Is a registry premium the same as a premium domain someone is selling?",
+              answer: `No. A registry premium is unregistered and the registry sets its price tier, which can apply to every renewal. An aftermarket premium is already registered; the holder sets a one-time asking price, and you then pay that name's renewal price, which for a generic extension is the uniform price unless the name carries a disclosed higher renewal.`,
+            },
+            {
+              question: "Does a premium domain renew at the premium price or the standard price?",
+              answer: `It depends on what you agreed to at registration. Under section ${R.section} renewals must be uniform unless the registrant expressly agreed to a higher renewal after clear and conspicuous disclosure. Radix tiers may carry their own renewal price; Identity Digital's and Google Registry's premium renewal rules are Not verified.`,
+            },
+            {
+              question: "Does .com have registry premium names like .tech or .app?",
+              answer: `No registry tier above the cap. Section ${P.comPriceCap.section} of the .com agreement caps the registry's price for each new and renewal year at the Maximum Price (US ${usd(P.comPriceCap.baseMaxPrice, true)}, raisable on the agreement's terms), and the agreement never mentions premium names. A .com priced in the thousands is being sold by its holder.`,
+            },
+            {
+              question: "Why are short names priced higher, and how do sellers decide the price?",
+              answer: `A registry decides by tier: Radix says a name is premium "if it contains recognizable, short, and memorable dictionary words and phrases". An aftermarket seller sets the asking price; no marketplace page we read sets a rule for it. Sellers keep the price minus commission, such as ${pct(S.atomStandardPct.value)} on an Atom standard listing or ${pct(S.afternicBasicPct.value)} at Afternic basic; Sedo's general rate is Not verified.`,
+            },
+            {
+              question: "Can I negotiate a premium price, or is it fixed?",
+              answer: `An aftermarket price is negotiable when the listing takes offers; Sedo lists buy-now, make-offer and auction formats. A registry tier at a registrar checkout shows one price, and whether registries negotiate it is Not verified. Identity Digital sells its premium catalog through a broker, with financing on custom terms per deal.`,
+            },
+          ],
+        },
+      ],
+    };
+  },
+};
