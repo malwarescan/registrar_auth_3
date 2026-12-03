@@ -1,0 +1,635 @@
+{
+  "_about": "Dated, sourced facts for the /blog posts. No number, fee, period or capability enters a post unless it is here (or computed from here). Unknown = \"Not verified\". Raw captures with sha256: citations/tld_hubs/analysis/namemog-blog-2026-12-03/manifest.jsonl (plain curl GET, no bot-challenge workarounds).",
+  "sources": {
+    "escrowDomains": {
+      "url": "https://www.escrow.com/domains",
+      "label": "Escrow.com: Domain and website escrow (fee table by domain value)",
+      "checked": "2026-12-03"
+    },
+    "escrowFees": {
+      "url": "https://www.escrow.com/fee-calculator",
+      "label": "Escrow.com: Fees and calculator (USD tiers, payment processing, disbursement fees)",
+      "checked": "2026-12-03"
+    },
+    "escrowHowItWorks": {
+      "url": "https://www.escrow.com/domains/how-it-works",
+      "label": "Escrow.com: How to buy and sell domains online (5 steps)",
+      "checked": "2026-12-03"
+    },
+    "escrowHowTo": {
+      "url": "https://www.escrow.com/domains/how-to",
+      "label": "Escrow.com: How to transfer domain names (push and authorization-code transfers)",
+      "checked": "2026-12-03"
+    },
+    "escrowPushFaq": {
+      "url": "https://www.escrow.com/support/faqs/is-the-seller-required-to-transfer-the-domain-to-the-buyers-registrar",
+      "label": "Escrow.com FAQ: Is the seller required to transfer the domain to the buyer's registrar?",
+      "checked": "2026-12-03"
+    },
+    "escrowConsiderations": {
+      "url": "https://www.escrow.com/support/faqs/are-there-special-escrow-considerations-when-dealing-with-domain-names",
+      "label": "Escrow.com FAQ: Special escrow considerations for domain names",
+      "checked": "2026-12-03"
+    },
+    "escrowTransferTime": {
+      "url": "https://www.escrow.com/support/faqs/how-long-does-it-take-to-transfer-a-domain-name",
+      "label": "Escrow.com FAQ: How long does it take to transfer a domain name?",
+      "checked": "2026-12-03"
+    },
+    "escrowDuration": {
+      "url": "https://www.escrow.com/support/faqs/how-long-does-the-escrow-process-take",
+      "label": "Escrow.com FAQ: How long does the escrow process take?",
+      "checked": "2026-12-03"
+    },
+    "escrowWhoPays": {
+      "url": "https://www.escrow.com/support/faqs/who-is-responsible-for-paying-escrow-fees-to-escrowcom",
+      "label": "Escrow.com FAQ: Who is responsible for paying escrow fees?",
+      "checked": "2026-12-03"
+    },
+    "escrowInspection": {
+      "url": "https://www.escrow.com/inspection-period",
+      "label": "Escrow.com: Inspection period",
+      "checked": "2026-12-03"
+    },
+    "escrowDispute": {
+      "url": "https://www.escrow.com/learn-more/how-escrow-works/escrow-dispute",
+      "label": "Escrow.com: Disputes",
+      "checked": "2026-12-03"
+    },
+    "escrowConcierge": {
+      "url": "https://www.escrow.com/domains/domain-concierge",
+      "label": "Escrow.com: Domain Concierge Service",
+      "checked": "2026-12-03"
+    },
+    "escrowHolding": {
+      "url": "https://www.escrow.com/domain-name-holding",
+      "label": "Escrow.com: Domain name holding (payment plans)",
+      "checked": "2026-12-03"
+    },
+    "sedoBuy": {
+      "url": "https://sedo.com/us/buy-domains/",
+      "label": "Sedo: Buy domains (buy now, make offer, auction; transfer service)",
+      "checked": "2026-12-03"
+    },
+    "nsMarketplace": {
+      "url": "https://www.namesilo.com/support/v2/articles/account-options/marketplace",
+      "label": "NameSilo support: Marketplace (7.5% seller commission, no minimums, no listing fees)",
+      "checked": "2026-11-09"
+    },
+    "nsBrokerBlog": {
+      "url": "https://www.namesilo.com/blog/en/domain-investing/how-to-use-a-domain-broker-to-buy-a-taken-domain-anonymously",
+      "label": "NameSilo blog: How to use a domain broker to buy a taken domain anonymously (6 March 2026)",
+      "checked": "2026-12-03"
+    },
+    "nsHowToBuy": {
+      "url": "https://www.namesilo.com/support/v2/articles/about/how-to-buy-domains-registered",
+      "label": "NameSilo support: How to buy domains registered with NameSilo",
+      "checked": "2026-12-03"
+    },
+    "nsPush": {
+      "url": "https://www.namesilo.com/support/v2/articles/domain-manager/domain-push",
+      "label": "NameSilo support: Domain Push (free; receiving account needs a verified email)",
+      "checked": "2026-12-03"
+    },
+    "nsLocking": {
+      "url": "https://www.namesilo.com/support/v2/articles/domain-manager/domain-locking-unlocking",
+      "label": "NameSilo support: Domain locking and unlocking",
+      "checked": "2026-12-03"
+    },
+    "nsTransfers": {
+      "url": "https://www.namesilo.com/domain/transfer-domains",
+      "label": "NameSilo: Transfer domains (5 to 7 days; 1 year added unless renewed within 45 days)",
+      "checked": "2026-12-03"
+    },
+    "nsExpiredAuctions": {
+      "url": "https://www.namesilo.com/support/v2/articles/account-options/expired-domain-auction-frequently-asked-questions",
+      "label": "NameSilo support: Expired domain auction FAQ",
+      "checked": "2026-12-03"
+    },
+    "nsDomainDefender": {
+      "url": "https://www.namesilo.com/support/v2/articles/account-options/domain-defender",
+      "label": "NameSilo support: Domain Defender (free; up to 5 security questions)",
+      "checked": "2026-12-03"
+    },
+    "nsWhoisPrivacy": {
+      "url": "https://www.namesilo.com/support/v2/articles/domain-manager/whois-privacy",
+      "label": "NameSilo support: WHOIS Privacy (free via PrivacyGuardian.org; forwarding address)",
+      "checked": "2026-12-03"
+    },
+    "nsBlogTaken": {
+      "url": "https://www.namesilo.com/blog/en/domain-name-search/what-to-do-if-the-domain-you-want-is-already-taken",
+      "label": "NameSilo blog: Domain taken? What to do next (Try to Buy via Saw.com)",
+      "checked": "2026-12-03"
+    },
+    "nsBlogBackorders": {
+      "url": "https://www.namesilo.com/blog/en/domain-backorder/how-multiple-backorders-are-resolved",
+      "label": "NameSilo blog: How multiple backorders are resolved (catch.club 20% plus registration)",
+      "checked": "2026-11-30"
+    },
+    "nsPricing": {
+      "url": "https://www.namesilo.com/pricing",
+      "label": "NameSilo: Domain pricing (.com $19.99)",
+      "checked": "2026-11-09"
+    },
+    "nsApiPrices": {
+      "url": "https://www.namesilo.com/api-reference",
+      "label": "NameSilo API getPrices (registration and renewal prices)",
+      "checked": "2026-11-09"
+    },
+    "ddBackorder": {
+      "url": "https://www.dynadot.com/help/question/place-a-backorder",
+      "label": "Dynadot help: How do I place a backorder request ($5 spending requirement)",
+      "checked": "2026-11-30"
+    },
+    "dropcatch": {
+      "url": "https://www.dropcatch.com/hiw/overview",
+      "label": "DropCatch: How it works (charged only on success; price not on an official page we could read)",
+      "checked": "2026-11-30"
+    },
+    "icannLookup": {
+      "url": "https://lookup.icann.org/",
+      "label": "ICANN Lookup (registration data via RDAP)",
+      "checked": "2026-11-30"
+    },
+    "icannEpp": {
+      "url": "https://www.icann.org/resources/pages/epp-status-codes-2014-06-16-en",
+      "label": "ICANN: EPP status codes, what do they mean and why should I know?",
+      "checked": "2026-12-03"
+    },
+    "icannRenewalFaq": {
+      "url": "https://www.icann.org/resources/pages/domain-name-renewal-expiration-faqs-2018-12-07-en",
+      "label": "ICANN: FAQs for registrants, domain name renewals and expiration",
+      "checked": "2026-12-03"
+    },
+    "icannErrp": {
+      "url": "https://www.icann.org/resources/pages/registrant-about-errp-2018-12-07-en",
+      "label": "ICANN: 5 things every registrant should know about the ERRP",
+      "checked": "2026-12-03"
+    },
+    "icannTransferPolicy": {
+      "url": "https://www.icann.org/resources/pages/transfer-policy-2016-06-01-en",
+      "label": "ICANN: Transfer Policy (in force; sections I.A.3, I.A.5 and II)",
+      "checked": "2026-12-03"
+    },
+    "icannBoardTransfer": {
+      "url": "https://www.icann.org/en/board-activities-and-meetings/materials/approved-resolutions-regular-meeting-of-the-icann-board-07-06-2026-en",
+      "label": "ICANN Board: Approved resolutions, 7 June 2026 (resolution 2026.06.07.04, Transfer Policy recommendations)",
+      "checked": "2026-12-03"
+    },
+    "gnsoTprReport": {
+      "url": "https://gnso.icann.org/sites/default/files/policy/2025/correspondence/tpr-team-to-gnso-council-04feb25-en.pdf",
+      "label": "GNSO: Transfer Policy Review final report, 4 February 2025 (recommendations 3, 13, 18 and 26)",
+      "checked": "2026-12-03"
+    },
+    "icannUdrp": {
+      "url": "https://www.icann.org/resources/pages/policy-2024-02-21-en",
+      "label": "ICANN: Uniform Domain Name Dispute Resolution Policy (paragraph 4)",
+      "checked": "2026-12-03"
+    },
+    "icannUdrpRules": {
+      "url": "https://www.icann.org/resources/pages/udrp-rules-2015-03-11-en",
+      "label": "ICANN: Rules for the Uniform Domain Name Dispute Resolution Policy",
+      "checked": "2026-12-03"
+    },
+    "wipoFees": {
+      "url": "https://www.wipo.int/amc/en/domains/fees/",
+      "label": "WIPO: Schedule of fees in WIPO domain name dispute resolution proceedings",
+      "checked": "2026-12-03"
+    },
+    "wipoGuide": {
+      "url": "https://www.wipo.int/amc/en/domains/guide/index.html",
+      "label": "WIPO: Guide to the UDRP (case length)",
+      "checked": "2026-12-03"
+    }
+  },
+  "escrow": {
+    "source": "escrowFees",
+    "tiers": [
+      {
+        "upTo": 5000,
+        "ratePct": 2.6,
+        "minFee": 50,
+        "conciergePct": 5.2,
+        "conciergeMin": 100
+      },
+      {
+        "upTo": 50000,
+        "ratePct": 2.4,
+        "minFee": 130,
+        "conciergePct": 4.8,
+        "conciergeMin": null
+      },
+      {
+        "upTo": 200000,
+        "ratePct": 1.9,
+        "minFee": 1200,
+        "conciergePct": 3.8,
+        "conciergeMin": null
+      },
+      {
+        "upTo": 500000,
+        "ratePct": 1.5,
+        "minFee": 3800,
+        "conciergePct": 3.0,
+        "conciergeMin": null
+      },
+      {
+        "upTo": 1000000,
+        "ratePct": 1.2,
+        "minFee": 7500,
+        "conciergePct": 2.4,
+        "conciergeMin": null
+      },
+      {
+        "upTo": 3000000,
+        "ratePct": 1.0,
+        "minFee": 12000,
+        "conciergePct": 2.0,
+        "conciergeMin": null
+      },
+      {
+        "upTo": 5000000,
+        "ratePct": 0.95,
+        "minFee": 30000,
+        "conciergePct": 1.9,
+        "conciergeMin": null
+      },
+      {
+        "upTo": 10000000,
+        "ratePct": 0.9,
+        "minFee": 47500,
+        "conciergePct": 1.8,
+        "conciergeMin": null
+      }
+    ],
+    "cardOrPaypalExtraPct": {
+      "value": 3.05,
+      "note": "Payment processing fee on top of the escrow fee; card and PayPal only in the $0 to $5,000 tier",
+      "source": "escrowFees"
+    },
+    "cardOrPaypalMaxAmount": {
+      "value": 5000,
+      "source": "escrowFees"
+    },
+    "intlWireBuyerFee": {
+      "value": 25,
+      "note": "Added when a buyer outside the United States pays by international wire",
+      "source": "escrowFees"
+    },
+    "disbursementUsWire": {
+      "value": 10,
+      "days": 1,
+      "source": "escrowFees"
+    },
+    "disbursementIntlWire": {
+      "value": 20,
+      "days": "3 to 5",
+      "source": "escrowFees"
+    },
+    "disbursementAch": {
+      "value": 0,
+      "days": 3,
+      "source": "escrowFees",
+      "note": "US only"
+    },
+    "typicalBusinessDays": {
+      "value": "1 to 20",
+      "source": "escrowDuration"
+    },
+    "verificationOver": {
+      "value": 3000,
+      "note": "Account verification for every party above this amount; review takes up to 1 business day",
+      "source": "escrowDuration"
+    },
+    "wireInDays": {
+      "value": "1 to 5",
+      "source": "escrowDuration"
+    },
+    "inspectionDays": {
+      "value": "1 to 30",
+      "source": "escrowInspection"
+    },
+    "transferTime": {
+      "value": "a few minutes to up to six weeks",
+      "source": "escrowTransferTime"
+    },
+    "feeSplitOptions": {
+      "value": 3,
+      "note": "Buyer pays 100%, seller pays 100%, or 50/50; on cancellation after funding or rejection the buyer pays 100%",
+      "source": "escrowWhoPays"
+    },
+    "disputeNegotiationDays": {
+      "value": 14,
+      "source": "escrowDispute"
+    },
+    "disputeArbitrationStartDays": {
+      "value": 14,
+      "source": "escrowDispute"
+    },
+    "notChecked": {
+      "value": "Ownership, lien and trademark searches are not Escrow.com services",
+      "source": "escrowConsiderations"
+    },
+    "holdingLeaseWithPurchasePct": {
+      "value": 0.01,
+      "minPerMonth": 100,
+      "source": "escrowHolding"
+    },
+    "holdingScheduleChangeFee": {
+      "value": 250,
+      "source": "escrowHolding"
+    },
+    "holdingTerm": {
+      "value": "3 months to 5 years",
+      "source": "escrowHolding"
+    }
+  },
+  "namesilo": {
+    "marketplaceSellerCommissionPct": {
+      "value": 7.5,
+      "source": "nsMarketplace"
+    },
+    "marketplaceNoSeparateEscrowFee": {
+      "value": "Sellers pay 7.5% with no separate escrow fees",
+      "source": "nsBrokerBlog"
+    },
+    "pushFree": {
+      "value": "Free; domain must be unlocked; receiving account needs a verified default contact email; domain arrives locked",
+      "source": "nsPush"
+    },
+    "allIncomingLocked": {
+      "value": "Domains entering an account by registration, transfer or push arrive locked",
+      "source": "nsLocking"
+    },
+    "transferDays": {
+      "value": "5 to 7",
+      "source": "nsTransfers"
+    },
+    "transferAddsYearUnlessRenewedWithin": {
+      "value": 45,
+      "source": "nsTransfers"
+    },
+    "expiredAuctionStartDay": {
+      "value": 5,
+      "source": "nsExpiredAuctions"
+    },
+    "expiredAuctionEndDay": {
+      "value": 41,
+      "source": "nsExpiredAuctions"
+    },
+    "expiredRenewBeforeDay": {
+      "value": 31,
+      "note": "The original registrant may renew up to, and not including, day 31",
+      "source": "nsExpiredAuctions"
+    },
+    "domainDefenderQuestions": {
+      "value": 5,
+      "source": "nsDomainDefender"
+    },
+    "catchClubFee": {
+      "value": "20% commission plus the domain's registration cost",
+      "pct": 20,
+      "source": "nsBlogBackorders"
+    },
+    "comRegister": {
+      "value": 19.99,
+      "source": "nsPricing"
+    },
+    "netRegister": {
+      "value": 15.95,
+      "source": "nsApiPrices"
+    },
+    "brokerFees": {
+      "value": "saw.com Buyer Brokerage 15% plus a $19.99 consultation fee (minimum $500 plus $19.99)",
+      "pct": 15,
+      "consultation": 19.99,
+      "minimum": 500,
+      "note": "As listed on NameSilo's blog; saw.com's own pages returned a bot challenge (HTTP 403) on 3 December 2026, so saw.com's figures are Not verified at the source",
+      "source": "nsBrokerBlog"
+    },
+    "marketplaceDelivery": {
+      "value": "Buy-now domains are delivered immediately for most sales; some sales offer payment plans",
+      "source": "nsMarketplace"
+    },
+    "catchClubAuction": {
+      "value": "With several backorders, a private auction of typically 3 to 7 days; the winner pays the bid plus registration plus 20%; the account must be prefunded",
+      "days": "3 to 7",
+      "source": "nsBlogBackorders"
+    },
+    "catchClubIsNameSilo": {
+      "value": "catch.club is NameSilo's backorder platform",
+      "source": "nsBlogBackorders"
+    },
+    "transferYearExceptions": {
+      "value": "No year is added if the domain was renewed at the previous registrar within 45 days, or if it would exceed the registry maximum (typically 10 years)",
+      "years": 10,
+      "source": "nsTransfers"
+    }
+  },
+  "backorder": {
+    "dynadotSpendingRequirement": {
+      "value": 5,
+      "note": "Eligibility, not a fee: a $5 account balance or a $5+ order in the last 365 days",
+      "days": 365,
+      "source": "ddBackorder"
+    },
+    "dropcatchPrice": {
+      "value": "Not verified",
+      "source": "dropcatch"
+    },
+    "dynadotPrice": {
+      "value": "Not verified",
+      "source": "ddBackorder"
+    }
+  },
+  "sedo": {
+    "buyerFees": {
+      "value": "Not verified",
+      "note": "The buy-domains page carries a \"No extra costs\" heading; the fee terms behind it were not found on an official page",
+      "source": "sedoBuy"
+    },
+    "paymentMethods": {
+      "value": 12,
+      "source": "sedoBuy"
+    }
+  },
+  "icann": {
+    "autoRenewGraceDays": {
+      "value": "1 to 45",
+      "source": "icannErrp"
+    },
+    "redemptionDays": {
+      "value": 30,
+      "source": "icannErrp"
+    },
+    "pendingDeleteDays": {
+      "value": 5,
+      "source": "icannRenewalFaq"
+    },
+    "dnsDisruptionBeforeDeleteDays": {
+      "value": 8,
+      "source": "icannErrp"
+    },
+    "renewalRemindersBefore": {
+      "value": "approximately one month and one week",
+      "source": "icannErrp"
+    },
+    "lockAfterChangeOfRegistrantDays": {
+      "value": 60,
+      "section": "II.C.2",
+      "denySection": "3.8.5",
+      "source": "icannTransferPolicy"
+    },
+    "mayDenyAfterCreationDays": {
+      "value": 60,
+      "section": "3.7.5",
+      "source": "icannTransferPolicy"
+    },
+    "mayDenyAfterTransferDays": {
+      "value": 60,
+      "section": "3.7.6",
+      "source": "icannTransferPolicy"
+    },
+    "authInfoWithinDays": {
+      "value": 5,
+      "section": "5.2",
+      "source": "icannTransferPolicy"
+    },
+    "registryCompletesUnlessNackDays": {
+      "value": 5,
+      "section": "6.2",
+      "source": "icannTransferPolicy"
+    },
+    "mustDenyPendingUdrp": {
+      "value": "A registrar must deny a transfer during a UDRP proceeding it has been informed of",
+      "section": "3.8.1",
+      "source": "icannTransferPolicy"
+    },
+    "boardAdoptedTransferRecs": {
+      "value": "2026-06-07",
+      "recommendations": 47,
+      "resolution": "2026.06.07.04",
+      "source": "icannBoardTransfer"
+    },
+    "newPolicyEffectiveDate": {
+      "value": "Not verified",
+      "note": "The resolution directs implementation \"subject to prioritization\" and gives no effective date",
+      "source": "icannBoardTransfer"
+    },
+    "newLockHours": {
+      "value": 720,
+      "days": 30,
+      "recommendations": [
+        3,
+        18
+      ],
+      "source": "gnsoTprReport"
+    },
+    "corLockRemoved": {
+      "value": "Recommendation 26.4 removes the 60-day lock after a change of registrant",
+      "recommendation": 26,
+      "source": "gnsoTprReport"
+    }
+  },
+  "udrp": {
+    "elements": {
+      "value": 3,
+      "paragraph": "4(a)",
+      "source": "icannUdrp"
+    },
+    "badFaithExamples": {
+      "value": 4,
+      "paragraph": "4(b)",
+      "source": "icannUdrp"
+    },
+    "registrantDefenses": {
+      "value": 3,
+      "paragraph": "4(c)",
+      "source": "icannUdrp"
+    },
+    "remedies": {
+      "value": "Transfer or cancellation only",
+      "paragraph": "4(i)",
+      "source": "icannUdrp"
+    },
+    "implementationWaitBusinessDays": {
+      "value": 10,
+      "paragraph": "4(k)",
+      "source": "icannUdrp"
+    },
+    "responseDays": {
+      "value": 20,
+      "extensionDays": 4,
+      "paragraph": "5",
+      "source": "icannUdrpRules"
+    },
+    "panelAppointDays": {
+      "value": 5,
+      "paragraph": "6",
+      "source": "icannUdrpRules"
+    },
+    "decisionDays": {
+      "value": 14,
+      "paragraph": "15",
+      "source": "icannUdrpRules"
+    },
+    "communicateBusinessDays": {
+      "value": 3,
+      "paragraph": "16",
+      "source": "icannUdrpRules"
+    },
+    "rdnh": {
+      "value": "If a panel finds a complaint was brought in bad faith, for example as Reverse Domain Name Hijacking, it declares the complaint an abuse of the proceeding",
+      "paragraph": "15(e)",
+      "source": "icannUdrpRules"
+    },
+    "wipoSingle1to5": {
+      "value": 1500,
+      "source": "wipoFees"
+    },
+    "wipoSingle6to10": {
+      "value": 2000,
+      "source": "wipoFees"
+    },
+    "wipoThree1to5": {
+      "value": 4000,
+      "source": "wipoFees"
+    },
+    "wipoThree6to10": {
+      "value": 5000,
+      "source": "wipoFees"
+    },
+    "wipoExpedited": {
+      "value": 4000,
+      "months": 1,
+      "maxDomains": 5,
+      "source": "wipoFees"
+    },
+    "wipoRespondentExpedite": {
+      "value": 2500,
+      "source": "wipoFees"
+    },
+    "wipoWithdrawBeforeCommencement": {
+      "value": 100,
+      "source": "wipoFees"
+    },
+    "wipoWithdrawBeforePanel": {
+      "value": 500,
+      "source": "wipoFees"
+    },
+    "wipoTypicalMonths": {
+      "value": 2,
+      "source": "wipoGuide"
+    },
+    "lawyerFees": {
+      "value": "Not verified",
+      "note": "No official schedule; not part of WIPO's fee",
+      "source": "wipoFees"
+    },
+    "threePanelSplit": {
+      "value": "If the holder elects three panelists, all fees are split evenly between holder and complainant",
+      "paragraph": "4(g)",
+      "source": "icannUdrp"
+    }
+  }
+}

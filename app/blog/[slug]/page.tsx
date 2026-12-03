@@ -1,0 +1,41 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { BlogPostView } from "@/components/blog/BlogPostView";
+import { PageShell } from "@/components/layout/PageShell";
+import { blogPostPath, getPost, listPosts } from "@/lib/blog/posts";
+import { postJsonLd } from "@/lib/blog/render";
+import { getSiteUrl, jsonLdString, ogBase } from "@/lib/site";
+
+type PageProps = { params: Promise<{ slug: string }> };
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return listPosts().map((post) => ({ slug: post.slug }));
+}
+
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const post = getPost(slug);
+  if (!post) return {};
+  const url = `${getSiteUrl()}${blogPostPath(slug)}`;
+  return {
+    title: post.title,
+    description: post.description,
+    alternates: { canonical: url, types: { "text/markdown": `${url}.md` } },
+    openGraph: { ...ogBase(), title: post.title, description: post.description, type: "article", url, publishedTime: post.datePublished, modifiedTime: post.dateModified },
+    ...(post.status === "draft" ? { robots: { index: false, follow: false } } : {}),
+  };
+}
+
+export default async function BlogPostPage({ params }: PageProps) {
+  const { slug } = await params;
+  const post = getPost(slug);
+  if (!post) notFound();
+  return (
+    <PageShell headerTitle="Blog" showSearch={false} backHref="/blog">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(postJsonLd(post)) }} />
+      <BlogPostView post={post} />
+    </PageShell>
+  );
+}

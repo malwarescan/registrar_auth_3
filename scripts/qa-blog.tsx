@@ -1,0 +1,219 @@
+/**
+ * Blog QA gates (BLOG-HARNESS.md Layer 4 + the owner's decision layout of 3 December 2026).
+ * Run: npm run qa:blog
+ */
+import { renderToStaticMarkup } from "react-dom/server";
+import facts from "../data/blog-facts.json";
+import { BlogPostView } from "../components/blog/BlogPostView";
+import { conciergeFee, escrowFee, maxPriceUnder, minimumFeeCeiling } from "../lib/blog/escrow";
+import { BLOG_POSTS, getPost, listPosts, renderPost } from "../lib/blog/posts";
+import { CLOSING_DISCLOSURE, plainText, postJsonLd, postToMarkdown } from "../lib/blog/render";
+import type { BlogBlock, RenderedPost } from "../lib/blog/types";
+import { buildLlmsTxt } from "../lib/llms";
+
+let passed = 0;
+let failed = 0;
+function assert(name: string, condition: boolean, detail?: string) {
+  if (condition) passed += 1;
+  else {
+    console.error(`FAIL: ${name}${detail ? ` — ${detail}` : ""}`);
+    failed += 1;
+  }
+}
+
+const posts: RenderedPost[] = BLOG_POSTS.map(renderPost);
+const words = (v: string) => v.split(/\s+/).filter(Boolean);
+const sentences = (v: string) =>
+  plainText(v)
+    .replace(/\b(e\.g|i\.e|vs|Escrow\.com|PrivacyGuardian\.org|saw\.com|catch\.club|Saw\.com|Sedo\.com)\b\.?/gi, "X")
+    .replace(/\.(com|net|io|co|org)\b/g, "X")
+    .replace(/\d\.\d/g, "0")
+    .split(/[.!?](?:\s|$)/)
+    .filter((part) => part.trim().length > 1);
+const blockText = (block: BlogBlock): string[] => {
+  switch (block.type) {
+    case "p":
+    case "h2":
+      return [plainText(block.text)];
+    case "list":
+      return block.items.map(plainText);
+    case "table":
+      return [block.caption, ...block.columns, ...block.rows.flat().map(plainText)];
+    case "faq":
+      return block.items.flatMap((item) => [item.question, plainText(item.answer)]);
+  }
+};
+const prose = (post: RenderedPost) => [post.title, post.description, ...post.blocks.flatMap(blockText)].join("\n");
+const h2s = (post: RenderedPost) => post.blocks.filter((b): b is Extract<BlogBlock, { type: "h2" }> => b.type === "h2");
+const after = (post: RenderedPost, id: string) => {
+  const at = post.blocks.findIndex((b) => b.type === "h2" && b.id === id);
+  const next = post.blocks.findIndex((b, i) => i > at && b.type === "h2");
+  return at === -1 ? [] : post.blocks.slice(at + 1, next === -1 ? undefined : next);
+};
+
+/* ------------------------------------------------ Layer 0: evidence pack */
+for (const post of BLOG_POSTS) {
+  assert(`${post.slug}: archetype`, Boolean(post.archetype));
+  assert(`${post.slug}: trigger`, post.evidence.trigger.length > 40);
+  assert(`${post.slug}: >=2 rejected alternatives`, post.evidence.rejectedAlternatives.length >= 2);
+  assert(`${post.slug}: artifacts`, post.evidence.artifacts.length >= 1);
+  for (const n of post.evidence.numbers) assert(`${post.slug}: evidence ${n.label}`, n.source.length > 10 && /^\d{4}-\d{2}-\d{2}$/.test(n.date));
+}
+
+/* ------------------------------------------------ decision layout */
+const ORDER = ["answer-by-situation", "what-you-need-to-decide", "walkthrough", "what-would-change-this-answer", "questions"];
+for (const post of posts) {
+  const lead = post.blocks[0];
+  assert(`${post.slug}: lead paragraph first`, lead?.type === "p");
+  if (lead?.type === "p") {
+    const n = sentences(lead.text).length;
+    assert(`${post.slug}: lead is 2-3 sentences`, n >= 2 && n <= 3, `${n}`);
+    assert(`${post.slug}: lead has numbers`, /\d/.test(lead.text));
+  }
+  const ids = h2s(post).map((h) => h.id);
+  const positions = ORDER.map((id) => ids.indexOf(id));
+  assert(`${post.slug}: required sections in order`, positions.every((p) => p >= 0) && positions.every((p, i) => i === 0 || p > positions[i - 1]), ids.join(","));
+  assert(`${post.slug}: FAQ is the last section`, ids.at(-1) === "questions");
+
+  const table = after(post, "answer-by-situation").find((b) => b.type === "table");
+  assert(`${post.slug}: situation table columns`, table?.type === "table" && table.columns.join("|") === "Your situation|What to do|Why (sourced)|Check first");
+  if (table?.type === "table")
+    for (const row of table.rows) {
+      assert(`${post.slug}: situation row names a cost: ${row[0]}`, /Cost|\$|\d%/.test(row[1]), row[1]);
+      assert(`${post.slug}: situation row is sourced: ${row[0]}`, /\]\(https?:\/\//.test(row[2]), row[2]);
+    }
+  assert(`${post.slug}: inputs list`, after(post, "what-you-need-to-decide").some((b) => b.type === "list"));
+  const steps = after(post, "walkthrough").find((b) => b.type === "list");
+  assert(`${post.slug}: ordered walkthrough`, steps?.type === "list" && Boolean(steps.ordered) && steps.items.length >= 4);
+  if (steps?.type === "list") for (const item of steps.items) assert(`${post.slug}: step has cost or time in its lead`, /^\*\*[^*]*\(.+\)\.?\*\*/.test(item), item.slice(0, 80));
+  // A computed threshold or cost comparison table sits between the walkthrough and "what would change".
+  const between = post.blocks.slice(post.blocks.findIndex((b) => b.type === "h2" && b.id === "walkthrough") + 2, post.blocks.findIndex((b) => b.type === "h2" && b.id === "what-would-change-this-answer"));
+  assert(`${post.slug}: threshold or cost table`, between.some((b) => b.type === "table"));
+  const faq = post.blocks.find((b) => b.type === "faq");
+  assert(`${post.slug}: 3-5 FAQ items`, faq?.type === "faq" && faq.items.length >= 3 && faq.items.length <= 5);
+}
+
+/* ------------------------------------------------ gates 1, 3, 4 and house mechanics */
+const banned =
+  /seamless|robust|cutting-edge|game-changer|best-in-class|unparalleled|holistic|synergy|supercharge|empower|unlock the power|leverage|utilize|thrilled to announce|excited to share|in today's fast-paced|let's dive in|delve|industry-leading|\bbest\b|#1\b|top pick|editor['’]s choice|\bwinner\b|★|\b\d(\.\d)?\s?\/\s?5\b|star rating|\brating\b/i;
+const hubMeta = /namemog|tldeezy|urlsnatcher|snatch\.auction|brandoph|namesnatcher|tld\.reviews|chatgpt|perplexity|\bLLMs?\b|\bAI\b|citation|retriev|indexnow|\bGEO\b|\bAEO\b|answer engine|monitor/i;
+const emoji = /\p{Extended_Pictographic}/u;
+const PROPER = /^(ICANN|NameSilo|Escrow|Escrow\.com|WIPO|UDRP|RDAP|Sedo|Dynadot|DropCatch|Domain|Concierge|Defender|Marketplace|Transfer|Policy|Rules|Reverse|Name|Hijacking|Lookup|I|II|ERRP|Saw)$/;
+for (const post of posts) {
+  const text = prose(post);
+  const hook = words(blockText(post.blocks[0]).join(" ")).slice(0, 80).join(" ");
+  assert(`${post.slug}: gate 1 hook has a number`, /\d/.test(hook));
+  assert(`${post.slug}: gate 1 no throat-clearing`, !/in today's|landscape|ever-changing|more than ever/i.test(hook));
+  assert(`${post.slug}: gate 3 banned lexicon`, !banned.test(text), text.match(banned)?.[0]);
+  assert(`${post.slug}: gate 3 hub-meta`, !hubMeta.test(text), text.match(hubMeta)?.[0]);
+  assert(`${post.slug}: gate 3 emoji`, !emoji.test(text));
+  assert(`${post.slug}: gate 3 participial spin`, !/,\s*(ensuring|enabling|allowing|empowering|streamlining|fostering)\b/i.test(text));
+  for (const heading of [post.title, ...h2s(post).map((h) => h.text)]) {
+    const caps = words(heading).slice(1).filter((w) => /^[A-Z][a-z]/.test(w) && !PROPER.test(w.replace(/[^\w.]/g, "")));
+    assert(`gate 3 sentence case: ${heading}`, caps.length === 0, caps.join(" "));
+  }
+  assert(`${post.slug}: gate 4 >=5 descriptive H2s`, h2s(post).length >= 5);
+  assert(`${post.slug}: gate 4 unique anchors`, new Set(h2s(post).map((h) => h.id)).size === h2s(post).length);
+  for (const block of post.blocks) {
+    if (block.type === "table") {
+      assert(`${post.slug}: table caption`, block.caption.length > 10);
+      for (const row of block.rows) assert(`${post.slug}: row width`, row.length === block.columns.length);
+    }
+    if (block.type === "p") assert(`${post.slug}: paragraph 1-4 sentences`, sentences(block.text).length <= 4, block.text.slice(0, 80));
+    if (block.type === "faq")
+      for (const item of block.items) {
+        const n = words(plainText(item.answer)).length;
+        assert(`${post.slug}: FAQ 25-65 words: ${item.question}`, n >= 25 && n <= 65, `${n}`);
+      }
+  }
+}
+
+/* ------------------------------------------------ gate 5: number parity with data/blog-facts.json */
+const allowed = new Set<number>();
+const addNumbers = (value: unknown) => {
+  if (typeof value === "number") allowed.add(value);
+  else if (typeof value === "string") for (const m of value.replace(/,(?=\d{3})/g, "").matchAll(/\d+(?:\.\d+)?/g)) allowed.add(Number(m[0]));
+  else if (Array.isArray(value)) value.forEach(addNumbers);
+  else if (value && typeof value === "object") Object.entries(value).forEach(([k, v]) => (k === "url" ? null : addNumbers(v)));
+};
+addNumbers(facts);
+const dates = new Set<string>(Object.values(facts.sources).map((s) => s.checked));
+for (const v of JSON.stringify(facts).matchAll(/\d{4}-\d{2}-\d{2}/g)) dates.add(v[0]);
+// Values computed from the facts (recomputed here, not read from the posts).
+const examplePrices = BLOG_POSTS.flatMap((p) => p.evidence.numbers.map((n) => Number(n.value.replace(/[$,]/g, "")))).filter((n) => !Number.isNaN(n));
+for (const price of examplePrices) {
+  allowed.add(price);
+  const fee = escrowFee(price);
+  [fee, conciergeFee(price), fee / 2, Number(((fee / price) * 100).toFixed(2))].forEach((n) => allowed.add(Math.round(n * 100) / 100));
+}
+for (const tier of facts.escrow.tiers.slice(0, 2)) allowed.add(minimumFeeCeiling(tier));
+for (const tier of facts.escrow.tiers) allowed.add(Math.round((tier.upTo + 0.01) * 100) / 100); // first price of the next tier
+for (const budget of [facts.udrp.wipoSingle1to5.value, facts.udrp.wipoThree1to5.value, facts.udrp.wipoExpedited.value]) {
+  const p = maxPriceUnder(budget);
+  [p, escrowFee(p)].forEach((n) => allowed.add(n));
+}
+allowed.add(45 + facts.icann.redemptionDays.value + facts.icann.pendingDeleteDays.value); // longest release, from autoRenewGraceDays "1 to 45"
+allowed.add(facts.udrp.responseDays.value + facts.udrp.panelAppointDays.value + facts.udrp.decisionDays.value);
+allowed.add(facts.udrp.responseDays.value + facts.udrp.responseDays.extensionDays + facts.udrp.panelAppointDays.value + facts.udrp.decisionDays.value);
+allowed.add(100); // "100%" of the escrow fee (escrowWhoPays: buyer pays 100%)
+allowed.add(50); // "50/50" split (escrowWhoPays)
+
+const MONTHS = "January|February|March|April|May|June|July|August|September|October|November|December";
+for (const post of posts) {
+  let text = prose(post);
+  for (const m of text.matchAll(new RegExp(`\\b(\\d{1,2}) (${MONTHS}) (\\d{4})\\b`, "g"))) {
+    const iso = new Date(`${m[2]} ${m[1]}, ${m[3]} UTC`).toISOString().slice(0, 10);
+    assert(`${post.slug}: date ${m[0]} is a source or fact date`, dates.has(iso) || iso === post.datePublished);
+  }
+  text = text.replace(new RegExp(`\\b\\d{1,2} (${MONTHS}) \\d{4}\\b`, "g"), "");
+  for (const m of text.matchAll(/(?<![\w.])(\d[\d,]*(?:\.\d+)?)(?![\d])/g)) {
+    const n = Number(m[1].replace(/,/g, ""));
+    assert(`${post.slug}: number ${m[1]} traces to data`, allowed.has(n), text.slice(Math.max(0, m.index! - 50), m.index! + 20));
+  }
+}
+
+/* ------------------------------------------------ delivery shell */
+for (const post of posts) {
+  const html = renderToStaticMarkup(<BlogPostView post={post} />);
+  const leadText = post.blocks[0]?.type === "p" ? post.blocks[0].text.split(/[[*]/)[0].slice(0, 30) : "";
+  const h1 = html.indexOf("<h1");
+  const leadAt = html.indexOf(leadText.replace(/&/g, "&amp;").replace(/'/g, "&#x27;").replace(/"/g, "&quot;"));
+  const disclosureAt = html.indexOf("NameMog is run by NameSilo.");
+  assert(`${post.slug}: SSR has h1`, h1 >= 0);
+  assert(`${post.slug}: lead right after the H1`, leadAt > h1 && html.slice(h1, leadAt).match(/<p/g)?.length === 1, `${h1} ${leadAt}`);
+  assert(`${post.slug}: lead before byline and Jump to`, leadAt < html.indexOf("By NameMog research") && leadAt < html.indexOf("Jump to:"));
+  assert(`${post.slug}: disclosure at the end, after Sources`, disclosureAt > html.indexOf('id="sources"') && disclosureAt > html.lastIndexOf("<details"));
+  assert(`${post.slug}: .md link`, html.includes(`href="${post.path}.md"`));
+  for (const h of h2s(post)) assert(`${post.slug}: anchor ${h.id}`, html.includes(`id="${h.id}"`));
+  for (const s of post.sources) assert(`${post.slug}: source listed ${s.id}`, html.includes(s.url.replace(/&/g, "&amp;")));
+  // Every link in the body points at a source listed under the post.
+  for (const block of post.blocks)
+    for (const t of blockText(block).length ? [JSON.stringify(block)] : [])
+      for (const m of t.matchAll(/\]\((https?:\/\/[^)\s]+)\)/g)) assert(`${post.slug}: inline link is a listed source ${m[1]}`, post.sources.some((s) => s.url === m[1]));
+
+  const md = postToMarkdown(post);
+  assert(`${post.slug}: md title`, md.startsWith(`# ${post.title}`));
+  assert(`${post.slug}: md dates`, md.includes(`Updated: ${post.dateModified}`));
+  assert(`${post.slug}: md disclosure after sources`, md.indexOf(CLOSING_DISCLOSURE) > md.indexOf("## Sources"));
+
+  const graph = postJsonLd(post)["@graph"] as Array<Record<string, unknown>>;
+  const article = graph.find((n) => n["@type"] === "Article");
+  assert(`${post.slug}: Article JSON-LD`, article?.headline === post.title && article?.dateModified === post.dateModified);
+  assert(`${post.slug}: FAQPage JSON-LD`, graph.some((n) => n["@type"] === "FAQPage"));
+  assert(`${post.slug}: BreadcrumbList JSON-LD`, graph.some((n) => n["@type"] === "BreadcrumbList"));
+  assert(`${post.slug}: dateModified from data`, post.dateModified >= post.datePublished && dates.has(post.dateModified));
+}
+
+/* ------------------------------------------------ publishing gates */
+for (const post of BLOG_POSTS.filter((p) => p.status === "approved")) {
+  assert(`${post.slug}: approved needs owner approval`, Boolean(post.approval?.by));
+  assert(`${post.slug}: approved needs a clean critic pass`, /clean/i.test(post.critic?.result ?? ""));
+}
+const live = listPosts(false);
+assert("drafts never listed in production", live.every((p) => p.status === "approved"));
+for (const post of BLOG_POSTS.filter((p) => p.status === "draft")) assert(`${post.slug}: draft not served in production`, getPost(post.slug, false) === null);
+assert("llms.txt lists blog only when a post is live", live.length ? buildLlmsTxt(false).includes("## Blog") : !buildLlmsTxt(false).includes("## Blog"));
+assert("llms.txt preview lists every post", BLOG_POSTS.every((p) => buildLlmsTxt(true).includes(`/blog/${p.slug}.md`)));
+
+console.log(`\n${passed} passed, ${failed} failed`);
+process.exit(failed ? 1 : 0);

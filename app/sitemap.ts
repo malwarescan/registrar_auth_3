@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { listPosts, renderPost } from "@/lib/blog/posts";
 import { GUIDES } from "@/lib/guides/guides";
 import { getSiteUrl } from "@/lib/site";
 
@@ -28,5 +29,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
   ];
 
-  return [...staticRoutes, ...guideRoutes];
+  // Drafts stay out: only approved posts are listed, and /blog only once one exists.
+  const posts = listPosts().map(renderPost);
+  const blogRoutes: MetadataRoute.Sitemap = posts.length
+    ? [
+        { url: `${siteUrl}/blog`, lastModified: posts.map((p) => p.dateModified).sort().at(-1), changeFrequency: "weekly", priority: 0.6 },
+        ...posts.map((p) => ({ url: `${siteUrl}${p.path}`, lastModified: p.dateModified, changeFrequency: "monthly" as const, priority: 0.6 })),
+      ]
+    : [];
+
+  return [...staticRoutes, ...guideRoutes, ...blogRoutes];
 }
