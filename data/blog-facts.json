@@ -330,6 +330,116 @@
       "url": "https://faq-us.sedo.com/app/answers/detail/a_id/2916/kw/MLS/search/1",
       "label": "Sedo FAQ: What are the requirements for participation in SedoMLS Premium?",
       "checked": "2026-12-03"
+    },
+    "icannBaseRa": {
+      "url": "https://itp.cdn.icann.org/en/files/registry-agreements/base-registry-agreement-21-01-2024-en.html",
+      "label": "ICANN: Base generic TLD registry agreement (21 January 2024), section 2.10 (pricing for registry services)",
+      "checked": "2026-12-04"
+    },
+    "icannComRa": {
+      "url": "https://itp.cdn.icann.org/en/files/registry-agreements/com/com-agreement-html-01-12-2024-en.htm",
+      "label": "ICANN: .com registry agreement (1 December 2024), section 7.3 (price for registry services)",
+      "checked": "2026-12-04"
+    },
+    "googleAppPricing": {
+      "url": "https://registry.google/policies/pricing/app",
+      "label": "Google Registry: .app pricing policy (rate card lines, premium definition, Early Access fee)",
+      "checked": "2026-12-04"
+    },
+    "googleDevPricing": {
+      "url": "https://registry.google/policies/pricing/dev",
+      "label": "Google Registry: .dev pricing policy (same premium definition as .app)",
+      "checked": "2026-12-04"
+    },
+    "radixPolicies": {
+      "url": "https://radix.website/policies",
+      "label": "Radix: Registry policies (Pricing Tiers carry their own registration, transfer, redemption and renewal price)",
+      "checked": "2026-12-04"
+    },
+    "radixPremiums": {
+      "url": "https://radix.website/premiums",
+      "label": "Radix: Premium domains (what Radix calls premium)",
+      "checked": "2026-12-04"
+    },
+    "radixReport": {
+      "url": "https://radix.website/pdf/premiums/H1_2026_Premiums_Report.pdf",
+      "label": "Radix: Premiums report H1 2026 (PDF; price points and renewal rates)",
+      "checked": "2026-12-04"
+    },
+    "idPriceCategories": {
+      "url": "https://identity.digital/help-articles/premium-names-price-categories-faqs",
+      "label": "Identity Digital help center: Premium names (price categories) FAQs",
+      "checked": "2026-12-04"
+    },
+    "idEppCharge": {
+      "url": "https://files.identity.digital/epp-extensions/EPP-Charge-Extension.pdf",
+      "label": "Identity Digital: Domain charge extension for EPP (PDF; per-name create, renew and transfer charges)",
+      "checked": "2026-12-04"
+    },
+    "idPremiumCatalog": {
+      "url": "https://www.identity.digital/premium-catalog",
+      "label": "Identity Digital: Premium catalog (broker sale, purchase agreement, financing and leasing)",
+      "checked": "2026-12-04"
+    },
+    "nsPriceSnapshot": {
+      "url": "https://www.namesilo.com/api-reference",
+      "label": "NameSilo API getPrices: registration and renewal prices (snapshot of 5 November 2026)",
+      "checked": "2026-11-05"
+    },
+    "nsParking": {
+      "url": "https://www.namesilo.com/domain_parking.php",
+      "label": "NameSilo: Domain parking (no fees; 100% of revenue with your own Google AdSense account)",
+      "checked": "2026-12-04"
+    },
+    "sedoParking": {
+      "url": "https://sedo.com/us/park-domains/",
+      "label": "Sedo: Domain parking (free; pay-per-click ad links)",
+      "checked": "2026-12-04"
+    },
+    "sedoParkingAdvantages": {
+      "url": "https://faq-us.sedo.com/app/answers/detail/a_id/1168",
+      "label": "Sedo FAQ: What are the advantages of parking with Sedo?",
+      "checked": "2026-12-04"
+    },
+    "sedoParkHow": {
+      "url": "https://faq-us.sedo.com/app/answers/detail/a_id/689",
+      "label": "Sedo FAQ: How do I park my domains with Sedo? (nameservers, up to 72 hours)",
+      "checked": "2026-12-04"
+    },
+    "sedoParkingTerms": {
+      "url": "https://sedo.com/us/about-us/policies/updated-domain-parking-terms-and-conditions-sedocom/",
+      "label": "Sedo: Domain parking terms and conditions (returned HTTP 503 to a plain request on 4 December 2026)",
+      "checked": "2026-12-04"
+    },
+    "bodis": {
+      "url": "https://www.bodis.com/",
+      "label": "Bodis (no response to a plain request on 4 December 2026; terms Not verified)",
+      "checked": "2026-12-04"
+    },
+    "googleParkedSite": {
+      "url": "https://support.google.com/google-ads/answer/50002?hl=en",
+      "label": "Google Ads Help: Parked domain site (definition; Parked Domains removed as a Search Partner Network ad surface on 10 February 2026)",
+      "checked": "2026-12-04"
+    },
+    "adsensePolicies": {
+      "url": "https://support.google.com/publisherpolicies/answer/48182?hl=en",
+      "label": "Google: AdSense Program policies (ad placement)",
+      "checked": "2026-12-04"
+    },
+    "adsenseRevShare": {
+      "url": "https://support.google.com/adsense/answer/180195?hl=en",
+      "label": "Google AdSense Help: AdSense revenue share",
+      "checked": "2026-12-04"
+    },
+    "paloAltoCategories": {
+      "url": "https://docs.paloaltonetworks.com/advanced-url-filtering/administration/url-filtering-basics/url-categories",
+      "label": "Palo Alto Networks: URL categories (Parked; recommended action Block)",
+      "checked": "2026-12-04"
+    },
+    "cloudflareCategories": {
+      "url": "https://developers.cloudflare.com/cloudflare-one/policies/gateway/domain-categories/",
+      "label": "Cloudflare Gateway: Domain categories (Parked & For Sale Domains, under Security Risks)",
+      "checked": "2026-12-04"
     }
   },
   "escrow": {
@@ -554,6 +664,11 @@
       "value": "No year is added if the domain was renewed at the previous registrar within 45 days, or if it would exceed the registry maximum (typically 10 years)",
       "years": 10,
       "source": "nsTransfers"
+    },
+    "catchClubPaymentHours": {
+      "value": "24 to 72",
+      "quote": "Winner payment deadlines typically range from 24 to 72 hours after auction close. Failure to complete payment within this window forfeits the domain",
+      "source": "nsBlogBackorders"
     }
   },
   "backorder": {
@@ -1134,6 +1249,233 @@
       "value": "Registrars must log that a relay to the registrant email occurred, without origin, recipient, contents or personal data",
       "section": "11.1.1",
       "source": "icannRdp"
+    }
+  },
+  "premium": {
+    "_note": "Captured 4 December 2026 (local time, UTC+8) by plain curl GET; raw files and sha256 in citations/tld_hubs/analysis/namemog-blog-2026-12-04/manifest.jsonl (UTC timestamps).",
+    "baseRaRenewal": {
+      "section": "2.10(c)",
+      "quotes": {
+        "uniform": "Registry Operator must have uniform pricing for renewals of domain name registrations",
+        "exception": "the applicable registrant expressly agreed in its registration agreement with registrar to higher Renewal Pricing at the time of the initial registration of the domain name following clear and conspicuous disclosure of such Renewal Pricing to such registrant",
+        "purpose": "to prohibit abusive and/or discriminatory Renewal Pricing practices imposed by Registry Operator without the written consent of the applicable registrant at the time of the initial registration of the domain"
+      },
+      "appliesTo": "Generic TLDs whose registry operator signed ICANN's base registry agreement. The .com agreement is separate; country-code TLDs such as .io, .ai and .co are outside ICANN registry agreements.",
+      "note": "The section does not use the word premium. Section 2.10(a) (initial registrations) sets notice rules but no uniform-price rule.",
+      "source": "icannBaseRa",
+      "agreementDate": "2024-01-21"
+    },
+    "baseRaRenewalNoticeDays": {
+      "value": 180,
+      "section": "2.10(b)",
+      "source": "icannBaseRa",
+      "shortNoticeDays": 30,
+      "note": "30 days' notice suffices when the new renewal price is no higher than a price noticed in the previous 12 months (or, in the first 12 months, the initial registration price); no notice for the Variable Registry-Level Fee"
+    },
+    "baseRaRenewAtCurrentPrice": {
+      "value": "Registry Operator shall offer registrars the option to obtain domain name registration renewals at the current price (i.e., the price in place prior to any noticed increase) for periods of one (1) to ten (10) years",
+      "maxYears": 10,
+      "section": "2.10(b)",
+      "source": "icannBaseRa"
+    },
+    "comPriceCap": {
+      "value": "The price for each annual increment of a new and renewal .com registration, and for each transfer, may not exceed the Maximum Price, and the services are offered to all ICANN-accredited registrars at no more than that price",
+      "section": "7.3(c)",
+      "capSection": "7.3(d)",
+      "premiumWordInAgreement": false,
+      "source": "icannComRa",
+      "agreementDate": "2024-12-01",
+      "baseMaxPrice": 10.26,
+      "baseMaxPriceQuote": "(i) Subject to increase pursuant to Section 7.3(d)(ii) and Section 7.3(d)(iii), the Maximum Price for Registry Services shall be US $10.26"
+    },
+    "googlePremiumDefinition": {
+      "value": "Premium domains are domains that carry an annual registration fee that is greater than the standard domain registration fee.",
+      "note": "Premium Domain Registration Fees and Domain Renewal Fee are separate rate-card lines; neither page states what a premium name renews at",
+      "source": "googleAppPricing"
+    },
+    "googleEapOneTime": {
+      "value": "The Early Access fee is a one-time fee; additional years of registration and renewals will be charged at the domain's standard registration fee.",
+      "source": "googleAppPricing"
+    },
+    "googlePremiumRenewal": {
+      "value": "Not verified",
+      "source": "googleAppPricing"
+    },
+    "radixPricingTiers": {
+      "value": "Each Pricing Tier may carry a specific price for registration, transfer, redemption and renewal that may be updated from time to time at Radix's discretion subject to the terms established in the registry-registrar agreement",
+      "source": "radixPolicies"
+    },
+    "radixDefinition": {
+      "value": "A domain name is considered premium if it contains recognizable, short, and memorable dictionary words and phrases",
+      "source": "radixPremiums"
+    },
+    "radixPricePoints": {
+      "value": [
+        {
+          "perYear": 5000,
+          "registrations": 112
+        },
+        {
+          "perYear": 10000,
+          "registrations": 37
+        },
+        {
+          "perYear": 25000,
+          "registrations": 2
+        }
+      ],
+      "period": "H1 2026",
+      "newPremiumRegistrations": 4424,
+      "source": "radixReport"
+    },
+    "radixRenewalRates": {
+      "value": {
+        "first": 51,
+        "second": 73,
+        "subsequent": 84
+      },
+      "source": "radixReport"
+    },
+    "radixPremiumRenewal": {
+      "value": "Not verified",
+      "note": "No Radix page we could read states the renewal price of a specific tier",
+      "source": "radixPolicies"
+    },
+    "idPremiumLookup": {
+      "value": "Premium names (price categories) are shown to registrars through the EPP domain check command and the registrar portal",
+      "source": "idPriceCategories"
+    },
+    "idRenewCharge": {
+      "value": "The <charge:agreement> element's value indicates the charge amount(s) that will be applied for the domain's renewal.",
+      "source": "idEppCharge"
+    },
+    "idPremiumRenewal": {
+      "value": "Not verified",
+      "note": "No public Identity Digital page we could read states whether price-category names renew at their category price",
+      "source": "idPriceCategories"
+    },
+    "idCatalog": {
+      "value": "Premium catalog names are sold through a premium domain broker under a purchase agreement, with financing and leasing on custom terms per deal; transfers within 1 to 5 business days",
+      "businessDays": "1 to 5",
+      "source": "idPremiumCatalog"
+    },
+    "nsRenew": {
+      "com": 19.99,
+      "tech": 68.99,
+      "app": 16.99,
+      "dev": 14.99,
+      "note": "Standard 1-year renewal prices from data/namesilo-prices.json (NameSilo API getPrices, 5 November 2026)",
+      "source": "nsPriceSnapshot"
+    },
+    "nsRegister": {
+      "tech": 8.99,
+      "app": 10.99,
+      "source": "nsPriceSnapshot"
+    },
+    "horizonYears": {
+      "value": 10,
+      "renewals": 9,
+      "note": "10 years held = the first year plus 9 annual renewals"
+    },
+    "examplePrice": {
+      "value": 5000,
+      "note": "Illustrative price, equal to the $5,000/year price point in Radix's H1 2026 premiums report"
+    },
+    "checkpointYears": {
+      "value": [
+        1,
+        2,
+        5,
+        10
+      ]
+    }
+  },
+  "parking": {
+    "_note": "Captured 4 December 2026 (local time, UTC+8) by plain curl GET; failures logged in citations/tld_hubs/analysis/namemog-blog-2026-12-04/failed.jsonl.",
+    "nsFree": {
+      "value": "There are no fees associated with NameSilo domain parking",
+      "source": "nsParking"
+    },
+    "nsKeepPct": {
+      "value": 100,
+      "condition": "You must have a valid Google AdSense account to receive revenue",
+      "source": "nsParking"
+    },
+    "nsAdsenseOnly": {
+      "value": "We currently only support advertising using Google AdSense",
+      "adSlots": 3,
+      "source": "nsParking"
+    },
+    "nsOfferForm": {
+      "value": "The parked page can carry a form that collects offers to buy the domain",
+      "source": "nsParking"
+    },
+    "nsNewDomainDefault": {
+      "value": "Not verified",
+      "note": "NameSilo support pages on default nameservers and expiration returned HTTP 403 to a plain request on 4 December 2026",
+      "source": "nsParking"
+    },
+    "sedoFree": {
+      "value": "Domain parking is free of charge",
+      "source": "sedoParkingAdvantages"
+    },
+    "sedoNameservers": {
+      "value": "NS1.SEDOPARKING.COM and NS2.SEDOPARKING.COM",
+      "hours": 72,
+      "listedFirst": "Only listed domains that have been cleared through Sedo's ownership verification process will benefit from Sedo's parking program",
+      "source": "sedoParkHow"
+    },
+    "sedoRevenueShare": {
+      "value": "Not verified",
+      "note": "The parking pages we could read say payouts are monthly but give no percentage; the parking terms page returned HTTP 503",
+      "source": "sedoParkingTerms"
+    },
+    "bodisTerms": {
+      "value": "Not verified",
+      "note": "www.bodis.com did not respond to a plain request on 4 December 2026",
+      "source": "bodis"
+    },
+    "googleParkedDefinition": {
+      "value": "A web address that was purchased but not thoroughly developed. This webpage typically has little or no content because the page is, for example, in development or waiting for a new owner.",
+      "source": "googleParkedSite"
+    },
+    "googleAfdMechanics": {
+      "value": "A parked domain site can show related search terms; clicking one leads to a page with sponsored search ads, and the advertiser is charged only when a user clicks an ad",
+      "source": "googleParkedSite"
+    },
+    "googleAfdEnded": {
+      "value": "2026-02-10",
+      "quote": "Parked Domains (AFD) will cease to be an ad surface within the Search Partner Network effective February 10, 2026.",
+      "source": "googleParkedSite"
+    },
+    "googleAdsLandingRule": {
+      "value": "Google Ads policy does not allow ads to link to parked domain sites that display only advertising listings and links",
+      "source": "googleParkedSite"
+    },
+    "adsensePlacement": {
+      "value": "Google ads may not be placed on any non-content-based page or on pages published specifically for the purpose of showing ads",
+      "note": "The AdSense Program policies page does not use the word parked",
+      "source": "adsensePolicies"
+    },
+    "adsenseContentSharePct": {
+      "value": 80,
+      "googleAdsBuyersPct": 68,
+      "note": "For AdSense for Content, publishers receive 80% after the advertiser platform takes its fee; when advertisers buy through Google Ads, publishers keep about 68%",
+      "source": "adsenseRevShare"
+    },
+    "exampleAdSpend": {
+      "value": 100,
+      "note": "Illustrative advertiser spend for the revenue split table"
+    },
+    "paloAltoParked": {
+      "value": "URLs that host limited content or click-through ads, which may generate revenue for the host entity but generally do not contain content that is useful to end users. Includes domains that are for sale.",
+      "recommendedAction": "Block",
+      "source": "paloAltoCategories"
+    },
+    "cloudflareParked": {
+      "value": "Domains that are not connected to a hosting service",
+      "group": "Security Risks",
+      "source": "cloudflareCategories"
     }
   }
 }
