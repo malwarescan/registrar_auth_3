@@ -1,0 +1,40 @@
+import { source } from "./facts";
+import { escrowStepByStepPost } from "./posts/escrow-step-by-step";
+import { takenDomainRoutePost } from "./posts/taken-domain-route";
+import { udrpOrBuyPost } from "./posts/udrp-or-buy";
+import type { BlogPost, RenderedPost } from "./types";
+
+export const BLOG_PATH = "/blog";
+
+/** Every post, drafts included. Order = newest first, then as listed. */
+export const BLOG_POSTS: BlogPost[] = [takenDomainRoutePost, escrowStepByStepPost, udrpOrBuyPost].sort((a, b) =>
+  b.datePublished.localeCompare(a.datePublished)
+);
+
+/**
+ * Drafts are visible only in development or with BLOG_PREVIEW=1. Production serves approved posts only;
+ * with none approved, /blog is a 404 and appears in no sitemap or llms.txt.
+ */
+export function blogPreview() {
+  return process.env.NODE_ENV === "development" || process.env.BLOG_PREVIEW === "1";
+}
+
+export function listPosts(includeDrafts = blogPreview()): BlogPost[] {
+  return BLOG_POSTS.filter((post) => includeDrafts || post.status === "approved");
+}
+
+export const blogPostPath = (slug: string) => `${BLOG_PATH}/${slug}`;
+
+export function renderPost(post: BlogPost): RenderedPost {
+  const { build, ...meta } = post;
+  const body = build();
+  const sources = body.sources.map(source);
+  // dateModified follows the newest source check, never build time, and never precedes publication.
+  const dateModified = [...sources.map((s) => s.checked), post.datePublished].sort().at(-1)!;
+  return { ...meta, blocks: body.blocks, sources, dateModified, path: blogPostPath(post.slug) };
+}
+
+export function getPost(slug: string, includeDrafts = blogPreview()): RenderedPost | null {
+  const post = listPosts(includeDrafts).find((item) => item.slug === slug);
+  return post ? renderPost(post) : null;
+}

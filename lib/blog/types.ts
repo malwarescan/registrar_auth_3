@@ -1,0 +1,61 @@
+/**
+ * Blog posts (BLOG-HARNESS.md, adapted to the decision layout the owner set on 3 December 2026).
+ * Every post walks the reader through one decision: lead rule, "Answer by situation" table, inputs,
+ * ordered steps, a computed threshold, what would change the answer, contrastive FAQ, sources, disclosure.
+ */
+export type Archetype = "explainer_guide";
+
+/** Inline text supports [label](href) and **bold**. Numbers must come from data/blog-facts.json (gate 5). */
+export type BlogBlock =
+  | { type: "p"; text: string }
+  | { type: "h2"; text: string; id: string }
+  | { type: "list"; ordered?: boolean; items: string[] }
+  | { type: "table"; caption: string; columns: string[]; rows: string[][] }
+  | { type: "faq"; items: Array<{ question: string; answer: string }> };
+
+/** A number the post states that is not in the facts file: where it came from, and when. */
+export type EvidenceNumber = { label: string; value: string; source: string; date: string };
+
+export type EvidencePack = {
+  trigger: string;
+  numbers: EvidenceNumber[];
+  rejectedAlternatives: Array<{ option: string; why: string }>;
+  /** Real artifacts the post is built from (paths, URLs). */
+  artifacts: string[];
+};
+
+export type BlogBody = {
+  blocks: BlogBlock[];
+  /** Source ids from data/blog-facts.json, in the order they are listed under the post. */
+  sources: string[];
+};
+
+export type BlogPost = {
+  slug: string;
+  /** Sentence case; states the decision. */
+  title: string;
+  description: string;
+  archetype: Archetype;
+  primaryChannel: "seo_aeo";
+  /** YYYY-MM-DD. Planned date for drafts; the real one once approved. */
+  datePublished: string;
+  /**
+   * draft = served only in development or with BLOG_PREVIEW=1. approved = live; needs the owner's
+   * per-post approval and a clean critic pass (scripts/qa-blog.tsx).
+   */
+  status: "draft" | "approved";
+  approval?: { by: string; date: string };
+  critic?: { date: string; passes: number; result: string };
+  evidence: EvidencePack;
+  build: () => BlogBody;
+};
+
+export type ResolvedSource = { id: string; url: string; label: string; checked: string };
+
+export type RenderedPost = Omit<BlogPost, "build"> & {
+  blocks: BlogBlock[];
+  sources: ResolvedSource[];
+  /** Newest check date among the post's sources (never build time), and never before datePublished. */
+  dateModified: string;
+  path: string;
+};

@@ -15,7 +15,10 @@ const nextConfig: NextConfig = {
   async rewrites() {
     return {
       // Markdown twin of harness-layout guides (see app/guides-md/[slug]/route.ts).
-      beforeFiles: [{ source: "/guides/:slug.md", destination: "/guides-md/:slug" }],
+      beforeFiles: [
+        { source: "/guides/:slug.md", destination: "/guides-md/:slug" },
+        { source: "/blog/:slug.md", destination: "/blog-md/:slug" },
+      ],
       afterFiles: [],
       fallback: [],
     };
