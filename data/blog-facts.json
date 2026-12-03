@@ -73,7 +73,7 @@
     },
     "nsMarketplace": {
       "url": "https://www.namesilo.com/support/v2/articles/account-options/marketplace",
-      "label": "NameSilo support: Marketplace (7.5% seller commission, no minimums, no listing fees)",
+      "label": "NameSilo support: Marketplace (7.5% seller commission; page not readable to a plain request on 3 December 2026)",
       "checked": "2026-11-09"
     },
     "nsBrokerBlog": {
@@ -199,6 +199,136 @@
     "wipoGuide": {
       "url": "https://www.wipo.int/amc/en/domains/guide/index.html",
       "label": "WIPO: Guide to the UDRP (case length)",
+      "checked": "2026-12-03"
+    },
+    "nsSellBlog": {
+      "url": "https://www.namesilo.com/blog/en/domain-names/how-to-sell-a-domain-name",
+      "label": "NameSilo blog: How to sell a domain name (30 January 2020, updated 13 November 2026; payouts by PayPal, Account Funds or wire)",
+      "checked": "2026-12-03"
+    },
+    "afternicSell": {
+      "url": "https://www.afternic.com/sell-domains",
+      "label": "Afternic: Sell your domains (commission rates, $15 minimum commission)",
+      "checked": "2026-12-03"
+    },
+    "afternicAbout": {
+      "url": "https://www.afternic.com/afternic-domain-marketplace",
+      "label": "Afternic: About Afternic (100+ distribution partners)",
+      "checked": "2026-12-03"
+    },
+    "afternicFastTransfer": {
+      "url": "https://www.afternic.com/fast-transfer",
+      "label": "Afternic: Fast Transfer (eligibility, Standard and Premium Network, payout release)",
+      "checked": "2026-12-03"
+    },
+    "danCom": {
+      "url": "https://dan.com/",
+      "label": "dan.com: redirects (HTTP 301) to afternic.com/?origin=dancom",
+      "checked": "2026-12-03"
+    },
+    "sedoSell": {
+      "url": "https://sedo.com/us/sell-domains/",
+      "label": "Sedo: Sell domains (sales options, SedoMLS 650+ partners)",
+      "checked": "2026-12-03"
+    },
+    "sedoCost": {
+      "url": "https://faq-us.sedo.com/app/answers/detail/a_id/593/kw/cost/search/1",
+      "label": "Sedo FAQ: What is the cost to sell a domain through Sedo?",
+      "checked": "2026-12-03"
+    },
+    "sedoMls": {
+      "url": "https://faq-us.sedo.com/app/answers/detail/a_id/4288",
+      "label": "Sedo FAQ: Why and when do domains sold through SedoMLS Platinum and Premium have 20% commission instead of 15%?",
+      "checked": "2026-12-03"
+    },
+    "sedoParked": {
+      "url": "https://faq-us.sedo.com/app/answers/detail/a_id/988",
+      "label": "Sedo FAQ: Should I park my domain if I want to sell it? (10% on parked Buy Now sales)",
+      "checked": "2026-12-03"
+    },
+    "sedoBrokerTransfer": {
+      "url": "https://faq-us.sedo.com/app/answers/detail/a_id/1149",
+      "label": "Sedo FAQ: Is the Domain Transfer Service included when working with Sedo's brokers?",
+      "checked": "2026-12-03"
+    },
+    "sedoTransferSteps": {
+      "url": "https://faq-us.sedo.com/app/answers/detail/a_id/1152",
+      "label": "Sedo FAQ: Does the commission fee include Sedo's help with the transfer?",
+      "checked": "2026-12-03"
+    },
+    "sedoPayouts": {
+      "url": "https://faq-us.sedo.com/app/answers/detail/a_id/1246",
+      "label": "Sedo FAQ: How can I receive payments from Sedo?",
+      "checked": "2026-12-03"
+    },
+    "atomSell": {
+      "url": "https://www.atom.com/sell-domains",
+      "label": "Atom: Sell domains (listing levels and commissions)",
+      "checked": "2026-12-03"
+    },
+    "atomSellerTerms": {
+      "url": "https://helpdesk.atom.com/en/articles/997701-domain-marketplace-terms-conditions-for-sellers",
+      "label": "Atom: Domain Marketplace terms and conditions for sellers (updated 3 December 2026)",
+      "checked": "2026-12-03"
+    },
+    "atomCommission": {
+      "url": "https://helpdesk.atom.com/en/articles/4393509-atom-com-marketplace-commission-structure",
+      "label": "Atom: Marketplace commission structure (updated 3 December 2026)",
+      "checked": "2026-12-03"
+    },
+    "atomListings": {
+      "url": "https://helpdesk.atom.com/en/articles/4466451-what-are-standard-plus-and-premium-listings",
+      "label": "Atom: What are Standard, Plus and Premium listings?",
+      "checked": "2026-12-03"
+    },
+    "dynadotMarket": {
+      "url": "https://www.dynadot.com/market",
+      "label": "Dynadot: Domain marketplace (10% fee on user listings and auctions, 5% Pay Link)",
+      "checked": "2026-12-03"
+    },
+    "dynadotPayLink": {
+      "url": "https://www.dynadot.com/help/question/dynadot-pay-link",
+      "label": "Dynadot help: How do I create a Dynadot Pay Link? (5% commission)",
+      "checked": "2026-12-03"
+    },
+    "dynadotPayout": {
+      "url": "https://www.dynadot.com/help/question/request-payout",
+      "label": "Dynadot help: How do I withdraw my Dynadot account balance?",
+      "checked": "2026-12-03"
+    },
+    "icannRdp": {
+      "url": "https://www.icann.org/en/contracted-parties/consensus-policies/registration-data-policy",
+      "label": "ICANN: Registration Data Policy (effective 21 August 2025, revised 12 May 2026; sections 9.2 and 10)",
+      "checked": "2026-12-03"
+    },
+    "icannRdap": {
+      "url": "https://www.icann.org/rdap",
+      "label": "ICANN: Registration Data Access Protocol (WHOIS no longer required from 28 January 2025, except .com, .name and .post)",
+      "checked": "2026-12-03"
+    },
+    "icannRdrs": {
+      "url": "https://www.icann.org/rdrs-en",
+      "label": "ICANN: Registration Data Request Service (RDRS)",
+      "checked": "2026-12-03"
+    },
+    "icannRdrsFaq": {
+      "url": "https://www.icann.org/rdrs-requestors-faqs-en.pdf",
+      "label": "ICANN: RDRS FAQs for requestors (25 April 2024)",
+      "checked": "2026-12-03"
+    },
+    "nsRdapForm": {
+      "url": "https://www.namesilo.com/support/rdap",
+      "label": "NameSilo: RDAP Disclosure Request Form (48-hour acknowledgement, 30-day answer; plain GET returned HTTP 403 on 3 December 2026)",
+      "checked": "2026-11-11"
+    },
+    "nsContacting": {
+      "url": "https://www.namesilo.com/support/v2/articles/policies/contacting-registrants",
+      "label": "NameSilo support: Contacting Registrants (plain GET returned HTTP 403 on 3 December 2026)",
+      "checked": "2026-11-11"
+    },
+    "sedoMlsPremium": {
+      "url": "https://faq-us.sedo.com/app/answers/detail/a_id/2916/kw/MLS/search/1",
+      "label": "Sedo FAQ: What are the requirements for participation in SedoMLS Premium?",
       "checked": "2026-12-03"
     }
   },
@@ -630,6 +760,380 @@
       "value": "If the holder elects three panelists, all fees are split evenly between holder and complainant",
       "paragraph": "4(g)",
       "source": "icannUdrp"
+    }
+  },
+  "sell": {
+    "saleSizes": {
+      "value": [
+        500,
+        5000,
+        50000
+      ],
+      "note": "Illustrative sale prices for the net-payout tables"
+    },
+    "namesiloCommissionPct": {
+      "value": 7.5,
+      "source": "nsMarketplace",
+      "note": "Also stated as 7.5% paid by the seller with no escrow fees on nsBrokerBlog (captured 2026-12-03)",
+      "blogDate": "2026-03-06"
+    },
+    "namesiloOlderRange": {
+      "value": "between 3.0-7.5%",
+      "low": 3.0,
+      "high": 7.5,
+      "note": "NameSilo's 2020 selling guide (updated 13 November 2026) gives this range; no NameSilo page we could read says when 3.0% applies, so it is Not verified",
+      "source": "nsSellBlog",
+      "published": "2020-01-30",
+      "updated": "2026-11-13"
+    },
+    "namesiloPayoutMethods": {
+      "value": "PayPal, Account Funds or Wire Transfer",
+      "count": 3,
+      "source": "nsSellBlog"
+    },
+    "namesiloPayoutTiming": {
+      "value": "Not verified",
+      "source": "nsSellBlog"
+    },
+    "namesiloReach": {
+      "value": "Not verified",
+      "note": "No NameSilo page we could read states partner distribution for marketplace listings",
+      "source": "nsSellBlog"
+    },
+    "afternicBasicPct": {
+      "value": 25,
+      "source": "afternicSell"
+    },
+    "afternicBoostPct": {
+      "value": 30,
+      "source": "afternicSell"
+    },
+    "afternicBasicNsPct": {
+      "value": 15,
+      "note": "With GoDaddy Aftermarket nameservers",
+      "source": "afternicSell"
+    },
+    "afternicBoostNsPct": {
+      "value": 20,
+      "note": "With GoDaddy Aftermarket nameservers",
+      "source": "afternicSell"
+    },
+    "afternicMinCommission": {
+      "value": 15,
+      "source": "afternicSell"
+    },
+    "afternicPartners": {
+      "value": "100+ distribution partners, including 8 of the top 10 registrars",
+      "partners": 100,
+      "topRegistrars": 8,
+      "ofTop": 10,
+      "source": "afternicAbout"
+    },
+    "afternicFastTransferEligibility": {
+      "value": ".com, .co, .net, .org, .de, .biz, .pw, .io, .xyz and .info; Buy Now price below $100,000; registered 60 days or longer at a Fast Transfer supported registrar; not within 30 days of expiration or under a 60-day lock",
+      "maxPrice": 100000,
+      "minDays": 60,
+      "expiryDays": 30,
+      "lockDays": 60,
+      "source": "afternicFastTransfer"
+    },
+    "afternicPayoutStandard": {
+      "value": "Payment is released once the domain is successfully transferred to the buyer",
+      "source": "afternicFastTransfer"
+    },
+    "afternicPayoutFast": {
+      "value": "The domain transfers immediately when the buyer completes payment and the payout is released",
+      "source": "afternicFastTransfer"
+    },
+    "afternicSameRateBothNetworks": {
+      "value": "Standard Afternic commission rates apply in both the Standard and Premium Network",
+      "source": "afternicFastTransfer"
+    },
+    "afternicPayoutMethods": {
+      "value": "Not verified",
+      "note": "help.afternic.com renders only with JavaScript; afternic.com/help returned HTTP 403",
+      "source": "afternicSell"
+    },
+    "danComRedirect": {
+      "value": "dan.com answers with HTTP 301 to afternic.com/?origin=dancom",
+      "source": "danCom"
+    },
+    "sedoStandardPct": {
+      "value": 15,
+      "note": "Stated in the heading of Sedo's FAQ \"Why and when do domains sold through SedoMLS Platinum and Premium have 20% commission instead of 15%?\"; Sedo's price list returned HTTP 503 on 3 December 2026",
+      "source": "sedoMls"
+    },
+    "sedoMinCommission": {
+      "value": "Not verified",
+      "note": "A minimum fee based on the extension applies; the amounts are on the price list, which returned HTTP 503",
+      "source": "sedoCost"
+    },
+    "sedoMlsPct": {
+      "value": 20,
+      "source": "sedoMls"
+    },
+    "sedoParkedBuyNowPct": {
+      "value": 10,
+      "note": "Buy Now sale of a domain parked with Sedo; the minimum commission still applies",
+      "source": "sedoParked"
+    },
+    "sedoBrokeragePct": {
+      "value": "15% (cost FAQ) or 20% (broker transfer FAQ)",
+      "low": 15,
+      "high": 20,
+      "source": "sedoCost"
+    },
+    "sedoPartners": {
+      "value": "more than 650 international partners",
+      "partners": 650,
+      "source": "sedoSell"
+    },
+    "sedoPayoutMethods": {
+      "value": "PayPal up to 20,000 USD (free), wire transfer for any amount (most banks charge a fee to receive a wire; Sedo is not responsible for bank charges), Direct Deposit (ACH) to a US bank account for Sedo accounts with a US or Canadian address, up to 20,000 USD with larger amounts sent by wire",
+      "paypalMax": 20000,
+      "count": 3,
+      "source": "sedoPayouts"
+    },
+    "sedoPayoutTiming": {
+      "value": "Money from domain sales is sent once Sedo has confirmed a change of ownership",
+      "source": "sedoPayouts"
+    },
+    "atomStandardPct": {
+      "value": 7.5,
+      "source": "atomCommission"
+    },
+    "atomPlusPct": {
+      "value": 15,
+      "source": "atomCommission"
+    },
+    "atomPremiumTiers": {
+      "value": [
+        {
+          "upTo": 4998,
+          "pct": 30
+        },
+        {
+          "upTo": 49999,
+          "pct": 25,
+          "from": 4999
+        },
+        {
+          "upTo": 74999,
+          "pct": 20,
+          "from": 50000
+        },
+        {
+          "upTo": null,
+          "pct": 15,
+          "from": 75000
+        }
+      ],
+      "note": "Premium listings are exclusive, must use Atom name servers, need approval (about 10% of submissions accepted) and cost one credit to submit",
+      "acceptedPct": 10,
+      "source": "atomCommission"
+    },
+    "atomPayPct": {
+      "value": 4.5,
+      "note": "Seller terms say 4.5%; the commission article says \"Starting at 2%\"",
+      "articleFromPct": 2,
+      "source": "atomSellerTerms"
+    },
+    "atomRetailMinimum": {
+      "value": 100,
+      "source": "atomCommission"
+    },
+    "atomStandardRemovalNoticeDays": {
+      "value": 3,
+      "premiumDays": 30,
+      "source": "atomSellerTerms"
+    },
+    "atomBuyerInstructionsBusinessDays": {
+      "value": 5,
+      "source": "atomSellerTerms"
+    },
+    "atomReach": {
+      "value": "85M+ buyers reached yearly; listings syndicated to a partner network of registrars and domain platforms",
+      "buyersMillions": 85,
+      "source": "atomSell"
+    },
+    "atomPayoutMethods": {
+      "value": "Not verified",
+      "note": "Atom's payout article covers contest winners, not domain sellers",
+      "source": "atomSellerTerms"
+    },
+    "dynadotListingPct": {
+      "value": 10,
+      "source": "dynadotMarket"
+    },
+    "dynadotPayLinkPct": {
+      "value": 5,
+      "source": "dynadotPayLink"
+    },
+    "dynadotAuctionPayDays": {
+      "value": 3,
+      "source": "dynadotMarket"
+    },
+    "dynadotPayout": {
+      "value": "Sale proceeds go to the Sales Balance; a payout is requested from the account; PayPal may add a fee deducted from the payout",
+      "source": "dynadotPayout"
+    },
+    "dynadotPayoutTiming": {
+      "value": "Not verified",
+      "source": "dynadotPayout"
+    },
+    "sedoMlsPremiumEligibility": {
+      "value": "SedoMLS Premium is open to Buy Now priced domains registered with a participating registrar",
+      "source": "sedoMlsPremium"
+    },
+    "sedoReachClaim": {
+      "value": "three-times faster sales (SedoMLS, Sedo's own claim)",
+      "source": "sedoSell"
+    },
+    "afternicReachClaims": {
+      "value": "Boost can contribute to a 10% increase in sales performance; Fast Transfer domains generate the highest average sales price (Afternic's own claims, footnoted)",
+      "boostPct": 10,
+      "source": "afternicSell"
+    },
+    "afternicStandardNetwork": {
+      "value": "Every domain listed with Afternic is included in the Standard Network, shown across its reseller network including GoDaddy; Fast Transfer adds the Premium Network",
+      "source": "afternicFastTransfer"
+    },
+    "atomSyndication": {
+      "value": "Inventory is syndicated to a growing network of registrars and domain platforms; Plus listings get visibility on partner network sites",
+      "source": "atomSell"
+    },
+    "atomStandardNameservers": {
+      "value": "During a Standard listing's 3-day removal notice the nameservers must remain pointed to Atom",
+      "source": "atomSellerTerms"
+    },
+    "atomPartialExclusivity": {
+      "value": "Premium domains may also be listed on approved selling platforms under Atom's Partial Exclusivity Policy",
+      "source": "atomSellerTerms"
+    },
+    "namesiloMinimums": {
+      "value": "Not verified",
+      "note": "The support page (checked 2026-11-09, label: no minimums, no listing fees) returned HTTP 403 on 2026-12-03 and has no capture in this folder",
+      "source": "nsMarketplace"
+    },
+    "dynadotMinimum": {
+      "value": "Not verified",
+      "source": "dynadotMarket"
+    }
+  },
+  "disclosure": {
+    "relaySection": {
+      "value": "A registrar that redacts the email must publish an email address or web form that reaches the contact without identifying it",
+      "section": "9.2.3",
+      "source": "icannRdp"
+    },
+    "privacyProxySection": {
+      "value": "For privacy or proxy services the full registration data of the service is published",
+      "section": "9.2.5",
+      "source": "icannRdp"
+    },
+    "homepageLinkSection": {
+      "value": "Registrars must link from their homepage to their disclosure request process",
+      "section": "10.1",
+      "source": "icannRdp"
+    },
+    "requestContents": {
+      "value": "Identity and contact details (with power of attorney where relevant), the data elements wanted, the legal rights and specific rationale, a good-faith affirmation, and agreement to process the data lawfully",
+      "section": "10.2",
+      "items": 5,
+      "source": "icannRdp"
+    },
+    "meritsSection": {
+      "value": "Each properly formed request must be considered on its merits",
+      "section": "10.4",
+      "source": "icannRdp"
+    },
+    "ackBusinessDays": {
+      "value": 2,
+      "section": "10.5",
+      "source": "icannRdp"
+    },
+    "responseCalendarDays": {
+      "value": 30,
+      "section": "10.5",
+      "note": "From acknowledgement, absent exceptional circumstances",
+      "source": "icannRdp"
+    },
+    "refusalSection": {
+      "value": "A refusal must give the specific reasons, including how the data subject's rights were weighed against the requestor's interest",
+      "section": "10.6.2",
+      "source": "icannRdp"
+    },
+    "urgentHours": {
+      "value": 2,
+      "responseHours": 24,
+      "maxHours": 72,
+      "section": "10.7",
+      "note": "Urgent Requests only from Authenticated Requestors (law enforcement or a trusted or competent authority) for an imminent threat to life, serious bodily injury, critical infrastructure or child exploitation",
+      "source": "icannRdp"
+    },
+    "abusiveSection": {
+      "value": "Registrars may deny repetitive or incomplete requests from abusive requestors",
+      "section": "10.8",
+      "source": "icannRdp"
+    },
+    "policyEffective": {
+      "value": "2025-08-21",
+      "revised": "2026-05-12",
+      "source": "icannRdp"
+    },
+    "whoisSunset": {
+      "value": "2025-01-28",
+      "source": "icannRdap"
+    },
+    "nsAckHours": {
+      "value": 48,
+      "responseDays": 30,
+      "note": "30 calendar days of receipt, per NameSilo's form",
+      "source": "nsRdapForm"
+    },
+    "nsCannotCompel": {
+      "value": "It is up to the registrant whether to respond; NameSilo cannot compel them",
+      "source": "nsContacting"
+    },
+    "rdrsAccount": {
+      "value": "Requires a new or existing ICANN account",
+      "source": "icannRdrs"
+    },
+    "rdrsVoluntary": {
+      "value": "Registrar participation is voluntary; for non-participating registrars, contact the registrar directly",
+      "source": "icannRdrsFaq",
+      "faqDate": "2024-04-25"
+    },
+    "rdrsNoGuarantee": {
+      "value": "The service does not guarantee access to registration data; disclosure happens outside RDRS and the registrar decides",
+      "source": "icannRdrsFaq"
+    },
+    "rdrsCategories": {
+      "value": "Request categories include domain investor and IP holder",
+      "source": "icannRdrsFaq"
+    },
+    "rdrsNoCcTlds": {
+      "value": "Country-code TLDs are not supported",
+      "source": "icannRdrsFaq"
+    },
+    "rdrsProxy": {
+      "value": "Privacy-service data can be requested; behind a proxy service, contact the provider",
+      "source": "icannRdrsFaq"
+    },
+    "rdrsComplaint": {
+      "value": "If the registrar does not respond or does not comply, file a complaint with ICANN Contractual Compliance; ICANN does not re-examine disclosure decisions",
+      "source": "icannRdrsFaq"
+    },
+    "rdrsContinued": {
+      "value": "The Board directed ICANN to continue RDRS for up to two additional years after the pilot ended in November 2025",
+      "years": 2,
+      "source": "icannRdrs",
+      "pilotEnded": "2025-11"
+    },
+    "relayLogSection": {
+      "value": "Registrars must log that a relay to the registrant email occurred, without origin, recipient, contents or personal data",
+      "section": "11.1.1",
+      "source": "icannRdp"
     }
   }
 }

@@ -1,13 +1,15 @@
 import { source } from "./facts";
 import { escrowStepByStepPost } from "./posts/escrow-step-by-step";
+import { reachDomainOwnerPost } from "./posts/reach-a-domain-owner";
 import { takenDomainRoutePost } from "./posts/taken-domain-route";
 import { udrpOrBuyPost } from "./posts/udrp-or-buy";
+import { whereToSellPost } from "./posts/where-to-sell-a-domain";
 import type { BlogPost, RenderedPost } from "./types";
 
 export const BLOG_PATH = "/blog";
 
 /** Every post, drafts included. Order = newest first, then as listed. */
-export const BLOG_POSTS: BlogPost[] = [takenDomainRoutePost, escrowStepByStepPost, udrpOrBuyPost].sort((a, b) =>
+export const BLOG_POSTS: BlogPost[] = [takenDomainRoutePost, escrowStepByStepPost, udrpOrBuyPost, whereToSellPost, reachDomainOwnerPost].sort((a, b) =>
   b.datePublished.localeCompare(a.datePublished)
 );
 
