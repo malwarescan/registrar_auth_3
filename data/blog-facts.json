@@ -505,6 +505,16 @@
       "url": "https://rdap.arin.net/registry/ip/172.66.147.243",
       "label": "ARIN RDAP: 172.66.147.243, the second example.com address (lookup run 4 December 2026)",
       "checked": "2026-12-04"
+    },
+    "verisignComFees": {
+      "url": "https://itp.cdn.icann.org/en/files/registry-agreements/com/com-fees-01-11-2026-en.pdf",
+      "label": "Verisign: .com fee schedule effective 1 November 2026 ($10.97 per annual increment for registration and renewal; hosted by ICANN)",
+      "checked": "2026-12-04"
+    },
+    "icannBillingFaq": {
+      "url": "https://itp.cdn.icann.org/en/files/accredited-registrars/registrar-billing-faq-28-05-2026-en.pdf",
+      "label": "ICANN: Registrar billing FAQ, version 4.0 (transaction-based fee of USD 0.20 per annual increment)",
+      "checked": "2026-12-04"
     }
   },
   "escrow": {
@@ -1665,6 +1675,64 @@
       "noRdapExamples": ".de, .io, .co, .me and .us",
       "note": "Computed from IANA's RDAP bootstrap file (publication 2026-12-02) against the root zone list (version 2026120300); ccTlds = two-letter ASCII TLDs",
       "source": "ianaRdapBootstrap"
+    }
+  },
+  "flipping": {
+    "_note": "Inputs for the domain-flipping break-even post (lib/blog/flipping.ts). Sale prices, portfolio size, acquisition prices and horizon are illustrative inputs, not valuations or sales data. No third-party sell-through figure is used. The NameSilo expired-auction snapshot (urlsnatcher, fetched 2026-11-04) could not be refreshed on 2026-12-04 (no NameSilo API key available to this run), so it is left out.",
+    "comRegistryFee": {
+      "value": 10.97,
+      "effective": "2026-11-01",
+      "note": ".com initial registration and renewal, per annual increment, from 1 November 2026 04:00 UTC",
+      "source": "verisignComFees"
+    },
+    "icannTransactionFee": {
+      "value": 0.2,
+      "note": "Billed to the registrar per annual increment of an add, renew or transfer that survives the grace period",
+      "source": "icannBillingFaq"
+    },
+    "comCostFloor": {
+      "value": 11.17,
+      "note": "10.97 registry fee + 0.20 ICANN fee: what a registrar pays per .com renewal year (before its own costs)",
+      "source": "verisignComFees"
+    },
+    "nsRenew": {
+      "com": 19.99,
+      "net": 15.95,
+      "org": 14.99,
+      "io": 69.99,
+      "note": "NameSilo standard 1-year renewal prices from data/namesilo-prices.json (NameSilo API getPrices, 5 November 2026)",
+      "source": "nsPriceSnapshot"
+    },
+    "salePrices": {
+      "value": [
+        500,
+        2000,
+        10000
+      ],
+      "note": "Illustrative sale prices; the reader supplies their own"
+    },
+    "portfolioNames": {
+      "value": 100,
+      "note": "Illustrative portfolio size"
+    },
+    "acquisitionPrices": {
+      "value": [
+        100,
+        500
+      ],
+      "note": "Illustrative one-off prices paid per name (expired auction or aftermarket)"
+    },
+    "acquisitionYears": {
+      "value": 5,
+      "note": "Illustrative years over which a purchase price is spread"
+    },
+    "exampleRoutePct": {
+      "value": 15,
+      "note": "The commission used for the renewal-by-extension and acquisition tables (Sedo standard; Afternic basic with GoDaddy Aftermarket nameservers)"
+    },
+    "examplePrice": {
+      "value": 2000,
+      "note": "The sale price used for the renewal-by-extension and acquisition tables"
     }
   }
 }

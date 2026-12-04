@@ -10,6 +10,7 @@ import { WEEKDAYS, ackLatestDay, answerLatestDay } from "../lib/blog/disclosure"
 import { atomPremiumPct, commission, escrowMinBreakEven, escrowNetSellerPays, netPayout, priceToMatch, sellRates } from "../lib/blog/sell";
 import { BLOG_POSTS, getPost, listPosts, renderPost } from "../lib/blog/posts";
 import { adsensePublisherShare, premiumComputed } from "../lib/blog/premium";
+import { flippingComputed } from "../lib/blog/flipping";
 import priceSnapshot from "../data/namesilo-prices.json";
 import { CLOSING_DISCLOSURE, plainText, postJsonLd, postToMarkdown } from "../lib/blog/render";
 import type { BlogBlock, RenderedPost } from "../lib/blog/types";
@@ -185,6 +186,11 @@ for (const [tld, value] of Object.entries(facts.premium.nsRenew).filter(([k]) =>
   assert(`premium renewal .${tld} = data/namesilo-prices.json`, (priceSnapshot.prices as Record<string, { renew: string }>)[tld]?.renew === (value as number).toFixed(2));
 for (const [tld, value] of Object.entries(facts.premium.nsRegister).filter(([k]) => k !== "source"))
   assert(`premium registration .${tld} = data/namesilo-prices.json`, (priceSnapshot.prices as Record<string, { register: string }>)[tld]?.register === (value as number).toFixed(2));
+// Flipping post: break-even rates recomputed from the facts; its NameSilo renewals must equal the price snapshot.
+flippingComputed().forEach((n) => allowed.add(n));
+for (const [tld, value] of Object.entries(facts.flipping.nsRenew).filter(([k]) => k !== "note" && k !== "source"))
+  assert(`flipping renewal .${tld} = data/namesilo-prices.json`, (priceSnapshot.prices as Record<string, { renew: string }>)[tld]?.renew === (value as number).toFixed(2));
+assert("flipping .com floor = registry fee + ICANN fee", Math.round((facts.flipping.comRegistryFee.value + facts.flipping.icannTransactionFee.value) * 100) / 100 === facts.flipping.comCostFloor.value);
 assert("snapshot date = nsPriceSnapshot source date", priceSnapshot.checked === facts.sources.nsPriceSnapshot.checked);
 
 const MONTHS = "January|February|March|April|May|June|July|August|September|October|November|December";
