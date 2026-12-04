@@ -60,7 +60,7 @@ export const whereToSellPost: BlogPost = {
       sources: [
         "nsMarketplace", "nsBrokerBlog", "nsSellBlog",
         "afternicSell", "afternicAbout", "afternicFastTransfer", "danCom",
-        "sedoSell", "sedoCost", "sedoMls", "sedoMlsPremium", "sedoParked", "sedoBrokerTransfer", "sedoTransferSteps", "sedoPayouts",
+        "sedoSell", "sedoCost", "sedoMls", "sedoMlsPremium", "sedoParked", "sedoBrokerTransfer", "sedoBuyerCost", "sedoTransferSteps", "sedoPayouts",
         "atomSell", "atomSellerTerms", "atomCommission", "atomListings",
         "dynadotMarket", "dynadotPayLink", "dynadotPayout",
         "escrowFees", "escrowWhoPays", "icannBoardTransfer", "gnsoTprReport",
@@ -103,9 +103,9 @@ export const whereToSellPost: BlogPost = {
             ],
             [
               "A high-value name you want someone else to sell",
-              `Use a broker or a curated listing. Cost: Sedo brokerage ${pct(S.sedoBrokeragePct.low)} or ${pct(S.sedoBrokeragePct.high)} (Sedo's FAQ pages give both); Atom Premium ${pct(p3.pct)} from ${usd(p3.from!)} to ${usd(p3.upTo!)} and ${pct(p4.pct)} from ${usd(p4.from!)}.`,
-              `Sedo's cost FAQ gives ${pct(S.sedoBrokeragePct.low)} for brokerage and its broker transfer FAQ gives ${pct(S.sedoBrokeragePct.high)} (${cite("Sedo cost FAQ", "sedoCost")}, ${cite("Sedo broker FAQ", "sedoBrokerTransfer")}). Atom Premium listings need approval, must use Atom name servers, need ${S.atomStandardRemovalNoticeDays.premiumDays} days' notice to remove, and are exclusive to Atom except on platforms approved under its Partial Exclusivity Policy (${cite("Atom seller terms", "atomSellerTerms")}).`,
-              "Which Sedo rate applies, in writing, before you agree. Selling an Atom Premium name off-platform during the notice period still owes Atom its commission.",
+              `Use a broker or a curated listing. Cost: Sedo brokerage ${pct(S.sedoBrokeragePct.low)} for the seller (the buyer's broker side is ${pct(S.sedoBrokeragePct.high)} plus a ${usd(FACTS.buying.sedoBuyerBrokerage.serviceFee)} service fee); Atom Premium ${pct(p3.pct)} from ${usd(p3.from!)} to ${usd(p3.upTo!)} and ${pct(p4.pct)} from ${usd(p4.from!)}.`,
+              `Sedo's seller cost FAQ gives ${pct(S.sedoBrokeragePct.low)} for selling through its brokerage service (${cite("Sedo cost FAQ", "sedoCost")}); the ${pct(S.sedoBrokeragePct.high)} in its broker transfer FAQ, which doesn't say which side pays it, matches the buyer-side brokerage commission in its buyer cost FAQ, which adds a ${usd(FACTS.buying.sedoBuyerBrokerage.serviceFee)} service fee (${cite("Sedo broker FAQ", "sedoBrokerTransfer")}, ${cite("Sedo buyer cost FAQ", "sedoBuyerCost")}). Atom Premium listings need approval, must use Atom name servers, need ${S.atomStandardRemovalNoticeDays.premiumDays} days' notice to remove, and are exclusive to Atom except on platforms approved under its Partial Exclusivity Policy (${cite("Atom seller terms", "atomSellerTerms")}).`,
+              "That Sedo's 15% seller brokerage rate applies to your deal, in writing, before you agree. Selling an Atom Premium name off-platform during the notice period still owes Atom its commission.",
             ],
             [
               "Your name was listed on Dan.com",
