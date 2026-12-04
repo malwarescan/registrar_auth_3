@@ -585,6 +585,56 @@
       "url": "https://www.escrow.com/domain-name-holding",
       "label": "Escrow.com: Domain name holding (Holding Fee per month, schedule-change and DNS administrative fees, 3-month to 5-year term)",
       "checked": "2026-12-04"
+    },
+    "woTranco": {
+      "url": "https://tranco-list.eu/list/94LV2/1000000",
+      "label": "Tranco: list 94LV2, top 1 million sites, aggregated from five rankings, 4 November to 3 December 2026",
+      "checked": "2026-12-05"
+    },
+    "woVerisignOffice": {
+      "url": "https://rdap.verisign.com/com/v1/domain/office.com",
+      "label": "Verisign .com RDAP: office.com (registry record with the registrar and its RDAP link; lookups run 5 December 2026)",
+      "checked": "2026-12-05"
+    },
+    "woRdapOffice": {
+      "url": "https://rdap.markmonitor.com/rdap/domain/OFFICE.COM",
+      "label": "MarkMonitor RDAP: office.com (lookup run 5 December 2026)",
+      "checked": "2026-12-05"
+    },
+    "woRdapEa": {
+      "url": "https://rdap.cscglobal.com/dbs/rdap-api/v1/domain/EA.COM",
+      "label": "CSC RDAP: ea.com (lookup run 5 December 2026)",
+      "checked": "2026-12-05"
+    },
+    "woRdapGoogleapis": {
+      "url": "https://rdap.markmonitor.com/rdap/domain/GOOGLEAPIS.COM",
+      "label": "MarkMonitor RDAP: googleapis.com (lookup run 5 December 2026)",
+      "checked": "2026-12-05"
+    },
+    "woRdapAdobe": {
+      "url": "https://rdap.comlaude.com/rdap/domain/ADOBE.COM",
+      "label": "Com Laude RDAP: adobe.com (lookup run 5 December 2026)",
+      "checked": "2026-12-05"
+    },
+    "woRdapCloudflareDns": {
+      "url": "https://rdap.cloudflare.com/rdap/v1/domain/CLOUDFLARE-DNS.COM",
+      "label": "Cloudflare RDAP: cloudflare-dns.com (lookup run 5 December 2026)",
+      "checked": "2026-12-05"
+    },
+    "woIcannRdp": {
+      "url": "https://www.icann.org/en/contracted-parties/consensus-policies/registration-data-policy",
+      "label": "ICANN: Registration Data Policy, sections 9.2.2 to 9.2.6 (what is redacted and published) and 10",
+      "checked": "2026-12-05"
+    },
+    "woPrivacyGuardian": {
+      "url": "https://www.privacyguardian.org/",
+      "label": "PrivacyGuardian.org: contact the domain owner (form only; mail and email discarded)",
+      "checked": "2026-12-05"
+    },
+    "woContactPrivacy": {
+      "url": "https://www.contactprivacy.com/",
+      "label": "Contact Privacy: contact the owner of a domain under the WHOIS Privacy Service",
+      "checked": "2026-12-05"
     }
   },
   "escrow": {
@@ -2018,6 +2068,1249 @@
       "value": "Sedo's buyer cost FAQ says the buyer's registrar will most likely require a year's registration once the transfer is completed, and that most banks charge a fee to send a wire",
       "verified_at": "2026-12-04",
       "source": "sedoBuyerCost"
+    }
+  },
+  "whoOwns": {
+    "_note": "RDAP sweep run 5 December 2026 (UTC+8), 16:11 to 17:57 UTC on 4 December, plus a single retry of failed registrar lookups at about 19:20 UTC. Sample: 2,000 second-level .com names from Tranco list 94LV2, 667/667/666 drawn at random (seed 20261205) from ranks 1-10,000, 10,001-100,000 and 100,001-1,000,000. One GET to rdap.verisign.com/com/v1/domain/<name>, then one GET to the registrar RDAP URL in links[rel=related]. Classified by citations/tld_hubs/analysis/datasets-2026-12-05/who-owns-lookup/classify.py; aggregates only. pct values are of answered lookups (registrar returned JSON 200) unless named otherwise; failed.pct is of all names in the group.",
+    "sample": {
+      "value": 2000,
+      "trancoId": "94LV2",
+      "windowStart": "2026-11-04",
+      "windowEnd": "2026-12-03",
+      "comInList": 420896,
+      "perBand": [
+        667,
+        667,
+        666
+      ],
+      "bandEdges": [
+        10000,
+        100000,
+        1000000
+      ],
+      "bandPools": [
+        5070,
+        40766,
+        375060
+      ],
+      "seed": 20261205,
+      "source": "woTranco",
+      "verified_at": "2026-12-05"
+    },
+    "run": {
+      "value": "2026-12-05",
+      "utc": "2026-12-04T16:11Z to 17:57Z",
+      "maxRate": 2,
+      "source": "woVerisignOffice",
+      "verified_at": "2026-12-05"
+    },
+    "all": {
+      "n": 2000,
+      "answered": 1958,
+      "orgNamed": {
+        "count": 305,
+        "pct": 15.6
+      },
+      "nameOnly": {
+        "count": 49,
+        "pct": 2.5
+      },
+      "proxy": {
+        "count": 910,
+        "pct": 46.5
+      },
+      "redactedEmail": {
+        "count": 168,
+        "pct": 8.6
+      },
+      "redactedForm": {
+        "count": 507,
+        "pct": 25.9
+      },
+      "redactedNothing": {
+        "count": 18,
+        "pct": 0.9
+      },
+      "noRegistrant": {
+        "count": 1,
+        "pct": 0.1
+      },
+      "failed": {
+        "count": 42,
+        "pct": 2.1
+      },
+      "redacted": {
+        "count": 693,
+        "pct": 35.4
+      },
+      "ownerShown": {
+        "count": 354,
+        "pct": 18.1
+      },
+      "routeGiven": {
+        "count": 1926,
+        "pct": 98.4,
+        "email": 832,
+        "form": 1094,
+        "none": 31
+      }
+    },
+    "bands": {
+      "top10k": {
+        "n": 667,
+        "answered": 660,
+        "orgNamed": {
+          "count": 135,
+          "pct": 20.5
+        },
+        "nameOnly": {
+          "count": 10,
+          "pct": 1.5
+        },
+        "proxy": {
+          "count": 255,
+          "pct": 38.6
+        },
+        "redactedEmail": {
+          "count": 72,
+          "pct": 10.9
+        },
+        "redactedForm": {
+          "count": 178,
+          "pct": 27.0
+        },
+        "redactedNothing": {
+          "count": 9,
+          "pct": 1.4
+        },
+        "noRegistrant": {
+          "count": 1,
+          "pct": 0.2
+        },
+        "failed": {
+          "count": 7,
+          "pct": 1.0
+        },
+        "redacted": {
+          "count": 259,
+          "pct": 39.2
+        },
+        "ownerShown": {
+          "count": 145,
+          "pct": 22.0
+        },
+        "routeGiven": {
+          "count": 645,
+          "pct": 97.7,
+          "email": 304,
+          "form": 341,
+          "none": 14
+        }
+      },
+      "mid": {
+        "n": 667,
+        "answered": 658,
+        "orgNamed": {
+          "count": 109,
+          "pct": 16.6
+        },
+        "nameOnly": {
+          "count": 16,
+          "pct": 2.4
+        },
+        "proxy": {
+          "count": 318,
+          "pct": 48.3
+        },
+        "redactedEmail": {
+          "count": 50,
+          "pct": 7.6
+        },
+        "redactedForm": {
+          "count": 161,
+          "pct": 24.5
+        },
+        "redactedNothing": {
+          "count": 4,
+          "pct": 0.6
+        },
+        "noRegistrant": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "failed": {
+          "count": 9,
+          "pct": 1.3
+        },
+        "redacted": {
+          "count": 215,
+          "pct": 32.7
+        },
+        "ownerShown": {
+          "count": 125,
+          "pct": 19.0
+        },
+        "routeGiven": {
+          "count": 650,
+          "pct": 98.8,
+          "email": 283,
+          "form": 367,
+          "none": 8
+        }
+      },
+      "tail": {
+        "n": 666,
+        "answered": 640,
+        "orgNamed": {
+          "count": 61,
+          "pct": 9.5
+        },
+        "nameOnly": {
+          "count": 23,
+          "pct": 3.6
+        },
+        "proxy": {
+          "count": 337,
+          "pct": 52.7
+        },
+        "redactedEmail": {
+          "count": 46,
+          "pct": 7.2
+        },
+        "redactedForm": {
+          "count": 168,
+          "pct": 26.3
+        },
+        "redactedNothing": {
+          "count": 5,
+          "pct": 0.8
+        },
+        "noRegistrant": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "failed": {
+          "count": 26,
+          "pct": 3.9
+        },
+        "redacted": {
+          "count": 219,
+          "pct": 34.2
+        },
+        "ownerShown": {
+          "count": 84,
+          "pct": 13.1
+        },
+        "routeGiven": {
+          "count": 631,
+          "pct": 98.6,
+          "email": 245,
+          "form": 386,
+          "none": 9
+        }
+      }
+    },
+    "registrars": [
+      {
+        "name": "GoDaddy.com, LLC",
+        "ianaId": 146,
+        "n": 374,
+        "answered": 374,
+        "orgNamed": {
+          "count": 1,
+          "pct": 0.3
+        },
+        "nameOnly": {
+          "count": 8,
+          "pct": 2.1
+        },
+        "proxy": {
+          "count": 363,
+          "pct": 97.1
+        },
+        "redactedEmail": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "redactedForm": {
+          "count": 2,
+          "pct": 0.5
+        },
+        "redactedNothing": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "noRegistrant": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "failed": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "redacted": {
+          "count": 2,
+          "pct": 0.5
+        },
+        "ownerShown": {
+          "count": 9,
+          "pct": 2.4
+        },
+        "routeGiven": {
+          "count": 374,
+          "pct": 100.0,
+          "email": 9,
+          "form": 365,
+          "none": 0
+        }
+      },
+      {
+        "name": "MarkMonitor Inc.",
+        "ianaId": 292,
+        "n": 163,
+        "answered": 159,
+        "orgNamed": {
+          "count": 55,
+          "pct": 34.6
+        },
+        "nameOnly": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "proxy": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "redactedEmail": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "redactedForm": {
+          "count": 104,
+          "pct": 65.4
+        },
+        "redactedNothing": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "noRegistrant": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "failed": {
+          "count": 4,
+          "pct": 2.5
+        },
+        "redacted": {
+          "count": 104,
+          "pct": 65.4
+        },
+        "ownerShown": {
+          "count": 55,
+          "pct": 34.6
+        },
+        "routeGiven": {
+          "count": 159,
+          "pct": 100.0,
+          "email": 55,
+          "form": 104,
+          "none": 0
+        }
+      },
+      {
+        "name": "NameCheap, Inc.",
+        "ianaId": 1068,
+        "n": 163,
+        "answered": 163,
+        "orgNamed": {
+          "count": 2,
+          "pct": 1.2
+        },
+        "nameOnly": {
+          "count": 1,
+          "pct": 0.6
+        },
+        "proxy": {
+          "count": 156,
+          "pct": 95.7
+        },
+        "redactedEmail": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "redactedForm": {
+          "count": 4,
+          "pct": 2.5
+        },
+        "redactedNothing": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "noRegistrant": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "failed": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "redacted": {
+          "count": 4,
+          "pct": 2.5
+        },
+        "ownerShown": {
+          "count": 3,
+          "pct": 1.8
+        },
+        "routeGiven": {
+          "count": 163,
+          "pct": 100.0,
+          "email": 159,
+          "form": 4,
+          "none": 0
+        }
+      },
+      {
+        "name": "CSC Corporate Domains, Inc.",
+        "ianaId": 299,
+        "n": 109,
+        "answered": 109,
+        "orgNamed": {
+          "count": 109,
+          "pct": 100.0
+        },
+        "nameOnly": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "proxy": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "redactedEmail": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "redactedForm": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "redactedNothing": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "noRegistrant": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "failed": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "redacted": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "ownerShown": {
+          "count": 109,
+          "pct": 100.0
+        },
+        "routeGiven": {
+          "count": 109,
+          "pct": 100.0,
+          "email": 0,
+          "form": 109,
+          "none": 0
+        }
+      },
+      {
+        "name": "Amazon Registrar, Inc.",
+        "ianaId": 468,
+        "n": 108,
+        "answered": 108,
+        "orgNamed": {
+          "count": 2,
+          "pct": 1.9
+        },
+        "nameOnly": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "proxy": {
+          "count": 98,
+          "pct": 90.7
+        },
+        "redactedEmail": {
+          "count": 8,
+          "pct": 7.4
+        },
+        "redactedForm": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "redactedNothing": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "noRegistrant": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "failed": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "redacted": {
+          "count": 8,
+          "pct": 7.4
+        },
+        "ownerShown": {
+          "count": 2,
+          "pct": 1.9
+        },
+        "routeGiven": {
+          "count": 108,
+          "pct": 100.0,
+          "email": 108,
+          "form": 0,
+          "none": 0
+        }
+      },
+      {
+        "name": "Cloudflare, Inc.",
+        "ianaId": 1910,
+        "n": 72,
+        "answered": 72,
+        "orgNamed": {
+          "count": 2,
+          "pct": 2.8
+        },
+        "nameOnly": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "proxy": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "redactedEmail": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "redactedForm": {
+          "count": 70,
+          "pct": 97.2
+        },
+        "redactedNothing": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "noRegistrant": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "failed": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "redacted": {
+          "count": 70,
+          "pct": 97.2
+        },
+        "ownerShown": {
+          "count": 2,
+          "pct": 2.8
+        },
+        "routeGiven": {
+          "count": 72,
+          "pct": 100.0,
+          "email": 1,
+          "form": 71,
+          "none": 0
+        }
+      },
+      {
+        "name": "Network Solutions, LLC",
+        "ianaId": 2,
+        "n": 70,
+        "answered": 68,
+        "orgNamed": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "nameOnly": {
+          "count": 4,
+          "pct": 5.9
+        },
+        "proxy": {
+          "count": 36,
+          "pct": 52.9
+        },
+        "redactedEmail": {
+          "count": 28,
+          "pct": 41.2
+        },
+        "redactedForm": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "redactedNothing": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "noRegistrant": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "failed": {
+          "count": 2,
+          "pct": 2.9
+        },
+        "redacted": {
+          "count": 28,
+          "pct": 41.2
+        },
+        "ownerShown": {
+          "count": 4,
+          "pct": 5.9
+        },
+        "routeGiven": {
+          "count": 68,
+          "pct": 100.0,
+          "email": 68,
+          "form": 0,
+          "none": 0
+        }
+      },
+      {
+        "name": "Alibaba Cloud Computing (Beijing) Co., Ltd.",
+        "ianaId": 420,
+        "n": 53,
+        "answered": 53,
+        "orgNamed": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "nameOnly": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "proxy": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "redactedEmail": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "redactedForm": {
+          "count": 53,
+          "pct": 100.0
+        },
+        "redactedNothing": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "noRegistrant": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "failed": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "redacted": {
+          "count": 53,
+          "pct": 100.0
+        },
+        "ownerShown": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "routeGiven": {
+          "count": 53,
+          "pct": 100.0,
+          "email": 0,
+          "form": 53,
+          "none": 0
+        }
+      },
+      {
+        "name": "Tucows Domains Inc.",
+        "ianaId": 69,
+        "n": 45,
+        "answered": 37,
+        "orgNamed": {
+          "count": 1,
+          "pct": 2.7
+        },
+        "nameOnly": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "proxy": {
+          "count": 16,
+          "pct": 43.2
+        },
+        "redactedEmail": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "redactedForm": {
+          "count": 20,
+          "pct": 54.1
+        },
+        "redactedNothing": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "noRegistrant": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "failed": {
+          "count": 8,
+          "pct": 17.8
+        },
+        "redacted": {
+          "count": 20,
+          "pct": 54.1
+        },
+        "ownerShown": {
+          "count": 1,
+          "pct": 2.7
+        },
+        "routeGiven": {
+          "count": 37,
+          "pct": 100.0,
+          "email": 17,
+          "form": 20,
+          "none": 0
+        }
+      },
+      {
+        "name": "Gandi SAS",
+        "ianaId": 81,
+        "n": 40,
+        "answered": 40,
+        "orgNamed": {
+          "count": 35,
+          "pct": 87.5
+        },
+        "nameOnly": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "proxy": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "redactedEmail": {
+          "count": 5,
+          "pct": 12.5
+        },
+        "redactedForm": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "redactedNothing": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "noRegistrant": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "failed": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "redacted": {
+          "count": 5,
+          "pct": 12.5
+        },
+        "ownerShown": {
+          "count": 35,
+          "pct": 87.5
+        },
+        "routeGiven": {
+          "count": 40,
+          "pct": 100.0,
+          "email": 40,
+          "form": 0,
+          "none": 0
+        }
+      },
+      {
+        "name": "NameSilo, LLC",
+        "ianaId": 1479,
+        "n": 36,
+        "answered": 36,
+        "orgNamed": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "nameOnly": {
+          "count": 1,
+          "pct": 2.8
+        },
+        "proxy": {
+          "count": 35,
+          "pct": 97.2
+        },
+        "redactedEmail": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "redactedForm": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "redactedNothing": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "noRegistrant": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "failed": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "redacted": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "ownerShown": {
+          "count": 1,
+          "pct": 2.8
+        },
+        "routeGiven": {
+          "count": 36,
+          "pct": 100.0,
+          "email": 36,
+          "form": 0,
+          "none": 0
+        }
+      },
+      {
+        "name": "Dynadot Inc",
+        "ianaId": 472,
+        "n": 35,
+        "answered": 25,
+        "orgNamed": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "nameOnly": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "proxy": {
+          "count": 25,
+          "pct": 100.0
+        },
+        "redactedEmail": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "redactedForm": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "redactedNothing": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "noRegistrant": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "failed": {
+          "count": 10,
+          "pct": 28.6
+        },
+        "redacted": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "ownerShown": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "routeGiven": {
+          "count": 25,
+          "pct": 100.0,
+          "email": 0,
+          "form": 25,
+          "none": 0
+        }
+      },
+      {
+        "name": "Name.com, Inc.",
+        "ianaId": 625,
+        "n": 34,
+        "answered": 34,
+        "orgNamed": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "nameOnly": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "proxy": {
+          "count": 30,
+          "pct": 88.2
+        },
+        "redactedEmail": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "redactedForm": {
+          "count": 4,
+          "pct": 11.8
+        },
+        "redactedNothing": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "noRegistrant": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "failed": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "redacted": {
+          "count": 4,
+          "pct": 11.8
+        },
+        "ownerShown": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "routeGiven": {
+          "count": 34,
+          "pct": 100.0,
+          "email": 0,
+          "form": 34,
+          "none": 0
+        }
+      },
+      {
+        "name": "PDR Ltd. d/b/a PublicDomainRegistry.com",
+        "ianaId": 303,
+        "n": 34,
+        "answered": 34,
+        "orgNamed": {
+          "count": 3,
+          "pct": 8.8
+        },
+        "nameOnly": {
+          "count": 16,
+          "pct": 47.1
+        },
+        "proxy": {
+          "count": 10,
+          "pct": 29.4
+        },
+        "redactedEmail": {
+          "count": 5,
+          "pct": 14.7
+        },
+        "redactedForm": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "redactedNothing": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "noRegistrant": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "failed": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "redacted": {
+          "count": 5,
+          "pct": 14.7
+        },
+        "ownerShown": {
+          "count": 19,
+          "pct": 55.9
+        },
+        "routeGiven": {
+          "count": 34,
+          "pct": 100.0,
+          "email": 34,
+          "form": 0,
+          "none": 0
+        }
+      },
+      {
+        "name": "Key-Systems GmbH",
+        "ianaId": 269,
+        "n": 31,
+        "answered": 31,
+        "orgNamed": {
+          "count": 1,
+          "pct": 3.2
+        },
+        "nameOnly": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "proxy": {
+          "count": 1,
+          "pct": 3.2
+        },
+        "redactedEmail": {
+          "count": 29,
+          "pct": 93.5
+        },
+        "redactedForm": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "redactedNothing": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "noRegistrant": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "failed": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "redacted": {
+          "count": 29,
+          "pct": 93.5
+        },
+        "ownerShown": {
+          "count": 1,
+          "pct": 3.2
+        },
+        "routeGiven": {
+          "count": 31,
+          "pct": 100.0,
+          "email": 31,
+          "form": 0,
+          "none": 0
+        }
+      }
+    ],
+    "registrarCount": {
+      "value": 159
+    },
+    "top15Share": {
+      "count": 1367,
+      "pct": 68.4
+    },
+    "registrarPredicts": {
+      "registrars": 34,
+      "lookups": 1650,
+      "matches": 1446,
+      "pct": 87.6,
+      "minLookups": 10
+    },
+    "countryShown": {
+      "answeredWithRegistrant": 1957,
+      "count": 1901,
+      "pct": 97.1,
+      "redactedCount": 693,
+      "redactedWithCountry": 669,
+      "redactedPct": 96.5
+    },
+    "proxyServices": {
+      "Domains By Proxy": 373,
+      "Withheld for Privacy": 162,
+      "whoisproxy.com": 107,
+      "other": 88,
+      "Perfect Privacy (Network Solutions)": 47,
+      "PrivacyGuardian.org": 35,
+      "Domain Protection Services (Name.com)": 30,
+      "Super Privacy Service (Dynadot)": 25,
+      "Contact Privacy Inc.": 16,
+      "Private by Design (Porkbun)": 8,
+      "Whois Privacy (EuroDNS)": 7,
+      "whoisproxy.ru": 5,
+      "NameBright Privacy": 4,
+      "Identity Protection Service": 3
+    },
+    "routeByClass": {
+      "org_named": {
+        "email": 162,
+        "form": 140,
+        "none": 3
+      },
+      "person_named": {
+        "email": 48,
+        "none": 1
+      },
+      "proxy": {
+        "email": 454,
+        "form": 447,
+        "none": 9
+      },
+      "redacted": {
+        "form": 507,
+        "email": 168,
+        "none": 18
+      }
+    },
+    "dnstination": {
+      "count": 11,
+      "registrarIanaId": 292
+    },
+    "parkingNs": {
+      "count": 0
+    },
+    "fails": {
+      "value": 42,
+      "reasons": {
+        "registrar 429": 24,
+        "registrar URLError(SSLCertVerificationError(1, \"[SSL: CERTIFICATE_VERI": 7,
+        "registrar 404": 4,
+        "registrar URLError(timeout('timed out'))": 2,
+        "registrar URLError(SSLError(1, '[SSL: TLSV1_ALERT_PROTOCOL_VERSION] tl": 2,
+        "registrar 500": 1,
+        "no registrar RDAP link": 1,
+        "registrar non-JSON": 1
+      },
+      "notFound": 4,
+      "httpCodes": [
+        429,
+        404,
+        500
+      ]
+    },
+    "noRoutePct": {
+      "value": 1.0,
+      "note": "redacted with no email or form, plus no registrant entry, as % of answered"
+    },
+    "top15": {
+      "value": 15
+    },
+    "policy": {
+      "redactSection": "9.2.2.1",
+      "redactList": "Registrant Name, Street, Postal Code, Phone, Phone Ext, Fax, Fax Ext (and registry IDs, Tech Name and Phone); Registrant State/Province and Country are not in the list",
+      "orgSection": "9.2.6",
+      "consentSection": "9.2.4",
+      "source": "woIcannRdp",
+      "verified_at": "2026-12-05",
+      "mayRedactSection": "9.2.1",
+      "countrySection": "9.1.5",
+      "stateSection": "9.1.4",
+      "countryRule": "Registrar MUST publish Registrant Country (9.1.5) and Registrant State/Province if collected (9.1.4)"
+    },
+    "providerStatements": {
+      "privacyGuardian": {
+        "value": "The only way to contact the owner of a domain listing PrivacyGuardian is the form on its page; postal mail or email addressed to PrivacyGuardian is discarded",
+        "source": "woPrivacyGuardian",
+        "verified_at": "2026-12-05"
+      },
+      "contactPrivacy": {
+        "value": "contactprivacy.com is a form to contact owners of domains under the WHOIS Privacy Service; owners are not obligated to respond",
+        "source": "woContactPrivacy",
+        "verified_at": "2026-12-05"
+      },
+      "withheldForPrivacy": {
+        "value": "Not verified",
+        "note": "withheldforprivacy.com did not resolve through the local resolver on 5 December 2026; named only as it appears in RDAP records"
+      }
+    },
+    "examples": {
+      "officeCom": {
+        "value": "Registrant organisation Microsoft Corporation with a company address and email; registrar MarkMonitor",
+        "source": "woRdapOffice",
+        "verified_at": "2026-12-05"
+      },
+      "eaCom": {
+        "value": "Registrant organisation Electronic Arts Inc., state and country shown, contact form link (contact-uri); registrar CSC Corporate Domains",
+        "source": "woRdapEa",
+        "verified_at": "2026-12-05"
+      },
+      "googleapisCom": {
+        "value": "Registrant name and organisation REDACTED, state and country shown, contact form link; registrar MarkMonitor",
+        "source": "woRdapGoogleapis",
+        "verified_at": "2026-12-05"
+      },
+      "adobeCom": {
+        "value": "Registrant name blank, per-domain relay email at anonymised.email, state and country shown; registrar Com Laude",
+        "source": "woRdapAdobe",
+        "verified_at": "2026-12-05"
+      },
+      "cloudflareDnsCom": {
+        "value": "Registrant name and organisation DATA REDACTED, contact form link at domaincontact.registrar.cloudflare.com; registrar Cloudflare",
+        "source": "woRdapCloudflareDns",
+        "verified_at": "2026-12-05"
+      }
+    },
+    "verisignEntities": {
+      "value": "Registrar and abuse-contact entities only; no registrant entity",
+      "count": 2000,
+      "of": 2000,
+      "source": "woVerisignOffice",
+      "verified_at": "2026-12-05"
+    },
+    "weighted": {
+      "ownerShown": 13.8,
+      "proxy": 52.1,
+      "redacted": 34.1,
+      "routeGiven": 98.6,
+      "note": "Band shares weighted by each band's count of .com names in the Tranco list (5,070 / 40,766 / 375,060 of 420,896): an estimate for a .com picked at random from the list"
+    },
+    "privacyGuardianRecords": {
+      "value": 35,
+      "note": "all list a per-domain pwp-...@privacyguardian.org address, counted as an email route"
+    },
+    "bandPredicts": {
+      "matches": 822,
+      "lookups": 1650,
+      "pct": 49.8
+    },
+    "serviceAtRegistrar": {
+      "Domains By Proxy": {
+        "registrar": "GoDaddy.com, LLC",
+        "count": 363,
+        "of": 373
+      },
+      "Withheld for Privacy": {
+        "registrar": "NameCheap, Inc.",
+        "count": 156,
+        "of": 162
+      },
+      "whoisproxy.com": {
+        "registrar": "Amazon Registrar, Inc.",
+        "count": 98,
+        "of": 107
+      },
+      "PrivacyGuardian.org": {
+        "registrar": "NameSilo, LLC",
+        "count": 35,
+        "of": 35
+      }
+    },
+    "routeExclPrivacyGuardian": {
+      "count": 1891,
+      "of": 1958,
+      "pct": 96.6,
+      "note": "answered lookups with an email or form field, not counting the 35 PrivacyGuardian.org addresses"
+    },
+    "redactedEmailSplit": {
+      "total": 168,
+      "perDomainRelay": 45,
+      "shared": 89,
+      "other": 34,
+      "note": "perDomainRelay: anonymised.email, whoisprotectservice.net, contact.gandi.net or a 16+ hex code; shared: domain-contact.org, gdpr-masked.com, maskeddetails.com or a registrar's own domain; other: addresses at other domains, on reading mostly the registrant organisation's own (emailsplit.py)"
     }
   }
 }
