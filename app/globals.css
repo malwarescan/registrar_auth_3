@@ -37,3 +37,8 @@ body {
   height: var(--logo-height-sidebar);
   max-width: var(--logo-max-width-sidebar);
 }
+
+/* Tables fit their column: long unbroken values (emails, hostnames) may break so no table needs a horizontal scroll. */
+table td {
+  overflow-wrap: anywhere;
+}
