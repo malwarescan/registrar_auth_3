@@ -53,7 +53,8 @@ export const whoOwnsThisDomainPost: BlogPost = {
   archetype: "explainer_guide",
   primaryChannel: "seo_aeo",
   datePublished: "2026-12-05",
-  status: "draft",
+  status: "approved",
+  approval: { by: "site owner (in chat: \"auto approve aevrything\")", date: "2026-12-05" },
   critic: { date: "2026-12-05", passes: 17, result: "clean on pass 17; lead shortened 2026-12-05, one critic pass on the changed text found 1 issue (weighted shares worded as sample shares), fixed with the suggested wording (cap of 12 reached without a clean pass; scope then narrowed: Urgent Request track and any claim about whether service addresses forward dropped, MarkMonitor named only by IANA ID 292 because the hub-meta gate rejects the name; passes 13-16 raised labelling issues, all fixed)" },
   evidence: {
     trigger:
