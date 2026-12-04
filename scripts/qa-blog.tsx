@@ -16,6 +16,12 @@ import { buyingComputed } from "../lib/blog/buying";
 import { CLOSING_DISCLOSURE, plainText, postJsonLd, postToMarkdown } from "../lib/blog/render";
 import type { BlogBlock, RenderedPost } from "../lib/blog/types";
 import { buildLlmsTxt } from "../lib/llms";
+import { PAGE_TOPICS, POST_TOPICS, RELATED_MAX, RELATED_MIN, relatedArticles } from "../lib/blog/related";
+import { RelatedArticles } from "../components/blog/RelatedArticles";
+import { SiteFooter } from "../components/layout/SiteFooter";
+import { GUIDES } from "../lib/guides/guides";
+import sitemap from "../app/sitemap";
+import { readFileSync } from "node:fs";
 
 let passed = 0;
 let failed = 0;
@@ -252,6 +258,53 @@ assert("drafts never listed in production", live.every((p) => p.status === "appr
 for (const post of BLOG_POSTS.filter((p) => p.status === "draft")) assert(`${post.slug}: draft not served in production`, getPost(post.slug, false) === null);
 assert("llms.txt lists blog only when a post is live", live.length ? buildLlmsTxt(false).includes("## Blog") : !buildLlmsTxt(false).includes("## Blog"));
 assert("llms.txt preview lists every post", BLOG_POSTS.every((p) => buildLlmsTxt(true).includes(`/blog/${p.slug}.md`)));
+
+
+/* ------------------------------------------------ related articles (crawl links to live posts) */
+{
+  const approved = new Set(BLOG_POSTS.filter((p) => p.status === "approved").map((p) => `/blog/${p.slug}`));
+  for (const slug of Object.keys(POST_TOPICS)) assert(`related: topic map names a real post ${slug}`, BLOG_POSTS.some((p) => p.slug === slug));
+  for (const p of BLOG_POSTS) assert(`related: ${p.slug} has topics`, Boolean(POST_TOPICS[p.slug]));
+  for (const g of GUIDES) assert(`related: guide ${g.slug} has topics`, Boolean(PAGE_TOPICS[`/guides/${g.slug}`]));
+  assert("related: homepage has topics", Boolean(PAGE_TOPICS["/"]));
+  for (const page of Object.keys(PAGE_TOPICS)) {
+    const links = relatedArticles(page);
+    assert(`related: ${page} has ${RELATED_MIN}-${RELATED_MAX} links`, links.length >= RELATED_MIN && links.length <= RELATED_MAX, String(links.length));
+    assert(`related: ${page} links each post once`, new Set(links.map((l) => l.href)).size === links.length);
+    for (const l of links) {
+      assert(`related: ${page} links only approved posts (${l.href})`, approved.has(l.href));
+      assert(`related: ${page} link text is the post title`, BLOG_POSTS.some((p) => `/blog/${p.slug}` === l.href && p.title === l.title));
+      assert(`related: ${page} link text wording`, !/\bbest\b|chatgpt|\bAI engine|citation|monitor/i.test(l.title), l.title);
+    }
+    const html = renderToStaticMarkup(<RelatedArticles path={page} />);
+    assert(`related: ${page} renders the list`, html.includes("Related articles") && links.every((l) => html.includes(`href="${l.href}"`)));
+  }
+  // A draft is never linked, even when it matches a page's topics.
+  const post = BLOG_POSTS.find((p) => relatedArticles("/guides/alternatives-when-the-domain-name-you-want-is-taken").some((l) => l.href === `/blog/${p.slug}`))!;
+  const was = post.status;
+  post.status = "draft";
+  assert("related: a draft post is never linked", !relatedArticles("/guides/alternatives-when-the-domain-name-you-want-is-taken").some((l) => l.href === `/blog/${post.slug}`));
+  post.status = was;
+  assert(
+    "related: taken-domain guide links the route, listed-domain, owner-contact, UDRP and lookup posts",
+    JSON.stringify(relatedArticles("/guides/alternatives-when-the-domain-name-you-want-is-taken").map((l) => l.href).sort()) ===
+      JSON.stringify(
+        [
+          "domain-taken-which-route-to-take",
+          "buy-listed-domain-buy-now-lease-to-own-or-broker",
+          "reach-a-domain-owner-when-whois-is-redacted",
+          "udrp-or-buy-the-domain",
+          "who-owns-this-domain-what-a-lookup-shows",
+        ].map((s) => `/blog/${s}`).sort()
+      )
+  );
+  assert("related: guide page renders RelatedArticles", readFileSync("app/guides/[slug]/page.tsx", "utf8").includes("<RelatedArticles path={`/guides/${guide.slug}`}"));
+  const home = readFileSync("app/page.tsx", "utf8");
+  assert("related: homepage renders RelatedArticles and links /blog", home.includes('<RelatedArticles path="/"') && home.includes('href="/blog"'));
+  assert("related: footer links /blog", renderToStaticMarkup(<SiteFooter />).includes('href="/blog"'));
+  const urls = sitemap().map((e) => e.url);
+  assert("related: /blog is in the sitemap", live.length === 0 || urls.some((u) => u.endsWith("/blog")));
+}
 
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

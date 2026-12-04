@@ -9,6 +9,7 @@ import type { Guide, MicroTable } from "@/lib/guides/guides";
 import { REGISTRARS, REGISTRAR_ORDER, fmtDate, registrarRows } from "@/lib/guides/facts";
 import { hasMarkdown } from "@/lib/guides/markdown";
 import { CopyPageButton } from "@/components/ui/CopyPageButton";
+import { RelatedArticles } from "@/components/blog/RelatedArticles";
 import { getSiteUrl, jsonLdString, ogBase, SITE_NAME } from "@/lib/site";
 
 type PageProps = {
@@ -530,6 +531,8 @@ export default async function GuidePage({ params }: PageProps) {
             </ul>
           </section>
         )}
+
+        <RelatedArticles path={`/guides/${guide.slug}`} />
 
         {related.length > 0 && (
           <section className="space-y-2">

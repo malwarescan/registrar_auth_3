@@ -42,6 +42,7 @@ export function SiteFooter() {
               </li>
             ))}
             <li><Link href="/guides" className="font-medium hover:underline">All domain name guides</Link></li>
+            <li><Link href="/blog" className="font-medium hover:underline">Blog</Link></li>
           </ul>
         </nav>
       </div>
