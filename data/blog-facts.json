@@ -9,7 +9,7 @@
     "escrowFees": {
       "url": "https://www.escrow.com/fee-calculator",
       "label": "Escrow.com: Fees and calculator (USD tiers, payment processing, disbursement fees)",
-      "checked": "2026-12-03"
+      "checked": "2026-12-04"
     },
     "escrowHowItWorks": {
       "url": "https://www.escrow.com/domains/how-it-works",
@@ -234,7 +234,7 @@
     "sedoCost": {
       "url": "https://faq-us.sedo.com/app/answers/detail/a_id/593/kw/cost/search/1",
       "label": "Sedo FAQ: What is the cost to sell a domain through Sedo?",
-      "checked": "2026-12-03"
+      "checked": "2026-12-04"
     },
     "sedoMls": {
       "url": "https://faq-us.sedo.com/app/answers/detail/a_id/4288",
@@ -249,7 +249,7 @@
     "sedoBrokerTransfer": {
       "url": "https://faq-us.sedo.com/app/answers/detail/a_id/1149",
       "label": "Sedo FAQ: Is the Domain Transfer Service included when working with Sedo's brokers?",
-      "checked": "2026-12-03"
+      "checked": "2026-12-04"
     },
     "sedoTransferSteps": {
       "url": "https://faq-us.sedo.com/app/answers/detail/a_id/1152",
@@ -514,6 +514,76 @@
     "icannBillingFaq": {
       "url": "https://itp.cdn.icann.org/en/files/accredited-registrars/registrar-billing-faq-28-05-2026-en.pdf",
       "label": "ICANN: Registrar billing FAQ, version 4.0 (transaction-based fee of USD 0.20 per annual increment)",
+      "checked": "2026-12-04"
+    },
+    "afternicLeaseToOwn": {
+      "url": "https://www.afternic.com/lease-to-own",
+      "label": "Afternic: Lease to Own (seller page and FAQ: $495 to $5,000,000 Buy It Now price, terms up to 60 months, domain locked until the last payment)",
+      "checked": "2026-12-04"
+    },
+    "afternicFastTransferBuy": {
+      "url": "https://www.afternic.com/fast-transfer",
+      "label": "Afternic: Fast Transfer (instant transfer to the buyer; eligibility rules; manual transfer for Standard Network sales)",
+      "checked": "2026-12-04"
+    },
+    "afternicBroker": {
+      "url": "https://www.afternic.com/domain-broker",
+      "label": "Afternic: Domain Brokerage (buyer-side brokers offered; no fee stated on the page)",
+      "checked": "2026-12-04"
+    },
+    "afternicHelp": {
+      "url": "https://help.afternic.com/",
+      "label": "Afternic Help Center (renders only with JavaScript; buyer Lease to Own fees and missed-payment terms not readable to a plain request on 4 December 2026)",
+      "checked": "2026-12-04"
+    },
+    "atomPaymentPlan": {
+      "url": "https://www.atom.com/help/article/buying-a-domain-on-a-payment-plan",
+      "label": "Atom: Buying a domain on a payment plan (updated 3 December 2026)",
+      "checked": "2026-12-04"
+    },
+    "atomPaymentPlanTerms": {
+      "url": "https://www.atom.com/help/article/purchasing-a-domain-on-payment-plan-terms-for-buyers",
+      "label": "Atom: Purchasing a domain on payment plan, terms for buyers (updated 3 December 2026)",
+      "checked": "2026-12-04"
+    },
+    "atomInstallmentOption": {
+      "url": "https://www.atom.com/help/article/why-doesn-t-the-domain-i-d-like-to-purchase-come-with-an-installment-option",
+      "label": "Atom: Why doesn't the domain I'd like to purchase come with an installment option?",
+      "checked": "2026-12-04"
+    },
+    "atomBuyerTerms": {
+      "url": "https://www.atom.com/help/article/domain-marketplace-terms-conditions-buyers",
+      "label": "Atom: Domain Marketplace terms and conditions for buyers (updated 3 December 2026)",
+      "checked": "2026-12-04"
+    },
+    "atomBuyerTransfer": {
+      "url": "https://www.atom.com/help/article/how-does-the-domain-transfer-process-work",
+      "label": "Atom: How does the domain transfer process work? (buyer)",
+      "checked": "2026-12-04"
+    },
+    "sedoBuyerCost": {
+      "url": "https://faq-us.sedo.com/app/answers/detail/a_id/1127",
+      "label": "Sedo FAQ: How much will it cost me to buy a domain which is listed for sale on Sedo? (buyer-side brokerage 20% plus a $99 service fee)",
+      "checked": "2026-12-04"
+    },
+    "sedoBrokerService": {
+      "url": "https://sedo.com/us/services/broker-service/",
+      "label": "Sedo: Domain broker service (returned HTTP 503 to a plain request on 4 December 2026; minimums Not verified)",
+      "checked": "2026-12-04"
+    },
+    "sawCom": {
+      "url": "https://www.saw.com/",
+      "label": "Saw.com (returned HTTP 403 to a plain request on 4 December 2026; buyer brokerage terms Not verified)",
+      "checked": "2026-12-04"
+    },
+    "godaddyBroker": {
+      "url": "https://www.godaddy.com/domain-broker-service",
+      "label": "GoDaddy: Domain broker service (returned HTTP 403 to a plain request on 4 December 2026; fees Not verified)",
+      "checked": "2026-12-04"
+    },
+    "escrowHoldingFees": {
+      "url": "https://www.escrow.com/domain-name-holding",
+      "label": "Escrow.com: Domain name holding (Holding Fee per month, schedule-change and DNS administrative fees, 3-month to 5-year term)",
       "checked": "2026-12-04"
     }
   },
@@ -1733,6 +1803,220 @@
     "examplePrice": {
       "value": 2000,
       "note": "The sale price used for the renewal-by-extension and acquisition tables"
+    }
+  },
+  "buying": {
+    "_note": "Inputs for the buying-a-listed-domain post (lib/blog/buying.ts). Example prices, plan lengths and the missed-payment month are illustrative inputs, not valuations. Pages captured by plain curl GET on 2026-12-04: citations/tld_hubs/analysis/namemog-buy-listed-2026-12-04/manifest.jsonl. Manifest timestamps are UTC (2026-12-03T21:27Z = 4 December 2026, 05:27 local time, UTC+8).",
+    "examplePrices": {
+      "value": [
+        2000,
+        10000
+      ],
+      "note": "Illustrative agreed prices"
+    },
+    "planMonths": {
+      "value": [
+        6,
+        12,
+        24
+      ],
+      "note": "Illustrative payment-plan lengths"
+    },
+    "missedScenario": {
+      "value": "The final installment goes unpaid past the grace period",
+      "note": "Illustrative worst case: every earlier installment has been paid"
+    },
+    "afternicLto": {
+      "value": "Buyers pay over a set term of up to 60 months; the total cost (plus applicable fees) is split over the months chosen; the buyer can use the domain during the lease, but it stays locked; it is transferred to the buyer after all payments",
+      "minPrice": 495,
+      "maxPrice": 5000000,
+      "maxMonths": 60,
+      "source": "afternicLeaseToOwn"
+    },
+    "afternicLtoBuyerFees": {
+      "value": "Not verified",
+      "note": "The page says \"plus applicable fees\" without amounts; the Help Center renders only with JavaScript and GoDaddy's help pages returned HTTP 403",
+      "source": "afternicHelp"
+    },
+    "afternicLtoMissedPayment": {
+      "value": "Not verified",
+      "source": "afternicHelp"
+    },
+    "afternicLtoSellerDiscount": {
+      "value": "Standard commission rates apply; seller commission discount of none for 2-12 months, 5% for 13-24, 10% for 25-36 and 15% for 37-60",
+      "tiers": [
+        {
+          "from": 2,
+          "to": 12,
+          "pct": 0
+        },
+        {
+          "from": 13,
+          "to": 24,
+          "pct": 5
+        },
+        {
+          "from": 25,
+          "to": 36,
+          "pct": 10
+        },
+        {
+          "from": 37,
+          "to": 60,
+          "pct": 15
+        }
+      ],
+      "source": "afternicLeaseToOwn"
+    },
+    "afternicFastTransfer": {
+      "value": "When a Fast Transfer domain is sold, it is transferred to the buyer instantly; eligible: .com, .co, .net, .org, .de, .biz, .pw, .io, .xyz and .info with a Buy Now price below $100,000, registered 60 days or longer at a supported registrar, not within 30 days of expiration or under a 60-day lock; other listings are Standard Network sales that the seller transfers manually",
+      "tlds": 10,
+      "maxPrice": 100000,
+      "minDays": 60,
+      "expiryDays": 30,
+      "lockDays": 60,
+      "source": "afternicFastTransferBuy"
+    },
+    "afternicStandardTransferTime": {
+      "value": "Not verified",
+      "source": "afternicFastTransferBuy"
+    },
+    "afternicBuyerBrokerFee": {
+      "value": "Not verified",
+      "note": "The brokerage page offers buyer-side brokers and states no fee",
+      "source": "afternicBroker"
+    },
+    "atomPlanLength": {
+      "value": "Some domains offer payment plans up to 6 months, others up to 24 months or above; the seller decides whether a domain has an installment option",
+      "commonMonths": 6,
+      "extendedMonths": 24,
+      "source": "atomPaymentPlan"
+    },
+    "atomPlanCharge": {
+      "value": "In most cases no additional charge; for plans of 12 months or longer a small administrative fee may apply, included in the monthly amount shown at setup",
+      "adminFeeFromMonths": 12,
+      "adminFeeAmount": "Not verified",
+      "source": "atomPaymentPlan"
+    },
+    "atomPlanMissed": {
+      "value": "A failed card payment gives 10 days to pay by another method; after that the plan is canceled automatically, earlier payments are forfeited and the domain is relisted",
+      "graceDays": 10,
+      "source": "atomPaymentPlanTerms"
+    },
+    "atomPlanCancel": {
+      "value": "The buyer can cancel by emailing at least 48 hours before the next payment; payments are non-refundable and the domain is not transferred; early payoff carries no fee",
+      "noticeHours": 48,
+      "source": "atomPaymentPlanTerms"
+    },
+    "atomPlanHolding": {
+      "value": "Atom holds the domain in an Atom-managed registrar account until the final payment; the buyer can update DNS after the first payment; the buyer may not sell, lease or list it during the plan",
+      "source": "atomPaymentPlanTerms"
+    },
+    "atomPlanNotSecured": {
+      "value": "If the domain is not in an Atom-managed registrar account within 5 business days of the first payment, the first payment is refunded in full and the plan canceled",
+      "businessDays": 5,
+      "source": "atomPaymentPlanTerms"
+    },
+    "atomPlanClaims": {
+      "value": "The buyer must report a claim such as a UDRP complaint within 2 business days; loss of the domain to a claim does not end the payment obligation or give a refund",
+      "businessDays": 2,
+      "source": "atomPaymentPlanTerms"
+    },
+    "atomDelivery": {
+      "value": "After payment is verified, the domain is typically transferred into the buyer's Atom-managed registrar account within a few hours; it may take longer depending on the current registrar",
+      "source": "atomBuyerTransfer"
+    },
+    "atomDeliveryElsewhere": {
+      "value": "A domain registered at another registrar is transferred in, which typically takes a few days",
+      "source": "atomBuyerTerms"
+    },
+    "atomRefund": {
+      "value": "Purchases are non-refundable; a same-day refund of an outright purchase whose transfer has not started carries a 5% cancellation fee; negotiated deals are final; a full refund if Atom cannot transfer the domain",
+      "cancelFeePct": 5,
+      "source": "atomBuyerTerms"
+    },
+    "atomLock": {
+      "value": "After a change of ownership or transfer, domains are normally under a 60-day transfer lock, which Atom may release on request unless the registry requires it or there is a security concern",
+      "days": 60,
+      "source": "atomBuyerTerms"
+    },
+    "sedoBuyerStandard": {
+      "value": "On Sedo's standard marketplace the buyer pays the agreed price and nothing more; the seller pays the commission",
+      "source": "sedoBuyerCost"
+    },
+    "sedoBuyerBrokerage": {
+      "value": "With buyer-side brokerage, after a sales agreement the buyer pays a 20% commission on top of the agreed price plus the brokerage service fee; the $99 service fee is non-refundable if the brokerage fails",
+      "pct": 20,
+      "serviceFee": 99,
+      "source": "sedoBuyerCost"
+    },
+    "sedoExpressFee": {
+      "value": "3% express payment fee for amounts over 500 USD/EUR/GBP paid by credit card, PayPal or Alipay",
+      "pct": 3,
+      "over": 500,
+      "source": "sedoBuyerCost"
+    },
+    "sedoBrokerMinimum": {
+      "value": "Not verified",
+      "source": "sedoBrokerService"
+    },
+    "sawBuyerBrokerage": {
+      "value": "Not verified",
+      "source": "sawCom"
+    },
+    "godaddyBrokerFee": {
+      "value": "Not verified",
+      "source": "godaddyBroker"
+    },
+    "escrowHolding": {
+      "value": "Lease with Purchase: 0.01% of the domain value or a minimum of $100, times the holding period in months, plus the standard escrow fee when a purchase is involved; Escrow.com holds the domain and passes each scheduled payment to the seller, then moves the domain to the buyer after the last payment",
+      "pct": 0.01,
+      "minPerMonth": 100,
+      "minMonths": 3,
+      "maxYears": 5,
+      "source": "escrowHoldingFees"
+    },
+    "escrowHoldingChangeFees": {
+      "value": "$250 for each change to the agreed payment schedule; $85 for each request for administrative changes to the held domain",
+      "scheduleChange": 250,
+      "dnsAdmin": 85,
+      "source": "escrowHoldingFees"
+    },
+    "escrowHoldingMissed": {
+      "value": "Not verified",
+      "note": "The holding page does not say what happens when a scheduled payment is missed; the parties' Domain Holding Agreement sets it",
+      "source": "escrowHoldingFees"
+    },
+    "atomPlanDownPayment": {
+      "value": "The buyer pays the total price through a down payment (if applicable) and monthly installments, on the schedule in the order terms",
+      "source": "atomPaymentPlanTerms"
+    },
+    "atomPlanUseApproval": {
+      "value": "Some lawful uses, such as gambling or adult content, may need the seller's prior approval during the plan",
+      "source": "atomPaymentPlanTerms"
+    },
+    "afternicFastTransferBuyerVisible": {
+      "value": "Not verified",
+      "note": "The Fast Transfer page is written for sellers and does not say how a buyer can tell whether a listing has Fast Transfer",
+      "source": "afternicFastTransferBuy"
+    },
+    "sedoSellerBrokerage": {
+      "value": "Should you sell a domain using Sedo's brokerage service, the commission fee is 15% (seller side); the buyer-side brokerage commission is 20% plus the $99 service fee (buyer cost FAQ)",
+      "pct": 15,
+      "verified_at": "2026-12-04",
+      "source": "sedoCost"
+    },
+    "escrowLeaseOnly": {
+      "value": "Lease Only: 0.02% of the domain value OR minimum of $200, times the holding period in months; if the transaction involves a lease, the domain is returned to the seller at the end of the term",
+      "pct": 0.02,
+      "minPerMonth": 200,
+      "verified_at": "2026-12-04",
+      "source": "escrowHoldingFees"
+    },
+    "sedoBuyerRegistration": {
+      "value": "Sedo's buyer cost FAQ says the buyer's registrar will most likely require a year's registration once the transfer is completed, and that most banks charge a fee to send a wire",
+      "verified_at": "2026-12-04",
+      "source": "sedoBuyerCost"
     }
   }
 }
