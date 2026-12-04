@@ -17,7 +17,8 @@ export const domainFlippingPost: BlogPost = {
   archetype: "explainer_guide",
   primaryChannel: "seo_aeo",
   datePublished: "2026-12-04",
-  status: "draft",
+  status: "approved",
+  approval: { by: "site owner (in chat: \"approve all deploy everything\")", date: "2026-12-04" },
   critic: { date: "2026-12-04", passes: 3, result: "clean on pass 3 (pass 1: 1 finding, Sedo 20% tier; pass 2: 4 findings, NameSilo Marketplace read date, same-price and first-year assumptions, validity limits of the purchase-price formula, a renewal cap rule; all fixed)" },
   evidence: {
     trigger:

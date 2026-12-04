@@ -441,6 +441,71 @@
       "label": "Cloudflare Gateway: Domain categories (Parked & For Sale Domains, under Security Risks)",
       "checked": "2026-12-04"
     },
+    "icannRaa": {
+      "url": "https://www.icann.org/en/system/files/files/registrar-accreditation-agreement-21jan24-en.htm",
+      "label": "ICANN: 2013 Registrar Accreditation Agreement, current text (file dated 21 January 2024), section 3.18 abuse contact and duty to investigate",
+      "checked": "2026-12-04"
+    },
+    "arinRdap": {
+      "url": "https://www.arin.net/resources/registry/whois/rdap/",
+      "label": "ARIN: Registration Data Access Protocol (RDAP), IP network queries and bootstrapping",
+      "checked": "2026-12-04"
+    },
+    "ripeRdap": {
+      "url": "https://docs.db.ripe.net/How-to-Query-the-RIPE-Database/Registration-Data-Access-Protocol/",
+      "label": "RIPE NCC: Querying the RIPE Database with RDAP (redirects to the authoritative RIR)",
+      "checked": "2026-12-04"
+    },
+    "cloudflareAbuse": {
+      "url": "https://www.cloudflare.com/trust-hub/abuse-approach/",
+      "label": "Cloudflare: Our approach to abuse (CDN, hosting and registrar services)",
+      "checked": "2026-12-04"
+    },
+    "ianaExample": {
+      "url": "https://www.iana.org/help/example-domains",
+      "label": "IANA: Example domains (example.com is maintained for documentation)",
+      "checked": "2026-12-04"
+    },
+    "ianaRdapBootstrap": {
+      "url": "https://data.iana.org/rdap/dns.json",
+      "label": "IANA: RDAP bootstrap file for domain registries (publication 2 December 2026)",
+      "checked": "2026-12-04"
+    },
+    "ianaTldList": {
+      "url": "https://data.iana.org/TLD/tlds-alpha-by-domain.txt",
+      "label": "IANA: List of top-level domains in the root zone (version 2026120300)",
+      "checked": "2026-12-04"
+    },
+    "rdapExampleCom": {
+      "url": "https://rdap.verisign.com/com/v1/domain/example.com",
+      "label": "Verisign RDAP: example.com (lookup run 4 December 2026)",
+      "checked": "2026-12-04"
+    },
+    "rdapPythonOrg": {
+      "url": "https://rdap.publicinterestregistry.org/rdap/domain/python.org",
+      "label": "Public Interest Registry RDAP: python.org (lookup run 4 December 2026)",
+      "checked": "2026-12-04"
+    },
+    "arinIpCloudflare": {
+      "url": "https://rdap.arin.net/registry/ip/104.20.23.154",
+      "label": "ARIN RDAP: 104.20.23.154, an example.com address (lookup run 4 December 2026)",
+      "checked": "2026-12-04"
+    },
+    "arinIpFastly": {
+      "url": "https://rdap.arin.net/registry/ip/151.101.0.223",
+      "label": "ARIN RDAP: 151.101.0.223, a python.org address (lookup run 4 December 2026)",
+      "checked": "2026-12-04"
+    },
+    "arinIpAmazon": {
+      "url": "https://rdap.arin.net/registry/ip/205.251.193.228",
+      "label": "ARIN RDAP: 205.251.193.228, the address of python.org's nameserver ns-484.awsdns-60.com (lookup run 4 December 2026)",
+      "checked": "2026-12-04"
+    },
+    "arinIpCloudflare2": {
+      "url": "https://rdap.arin.net/registry/ip/172.66.147.243",
+      "label": "ARIN RDAP: 172.66.147.243, the second example.com address (lookup run 4 December 2026)",
+      "checked": "2026-12-04"
+    },
     "verisignComFees": {
       "url": "https://itp.cdn.icann.org/en/files/registry-agreements/com/com-fees-01-11-2026-en.pdf",
       "label": "Verisign: .com fee schedule effective 1 November 2026 ($10.97 per annual increment for registration and renewal; hosted by ICANN)",
@@ -1486,6 +1551,130 @@
       "value": "Domains that are not connected to a hosting service",
       "group": "Security Risks",
       "source": "cloudflareCategories"
+    }
+  },
+  "hosting": {
+    "_note": "Lookups run 4 December 2026 (UTC+8), 20:15 to 20:20 UTC on 3 December, by plain curl, dig and whois; raw outputs with sha256 in citations/tld_hubs/analysis/namemog-blog-2026-12-04/lookups/manifest.jsonl. Official pages captured the same day in ../manifest.jsonl.",
+    "runDate": {
+      "value": "2026-12-04",
+      "source": "rdapExampleCom",
+      "utc": "2026-12-03T20:15Z to 20:20Z"
+    },
+    "exampleReserved": {
+      "value": "example.com and example.org are maintained for documentation purposes and are not available for registration or transfer",
+      "source": "ianaExample"
+    },
+    "exampleRegistrar": {
+      "value": "RESERVED-Internet Assigned Numbers Authority",
+      "ianaId": 376,
+      "abuseContact": "empty (blank name, phone and email in the abuse entity)",
+      "source": "rdapExampleCom"
+    },
+    "exampleNs": {
+      "value": "ELLIOTT.NS.CLOUDFLARE.COM, HERA.NS.CLOUDFLARE.COM",
+      "dig": "dig +tcp @1.1.1.1 example.com NS returned elliott.ns.cloudflare.com and hera.ns.cloudflare.com",
+      "source": "rdapExampleCom"
+    },
+    "exampleA": {
+      "value": "104.20.23.154, 172.66.147.243",
+      "aaaa": "2606:4700:10::6814:179a, 2606:4700:10::ac42:93f3",
+      "ttlSeconds": 300,
+      "note": "Same two A records for www.example.com; TTL 300 in the authoritative answer from elliott.ns.cloudflare.com (dig +norec)",
+      "source": "dig"
+    },
+    "exampleIpNet": {
+      "value": "Cloudflare, Inc.",
+      "net104": "104.16.0.0 - 104.31.255.255 (CLOUDFLARENET, 104.16.0.0/12)",
+      "net172": "172.64.0.0 - 172.71.255.255 (CLOUDFLARENET, 172.64.0.0/13)",
+      "abuse": "abuse@cloudflare.com",
+      "whoisComment": "All Cloudflare abuse reporting can be done via https://www.cloudflare.com/abuse",
+      "source": "arinIpCloudflare",
+      "source172": "arinIpCloudflare2"
+    },
+    "pythonRegistrar": {
+      "value": "Gandi SAS",
+      "ianaId": 81,
+      "abuseEmail": "abuse@support.gandi.net",
+      "abusePhone": "+33.170377661",
+      "source": "rdapPythonOrg"
+    },
+    "pythonNs": {
+      "value": "ns-484.awsdns-60.com, ns-981.awsdns-58.net, ns-1134.awsdns-13.org, ns-2046.awsdns-63.co.uk",
+      "count": 4,
+      "source": "rdapPythonOrg"
+    },
+    "pythonNsIp": {
+      "value": "205.251.193.228",
+      "holder": "Amazon Data Services Northern Virginia",
+      "net": "205.251.192.0 - 205.251.199.255 (AMAZON-BYOIP)",
+      "abuse": "trustandsafety@support.aws.com",
+      "source": "arinIpAmazon"
+    },
+    "pythonA": {
+      "value": "151.101.0.223, 151.101.64.223, 151.101.128.223, 151.101.192.223",
+      "wwwCname": "dualstack.python.map.fastly.net",
+      "source": "dig"
+    },
+    "pythonIpNet": {
+      "value": "Fastly, Inc.",
+      "net": "151.101.0.0 - 151.101.255.255 (SKYCA-3)",
+      "abuse": "abuse@fastly.com",
+      "source": "arinIpFastly"
+    },
+    "raaAbuseContact": {
+      "value": "Registrar must maintain an abuse contact for reports of abuse, including DNS Abuse and Illegal Activity, publish an email address or webform on or readily accessible from its home page, confirm receipt to the reporter, and take reasonable and prompt steps to investigate and respond appropriately",
+      "section": "3.18.1",
+      "source": "icannRaa"
+    },
+    "raaDnsAbuse": {
+      "value": "With actionable evidence that a domain is used for DNS Abuse (malware, botnets, phishing, pharming, and spam that delivers them), the registrar must promptly take appropriate mitigation action",
+      "section": "3.18.2",
+      "source": "icannRaa"
+    },
+    "raaAuthorities": {
+      "value": "A dedicated abuse contact (email and phone, staffed around the clock) for law enforcement, consumer protection, quasi-governmental or similar authorities; well-founded reports of Illegal Activity reviewed by an empowered individual",
+      "hours": 24,
+      "section": "3.18.3",
+      "source": "icannRaa"
+    },
+    "raaRecords": {
+      "value": "The registrar publishes its abuse-handling procedures and keeps records of reports and responses for the shorter of two years or the longest period the law permits",
+      "years": 2,
+      "section": "3.18.4",
+      "source": "icannRaa"
+    },
+    "cfNoHosting": {
+      "value": "Cloudflare does not host content through its pass-through security and CDN services and cannot remove content it does not host",
+      "source": "cloudflareAbuse"
+    },
+    "cfForward": {
+      "value": "For reports about sites using those services, Cloudflare forwards the complaint to the website operator and the hosting provider, gives the hosting provider the origin IP address, and depending on the complaint responds to the reporter with additional details",
+      "source": "cloudflareAbuse"
+    },
+    "cfIpInDns": {
+      "value": "Cloudflare's IP addresses appear in the WHOIS and DNS records of websites that use its pass-through security and CDN services",
+      "source": "cloudflareAbuse"
+    },
+    "cfEdgeHosting": {
+      "value": "For content stored through Cloudflare Stream, Pages, Workers, Workers KV or Images, Cloudflare may be the origin hosting provider and may remove content",
+      "source": "cloudflareAbuse"
+    },
+    "cfRegistrarScope": {
+      "value": "Registrars can act only on entire domains; content concerns are generally not properly addressed by registrars; trademark concerns about a domain name go to the registrant",
+      "source": "cloudflareAbuse"
+    },
+    "rirBootstrap": {
+      "value": "ARIN's bootstrap server sends RDAP queries to the authoritative server; the RIPE Database redirects to the authoritative RIR with HTTP 301",
+      "source": "arinRdap"
+    },
+    "rdapCoverage": {
+      "value": 1205,
+      "rootTlds": 1435,
+      "ccTlds": 248,
+      "ccWithRdap": 76,
+      "noRdapExamples": ".de, .io, .co, .me and .us",
+      "note": "Computed from IANA's RDAP bootstrap file (publication 2026-12-02) against the root zone list (version 2026120300); ccTlds = two-letter ASCII TLDs",
+      "source": "ianaRdapBootstrap"
     }
   },
   "flipping": {
