@@ -9,6 +9,7 @@ import { reachDomainOwnerPost } from "./posts/reach-a-domain-owner";
 import { takenDomainRoutePost } from "./posts/taken-domain-route";
 import { udrpOrBuyPost } from "./posts/udrp-or-buy";
 import { whereToSellPost } from "./posts/where-to-sell-a-domain";
+import { whoOwnsThisDomainPost } from "./posts/who-owns-this-domain";
 import type { BlogPost, RenderedPost } from "./types";
 
 export const BLOG_PATH = "/blog";
@@ -17,6 +18,9 @@ export const BLOG_PATH = "/blog";
 export const BLOG_POSTS: BlogPost[] = [domainFlippingPost, hostVsRegistrarPost, premiumDomainCostPost, parkedDomainPost, takenDomainRoutePost, escrowStepByStepPost, udrpOrBuyPost, whereToSellPost, reachDomainOwnerPost, buyListedDomainPost].sort((a, b) =>
   b.datePublished.localeCompare(a.datePublished)
 );
+// Posts added after this list was written are appended here, then the list is re-sorted (stable, newest first).
+BLOG_POSTS.push(whoOwnsThisDomainPost);
+BLOG_POSTS.sort((a, b) => b.datePublished.localeCompare(a.datePublished));
 
 /**
  * Drafts are visible only in development or with BLOG_PREVIEW=1. Production serves approved posts only;
