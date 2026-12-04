@@ -1138,10 +1138,11 @@
       "source": "sedoParked"
     },
     "sedoBrokeragePct": {
-      "value": "15% (cost FAQ) or 20% (broker transfer FAQ)",
+      "value": "15% for the seller selling through Sedo's brokerage service (cost FAQ 593); the 20% in the broker transfer FAQ (1149) states no side and matches the buyer-side brokerage commission in buyer cost FAQ 1127",
       "low": 15,
       "high": 20,
-      "source": "sedoCost"
+      "source": "sedoCost",
+      "verified_at": "2026-12-05"
     },
     "sedoPartners": {
       "value": "more than 650 international partners",
