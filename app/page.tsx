@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SearchPageClient } from "@/components/search/SearchPageClient";
+import { RelatedArticles } from "@/components/blog/RelatedArticles";
 import { getSiteUrl, ogBase, SITE_DESCRIPTION, SITE_NAME } from "@/lib/site";
 
 const TITLE = `Domain Name Scoring and Comparison | ${SITE_NAME}`;
@@ -99,7 +100,10 @@ function HomeGuides() {
         <Link href="/guides" className={link}>Browse all domain name guides</Link>
         {" · "}
         <Link href="/compare" className={link}>Compare a shortlist side by side</Link>
+        {" · "}
+        <Link href="/blog" className={link}>Read the blog</Link>
       </p>
+      <RelatedArticles path="/" className="space-y-2 pt-4" />
     </section>
   );
 }
