@@ -16,7 +16,9 @@ export const hostVsRegistrarPost: BlogPost = {
   archetype: "explainer_guide",
   primaryChannel: "seo_aeo",
   datePublished: "2026-12-04",
-  status: "draft",
+  status: "approved",
+  approval: { by: "site owner (in chat: \"approve all deploy everything\")", date: "2026-12-04" },
+  critic: { date: "2026-12-04", passes: 2, result: "clean on pass 2 (pass 1: 13 findings and 1 typo, all fixed)" },
   evidence: {
     trigger:
       "Searchers ask \"where is this website hosted\" and \"how to find out where a website is hosted\" (133 queries, 4,294 impressions over 90 days); the decision behind the lookup is whom to contact about a site, and the registrar, DNS provider and host are often confused for one another.",
