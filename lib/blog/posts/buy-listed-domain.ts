@@ -19,7 +19,8 @@ export const buyListedDomainPost: BlogPost = {
   archetype: "explainer_guide",
   primaryChannel: "seo_aeo",
   datePublished: "2026-12-04",
-  status: "draft",
+  status: "approved",
+  approval: { by: "site owner (in chat: \"approve all deploy everything\")", date: "2026-12-04" },
   critic: { date: "2026-12-05", passes: 6, result: "clean on pass 6 (pass 1: 9 findings, pass 2: 3, pass 3: 3, pass 4: 3, pass 5: 3; all fixed: source dates, Atom refund and lock conditions, a mislabelled cost column, the spreading-cost break-even reframed, Sedo broker fee timing)" },
   evidence: {
     trigger:
