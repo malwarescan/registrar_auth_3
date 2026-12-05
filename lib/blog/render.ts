@@ -2,6 +2,8 @@ import { mentionsIn } from "@/lib/entities";
 import { OPERATOR, OPERATOR_DISCLOSURE, ORG_ID, SITE_NAME, WEBSITE_ID, getSiteUrl } from "@/lib/site";
 import { fmtDate } from "./facts";
 import { BLOG_PATH } from "./posts";
+import { reportFor } from "./report-manifest";
+import { reportPath } from "./report-path";
 import type { BlogBlock, RenderedPost } from "./types";
 
 export type InlinePart = { kind: "text" | "bold"; text: string } | { kind: "link"; text: string; href: string };
@@ -95,7 +97,13 @@ export function postToMarkdown(post: RenderedPost) {
   return (
     [
       `# ${post.title}`,
-      [`Canonical: ${site}${post.path}`, `By: ${BYLINE}`, `Published: ${post.datePublished}`, `Updated: ${post.dateModified}`].join("\n"),
+      [
+        `Canonical: ${site}${post.path}`,
+        `By: ${BYLINE}`,
+        `Published: ${post.datePublished}`,
+        `Updated: ${post.dateModified}`,
+        ...(reportFor(post.slug) ? [`Report (PDF, ${reportFor(post.slug)!.pages} pages): ${site}${reportPath(post.slug)}`] : []),
+      ].join("\n"),
       ...post.blocks.map((block) => blockToMarkdown(block, site)),
       `## ${SOURCES_HEADING}`,
       post.sources.map((s) => `- ${s.linked ? `[${s.label}](${s.url})` : s.label}, checked ${fmtDate(s.checked)}`).join("\n"),
@@ -126,6 +134,7 @@ export function datasetNode(post: RenderedPost, url: string, site: string) {
     distribution: [
       { "@type": "DataDownload", contentUrl: `${base}.json`, encodingFormat: "application/json", dateModified: file.dateModified },
       { "@type": "DataDownload", contentUrl: `${base}.csv`, encodingFormat: "text/csv", dateModified: file.dateModified },
+      ...(reportFor(post.slug) ? [{ "@type": "DataDownload", contentUrl: `${site}${reportPath(post.slug)}`, encodingFormat: "application/pdf", name: `${post.title} (PDF report)`, dateModified: post.dateModified }] : []),
     ],
   };
 }
@@ -152,6 +161,9 @@ export function postJsonLd(post: RenderedPost) {
         publisher: org,
         citation: linkedUrls(post),
         ...(post.dataset ? { isBasedOn: { "@id": `${url}#dataset` } } : {}),
+        ...(reportFor(post.slug)
+          ? { encoding: { "@type": "MediaObject", encodingFormat: "application/pdf", contentUrl: `${site}${reportPath(post.slug)}`, name: `${post.title} (PDF report)` } }
+          : {}),
         mentions: mentionsIn([post.title, post.description, ...post.blocks.flatMap(blockRawText).map(plainText)].join("\n")),
       },
       {

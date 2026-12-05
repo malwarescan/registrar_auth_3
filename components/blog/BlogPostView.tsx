@@ -3,6 +3,8 @@ import type { ReactNode } from "react";
 import { CopyPageButton } from "@/components/ui/CopyPageButton";
 import { fmtDate } from "@/lib/blog/facts";
 import { BYLINE, CLOSING_DISCLOSURE, SOURCES_HEADING, parseInline, tableOfContents } from "@/lib/blog/render";
+import { reportFor, reportLinkText } from "@/lib/blog/report-manifest";
+import { reportPath } from "@/lib/blog/report-path";
 import type { BlogBlock, RenderedPost } from "@/lib/blog/types";
 
 const h2 = "scroll-mt-24 pt-2 text-xl font-bold text-[var(--on-surface)]";
@@ -31,12 +33,30 @@ function Inline({ text }: { text: string }) {
   );
 }
 
-function Block({ block }: { block: BlogBlock }): ReactNode {
+/** The post's PDF report link, when one was generated (data/reports-manifest.json). */
+function ReportLink({ href, pages }: { href: string; pages: number }) {
+  return (
+    <a href={href} type="application/pdf" className={link}>
+      {reportLinkText(pages)}
+    </a>
+  );
+}
+
+type Report = { href: string; pages: number } | null;
+
+function Block({ block, report }: { block: BlogBlock; report: Report }): ReactNode {
   switch (block.type) {
     case "p":
       return (
         <p className="leading-relaxed">
           <Inline text={block.text} />
+          {/* The dataset download line also offers the report. */}
+          {report && block.text.includes("](/data/") ? (
+            <>
+              {" "}
+              <ReportLink {...report} />.
+            </>
+          ) : null}
         </p>
       );
     case "h2":
@@ -112,6 +132,8 @@ export function BlogPostView({ post }: { post: RenderedPost }) {
   const mdHref = `${post.path}.md`;
   // The first paragraph is the direct answer; it sits right under the H1, before any other chrome.
   const [lead, ...rest] = post.blocks[0]?.type === "p" ? post.blocks : [undefined, ...post.blocks];
+  const entry = reportFor(post.slug);
+  const report: Report = entry ? { href: reportPath(post.slug), pages: entry.pages } : null;
   return (
     <article className="mx-auto max-w-3xl space-y-6 text-[var(--on-surface)]">
       <nav aria-label="Breadcrumb" className={`text-sm ${muted}`}>
@@ -129,6 +151,11 @@ export function BlogPostView({ post }: { post: RenderedPost }) {
         {lead?.type === "p" ? (
           <p className="text-lg leading-relaxed">
             <Inline text={lead.text} />
+          </p>
+        ) : null}
+        {report ? (
+          <p className="text-sm">
+            <ReportLink {...report} />
           </p>
         ) : null}
         <p className={`text-xs ${muted}`}>
@@ -162,7 +189,7 @@ export function BlogPostView({ post }: { post: RenderedPost }) {
       {rest
         .filter((block): block is BlogBlock => Boolean(block))
         .map((block, index) => (
-          <Block key={`${block.type}-${index}`} block={block} />
+          <Block key={`${block.type}-${index}`} block={block} report={report} />
         ))}
 
       <section className="space-y-2" aria-labelledby="sources">
