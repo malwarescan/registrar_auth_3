@@ -114,9 +114,9 @@ export const reachDomainOwnerPost: BlogPost = {
           items: [
             `**The registrar and the contact fields.** ${cite("ICANN Lookup", "icannLookup")} shows the registrar and whether the email field holds a relay address, a web form or a privacy service. The [owner guide](${OWNER_GUIDE}) explains each field.`,
             "**Why you need the data.** Buying the name doesn't need it; a legal claim might. The request has to state your legal rights and the specific rationale, and the registrar considers each request on its merits.",
-            `**Which data elements.** Section ${D.requestContents.section} asks for a list of the data element values you want, for example the registrant name or phone.`,
+            `**Which data elements.** Section ${D.requestContents.section} of the ${policy()} asks for a list of the data element values you want, for example the registrant name or phone.`,
             "**Whether it is a generic extension.** The policy binds ICANN-accredited registrars and generic registries; country-code domains follow their registry's rules, and RDRS doesn't cover them.",
-            `**Your deadline.** Expect up to ${worst} calendar days from receipt when no public holiday intervenes; the policy allows longer in exceptional circumstances, with no stated cap. A purchase by relay or listing has no fixed timeline at all.`,
+            `**Your deadline.** Expect up to ${worst} calendar days from receipt when no public holiday intervenes (${policy("policy sections")} ${D.ackBusinessDays.section} and ${D.refusalSection.section.split(".").slice(0, 2).join(".")}); the policy allows longer in exceptional circumstances, with no stated cap. A purchase by relay or listing has no fixed timeline at all.`,
           ],
         },
 
@@ -126,11 +126,11 @@ export const reachDomainOwnerPost: BlogPost = {
           ordered: true,
           items: [
             `**Look the domain up (no fee stated).** Use ${cite("ICANN Lookup", "icannLookup")}. RDAP has replaced WHOIS for generic extensions: since ${fmtDate(D.whoisSunset.value)} registries and registrars no longer have to run WHOIS, except for .com, .name and .post (${cite("ICANN RDAP", "icannRdap")}).`,
-            `**Write through the relay (no fee stated; no reply deadline).** Say who you are, what you want and how to reach you. Keep a copy: the registrar logs only that the relay happened, not what it said (section ${D.relayLogSection.section}).`,
+            `**Write through the relay (no fee stated; no reply deadline).** Say who you are, what you want and how to reach you. Keep a copy: the registrar logs only that the relay happened, not what it said (${policy(`section ${D.relayLogSection.section}`)}).`,
             "**Check for a listing or an offer form (no fee stated for an offer).** If the name is for sale, the marketplace or the parked page reaches the owner without any disclosure.",
-            `**Prepare the request (at least ${D.requestContents.items} parts).** Section ${D.requestContents.section} sets the minimum: your identity, meaning your contact details, whether you are an individual or what type of business, and a power of attorney if you act for someone; the data elements you want; your legal rights and the specific basis; a good-faith affirmation; and an agreement to process the data lawfully. A registrar's form may ask for more.`,
+            `**Prepare the request (at least ${D.requestContents.items} parts).** ${policy(`Section ${D.requestContents.section}`)} sets the minimum: your identity, meaning your contact details, whether you are an individual or what type of business, and a power of attorney if you act for someone; the data elements you want; your legal rights and the specific basis; a good-faith affirmation; and an agreement to process the data lawfully. A registrar's form may ask for more.`,
             `**File through the process the registrar's homepage links to (acknowledged within ${ack} business days).** Section ${D.homepageLinkSection.section} requires every registrar to link from its homepage to its disclosure process, with the format, how it replies and its timeline, and the deadlines apply to requests in that format. NameSilo takes requests only through its online form (${cite("NameSilo form", "nsRdapForm")}). RDRS is an alternative only where the registrar's own process doesn't require its form.`,
-            `**Wait for the answer (${respond} calendar days from acknowledgement).** The reply either provides the data or explains the specific reasons for refusing it, including, where applicable, how the owner's rights were weighed against yours (section ${D.refusalSection.section}).`,
+            `**Wait for the answer (${respond} calendar days from acknowledgement).** The reply either provides the data or explains the specific reasons for refusing it, including, where applicable, how the owner's rights were weighed against yours (${policy(`section ${D.refusalSection.section}`)}).`,
             `**If the deadline passes or the refusal gives no reasons, complain to ICANN (no fee stated).** ICANN Contractual Compliance takes complaints that a registrar didn't respond or didn't follow the requirements; it doesn't re-examine the disclosure decision itself (${cite("RDRS FAQ", "icannRdrsFaq")}). A refused requestor can also file a new request with more information.`,
           ],
         },
@@ -138,25 +138,25 @@ export const reachDomainOwnerPost: BlogPost = {
         { type: "h2", id: "deadlines-by-day", text: "Deadlines by the day you file" },
         {
           type: "p",
-          text: `Day 0 is the day the registrar receives a complete request. The acknowledgement is due by the end of the ${ack === 2 ? "second" : `${ack}th`} business day after it, and the answer ${respond} calendar days after the acknowledgement, so an early acknowledgement brings the answer date forward. The table assumes the acknowledgement comes on its last allowed day and no public holiday falls in between.`,
+          text: `Under the ${policy()}, day 0 is the day the registrar receives a complete request. The acknowledgement is due by the end of the ${ack === 2 ? "second" : `${ack}th`} business day after it, and the answer ${respond} calendar days after the acknowledgement, so an early acknowledgement brings the answer date forward. The table assumes the acknowledgement comes on its last allowed day and no public holiday falls in between.`,
         },
         {
           type: "table",
-          caption: `Computed from section ${D.ackBusinessDays.section}: latest acknowledgement and answer, counted in calendar days from receipt (Monday to Friday as business days, no public holidays).`,
+          caption: `Computed from section ${D.ackBusinessDays.section} of ICANN's ${policy()}: latest acknowledgement and answer, counted in calendar days from receipt (Monday to Friday as business days, no public holidays).`,
           columns: ["Request received on", "Acknowledged by", `Answer due by`],
           rows: WEEKDAYS.map((day, i) => [day, `${dayName(i, ackLatestDay(day))} (day ${ackLatestDay(day)})`, `Day ${answerLatestDay(day)}`]),
         },
         {
           type: "p",
-          text: `NameSilo's form, as captured on ${fmtDate(FACTS.sources.nsRdapForm.checked)}, sets ${D.nsAckHours.value} hours to acknowledge and ${D.nsAckHours.responseDays} calendar days from receipt for a final answer, which is inside the policy's limits on any weekday. Urgent Requests from Authenticated Requestors (law enforcement or a trusted or competent authority) run on hours instead: ${D.urgentHours.value} to acknowledge, ${D.urgentHours.responseHours} to respond, and with an extension for exceptional circumstances no more than ${D.urgentHours.maxHours} from receipt.`,
+          text: `NameSilo's form, as captured on ${fmtDate(FACTS.sources.nsRdapForm.checked)}, sets ${D.nsAckHours.value} hours to acknowledge and ${D.nsAckHours.responseDays} calendar days from receipt for a final answer, which is inside the ${policy("policy's limits")} on any weekday. Urgent Requests from Authenticated Requestors (law enforcement or a trusted or competent authority) run on hours instead: ${D.urgentHours.value} to acknowledge, ${D.urgentHours.responseHours} to respond, and with an extension for exceptional circumstances no more than ${D.urgentHours.maxHours} from receipt.`,
         },
 
         { type: "h2", id: "what-would-change-this-answer", text: "What would change this answer" },
         {
           type: "list",
           items: [
-            `**An incomplete request.** The deadlines apply to requests that meet the registrar's required format, and a registrar may deny repetitive or incomplete requests from abusive requestors (section ${D.abusiveSection.section}).`,
-            `**Exceptional circumstances.** Section ${D.ackBusinessDays.section} allows the ${respond}-day limit to stretch \"absent exceptional circumstances\"; the policy doesn't define them for standard requests.`,
+            `**An incomplete request.** The deadlines apply to requests that meet the registrar's required format, and a registrar may deny repetitive or incomplete requests from abusive requestors (${policy(`section ${D.abusiveSection.section}`)}).`,
+            `**Exceptional circumstances.** ${policy(`Section ${D.ackBusinessDays.section}`)} allows the ${respond}-day limit to stretch \"absent exceptional circumstances\"; the policy doesn't define them for standard requests.`,
             "**A country-code domain.** .uk, .de, .io and other country-code extensions aren't bound by ICANN's policy or covered by RDRS; ask the registry how it handles requests.",
             `**A policy revision.** ICANN revised the policy on ${fmtDate(D.policyEffective.revised)} to add the urgent timeline, and the Board has directed ICANN to keep RDRS running for up to ${D.rdrsContinued.years} more years after the pilot ended in November 2025 while policy work continues (${cite("ICANN RDRS", "icannRdrs")}).`,
             `**The domain moves.** RDRS lists a transfer to another registrar as a reason a request can be denied (${cite("RDRS FAQ", "icannRdrsFaq")}); file again with the new registrar.`,
@@ -169,7 +169,7 @@ export const reachDomainOwnerPost: BlogPost = {
           items: [
             {
               question: "Is there a fixed deadline for a registrar to answer a disclosure request?",
-              answer: `Yes. Section ${D.ackBusinessDays.section} of ICANN's Registration Data Policy requires acknowledgement of a properly formed request within ${ack} business days of receipt and a response within ${respond} calendar days of acknowledgement, absent exceptional circumstances. The response is either the data or the specific reasons for refusing it.`,
+              answer: `Yes. Section ${D.ackBusinessDays.section} of ICANN's ${policy()} requires acknowledgement of a properly formed request within ${ack} business days of receipt and a response within ${respond} calendar days of acknowledgement, absent exceptional circumstances. The response is either the data or the specific reasons for refusing it.`,
             },
             {
               question: "Can I file a disclosure request because I want to buy the domain?",

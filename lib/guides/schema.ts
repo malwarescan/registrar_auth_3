@@ -1,4 +1,5 @@
 import type { Guide } from "./guides";
+import { mentionsIn } from "@/lib/entities";
 import { getSiteUrl, jsonLdString, ORG_ID, WEBSITE_ID, OG_IMAGE } from "@/lib/site";
 
 export { getSiteUrl, jsonLdString };
@@ -12,6 +13,14 @@ export function guideFaqs(guide: Guide): { q: string; a: string }[] {
     ...(guide.sections ?? []).filter((s) => s.faq).map((s) => ({ q: s.heading, a: plain(s.paragraphs[0]) })),
     ...guide.faqs,
   ];
+}
+
+/** External URLs the guide links: inline [label](url) in its text, plus every GuideLink href (sources, tables). */
+export function guideLinkedUrls(guide: Guide): string[] {
+  const json = JSON.stringify(guide);
+  const inline = [...json.matchAll(/\]\((https?:\/\/[^)\s"]+)\)/g)].map((m) => m[1]);
+  const hrefs = [...json.matchAll(/"href":"(https?:\/\/[^"]+)"/g)].map((m) => m[1]);
+  return [...new Set([...inline, ...hrefs])];
 }
 
 export function guideJsonLd(guide: Guide) {
@@ -46,6 +55,8 @@ export function guideJsonLd(guide: Guide) {
         inLanguage: "en",
         author: org,
         publisher: org,
+        citation: guideLinkedUrls(guide),
+        ...(mentionsIn(plain(JSON.stringify(guide))).length ? { mentions: mentionsIn(plain(JSON.stringify(guide))) } : {}),
       },
       ...(faqs.length > 0
         ? [

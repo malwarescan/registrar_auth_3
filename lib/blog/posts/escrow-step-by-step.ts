@@ -34,12 +34,12 @@ export const escrowStepByStepPost: BlogPost = {
     sources: [
       "escrowHowItWorks", "escrowFees", "escrowDomains", "escrowWhoPays", "escrowDuration", "escrowInspection", "escrowTransferTime", "escrowHowTo",
       "escrowPushFaq", "escrowConsiderations", "escrowConcierge", "escrowHolding", "escrowDispute", "icannTransferPolicy", "icannBoardTransfer", "gnsoTprReport",
-      "nsMarketplace", "nsBrokerBlog", "nsPush", "nsLocking", "nsTransfers", "nsDomainDefender", "sedoBuy", "icannLookup",
+      "nsMarketplace", "nsBrokerBlog", "nsPush", "nsLocking", "nsTransfers", "nsDomainDefender", "sedoBuy", "icannLookup", "afternicFastTransferBuy", "atomBuyerTransfer", "afternicLeaseToOwn", "atomPaymentPlan", "atomBuyerTerms",
     ],
     blocks: [
       {
         type: "p",
-        text: `For a private domain sale, pay through escrow rather than the seller: the buyer funds Escrow.com, the seller moves the domain, and the money is released only when the buyer accepts it or the ${E.inspectionDays.value}-day inspection period ends. Escrow.com charges ${pct(first.ratePct)} with a ${usd(first.minFee, true)} minimum up to ${usd(first.upTo)}, so the fee is ${usd(escrowFee(1000), true)} on a ${usd(1000)} domain and ${usd(escrowFee(5000), true)} on a ${usd(5000)} one. Agree how the domain moves before anyone pays: ICANN's Transfer Policy blocks a move to another registrar for ${I.lockAfterChangeOfRegistrantDays.value} days after a change of owner unless the seller opted out first, so a same-registrar push is often the route.`,
+        text: `For a private domain sale, pay through escrow rather than the seller: the buyer funds Escrow.com, the seller moves the domain, and the money is released only when the buyer accepts it or the ${E.inspectionDays.value}-day inspection period ends. ${cite("Escrow.com", "escrowFees")} charges ${pct(first.ratePct)} with a ${usd(first.minFee, true)} minimum up to ${usd(first.upTo)}, so the fee is ${usd(escrowFee(1000), true)} on a ${usd(1000)} domain and ${usd(escrowFee(5000), true)} on a ${usd(5000)} one. Agree how the domain moves before anyone pays: ICANN's ${cite("Transfer Policy", "icannTransferPolicy")} blocks a move to another registrar for ${I.lockAfterChangeOfRegistrantDays.value} days after a change of owner unless the seller opted out first, so a same-registrar push is often the route.`,
       },
 
       { type: "h2", id: "answer-by-situation", text: "Answer by situation" },
@@ -51,7 +51,7 @@ export const escrowStepByStepPost: BlogPost = {
           [
             "The domain is a buy-now listing on the NameSilo Marketplace or another marketplace that handles payment",
             "Use the marketplace checkout rather than a separate escrow. Cost: the listed price, plus any buyer fee the marketplace charges.",
-            `On the NameSilo Marketplace buy-now domains are delivered immediately for most sales and the seller pays a ${pct(N.marketplaceSellerCommissionPct.value)} commission (${cite("NameSilo Marketplace", "nsMarketplace")}); NameSilo's blog says there are no separate escrow fees (${cite("NameSilo blog", "nsBrokerBlog")}). Sedo's page is headed "No extra costs" and says its transfer service handles the move after payment (${cite("Sedo", "sedoBuy")}); other marketplaces' delivery and buyer fees are Not verified.`,
+            `On the NameSilo Marketplace buy-now domains are delivered immediately for most sales and the seller pays a ${pct(N.marketplaceSellerCommissionPct.value)} commission (${cite("NameSilo Marketplace", "nsMarketplace")}); NameSilo's blog says there are no separate escrow fees (${cite("NameSilo blog", "nsBrokerBlog")}). Sedo's page is headed "No extra costs" and says its transfer service handles the move after payment (${cite("Sedo", "sedoBuy")}). Afternic transfers a Fast Transfer domain "to the buyer instantly" (${cite("Afternic Fast Transfer", "afternicFastTransferBuy")}), and Atom typically delivers within a few hours of verifying payment (${cite("Atom transfer process", "atomBuyerTransfer")}), or a few days when the name is transferred in from another registrar (${cite("Atom buyer terms", "atomBuyerTerms")}); other marketplaces' delivery and buyer fees are Not verified.`,
             "That you reached the listing through the marketplace, not a link in an email.",
           ],
           [
@@ -75,7 +75,7 @@ export const escrowStepByStepPost: BlogPost = {
           [
             "The buyer needs to pay in instalments",
             `Escrow.com domain name holding. Cost: ${pct(E.holdingLeaseWithPurchasePct.value)} of the domain value or ${usd(E.holdingLeaseWithPurchasePct.minPerMonth)}, whichever is higher, per month, plus the escrow fee; ${usd(E.holdingScheduleChangeFee.value)} per schedule change.`,
-            `Escrow.com holds the domain for ${E.holdingTerm.value} while payments run (${cite("Escrow.com holding", "escrowHolding")}). Some NameSilo Marketplace sales also offer payment plans (${cite("NameSilo Marketplace", "nsMarketplace")}).`,
+            `Escrow.com holds the domain for ${E.holdingTerm.value} while payments run (${cite("Escrow.com holding", "escrowHolding")}). Some NameSilo Marketplace sales also offer payment plans (${cite("NameSilo Marketplace", "nsMarketplace")}), as do ${cite("Afternic's Lease to Own", "afternicLeaseToOwn")} and ${cite("Atom's payment plans", "atomPaymentPlan")} where the seller allows them.`,
             "That the domain has enough registration time left; Escrow.com notes time typically resets on a registrar transfer.",
           ],
           [
@@ -91,10 +91,10 @@ export const escrowStepByStepPost: BlogPost = {
       {
         type: "list",
         items: [
-          "**Price and who pays the fee.** Buyer, seller or 50/50; whoever pays, the buyer bears the full fee if the deal is cancelled after funding or the domain is rejected.",
-          `**Payment method.** Wire works at every price; card and PayPal only up to ${usd(E.cardOrPaypalMaxAmount.value)}, with a ${pct(E.cardOrPaypalExtraPct.value)} payment processing fee on top.`,
+          `**Price and who pays the fee.** Buyer, seller or 50/50 (${cite("Escrow.com FAQ", "escrowWhoPays")}); whoever pays, the buyer bears the full fee if the deal is cancelled after funding or the domain is rejected.`,
+          `**Payment method.** Wire works at every price; card and PayPal only up to ${usd(E.cardOrPaypalMaxAmount.value)}, with a ${pct(E.cardOrPaypalExtraPct.value)} payment processing fee on top (${cite("Escrow.com fees", "escrowFees")}).`,
           "**How the domain moves.** A push inside one registrar or an authorization-code transfer between registrars; the lock dates below decide which is possible now.",
-          `**Inspection period.** ${E.inspectionDays.value} days, agreed at the start; long enough to confirm the registration data shows you as the registrant.`,
+          `**Inspection period.** ${E.inspectionDays.value} days, agreed at the start (${cite("Escrow.com inspection period", "escrowInspection")}); long enough to confirm the registration data shows you as the registrant.`,
           "**Your due diligence.** Escrow.com doesn't check ownership, liens or trademarks; you do that before funding.",
         ],
       },
@@ -117,7 +117,7 @@ export const escrowStepByStepPost: BlogPost = {
       { type: "h2", id: "the-60-day-lock", text: "The 60-day lock that decides how the domain moves" },
       {
         type: "p",
-        text: `Under the Transfer Policy in force on the check date, a registrar must refuse a transfer to another registrar during the ${I.lockAfterChangeOfRegistrantDays.value}-day lock it imposes after a change of registrant, unless the owner opted out before the change (sections ${I.lockAfterChangeOfRegistrantDays.section} and ${I.lockAfterChangeOfRegistrantDays.denySection}). A change of registrant means a material change to the registrant's name, organization or email address, or to the administrative contact's email when there is no registrant email.`,
+        text: `Under the Transfer Policy in force on the check date, a registrar must refuse a transfer to another registrar during the ${I.lockAfterChangeOfRegistrantDays.value}-day lock it imposes after a change of registrant, unless the owner opted out before the change (${cite("Transfer Policy", "icannTransferPolicy")} sections ${I.lockAfterChangeOfRegistrantDays.section} and ${I.lockAfterChangeOfRegistrantDays.denySection}). A change of registrant means a material change to the registrant's name, organization or email address, or to the administrative contact's email when there is no registrant email.`,
       },
       {
         type: "p",
@@ -126,17 +126,17 @@ export const escrowStepByStepPost: BlogPost = {
 
       {
         type: "p",
-        text: `A push sidesteps the registrar-transfer refusal, but not the lock itself: when the buyer then updates the registrant name, organization or email to their own, that is a change of registrant, and the ${I.lockAfterChangeOfRegistrantDays.value}-day lock applies to the buyer. The policy lets a registrar offer an opt-out before the change; whether a given registrar offers it is Not verified here.`,
+        text: `A push sidesteps the registrar-transfer refusal, but not the lock itself: when the buyer then updates the registrant name, organization or email to their own, that is a change of registrant, and the ${I.lockAfterChangeOfRegistrantDays.value}-day lock applies to the buyer. The ${cite("policy", "icannTransferPolicy")} lets a registrar offer an opt-out before the change; whether a given registrar offers it is Not verified here.`,
       },
 
       { type: "h2", id: "fees-by-price", text: "What escrow costs at each price" },
       {
         type: "p",
-        text: `The ${usd(first.minFee, true)} minimum sets the fee on every price up to ${usd(minimumFeeCeiling(first), true)}; above that the ${pct(first.ratePct)} rate applies. In the next tier the ${usd(second.minFee, true)} minimum applies up to ${usd(minimumFeeCeiling(second), true)}, so any price from ${usd(first.upTo + 0.01, true)} to ${usd(minimumFeeCeiling(second), true)} pays the same ${usd(second.minFee, true)} as a ${usd(first.upTo)} domain.`,
+        text: `${cite("Escrow.com's", "escrowFees")} ${usd(first.minFee, true)} minimum sets the fee on every price up to ${usd(minimumFeeCeiling(first), true)}; above that the ${pct(first.ratePct)} rate applies. In the next tier the ${usd(second.minFee, true)} minimum applies up to ${usd(minimumFeeCeiling(second), true)}, so any price from ${usd(first.upTo + 0.01, true)} to ${usd(minimumFeeCeiling(second), true)} pays the same ${usd(second.minFee, true)} as a ${usd(first.upTo)} domain.`,
       },
       {
         type: "table",
-        caption: "Escrow.com fees computed from its published USD tiers, before payment-processing, wire and disbursement fees. Effective rate = fee divided by price.",
+        caption: `Escrow.com fees computed from ${cite("its published USD tiers", "escrowFees")} and ${cite("Domain Concierge page", "escrowConcierge")}, before payment-processing, wire and disbursement fees. Effective rate = fee divided by price.`,
         columns: ["Asking price", "Standard fee", "Effective rate", "Domain Concierge fee", "Fee if split 50/50 (each side)"],
         rows: PRICES.map((p) => {
           const fee = escrowFee(p);
@@ -161,7 +161,7 @@ export const escrowStepByStepPost: BlogPost = {
         items: [
           {
             question: "Who pays the escrow fee, the buyer or the seller?",
-            answer: `Whoever the parties agree: Escrow.com supports buyer pays, seller pays or a 50/50 split. The buyer's share is added to the payment and the seller's is deducted from the payout. If the buyer rejects the domain or the deal is cancelled after funding, the buyer pays the whole fee.`,
+            answer: `Whoever the parties agree: ${cite("Escrow.com", "escrowWhoPays")} supports buyer pays, seller pays or a 50/50 split. The buyer's share is added to the payment and the seller's is deducted from the payout. If the buyer rejects the domain or the deal is cancelled after funding, the buyer pays the whole fee.`,
           },
           {
             question: "Is a push safer than a transfer between registrars?",
@@ -173,7 +173,7 @@ export const escrowStepByStepPost: BlogPost = {
           },
           {
             question: "Does escrow confirm the seller really owns the domain?",
-            answer: `No. Escrow.com holds the money and checks that the domain arrives, but it says ownership, lien and trademark searches are not services it provides. Compare the registrar and dates in ICANN Lookup with what the seller tells you, and ask the seller to prove control before funding.`,
+            answer: `No. Escrow.com holds the money and checks that the domain arrives, but it says ownership, lien and trademark searches are not services it provides. Compare the registrar and dates in ${cite("ICANN Lookup", "icannLookup")} with what the seller tells you, and ask the seller to prove control before funding.`,
           },
         ],
       },

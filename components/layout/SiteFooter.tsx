@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { OPERATOR, OPERATOR_DISCLOSURE, SITE_DESCRIPTION, SITE_NAME } from "@/lib/site";
+import { OPERATOR_DISCLOSURE, SITE_DESCRIPTION, SITE_NAME } from "@/lib/site";
 
 // Kept as plain strings (not imported from lib/guides) so client pages that use
 // PageShell don't bundle the full guide content.
@@ -21,8 +21,6 @@ export function SiteFooter() {
           </p>
           <p className="mt-2">
             <Link href="/about" className="hover:underline">About {SITE_NAME}</Link>
-            {" · "}
-            <a href={OPERATOR.url} rel="noopener" className="hover:underline">{OPERATOR.name}</a>
           </p>
         </div>
         <nav aria-label="Site">
