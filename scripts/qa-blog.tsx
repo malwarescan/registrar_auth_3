@@ -314,7 +314,7 @@ for (const post of posts.filter((p) => p.dataset)) {
   const text = prose(post);
   const row = (group: string, segment: string) => json.rows.find((r) => r.group === group && r.segment === segment);
   const money = (v: unknown) => `$${Number(v).toLocaleString("en-US")}`;
-  for (const [g, seg] of [["extension", ".com"], ["extension", ".ai"], ["all", "all reported sales"], ["com_word_type", "One dictionary word"], ["com_word_type", "Two or three words"], ["com_word_type", "Brandable (letters, no English word match)"], ["com_length", "3 characters"]]) {
+  for (const [g, seg] of [["extension", ".com"], ["extension", ".ai"], ["all", "all reported sales"], ["com_word_type", "One dictionary word"], ["com_word_type", "Two or three words"], ["com_word_type", "Brandable (other letters-only, incl. rare or non-English words)"], ["com_length", "3 characters"]]) {
     const r = row(g, seg);
     assert(`${post.slug}: dataset row ${g}/${seg}`, Boolean(r));
     if (r) for (const k of ["p25_usd", "median_usd", "p75_usd"]) assert(`${post.slug}: post states ${g}/${seg} ${k} = file`, text.includes(money(r[k])), money(r[k]));

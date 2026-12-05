@@ -14,7 +14,7 @@ export const TYPE_LABELS: Record<string, string> = {
   acronym: "Acronym, 2-4 letters",
   mixed: "Digits, hyphen or IDN",
   "dictionary-2": "Two or three words",
-  brandable: "Brandable (letters, no English word match)",
+  brandable: "Brandable (other letters-only, incl. rare or non-English words)",
 };
 
 /** Length bands (characters before the extension) as a reader sees them. */
@@ -93,7 +93,7 @@ export function valuationDataset(slug: string): DatasetFile {
     description: `Aggregates of the ${V.n.toLocaleString("en-US")} domain sales DNJournal reported in its ${V.reports} biweekly sales reports covering ${fmtDate(V.periodFrom)} to ${fmtDate(V.periodTo)}. Reported sales are a voluntary, high-end sample: ${Math.round(V.share2000PlusPct)}% are $2,000 or more, so the low end of the market is not represented.`,
     dateModified: archive.checked,
     method:
-      "Each report's chart and table rows (a domain cell and a USD cell; for foreign-currency sales the USD conversion DNJournal shows) plus sales named with a price in the report text, one row per domain per report, a name repeated at the same price in a later report dropped. Amounts written as '$N million' in report text were skipped (the tables carry the largest sales). Text amounts at or above a report's 20th-highest charted price were dropped as likely references to older sales or totals (this can also drop a real sale mentioned only in text). Extension = public suffix; length = characters before the extension; word type from an English word list (OpenSubtitles 2018 top 50,000 words that are also in the web2 dictionary): numeric, acronym (2-4 letters, not a word), one dictionary word, two or three words, brandable (other letters-only), mixed (digits, hyphen or IDN). Quartiles: Python statistics.quantiles, inclusive method. Segments under 20 sales are omitted.",
+      "Each report's chart and table rows (a domain cell and a USD cell; for foreign-currency sales the USD conversion DNJournal shows) plus sales named with a price in the report text, one row per domain per report, a name repeated at the same price in a later report dropped. Amounts written as '$N million' in report text were skipped (the tables carry the largest sales). Text amounts at or above a report's 20th-highest charted price were dropped as likely references to older sales or totals (this can also drop a real sale mentioned only in text). Extension = public suffix; length = characters before the extension; word type from an English word list (the top 25,000 words of the OpenSubtitles 2018 50k frequency list, kept only if the word or its stem is in the web2 dictionary): numeric; one dictionary word (3+ letters, one listed word); acronym (any other 2-4 letter name); two or three words (5+ letters, each part a listed word or a short function word such as 'of'); brandable (other letters-only, incl. rarer words and longer phrases); mixed (digits, hyphen or IDN). Quartiles: Python statistics.quantiles, inclusive method. Segments under 20 sales are omitted.",
     sampleFrame: `DNJournal domain sales reports listed in its 2026 archive plus the latest report (${V.reports} reports, sales periods ${V.periodFrom} to ${V.periodTo}). Not a census: DNJournal says many sales are kept private, and its tables start near $2,000 (about $1,000 for one venue).`,
     n: V.n,
     columns: [

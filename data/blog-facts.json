@@ -3416,6 +3416,7 @@
     "share100kPlusPct": 2.3,
     "count1mPlus": 13,
     "minSegment": 20,
+    "wordListTop": 25000,
     "venueTableFloors": {
       "value": "Sedo and Atom list their extra sales from $2,000; Nameshift's tables go down to about $1,000",
       "sedoAtomFrom": 2000,
