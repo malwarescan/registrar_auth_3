@@ -10,6 +10,7 @@ import { takenDomainRoutePost } from "./posts/taken-domain-route";
 import { udrpOrBuyPost } from "./posts/udrp-or-buy";
 import { whereToSellPost } from "./posts/where-to-sell-a-domain";
 import { whoOwnsThisDomainPost } from "./posts/who-owns-this-domain";
+import { whatADomainIsWorthPost } from "./posts/what-a-domain-is-worth";
 import type { BlogBlock, BlogPost, RenderedPost } from "./types";
 
 export const BLOG_PATH = "/blog";
@@ -19,7 +20,7 @@ export const BLOG_POSTS: BlogPost[] = [domainFlippingPost, hostVsRegistrarPost, 
   b.datePublished.localeCompare(a.datePublished)
 );
 // Posts added after this list was written are appended here, then the list is re-sorted (stable, newest first).
-BLOG_POSTS.push(whoOwnsThisDomainPost);
+BLOG_POSTS.push(whoOwnsThisDomainPost, whatADomainIsWorthPost);
 BLOG_POSTS.sort((a, b) => b.datePublished.localeCompare(a.datePublished));
 
 /**
