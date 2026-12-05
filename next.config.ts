@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 import withPWAInit from "@ducanh2912/next-pwa";
+import { reportHeaders } from "./lib/blog/report-path";
 
 const withPWA = withPWAInit({
   dest: "public",
@@ -22,6 +23,10 @@ const nextConfig: NextConfig = {
       afterFiles: [],
       fallback: [],
     };
+  },
+  async headers() {
+    // Each /reports/<slug>.pdf names its article as canonical (Link header) and is served as application/pdf.
+    return reportHeaders();
   },
   async redirects() {
     return [
