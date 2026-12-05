@@ -46,7 +46,7 @@ export const SRC = {
   nsBlogBackorders: { url: "https://www.namesilo.com/blog/en/domain-backorder/how-multiple-backorders-are-resolved", label: "NameSilo blog: How Multiple Backorders Are Resolved (15 January 2026; catch.club 20% + registration, private auction)", checked: "2026-11-30" },
   nsTransfers: { url: "https://www.namesilo.com/domain/transfer-domains", label: "NameSilo: domain transfers (5 to 7 days)", checked: "2026-11-09" },
   nsParking: { url: "https://www.namesilo.com/domain_parking.php", label: "NameSilo: domain parking (free, offer form)", checked: "2026-11-09" },
-  nsMcp: { url: "https://mcp.namesilo.com/", label: "NameSilo MCP server (80+ domain API methods)", checked: "2026-11-30" },
+  nsMcp: { url: "https://mcp.namesilo.com/.well-known/mcp.json", label: "NameSilo MCP server: published method list (mcp.json, includes namesilo.checkRegisterAvailability)", checked: "2026-12-05" },
   nsWhoisPrivacy: { url: "https://www.namesilo.com/support/v2/articles/domain-manager/whois-privacy", label: "NameSilo support: WHOIS Privacy (free via PrivacyGuardian.org; not allowed for .us, .in, .tickets; .ca individuals only)", checked: "2026-11-30" },
   nsDomainDefender: { url: "https://www.namesilo.com/support/v2/articles/account-options/domain-defender", label: "NameSilo support: Domain Defender (free; up to 5 security questions; alerts for nearly 15 change types)", checked: "2026-11-30" },
   nsNameservers: { url: "https://www.namesilo.com/support/v2/articles/domain-manager/nameserver-manager", label: "NameSilo support: NameServer Manager (up to 13 nameservers, 2 required)", checked: "2026-11-30" },
