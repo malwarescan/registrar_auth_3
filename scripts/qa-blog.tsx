@@ -13,7 +13,8 @@ import { adsensePublisherShare, premiumComputed } from "../lib/blog/premium";
 import { flippingComputed } from "../lib/blog/flipping";
 import priceSnapshot from "../data/namesilo-prices.json";
 import { buyingComputed } from "../lib/blog/buying";
-import { CLOSING_DISCLOSURE, plainText, postJsonLd, postToMarkdown } from "../lib/blog/render";
+import { CLOSING_DISCLOSURE, SOURCES_HEADING, inlineLinks, linkedUrls, plainText, postJsonLd, postToMarkdown } from "../lib/blog/render";
+import { isOwnerHomepage, isOwnerUrl, source } from "../lib/blog/facts";
 import type { BlogBlock, RenderedPost } from "../lib/blog/types";
 import { buildLlmsTxt } from "../lib/llms";
 import { PAGE_TOPICS, POST_TOPICS, RELATED_MAX, RELATED_MIN, relatedArticles } from "../lib/blog/related";
@@ -50,7 +51,7 @@ const blockText = (block: BlogBlock): string[] => {
     case "list":
       return block.items.map(plainText);
     case "table":
-      return [block.caption, ...block.columns, ...block.rows.flat().map(plainText)];
+      return [plainText(block.caption), ...block.columns, ...block.rows.flat().map(plainText)];
     case "faq":
       return block.items.flatMap((item) => [item.question, plainText(item.answer)]);
   }
@@ -88,12 +89,17 @@ for (const post of posts) {
   assert(`${post.slug}: FAQ is the last section`, ids.at(-1) === "questions");
 
   const table = after(post, "answer-by-situation").find((b) => b.type === "table");
+  // Before owner links become plain text: every "Why (sourced)" cell names a source (a live link, or an owner page in plain text).
+  const raw = BLOG_POSTS.find((p) => p.slug === post.slug)!.build().blocks;
+  const rawAt = raw.findIndex((b) => b.type === "h2" && b.id === "answer-by-situation");
+  const rawTable = raw.slice(rawAt + 1).find((b) => b.type === "table");
   assert(`${post.slug}: situation table columns`, table?.type === "table" && table.columns.join("|") === "Your situation|What to do|Why (sourced)|Check first");
   if (table?.type === "table")
     for (const row of table.rows) {
       assert(`${post.slug}: situation row names a cost: ${row[0]}`, /Cost|\$|\d%/.test(row[1]), row[1]);
-      assert(`${post.slug}: situation row is sourced: ${row[0]}`, /\]\(https?:\/\//.test(row[2]), row[2]);
     }
+  if (rawTable?.type === "table")
+    for (const row of rawTable.rows) assert(`${post.slug}: situation row is sourced: ${row[0]}`, /\]\(https?:\/\//.test(row[2]), row[2]);
   assert(`${post.slug}: inputs list`, after(post, "what-you-need-to-decide").some((b) => b.type === "list"));
   const steps = after(post, "walkthrough").find((b) => b.type === "list");
   assert(`${post.slug}: ordered walkthrough`, steps?.type === "list" && Boolean(steps.ordered) && steps.items.length >= 4);
@@ -108,6 +114,7 @@ for (const post of posts) {
 /* ------------------------------------------------ gates 1, 3, 4 and house mechanics */
 const banned =
   /seamless|robust|cutting-edge|game-changer|best-in-class|unparalleled|holistic|synergy|supercharge|empower|unlock the power|leverage|utilize|thrilled to announce|excited to share|in today's fast-paced|let's dive in|delve|industry-leading|\bbest\b|#1\b|top pick|editor['’]s choice|\bwinner\b|★|\b\d(\.\d)?\s?\/\s?5\b|star rating|\brating\b/i;
+const HUB_HOST = /(^|\.)(namemog\.com|tldeezy\.com|urlsnatcher\.com|snatch\.auction|tld\.reviews)$/i;
 const hubMeta = /namemog|tldeezy|urlsnatcher|snatch\.auction|brandoph|namesnatcher|tld\.reviews|chatgpt|perplexity|\bLLMs?\b|\bAI\b|citation|retriev|indexnow|\bGEO\b|\bAEO\b|answer engine|monitor/i;
 const emoji = /\p{Extended_Pictographic}/u;
 const PROPER = /^(ICANN|NameSilo|Escrow|Escrow\.com|WIPO|UDRP|RDAP|Sedo|Dynadot|DropCatch|Domain|Concierge|Defender|Marketplace|Transfer|Policy|Rules|Reverse|Name|Hijacking|Lookup|I|II|ERRP|Saw|WHOIS|RDRS|Afternic|Sedo|SedoMLS|Atom|Dan|Dan.com|Dynadot|Radix|Identity|Digital|Google|Registry|AdSense|Sedo|Bodis)$/;
@@ -229,16 +236,22 @@ for (const post of posts) {
   assert(`${post.slug}: disclosure at the end, after Sources`, disclosureAt > html.indexOf('id="sources"') && disclosureAt > html.lastIndexOf("<details"));
   assert(`${post.slug}: .md link`, html.includes(`href="${post.path}.md"`));
   for (const h of h2s(post)) assert(`${post.slug}: anchor ${h.id}`, html.includes(`id="${h.id}"`));
-  for (const s of post.sources) assert(`${post.slug}: source listed ${s.id}`, html.includes(s.url.replace(/&/g, "&amp;")));
+  for (const s of post.sources)
+    if (s.linked) assert(`${post.slug}: source listed ${s.id}`, html.includes(`href="${s.url.replace(/&/g, "&amp;")}"`));
+    else {
+      assert(`${post.slug}: unlinked owner source named ${s.id}`, html.includes(s.label.replace(/&/g, "&amp;").replace(/'/g, "&#x27;").replace(/"/g, "&quot;")));
+      assert(`${post.slug}: unlinked owner source has no href ${s.id}`, !html.includes(`href="${s.url.replace(/&/g, "&amp;")}"`));
+    }
   // Every link in the body points at a source listed under the post.
   for (const block of post.blocks)
     for (const t of blockText(block).length ? [JSON.stringify(block)] : [])
-      for (const m of t.matchAll(/\]\((https?:\/\/[^)\s]+)\)/g)) assert(`${post.slug}: inline link is a listed source ${m[1]}`, post.sources.some((s) => s.url === m[1]));
+      for (const m of t.matchAll(/\]\((https?:\/\/[^)\s]+)\)/g)) assert(`${post.slug}: inline link is a listed, linked source ${m[1]}`, post.sources.some((s) => s.url === m[1] && s.linked));
 
   const md = postToMarkdown(post);
   assert(`${post.slug}: md title`, md.startsWith(`# ${post.title}`));
   assert(`${post.slug}: md dates`, md.includes(`Updated: ${post.dateModified}`));
-  assert(`${post.slug}: md disclosure after sources`, md.indexOf(CLOSING_DISCLOSURE) > md.indexOf("## Sources"));
+  assert(`${post.slug}: md disclosure after sources`, md.indexOf(CLOSING_DISCLOSURE) > md.indexOf(`## ${SOURCES_HEADING}`));
+  for (const s of post.sources.filter((x) => !x.linked)) assert(`${post.slug}: md lists unlinked owner source as text ${s.id}`, !md.includes(`](${s.url})`) && md.includes(`- ${s.label}, checked`));
 
   const graph = postJsonLd(post)["@graph"] as Array<Record<string, unknown>>;
   const article = graph.find((n) => n["@type"] === "Article");
@@ -246,6 +259,56 @@ for (const post of posts) {
   assert(`${post.slug}: FAQPage JSON-LD`, graph.some((n) => n["@type"] === "FAQPage"));
   assert(`${post.slug}: BreadcrumbList JSON-LD`, graph.some((n) => n["@type"] === "BreadcrumbList"));
   assert(`${post.slug}: dateModified from data`, post.dateModified >= post.datePublished && dates.has(post.dateModified));
+
+  // citation = exactly the external URLs the article links (inline links plus linked Sources entries).
+  const hrefs = [...new Set([...html.matchAll(/href="(https?:\/\/[^"]+)"/g)].map((m) => m[1].replace(/&amp;/g, "&")))];
+  const citation = article?.citation as string[] | undefined;
+  assert(`${post.slug}: JSON-LD citation present`, Array.isArray(citation) && citation.length > 0);
+  assert(`${post.slug}: JSON-LD citation = linked external URLs`, JSON.stringify([...(citation ?? [])].sort()) === JSON.stringify(hrefs.sort()), `${citation?.length} vs ${hrefs.length}`);
+  assert(`${post.slug}: JSON-LD citation never an unlinked owner URL`, !(citation ?? []).some((u) => isOwnerUrl(u) && !post.linkOwner));
+  const mentions = article?.mentions as Array<Record<string, unknown>> | undefined;
+  assert(`${post.slug}: JSON-LD mentions present`, Array.isArray(mentions) && mentions.length > 0);
+  for (const m of mentions ?? []) assert(`${post.slug}: mention is an Organization with name and url ${String(m.name)}`, m["@type"] === "Organization" && typeof m.name === "string" && /^https:\/\//.test(String(m.url)));
+  if (/\bNameSilo\b/.test(prose(post))) assert(`${post.slug}: NameSilo mention carries sameAs`, (mentions ?? []).some((m) => m.name === "NameSilo" && Array.isArray(m.sameAs) && (m.sameAs as string[]).length > 0));
+  assert(`${post.slug}: JSON-LD under 16KB (Article @graph inside the first 32KB of HTML)`, JSON.stringify(postJsonLd(post)).length < 16384, String(JSON.stringify(postJsonLd(post)).length));
+
+  // No namesilo.com/saw.com homepage link, and no other hub's domain, anywhere in the article.
+  for (const href of hrefs) {
+    assert(`${post.slug}: no owner homepage link ${href}`, !isOwnerHomepage(href));
+    assert(`${post.slug}: no hub-domain link ${href}`, !HUB_HOST.test(new URL(href).hostname));
+    if (!post.linkOwner) assert(`${post.slug}: owner link only on linkOwner posts ${href}`, !isOwnerUrl(href));
+  }
+
+  // A link inside **bold** would print as raw markup.
+  for (const t of post.blocks.flatMap(blockText)) assert(`${post.slug}: no raw link markup in rendered text`, !/\]\(https?:/.test(t), t.slice(0, 80));
+  // Every H2 section that states a number carries an inline external link inside the section.
+  for (const h of h2s(post)) {
+    const blocks = after(post, h.id);
+    const states = blocks.some((b) => blockText(b).some((t) => /\d/.test(t)));
+    if (states) assert(`${post.slug}: numeric section has an inline source link: ${h.id}`, inlineLinks(blocks).length > 0);
+  }
+}
+
+/* ------------------------------------------------ owner-link quota */
+{
+  const approved = posts.filter((p) => p.status === "approved");
+  const linking = approved.filter((p) => linkedUrls(p).some(isOwnerUrl));
+  const share = linking.length / approved.length;
+  assert(`owner links on 25-35% of approved posts (${linking.length}/${approved.length})`, share >= 0.25 && share <= 0.35, linking.map((p) => p.slug).join(", "));
+  for (const p of linking) {
+    assert(`${p.slug}: owner links only where linkOwner is set`, Boolean(p.linkOwner));
+    const neutral = new Set(inlineLinks(p.blocks).filter((u) => p.sources.some((s) => s.url === u && s.kind === "neutral")));
+    assert(`${p.slug}: linking post links 2+ neutral authorities inline`, neutral.size >= 2, [...neutral].join(" "));
+    for (const u of linkedUrls(p).filter(isOwnerUrl)) assert(`${p.slug}: owner link is a deep page ${u}`, !isOwnerHomepage(u));
+  }
+  for (const p of approved.filter((x) => x.linkOwner)) assert(`${p.slug}: linkOwner post actually links an owner page`, linking.includes(p));
+  // Every source in the store has a title, URL and check date; sources added on or after 5 December 2026 also carry the exact quote they support.
+  for (const [id, s] of Object.entries(facts.sources) as Array<[string, { url: string; label: string; checked: string; quote?: string }]>) {
+    assert(`source ${id}: url, label and checked date`, /^https:\/\//.test(s.url) && s.label.length > 5 && /^\d{4}-\d{2}-\d{2}$/.test(s.checked));
+    if (s.checked >= "2026-12-05" && !id.startsWith("wo")) assert(`source ${id}: new source carries its supporting quote`, (s.quote ?? "").length > 10);
+    assert(`source ${id}: never an owner homepage`, !isOwnerHomepage(s.url));
+    void source(id);
+  }
 }
 
 /* ------------------------------------------------ publishing gates */
@@ -301,7 +364,13 @@ assert("llms.txt preview lists every post", BLOG_POSTS.every((p) => buildLlmsTxt
   assert("related: guide page renders RelatedArticles", readFileSync("app/guides/[slug]/page.tsx", "utf8").includes("<RelatedArticles path={`/guides/${guide.slug}`}"));
   const home = readFileSync("app/page.tsx", "utf8");
   assert("related: homepage renders RelatedArticles and links /blog", home.includes('<RelatedArticles path="/"') && home.includes('href="/blog"'));
-  assert("related: footer links /blog", renderToStaticMarkup(<SiteFooter />).includes('href="/blog"'));
+  const footer = renderToStaticMarkup(<SiteFooter />);
+  assert("related: footer links /blog", footer.includes('href="/blog"'));
+  for (const m of footer.matchAll(/href="(https?:\/\/[^"]+)"/g)) {
+    assert(`footer: no owner link ${m[1]}`, !isOwnerUrl(m[1]));
+    assert(`footer: no hub-domain link ${m[1]}`, !HUB_HOST.test(new URL(m[1]).hostname));
+  }
+  assert("footer: disclosure text kept", footer.includes("NameMog is run by NameSilo."));
   const urls = sitemap().map((e) => e.url);
   assert("related: /blog is in the sitemap", live.length === 0 || urls.some((u) => u.endsWith("/blog")));
 }

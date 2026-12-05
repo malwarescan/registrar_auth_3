@@ -571,11 +571,6 @@
       "label": "Sedo: Domain broker service (returned HTTP 503 to a plain request on 4 December 2026; minimums Not verified)",
       "checked": "2026-12-04"
     },
-    "sawCom": {
-      "url": "https://www.saw.com/",
-      "label": "Saw.com (returned HTTP 403 to a plain request on 4 December 2026; buyer brokerage terms Not verified)",
-      "checked": "2026-12-04"
-    },
     "godaddyBroker": {
       "url": "https://www.godaddy.com/domain-broker-service",
       "label": "GoDaddy: Domain broker service (returned HTTP 403 to a plain request on 4 December 2026; fees Not verified)",
@@ -635,6 +630,30 @@
       "url": "https://www.contactprivacy.com/",
       "label": "Contact Privacy: contact the owner of a domain under the WHOIS Privacy Service",
       "checked": "2026-12-05"
+    },
+    "nsParkedBlog": {
+      "url": "https://www.namesilo.com/blog/en/dns/why-your-domain-shows-parked-and-how-to-connect-it-to-your-website-2026-update",
+      "label": "NameSilo blog: Why is my domain parked? How to fix it fast (12 February 2026, updated 13 November 2026)",
+      "checked": "2026-12-05",
+      "quote": "Fix It in 10 Minutes: Step-by-Step Checklist"
+    },
+    "nsMarketplacesBlog": {
+      "url": "https://www.namesilo.com/blog/en/domain-marketplace/the-best-online-marketplaces-for-buying--selling-domains-in-2026",
+      "label": "NameSilo blog: Domain marketplaces for buying and selling in 2026 (12 February 2026, updated 13 November 2026; NameSilo Marketplace commission 7.5%)",
+      "checked": "2026-12-05",
+      "quote": "The NameSilo Marketplace offers one of the industry’s lowest commission rates at 7.5%."
+    },
+    "nsPremiumBlog": {
+      "url": "https://www.namesilo.com/blog/en/domain-marketplace/what-a-premium-domain-is-registry-premium-vs-aftermarket",
+      "label": "NameSilo blog: What a premium domain is (registry premium vs aftermarket), 21 January 2026",
+      "checked": "2026-12-05",
+      "quote": "Even a $5,000 aftermarket domain with $10.80 renewals costs just $5,108 over ten years, half the cost of the registry premium despite the higher purchase price."
+    },
+    "nsFlippingBlog": {
+      "url": "https://www.namesilo.com/blog/en/marketplace/domain-flipping-for-beginners-how-to-buy-low-and-sell-high",
+      "label": "NameSilo blog: How to flip domains? Buy low and sell high (6 March 2026, updated 13 November 2026)",
+      "checked": "2026-12-05",
+      "quote": "Paying retail renewal rates: At $15-20/year per domain, a 100-domain portfolio costs $1,500-2,000 annually."
     }
   },
   "escrow": {
@@ -2013,7 +2032,7 @@
     },
     "sawBuyerBrokerage": {
       "value": "Not verified",
-      "source": "sawCom"
+      "note": "saw.com returned HTTP 403 to a plain request on 4 December 2026 (and on 5 December 2026); no source is linked until a browser capture confirms the terms"
     },
     "godaddyBrokerFee": {
       "value": "Not verified",

@@ -6,7 +6,10 @@
 export const SITE_NAME = "NameMog";
 export const SITE_SHORT_NAME = "NameMog";
 
-/** Operator disclosure (owner-confirmed 2026-11-05). */
+/**
+ * Operator disclosure (owner-confirmed 2026-11-05). `url` is for JSON-LD (Organization url) only: no page
+ * chrome links the namesilo.com homepage (scripts/qa-blog.tsx checks the footer).
+ */
 export const OPERATOR = {
   name: "NameSilo",
   url: "https://www.namesilo.com",

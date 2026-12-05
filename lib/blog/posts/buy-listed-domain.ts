@@ -53,7 +53,7 @@ export const buyListedDomainPost: BlogPost = {
       sources: [
         "afternicFastTransferBuy", "afternicLeaseToOwn", "afternicBroker", "afternicHelp",
         "atomBuyerTransfer", "atomBuyerTerms", "atomPaymentPlan", "atomPaymentPlanTerms", "atomInstallmentOption",
-        "sedoBuyerCost", "sedoCost", "sedoBrokerTransfer", "sedoBrokerService", "sawCom", "godaddyBroker",
+        "sedoBuyerCost", "sedoCost", "sedoBrokerTransfer", "sedoBrokerService", "godaddyBroker",
         "escrowHoldingFees", "escrowFees", "escrowTransferTime", "escrowInspection", "icannTransferPolicy", "icannBoardTransfer", "gnsoTprReport",
       ],
       blocks: [
@@ -120,8 +120,8 @@ export const buyListedDomainPost: BlogPost = {
           items: [
             `**Confirm the listing is on the marketplace itself (free, a few minutes).** Buy through the marketplace's own checkout or a link from its site. If the name has no listing, start with [the taken-domain route post](${ROUTE_POST}).`,
             `**Check whether delivery is instant (free, a minute).** At Afternic, a sale of a Fast Transfer name moves "to the buyer instantly"; other Afternic listings are Standard Network sales the seller transfers by hand (time ${B.afternicStandardTransferTime.value}). At Atom, a name registered elsewhere is transferred in, which "typically takes a few days" (${cite("Atom buyer terms", "atomBuyerTerms")}).`,
-            `**Price every route on the same agreed price (5 minutes).** Use the tables below: on ${usd(large)}, ${usd(escrowDirectTotal(large))} through escrow, ${usd(sedoBrokerTotal(large))} with Sedo's buyer brokerage, ${usd(escrowHeldPlanTotal(large, two))} on a ${two}-month Escrow.com holding plan.`,
-            `**Before a plan's first payment, read its missed-payment and cancellation terms (free, 10 minutes).** Atom: ${atomMissed.graceDays} days to fix a failed payment, cancellation by email at least ${B.atomPlanCancel.noticeHours} hours before the next one, and no refund of installments paid. A claim such as a UDRP complaint must be reported within ${B.atomPlanClaims.businessDays} business days and does not stop the payments.`,
+            `**Price every route on the same agreed price (5 minutes).** Use the tables below: on ${usd(large)}, ${usd(escrowDirectTotal(large))} through ${cite("escrow", "escrowFees")}, ${usd(sedoBrokerTotal(large))} with ${cite("Sedo's buyer brokerage", "sedoBuyerCost")}, ${usd(escrowHeldPlanTotal(large, two))} on a ${two}-month ${cite("Escrow.com holding plan", "escrowHoldingFees")}.`,
+            `**Before a plan's first payment, read its missed-payment and cancellation terms (free, 10 minutes).** ${cite("Atom's payment plan terms", "atomPaymentPlanTerms")}: ${atomMissed.graceDays} days to fix a failed payment, cancellation by email at least ${B.atomPlanCancel.noticeHours} hours before the next one, and no refund of installments paid. A claim such as a UDRP complaint must be reported within ${B.atomPlanClaims.businessDays} business days and does not stop the payments.`,
             `**Pay through the checkout or escrow, never by wire to the seller (the fee in the tables).** If Atom can't get a plan's domain into its own registrar account within ${B.atomPlanNotSecured.businessDays} business days of the first payment, it refunds that payment in full (${cite("Atom payment plan terms", "atomPaymentPlanTerms")}), and if the seller fails to complete the transfer, Atom refunds what it received, on a plan or an outright purchase (${cite("Atom buyer terms", "atomBuyerTerms")}).`,
             `**After delivery, expect a ${I.lockAfterChangeOfRegistrantDays.value}-day transfer lock (${I.lockAfterChangeOfRegistrantDays.value} days).** ICANN's ${cite("Transfer Policy", "icannTransferPolicy")} locks a domain against moving registrars for ${I.lockAfterChangeOfRegistrantDays.value} days after a change of registrant unless the previous owner opted out, and if the domain reached you by a transfer between registrars, your registrar may also refuse a further transfer for ${I.mayDenyAfterTransferDays.value} days after it. Atom says it may release its ${B.atomLock.days}-day lock on request, unless the registry requires it or Atom sees a security concern; the lock doesn't stop you using the domain or updating its DNS.`,
           ],
@@ -130,11 +130,11 @@ export const buyListedDomainPost: BlogPost = {
         { type: "h2", id: "total-cost", text: "What each route costs on a $2,000 and a $10,000 name" },
         {
           type: "p",
-          text: `Totals assume the buyer pays every fee, is in the US or pays by a method without a surcharge (Escrow.com adds ${usd(E.intlWireBuyerFee.value)} for a buyer outside the US paying by international wire, and card fees are listed below), and makes no down payment; they exclude any administrative fee on Atom plans of ${B.atomPlanCharge.adminFeeFromMonths} months or more and any renewal needed to keep the registration running through an Escrow.com hold, which Escrow.com makes the parties' responsibility. Escrow.com's Holding Fee is ${pct(holding.pct)} of the value a month with a ${usd(holding.minPerMonth)} minimum, so the minimum applies to any name up to ${usd(escrowHoldingMinimumCeiling())}.`,
+          text: `Totals assume the buyer pays every fee, is in the US or pays by a method without a surcharge (${cite("Escrow.com", "escrowFees")} adds ${usd(E.intlWireBuyerFee.value)} for a buyer outside the US paying by international wire, and card fees are listed below), and makes no down payment; they exclude any administrative fee on Atom plans of ${B.atomPlanCharge.adminFeeFromMonths} months or more and any renewal needed to keep the registration running through an Escrow.com hold, which Escrow.com makes the parties' responsibility. Escrow.com's Holding Fee is ${pct(holding.pct)} of the value a month with a ${usd(holding.minPerMonth)} minimum, so the minimum applies to any name up to ${usd(escrowHoldingMinimumCeiling())}.`,
         },
         {
           type: "table",
-          caption: "Total paid for the domain by route, at two example agreed prices. Computed from the fee records under Sources.",
+          caption: `Total paid for the domain by route, at two example agreed prices. Computed from ${cite("Sedo's buyer cost FAQ", "sedoBuyerCost")}, ${cite("Escrow.com's fees", "escrowFees")} and ${cite("holding fees", "escrowHoldingFees")}, ${cite("Atom's payment plan terms", "atomPaymentPlanTerms")} and ${cite("payment plan page", "atomPaymentPlan")}, and ${cite("Afternic's Lease to Own page", "afternicLeaseToOwn")}.`,
           columns: ["Route", `On ${usd(small)}`, `On ${usd(large)}`, "What protects the buyer"],
           rows: [
             ["Sedo standard marketplace, paid in full", usd(small), usd(large), "The buyer pays Sedo the agreed price; the seller pays the commission."],
@@ -154,7 +154,7 @@ export const buyListedDomainPost: BlogPost = {
         },
         {
           type: "table",
-          caption: `Payment plans side by side: the monthly installment, the Escrow.com holding total, and what an Atom buyer forfeits if the final installment goes unpaid past the ${atomMissed.graceDays}-day grace period.`,
+          caption: `Payment plans side by side: the monthly installment, the ${cite("Escrow.com holding", "escrowHoldingFees")} total (with the ${cite("escrow fee", "escrowFees")}), and what an ${cite("Atom", "atomPaymentPlanTerms")} buyer forfeits if the final installment goes unpaid past the ${atomMissed.graceDays}-day grace period.`,
           columns: ["Price and plan length", "Monthly installment (no down payment)", "Escrow.com holding plan total", "Added to the price (escrow fee plus Holding Fee)", "Atom plan: paid and forfeited if the final installment is missed (no down payment, before any administrative fee)"],
           rows: B.examplePrices.value.flatMap((price) =>
             months.map((m) => [
@@ -173,7 +173,7 @@ export const buyListedDomainPost: BlogPost = {
         },
         {
           type: "table",
-          caption: `Cost of spreading an agreed price through an Escrow.com holding plan, computed from the fee records under Sources (read on ${checked}).`,
+          caption: `Cost of spreading an agreed price through an Escrow.com holding plan, computed from ${cite("Escrow.com's holding fees", "escrowHoldingFees")} (read on ${fmtDate(FACTS.sources.escrowHoldingFees.checked)}).`,
           columns: ["Agreed price and plan length", "Holding Fee a month", "Holding Fee in total", "Share of the price", "Saved by paying in full at the same price"],
           rows: B.examplePrices.value.flatMap((price) =>
             months.map((m) => [
@@ -187,7 +187,7 @@ export const buyListedDomainPost: BlogPost = {
         },
         {
           type: "p",
-          text: `Because the ${usd(holding.minPerMonth)} monthly minimum doesn't scale with price, spreading costs ${pct(round2((holding.minPerMonth / small) * 100))} of a ${usd(small)} price for every month and ${pct(round2((holding.minPerMonth / large) * 100))} of a ${usd(large)} price. Where a marketplace listing offers an Atom plan under ${B.atomPlanCharge.adminFeeFromMonths} months, which adds no charge in most cases, the plan's cost is the forfeiture risk, not a fee. Sedo's buyer-side brokerage (${usd(sedoBrokerTotal(small))} on ${usd(small)}) is not an alternative to either: it is the cost of having someone negotiate the price; the ${pct(broker.pct)} is owed only if a sales agreement is reached, and the ${usd(broker.serviceFee)} service fee even if none is.`,
+          text: `Because ${cite("Escrow.com's", "escrowHoldingFees")} ${usd(holding.minPerMonth)} monthly minimum doesn't scale with price, spreading costs ${pct(round2((holding.minPerMonth / small) * 100))} of a ${usd(small)} price for every month and ${pct(round2((holding.minPerMonth / large) * 100))} of a ${usd(large)} price. Where a marketplace listing offers an Atom plan under ${B.atomPlanCharge.adminFeeFromMonths} months, which adds no charge in most cases, the plan's cost is the forfeiture risk, not a fee. Sedo's buyer-side brokerage (${usd(sedoBrokerTotal(small))} on ${usd(small)}) is not an alternative to either: it is the cost of having someone negotiate the price; the ${pct(broker.pct)} is owed only if a sales agreement is reached, and the ${usd(broker.serviceFee)} service fee even if none is.`,
         },
 
         { type: "h2", id: "common-wrong-answer", text: "A common wrong answer: \"Sedo's broker fee is 15%\" (or \"15% to 20%\")" },
@@ -197,7 +197,7 @@ export const buyListedDomainPost: BlogPost = {
         },
         {
           type: "p",
-          text: `Other brokers' buyer-side rates (Saw.com, GoDaddy, Afternic) are Not verified, so Sedo's ${pct(broker.pct)} is one broker's published rate, not a market rate.`,
+          text: `Other brokers' buyer-side rates (Saw.com, ${cite("GoDaddy", "godaddyBroker")}, ${cite("Afternic", "afternicBroker")}) are Not verified, so Sedo's ${pct(broker.pct)} is one broker's published rate, not a market rate.`,
         },
 
         { type: "h2", id: "what-would-change-this-answer", text: "What would change this answer" },
@@ -206,8 +206,8 @@ export const buyListedDomainPost: BlogPost = {
           items: [
             `**Afternic publishes its buyer fees.** The Lease to Own total is the price "plus applicable fees", and the ${cite("Help Center", "afternicHelp")} renders only with JavaScript, so those fees and the missed-payment rule are ${B.afternicLtoBuyerFees.value}. Sellers get a commission discount of ${pct(disc[1].pct)}, ${pct(disc[2].pct)} or ${pct(disc[3].pct)} on terms of ${disc[1].from}–${disc[1].to}, ${disc[2].from}–${disc[2].to} or ${disc[3].from}–${disc[3].to} months, which the page says does not change if the buyer pays off early.`,
             `**An Atom plan of ${B.atomPlanCharge.adminFeeFromMonths} months or more.** Atom says "a small administrative fee may apply"; its amount is ${B.atomPlanCharge.adminFeeAmount}, but it is included in the monthly amount shown before you commit. Some Atom names offer plans up to ${B.atomPlanLength.commonMonths} months and others ${B.atomPlanLength.extendedMonths} months or more; the seller decides whether a plan is offered at all (${cite("Atom", "atomInstallmentOption")}).`,
-            `**Paying by card or PayPal.** Sedo adds ${pct(express.pct)} above ${usd(express.over)}; Escrow.com adds ${pct(E.cardOrPaypalExtraPct.value)} on card or PayPal and offers them only up to ${usd(E.cardOrPaypalMaxAmount.value)}.`,
-            `**Changes during an Escrow.com holding plan.** Each change to the agreed payment schedule costs ${usd(B.escrowHoldingChangeFees.scheduleChange)} and each request for administrative changes to the held domain ${usd(B.escrowHoldingChangeFees.dnsAdmin)}, on top of the totals above.`,
+            `**Paying by card or PayPal.** ${cite("Sedo", "sedoBuyerCost")} adds ${pct(express.pct)} above ${usd(express.over)}; ${cite("Escrow.com", "escrowFees")} adds ${pct(E.cardOrPaypalExtraPct.value)} on card or PayPal and offers them only up to ${usd(E.cardOrPaypalMaxAmount.value)}.`,
+            `**Changes during an Escrow.com holding plan.** At ${cite("Escrow.com", "escrowHoldingFees")}, each change to the agreed payment schedule costs ${usd(B.escrowHoldingChangeFees.scheduleChange)} and each request for administrative changes to the held domain ${usd(B.escrowHoldingChangeFees.dnsAdmin)}, on top of the totals above.`,
             `**Broker terms elsewhere.** Saw.com's and GoDaddy's buyer brokerage fees and Sedo's broker minimum are Not verified; the broker add-on above is computed on the agreed price, and no official page we read states how much a broker lowers it.`,
             `**ICANN's revised Transfer Policy.** The ICANN Board adopted the Transfer Policy Review recommendations on ${fmtDate(I.boardAdoptedTransferRecs.value)} (${cite("resolution", "icannBoardTransfer")}); recommendation ${I.corLockRemoved.recommendation} of the ${cite("GNSO final report", "gnsoTprReport")} removes the ${I.lockAfterChangeOfRegistrantDays.value}-day lock after a change of registrant, and recommendations 3 and 18 set a ${I.newLockHours.value}-hour (${I.newLockHours.days}-day) restriction on moving registrars after a registration and after a transfer. The effective date is ${I.newPolicyEffectiveDate.value}.`,
           ],
@@ -227,7 +227,7 @@ export const buyListedDomainPost: BlogPost = {
             },
             {
               question: "What percentage does a domain broker charge a buyer, and who pays it?",
-              answer: `At Sedo the buyer pays it: ${pct(broker.pct)} of the agreed price on top of the price, plus a ${usd(broker.serviceFee)} service fee that is non-refundable if no deal is reached. On ${usd(large)} that is ${usd(sedoBrokerTotal(large))} in total. Sedo's ${pct(B.sedoSellerBrokerage.pct)} is the seller's rate. Saw.com's, GoDaddy's and Afternic's buyer broker fees are Not verified.`,
+              answer: `At ${cite("Sedo", "sedoBuyerCost")} the buyer pays it: ${pct(broker.pct)} of the agreed price on top of the price, plus a ${usd(broker.serviceFee)} service fee that is non-refundable if no deal is reached. On ${usd(large)} that is ${usd(sedoBrokerTotal(large))} in total. Sedo's ${pct(B.sedoSellerBrokerage.pct)} is the seller's rate. Saw.com's, GoDaddy's and Afternic's buyer broker fees are Not verified.`,
             },
             {
               question: "Can a domain be leased without buying it?",

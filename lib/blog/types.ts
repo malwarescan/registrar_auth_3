@@ -47,10 +47,20 @@ export type BlogPost = {
   approval?: { by: string; date: string };
   critic?: { date: string; passes: number; result: string };
   evidence: EvidencePack;
+  /**
+   * Live links to namesilo.com/saw.com deep pages. Default false: owner sources are named in plain text.
+   * Set on 25-35% of approved posts, only where namesilo.com is the primary source of a rule or fact,
+   * and only on posts that also link 2 or more neutral authorities (scripts/qa-blog.tsx).
+   */
+  linkOwner?: boolean;
   build: () => BlogBody;
 };
 
-export type ResolvedSource = { id: string; url: string; label: string; checked: string };
+/** owner = namesilo.com/saw.com (and their videos); neutral = standards bodies, registries, Google docs; vendor = other companies' own pages. */
+export type SourceKind = "owner" | "neutral" | "vendor";
+
+/** linked = false: an owner source on a post without linkOwner, listed as plain text. */
+export type ResolvedSource = { id: string; url: string; label: string; checked: string; kind: SourceKind; linked: boolean };
 
 export type RenderedPost = Omit<BlogPost, "build"> & {
   blocks: BlogBlock[];

@@ -38,7 +38,7 @@ export const udrpOrBuyPost: BlogPost = {
       blocks: [
         {
           type: "p",
-          text: `File a UDRP complaint only if you can prove all ${U.elements.value} elements of paragraph ${U.elements.paragraph}: the domain is identical or confusingly similar to your trademark, the holder has no rights or legitimate interests in it, and it was registered and is being used in bad faith. At WIPO a one-panelist case for 1 to 5 domains costs ${usd(single)} and normally ends within ${U.wipoTypicalMonths.value} months, and the only remedies are transfer or cancellation; the panel may also deny the complaint. If the owner will sell for ${usd(breakSingle, true)} or less, buying through escrow costs no more than that filing fee, with the buyer paying the whole escrow fee by wire from within the US.`,
+          text: `File a UDRP complaint only if you can prove all ${U.elements.value} elements of ${cite(`paragraph ${U.elements.paragraph}`, "icannUdrp")}: the domain is identical or confusingly similar to your trademark, the holder has no rights or legitimate interests in it, and it was registered and is being used in bad faith. At ${cite("WIPO", "wipoFees")} a one-panelist case for 1 to 5 domains costs ${usd(single)} and normally ends within ${U.wipoTypicalMonths.value} months, and the only remedies are transfer or cancellation; the panel may also deny the complaint. If the owner will sell for ${usd(breakSingle, true)} or less, buying through escrow costs no more than that filing fee, with the buyer paying the whole escrow fee by wire from within the US.`,
         },
 
         { type: "h2", id: "answer-by-situation", text: "Answer by situation" },
@@ -93,8 +93,8 @@ export const udrpOrBuyPost: BlogPost = {
             "**Your trademark rights.** A registered or otherwise provable mark that matches the domain, and its date.",
             "**The domain's history.** Its creation date, and what it has shown since: your competitor's ads, an impersonation, a for-sale page, or an unrelated business.",
             "**The asking price, if any.** The figure to compare with the filing fee and your legal costs.",
-            `**Number of domains and panel size.** WIPO's fee rises with both; 1 to 5 domains and one panelist is the ${usd(single)} case.`,
-            `**Deadline.** A standard WIPO case normally takes about ${U.wipoTypicalMonths.value} months; WIPO's expedited service aims for one month at ${usd(U.wipoExpedited.value)}.`,
+            `**Number of domains and panel size.** ${cite("WIPO's fee schedule", "wipoFees")} rises with both; 1 to 5 domains and one panelist is the ${usd(single)} case.`,
+            `**Deadline.** A standard WIPO case normally takes about ${U.wipoTypicalMonths.value} months (${cite("WIPO's guide", "wipoGuide")}); WIPO's expedited service aims for one month at ${usd(U.wipoExpedited.value)} (${cite("WIPO fees", "wipoFees")}).`,
           ],
         },
 
@@ -106,23 +106,23 @@ export const udrpOrBuyPost: BlogPost = {
             `**Record the evidence (free).** Save dated screenshots of the domain and look up its creation date and registrar in ${cite("ICANN Lookup", "icannLookup")}.`,
             `**Test the three elements honestly (legal fees: ${U.lawyerFees.value}).** Each must be proven; a panel decides on the complaint alone if the holder doesn't respond (${cite("UDRP Rules", "icannUdrpRules")}).`,
             `**Check whether it can simply be bought (free).** Visit the domain, since a parked page may carry an offer form, and check whether its registrar runs a marketplace.`,
-            `**Compare the costs (see the table below).** Buying at or under ${usd(breakSingle, true)} costs no more than WIPO's single-panelist fee; at or under ${usd(breakThree, true)}, no more than the three-panelist fee.`,
+            `**Compare the costs (see the table below).** Buying at or under ${usd(breakSingle, true)} through ${cite("Escrow.com", "escrowFees")} costs no more than ${cite("WIPO's", "wipoFees")} single-panelist fee; at or under ${usd(breakThree, true)}, no more than the three-panelist fee.`,
             `**File with WIPO if the case is strong (${usd(single)} to ${usd(U.wipoThree6to10.value)}).** Pay through WIPO Pay; WIPO only proceeds once the filing fee is received (${cite("WIPO fees", "wipoFees")}).`,
             `**The domain is frozen at its registrar (no cost).** While a UDRP case the registrar knows about is pending, it must deny any transfer to another registrar (${cite("Transfer Policy", "icannTransferPolicy")} section ${I.mustDenyPendingUdrp.section}).`,
-            `**The holder responds, a panel decides (${deadlineDays} to ${deadlineDays + U.responseDays.extensionDays} days of deadlines).** The holder has ${U.responseDays.value} days to respond (${U.responseDays.extensionDays} more on request), the panel is appointed within ${U.panelAppointDays.value} days, and it decides within ${U.decisionDays.value} days of appointment. The provider can grant further extensions in exceptional cases.`,
-            `**The decision is carried out (${U.communicateBusinessDays.value} + ${U.implementationWaitBusinessDays.value} business days).** The provider sends the decision within ${U.communicateBusinessDays.value} business days; the registrar waits ${U.implementationWaitBusinessDays.value} business days and then transfers or cancels unless the holder shows it has sued (paragraph ${U.implementationWaitBusinessDays.paragraph}).`,
-            `**If you settle on the way (part refund).** Withdrawing before the case is notified costs ${usd(U.wipoWithdrawBeforeCommencement.value)} of the fee, and before a panel is appointed ${usd(U.wipoWithdrawBeforePanel.value)}; after appointment nothing is refunded.`,
+            `**The holder responds, a panel decides (${deadlineDays} to ${deadlineDays + U.responseDays.extensionDays} days of deadlines).** Under the ${cite("UDRP Rules", "icannUdrpRules")} the holder has ${U.responseDays.value} days to respond (${U.responseDays.extensionDays} more on request), the panel is appointed within ${U.panelAppointDays.value} days, and it decides within ${U.decisionDays.value} days of appointment. The provider can grant further extensions in exceptional cases.`,
+            `**The decision is carried out (${U.communicateBusinessDays.value} + ${U.implementationWaitBusinessDays.value} business days).** The provider sends the decision within ${U.communicateBusinessDays.value} business days (${cite("UDRP Rules", "icannUdrpRules")}); the registrar waits ${U.implementationWaitBusinessDays.value} business days and then transfers or cancels unless the holder shows it has sued (${cite(`UDRP paragraph ${U.implementationWaitBusinessDays.paragraph}`, "icannUdrp")}).`,
+            `**If you settle on the way (part refund).** At ${cite("WIPO", "wipoFees")}, withdrawing before the case is notified costs ${usd(U.wipoWithdrawBeforeCommencement.value)} of the fee, and before a panel is appointed ${usd(U.wipoWithdrawBeforePanel.value)}; after appointment nothing is refunded.`,
           ],
         },
 
         { type: "h2", id: "cost-threshold", text: "The asking price at which buying costs no more than filing" },
         {
           type: "p",
-          text: `The comparison below uses WIPO's filing fees for 1 to 5 domains and Escrow.com's standard fee with the buyer paying all of it. Up to ${usd(breakSingle, true)} the ${usd(first.minFee, true)} minimum applies, so price plus fee is the price plus ${usd(first.minFee, true)}.`,
+          text: `The comparison below uses ${cite("WIPO's filing fees", "wipoFees")} for 1 to 5 domains and ${cite("Escrow.com's", "escrowFees")} standard fee with the buyer paying all of it. Up to ${usd(breakSingle, true)} the ${usd(first.minFee, true)} minimum applies, so price plus fee is the price plus ${usd(first.minFee, true)}.`,
         },
         {
           type: "table",
-          caption: "Break-even asking prices: the highest price at which price plus the buyer-paid Escrow.com fee is no more than the WIPO fee, paying by wire from within the US. Legal fees are left out on both sides because no official page states them.",
+          caption: `Break-even asking prices: the highest price at which price plus the buyer-paid ${cite("Escrow.com fee", "escrowFees")} is no more than the ${cite("WIPO fee", "wipoFees")}, paying by wire from within the US. Legal fees are left out on both sides because no official page states them.`,
           columns: ["WIPO case type", "WIPO fee", "Highest asking price that costs no more to buy", "Escrow fee at that price"],
           rows: [
             ["One panelist, 1 to 5 domains", usd(single), usd(breakSingle, true), usd(escrowFee(breakSingle), true)],
@@ -140,12 +140,12 @@ export const udrpOrBuyPost: BlogPost = {
           type: "list",
           items: [
             `**Legal fees.** A lawyer's fee (${U.lawyerFees.value}) is added to the filing route only, which raises the break-even prices above.`,
-            `**The holder asks for three panelists.** Then all fees are split evenly between the parties (paragraph ${U.threePanelSplit.paragraph}), so at WIPO for 1 to 5 domains the complainant pays ${usd(three / 2)} instead of ${usd(single)}.`,
-            `**Card or PayPal.** Escrow.com adds a ${pct(FACTS.escrow.cardOrPaypalExtraPct.value)} payment processing fee, which lowers the break-even prices.`,
-            `**International wire.** A buyer outside the US paying by international wire adds ${usd(FACTS.escrow.intlWireBuyerFee.value, true)}, which lowers each break-even price by about ${usd(FACTS.escrow.intlWireBuyerFee.value)}.`,
-            `**More domains or three panelists.** WIPO charges ${usd(U.wipoSingle6to10.value)} for 6 to 10 domains with one panelist and ${usd(U.wipoThree6to10.value)} with three; above 10 the fee is set with WIPO.`,
+            `**The holder asks for three panelists.** Then all fees are split evenly between the parties (${cite(`paragraph ${U.threePanelSplit.paragraph}`, "icannUdrp")}), so at WIPO for 1 to 5 domains the complainant pays ${usd(three / 2)} instead of ${usd(single)}.`,
+            `**Card or PayPal.** ${cite("Escrow.com", "escrowFees")} adds a ${pct(FACTS.escrow.cardOrPaypalExtraPct.value)} payment processing fee, which lowers the break-even prices.`,
+            `**International wire.** At ${cite("Escrow.com", "escrowFees")}, a buyer outside the US paying by international wire adds ${usd(FACTS.escrow.intlWireBuyerFee.value, true)}, which lowers each break-even price by about ${usd(FACTS.escrow.intlWireBuyerFee.value)}.`,
+            `**More domains or three panelists.** ${cite("WIPO", "wipoFees")} charges ${usd(U.wipoSingle6to10.value)} for 6 to 10 domains with one panelist and ${usd(U.wipoThree6to10.value)} with three; above 10 the fee is set with WIPO.`,
             "**A country-code extension.** Many ccTLDs use the UDRP, but some use a local variation with their own fees, which WIPO lists separately and which are Not verified here.",
-            `**A court case.** Either side can go to court before or after a UDRP case. If, within the ${U.implementationWaitBusinessDays.value} business days, the holder sends the registrar official documentation of a lawsuit against the complainant in the jurisdiction the complainant accepted, the registrar holds off implementing the decision (paragraph ${U.implementationWaitBusinessDays.paragraph}).`,
+            `**A court case.** Either side can go to court before or after a UDRP case. If, within the ${U.implementationWaitBusinessDays.value} business days, the holder sends the registrar official documentation of a lawsuit against the complainant in the jurisdiction the complainant accepted, the registrar holds off implementing the decision (${cite(`UDRP paragraph ${U.implementationWaitBusinessDays.paragraph}`, "icannUdrp")}).`,
             "**Another provider.** WIPO is one of the ICANN-approved providers the policy points to in paragraph 4; other providers' fees are Not verified here.",
           ],
         },
@@ -156,7 +156,7 @@ export const udrpOrBuyPost: BlogPost = {
           items: [
             {
               question: "Can a UDRP complaint win me money or legal costs?",
-              answer: `No. Paragraph ${U.remedies.paragraph} limits the remedies to cancelling the domain or transferring it to the complainant. The filing fee is paid by the complainant, so a win gets you the domain at the cost of the fee and your own legal work, not a payment from the holder.`,
+              answer: `No. ${cite(`Paragraph ${U.remedies.paragraph}`, "icannUdrp")} limits the remedies to cancelling the domain or transferring it to the complainant. The filing fee is paid by the complainant, so a win gets you the domain at the cost of the fee and your own legal work, not a payment from the holder.`,
             },
             {
               question: "Is offering to buy the domain a risk if I later file a UDRP complaint?",
@@ -164,11 +164,11 @@ export const udrpOrBuyPost: BlogPost = {
             },
             {
               question: "What is reverse domain name hijacking?",
-              answer: `The UDRP Rules define it as using the policy in bad faith to try to take a domain from its holder. If a panel finds that, it says so in its published decision. A complaint without all three elements, filed to pressure a holder, risks that finding instead of a transfer.`,
+              answer: `The ${cite("UDRP Rules", "icannUdrpRules")} define it as using the policy in bad faith to try to take a domain from its holder. If a panel finds that, it says so in its published decision. A complaint without all three elements, filed to pressure a holder, risks that finding instead of a transfer.`,
             },
             {
               question: "How long does a UDRP case take compared with buying?",
-              answer: `WIPO says a case normally ends within ${U.wipoTypicalMonths.value} months if there are no procedural issues, followed by the registrar's ${U.implementationWaitBusinessDays.value}-business-day wait. An escrow purchase is usually completed in ${FACTS.escrow.typicalBusinessDays.value} business days, depending on payment and the transfer.`,
+              answer: `${cite("WIPO", "wipoGuide")} says a case normally ends within ${U.wipoTypicalMonths.value} months if there are no procedural issues, followed by the registrar's ${U.implementationWaitBusinessDays.value}-business-day wait. An escrow purchase is usually completed in ${FACTS.escrow.typicalBusinessDays.value} business days, depending on payment and the transfer.`,
             },
           ],
         },

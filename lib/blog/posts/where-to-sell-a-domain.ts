@@ -18,6 +18,8 @@ export const whereToSellPost: BlogPost = {
   primaryChannel: "seo_aeo",
   datePublished: "2026-12-03",
   status: "approved",
+  // namesilo.com's Marketplace support page is the primary source for the 7.5% base rate every comparison here starts from.
+  linkOwner: true,
   approval: { by: "site owner (in chat: \"work autonomously\" / \"publish all of them now\")", date: "2026-12-03" },
   critic: { date: "2026-12-04", passes: 5, result: "clean on pass 5 (pass 1: 18 findings fixed; pass 2: 10; pass 3: 1; pass 4: 1)" },
   evidence: {
@@ -58,7 +60,7 @@ export const whereToSellPost: BlogPost = {
 
     return {
       sources: [
-        "nsMarketplace", "nsBrokerBlog", "nsSellBlog",
+        "nsMarketplace", "nsBrokerBlog", "nsSellBlog", "nsMarketplacesBlog",
         "afternicSell", "afternicAbout", "afternicFastTransfer", "danCom",
         "sedoSell", "sedoCost", "sedoMls", "sedoMlsPremium", "sedoParked", "sedoBrokerTransfer", "sedoBuyerCost", "sedoTransferSteps", "sedoPayouts",
         "atomSell", "atomSellerTerms", "atomCommission", "atomListings",
@@ -68,7 +70,7 @@ export const whereToSellPost: BlogPost = {
       blocks: [
         {
           type: "p",
-          text: `Once you have a buyer, a pay link keeps more than a ${pct(base)} listing wherever no minimum applies (Dynadot's Pay Link is ${pct(payLink)}, AtomPay ${pct(atomPay)} in Atom's seller terms; their minimums are Not verified), and Escrow.com paid by the seller (${pct(t1.ratePct)}, ${usd(t1.minFee)} minimum) keeps more than both above ${usd(escrowMinBreakEven(atomPay))}, if the buyer pays by wire or ACH; card or PayPal adds ${pct(card)}. Without a buyer, a ${pct(base)} listing at the NameSilo Marketplace or as an Atom Standard listing leaves ${usd(netPayout(mid, base))} of a ${usd(mid)} sale, while Afternic, which says it lists names with ${S.afternicPartners.partners}+ distribution partners, charges ${pct(lowest)} to ${pct(highest)}, so the same name has to sell there for ${usd(priceToMatch(mid, base, lowest))} to ${usd(priceToMatch(mid, base, highest))} to leave as much. The marketplaces publish claims about faster or higher sales, but none states a price uplift that can be checked against that break-even.`,
+          text: `Once you have a buyer, a pay link keeps more than a ${pct(base)} listing wherever no minimum applies (${cite("Dynadot's Pay Link", "dynadotPayLink")} is ${pct(payLink)}, AtomPay ${pct(atomPay)} in ${cite("Atom's seller terms", "atomSellerTerms")}; their minimums are Not verified), and ${cite("Escrow.com", "escrowFees")} paid by the seller (${pct(t1.ratePct)}, ${usd(t1.minFee)} minimum) keeps more than both above ${usd(escrowMinBreakEven(atomPay))}, if the buyer pays by wire or ACH; card or PayPal adds ${pct(card)}. Without a buyer, a ${pct(base)} listing at the NameSilo Marketplace or as an Atom Standard listing leaves ${usd(netPayout(mid, base))} of a ${usd(mid)} sale, while Afternic, which says it lists names with ${S.afternicPartners.partners}+ distribution partners, charges ${pct(lowest)} to ${pct(highest)}, so the same name has to sell there for ${usd(priceToMatch(mid, base, lowest))} to ${usd(priceToMatch(mid, base, highest))} to leave as much. The marketplaces publish claims about faster or higher sales, but none states a price uplift that can be checked against that break-even.`,
         },
 
         { type: "h2", id: "answer-by-situation", text: "Answer by situation" },
@@ -92,7 +94,7 @@ export const whereToSellPost: BlogPost = {
             [
               "No buyer yet; you will set a price and wait",
               `List on a ${pct(base)} marketplace. Cost: ${pct(base)} of the sale at the NameSilo Marketplace or as an Atom Standard listing; ${pct(S.dynadotListingPct.value)} at Dynadot.`,
-              `NameSilo states a ${pct(base)} seller commission (${cite("NameSilo Marketplace", "nsMarketplace")}), and a NameSilo blog post adds that there is no separate escrow fee (${cite("NameSilo blog", "nsBrokerBlog")}). Atom Standard listings are ${pct(S.atomStandardPct.value)}, need no approval and are not exclusive (${cite("Atom listings", "atomListings")}). Dynadot charges ${pct(S.dynadotListingPct.value)} on user listings and auctions (${cite("Dynadot", "dynadotMarket")}).`,
+              `NameSilo states a ${pct(base)} seller commission (${cite("NameSilo Marketplace", "nsMarketplace")}), as does ${cite("its blog guide to domain marketplaces", "nsMarketplacesBlog")}, and a NameSilo blog post adds that there is no separate escrow fee (${cite("NameSilo blog", "nsBrokerBlog")}). Atom Standard listings are ${pct(S.atomStandardPct.value)}, need no approval and are not exclusive (${cite("Atom listings", "atomListings")}). Dynadot charges ${pct(S.dynadotListingPct.value)} on user listings and auctions (${cite("Dynadot", "dynadotMarket")}).`,
               "How buyers will find it. Atom says its inventory is syndicated to registrars and domain platforms without saying which listing levels that covers, and that Standard listings get limited visibility in its Premium Marketplace; whether NameSilo Marketplace listings appear at other registrars is Not verified.",
             ],
             [
@@ -120,11 +122,11 @@ export const whereToSellPost: BlogPost = {
         {
           type: "list",
           items: [
-            `**The price.** It sets the tier at Escrow.com and Atom Premium, and below ${usd(S.atomRetailMinimum.value)} it decides whether a minimum commission eats the sale.`,
-            `**Whether a buyer is already waiting.** Once you have a buyer, a ${pct(atomPay)} or ${pct(payLink)} pay link costs less than a ${pct(base)} listing where no minimum applies (AtomPay's and Dynadot's minimums are Not verified), and seller-paid escrow does too above ${usd(escrowMinBreakEven(base))}.`,
-            `**Where the domain is registered, and since when.** Afternic's Fast Transfer needs ${ft.minDays} days or more at a supported registrar and no ${ft.lockDays}-day lock; SedoMLS Premium needs a participating registrar.`,
+            `**The price.** It sets the tier at ${cite("Escrow.com", "escrowFees")} and ${cite("Atom Premium", "atomCommission")}, and below ${usd(S.atomRetailMinimum.value)} it decides whether a minimum commission eats the sale.`,
+            `**Whether a buyer is already waiting.** Once you have a buyer, a ${pct(atomPay)} or ${pct(payLink)} pay link (${cite("Atom seller terms", "atomSellerTerms")}, ${cite("Dynadot Pay Link", "dynadotPayLink")}) costs less than a ${pct(base)} listing where no minimum applies (AtomPay's and Dynadot's minimums are Not verified), and seller-paid escrow does too above ${usd(escrowMinBreakEven(base))}.`,
+            `**Where the domain is registered, and since when.** ${cite("Afternic's Fast Transfer", "afternicFastTransfer")} needs ${ft.minDays} days or more at a supported registrar and no ${ft.lockDays}-day lock; SedoMLS Premium needs a participating registrar.`,
             `**Which nameservers you will use.** Afternic's ${pct(S.afternicBasicNsPct.value)} and ${pct(S.afternicBoostNsPct.value)} rates need GoDaddy Aftermarket nameservers, Atom Premium requires Atom's name servers at all times, Atom's terms require nameservers pointed to Atom during a Standard listing's ${S.atomStandardRemovalNoticeDays.value}-day removal notice, and Sedo's ${pct(S.sedoParkedBuyNowPct.value)} Buy Now rate needs the name parked with Sedo (${cite("Sedo parking FAQ", "sedoParked")}). These conditions conflict, so check which one each listing depends on.`,
-            `**How you want to be paid.** Sedo pays by PayPal up to ${S.sedoPayoutMethods.paypalMax.toLocaleString("en-US")} USD, by wire for any amount, or by ACH to a US bank account for Sedo accounts with a US or Canadian address, up to ${S.sedoPayoutMethods.paypalMax.toLocaleString("en-US")} USD; NameSilo by ${S.namesiloPayoutMethods.value}.`,
+            `**How you want to be paid.** ${cite("Sedo", "sedoPayouts")} pays by PayPal up to ${S.sedoPayoutMethods.paypalMax.toLocaleString("en-US")} USD, by wire for any amount, or by ACH to a US bank account for Sedo accounts with a US or Canadian address, up to ${S.sedoPayoutMethods.paypalMax.toLocaleString("en-US")} USD; NameSilo by ${S.namesiloPayoutMethods.value} (${cite("NameSilo's selling guide", "nsSellBlog")}).`,
           ],
         },
 
@@ -133,8 +135,8 @@ export const whereToSellPost: BlogPost = {
           type: "list",
           ordered: true,
           items: [
-            `**Work out what you keep at your price (free).** Multiply the price by one minus the commission, then check the minimums: Escrow.com's is ${usd(t1.minFee)} up to ${usd(t1.upTo)}, Afternic's ${usd(S.afternicMinCommission.value)}; AtomPay's, NameSilo's, Dynadot's and Sedo's are Not verified (Atom's minimum retail transaction is ${usd(S.atomRetailMinimum.value)}).`,
-            `**If a buyer is waiting, send a pay link or open escrow (${pct(t2.ratePct)} to ${pct(payLink)} plus any minimum).** A pay link at ${pct(atomPay)} or ${pct(payLink)} costs less than escrow below ${usd(escrowMinBreakEven(payLink))} where no minimum applies (AtomPay's and Dynadot's minimums are Not verified); above ${usd(escrowMinBreakEven(atomPay))} seller-paid escrow costs less than both, as long as the buyer doesn't pay by card or PayPal.`,
+            `**Work out what you keep at your price (free).** Multiply the price by one minus the commission, then check the minimums: ${cite("Escrow.com's", "escrowFees")} is ${usd(t1.minFee)} up to ${usd(t1.upTo)}, ${cite("Afternic's", "afternicSell")} ${usd(S.afternicMinCommission.value)}; AtomPay's, NameSilo's, Dynadot's and Sedo's are Not verified (Atom's minimum retail transaction is ${usd(S.atomRetailMinimum.value)}).`,
+            `**If a buyer is waiting, send a pay link or open escrow (${pct(t2.ratePct)} to ${pct(payLink)} plus any minimum).** A pay link at ${pct(atomPay)} or ${pct(payLink)} costs less than ${cite("Escrow.com", "escrowFees")} below ${usd(escrowMinBreakEven(payLink))} where no minimum applies (AtomPay's and Dynadot's minimums are Not verified); above ${usd(escrowMinBreakEven(atomPay))} seller-paid escrow costs less than both, as long as the buyer doesn't pay by card or PayPal.`,
             `**Without a buyer, choose between a low commission and distribution (${pct(base)} to ${pct(highest)} on a sale).** A ${pct(base)} listing keeps the most per sale; Afternic and SedoMLS charge ${pct(lowest)} to ${pct(highest)} for listing at partners. NameSilo's own 2020 selling guide, updated ${fmtDate(S.namesiloOlderRange.updated)}, says "${S.namesiloOlderRange.value}" without saying when ${pct(S.namesiloOlderRange.low)} applies (${cite("NameSilo blog", "nsSellBlog")}), so the tables below use ${pct(base)}.`,
             `**Check the nameserver and exclusivity conditions before listing in two places (free).** Atom Standard listings aren't exclusive, while Afternic's exclusivity terms are Not verified; Afternic's reduced rates need GoDaddy Aftermarket nameservers, which conflicts with Atom's nameserver condition during a Standard listing's removal notice (${cite("Atom seller terms", "atomSellerTerms")}). Afternic names outside Fast Transfer stay in its Standard Network, where you complete the transfer by hand.`,
             `**Set the payout method before the sale (free by PayPal at Sedo up to ${S.sedoPayoutMethods.paypalMax.toLocaleString("en-US")} USD).** Sedo says most banks charge a fee to receive a wire and it isn't responsible for bank charges (${cite("Sedo payouts", "sedoPayouts")}). Dynadot pays sale proceeds into a Sales Balance you withdraw from, and PayPal may deduct a fee (${cite("Dynadot payouts", "dynadotPayout")}). Escrow.com pays out by ACH at ${usd(E.disbursementAch.value)} (US only), US wire at ${usd(E.disbursementUsWire.value)} or international wire at ${usd(E.disbursementIntlWire.value)}.`,
@@ -145,11 +147,11 @@ export const whereToSellPost: BlogPost = {
         { type: "h2", id: "what-you-keep", text: "What you keep at each sale size" },
         {
           type: "p",
-          text: `The table subtracts each published commission and nothing else: no payout-method fee, bank charge or tax. Escrow.com's ${usd(t1.minFee)} minimum applies at ${usd(small)} and Afternic's ${usd(S.afternicMinCommission.value)} minimum doesn't bind at these prices. AtomPay's, Dynadot's, NameSilo's and Sedo's minimums are Not verified, so their ${usd(small)} cells are upper bounds.`,
+          text: `The table subtracts each published commission and nothing else: no payout-method fee, bank charge or tax. ${cite("Escrow.com's fee page", "escrowFees")} sets a ${usd(t1.minFee)} minimum that applies at ${usd(small)}, and ${cite("Afternic's", "afternicSell")} ${usd(S.afternicMinCommission.value)} minimum doesn't bind at these prices. AtomPay's, Dynadot's, NameSilo's and Sedo's minimums are Not verified, so their ${usd(small)} cells are upper bounds.`,
         },
         {
           type: "table",
-          caption: `Amount the seller keeps after the commission, at ${usd(small)}, ${usd(mid)} and ${usd(large)}. Rates from each marketplace's page under Sources.`,
+          caption: `Amount the seller keeps after the commission, at ${usd(small)}, ${usd(mid)} and ${usd(large)}. Rates from ${cite("Atom", "atomCommission")}, ${cite("Atom seller terms", "atomSellerTerms")}, ${cite("Dynadot", "dynadotMarket")}, ${cite("Dynadot Pay Link", "dynadotPayLink")}, ${cite("Escrow.com", "escrowFees")}, ${cite("NameSilo", "nsMarketplace")}, ${cite("Sedo", "sedoParked")}, ${cite("SedoMLS", "sedoMls")} and ${cite("Afternic", "afternicSell")}.`,
           columns: ["Route", "Commission", usd(small), usd(mid), usd(large)],
           rows: [
             ["AtomPay (buyer already found; Atom's seller terms)", pct(atomPay), ...keepWithMin(atomPay)],
@@ -171,11 +173,11 @@ export const whereToSellPost: BlogPost = {
         },
         {
           type: "p",
-          text: `A route that charges more than ${pct(base)} leaves you the same amount only if it sells the name for more. The marketplaces make claims we could not check: Afternic that Boost "can contribute to a ${pct(S.afternicReachClaims.boostPct)} increase in sales performance" and that Fast Transfer names get the highest average sale price, Sedo that SedoMLS brings three-times faster sales. None gives a price uplift you can set against this break-even table.`,
+          text: `A route that charges more than ${pct(base)} leaves you the same amount only if it sells the name for more. The marketplaces make claims we could not check: ${cite("Afternic", "afternicSell")} that Boost "can contribute to a ${pct(S.afternicReachClaims.boostPct)} increase in sales performance" and that Fast Transfer names get the highest average sale price, ${cite("Sedo", "sedoSell")} that SedoMLS brings three-times faster sales. None gives a price uplift you can set against this break-even table.`,
         },
         {
           type: "table",
-          caption: `Sale price needed to keep what a ${pct(base)} sale keeps (${keep(base).join(", ")}).`,
+          caption: `Sale price needed to keep what a ${pct(base)} sale keeps (${keep(base).join(", ")}), at the commissions of ${cite("Afternic", "afternicSell")} and ${cite("SedoMLS", "sedoMls")}.`,
           columns: ["Commission", `Matches ${usd(small)} at ${pct(base)}`, `Matches ${usd(mid)} at ${pct(base)}`, `Matches ${usd(large)} at ${pct(base)}`],
           rows: matchRates.map((rate) => [pct(rate), ...sizes.map((p) => usd(priceToMatch(p, base, rate), true))]),
         },
@@ -184,11 +186,11 @@ export const whereToSellPost: BlogPost = {
         {
           type: "list",
           items: [
-            `**NameSilo explains its ${pct(S.namesiloOlderRange.low)} figure.** If a NameSilo page says when a commission below ${pct(base)} applies, its rows change.`,
-            "**Sedo's price list loads.** It holds the standard rate and the per-extension minimums. The 15% standard rate used here comes from the heading of a Sedo FAQ about SedoMLS Platinum and Premium, and the minimums are Not verified.",
+            `**NameSilo explains its ${pct(S.namesiloOlderRange.low)} figure.** If a NameSilo page says when a commission below ${pct(base)} applies, its rows change; ${cite("NameSilo's 2020 selling guide", "nsSellBlog")} gives the lower figure.`,
+            `**Sedo's price list loads.** It holds the standard rate and the per-extension minimums. The 15% standard rate used here comes from the heading of a ${cite("Sedo FAQ about SedoMLS Platinum and Premium", "sedoMls")}, and the minimums are Not verified.`,
             "**A commission plan changes.** Afternic's Basic and Boost plans and Atom's listing levels are priced on the dates under Sources; check the plan in your account before you list.",
             `**The transfer locks change.** Fast Transfer excludes names held less than ${ft.minDays} days or under a ${ft.lockDays}-day lock. ICANN's Board adopted transfer-policy recommendations on ${fmtDate(I.boardAdoptedTransferRecs.value)} (${cite("ICANN Board", "icannBoardTransfer")}) that set a ${I.newLockHours.value}-hour (${I.newLockHours.days}-day) restriction after registration and after a transfer and remove the ${I.lockAfterChangeOfRegistrantDays.value}-day lock after a change of registrant (${cite("GNSO final report", "gnsoTprReport")}). The effective date is ${I.newPolicyEffectiveDate.value}.`,
-            `**Payout costs.** The tables leave out bank wire fees, PayPal fees, currency conversion and Escrow.com's ${usd(E.intlWireBuyerFee.value)} fee when a buyer outside the US pays by international wire.`,
+            `**Payout costs.** The tables leave out bank wire fees, PayPal fees, currency conversion and ${cite("Escrow.com's", "escrowFees")} ${usd(E.intlWireBuyerFee.value)} fee when a buyer outside the US pays by international wire.`,
           ],
         },
 
@@ -198,7 +200,7 @@ export const whereToSellPost: BlogPost = {
           items: [
             {
               question: `Is the NameSilo Marketplace commission ${pct(S.namesiloOlderRange.low)} or ${pct(base)}?`,
-              answer: `${pct(base)}, paid by the seller, per NameSilo's Marketplace support page and a March 2026 NameSilo post that adds there is no separate escrow fee. NameSilo's 2020 selling guide still says "${S.namesiloOlderRange.value}" without saying when ${pct(S.namesiloOlderRange.low)} applies, so this post uses ${pct(base)}.`,
+              answer: `${pct(base)}, paid by the seller, per ${cite("NameSilo's Marketplace support page", "nsMarketplace")} and a March 2026 NameSilo post that adds there is no separate escrow fee. NameSilo's 2020 selling guide still says "${S.namesiloOlderRange.value}" without saying when ${pct(S.namesiloOlderRange.low)} applies, so this post uses ${pct(base)}.`,
             },
             {
               question: "Afternic or SedoMLS for registrar distribution?",
@@ -210,7 +212,7 @@ export const whereToSellPost: BlogPost = {
             },
             {
               question: "Is Dan.com still operating?",
-              answer: `Not as a separate site we could reach. On ${fmtDate(FACTS.sources.danCom.checked)} dan.com redirected to afternic.com with an HTTP 301, and no Dan.com fee or payout page loaded. Whether former Dan.com listings now appear in Afternic, and on what terms, is Not verified.`,
+              answer: `Not as a separate site we could reach. On ${fmtDate(FACTS.sources.danCom.checked)} ${cite("dan.com", "danCom")} redirected to afternic.com with an HTTP 301, and no Dan.com fee or payout page loaded. Whether former Dan.com listings now appear in Afternic, and on what terms, is Not verified.`,
             },
           ],
         },

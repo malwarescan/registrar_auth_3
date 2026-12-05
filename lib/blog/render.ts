@@ -1,3 +1,4 @@
+import { mentionsIn } from "@/lib/entities";
 import { OPERATOR, OPERATOR_DISCLOSURE, ORG_ID, SITE_NAME, WEBSITE_ID, getSiteUrl } from "@/lib/site";
 import { fmtDate } from "./facts";
 import { BLOG_PATH } from "./posts";
@@ -32,6 +33,35 @@ export const BYLINE = `${SITE_NAME} research`;
 /** Closing disclosure, shown at the end of every post after the sources. */
 export const CLOSING_DISCLOSURE = `${OPERATOR_DISCLOSURE} ${OPERATOR.name} sells domain registrations and runs the NameSilo Marketplace mentioned in some posts. Every fee, period and capability here, NameSilo's included, comes from the official page listed under Sources with the date it was checked; anything we could not confirm on an official page says "Not verified".`;
 
+/** Heading of the compact list at the bottom of every post (anchor id "sources"). */
+export const SOURCES_HEADING = "Sources & methodology";
+
+/** Every text field of a block, markup included. */
+export function blockRawText(block: BlogBlock): string[] {
+  switch (block.type) {
+    case "p":
+    case "h2":
+      return [block.text];
+    case "list":
+      return block.items;
+    case "table":
+      return [block.caption, ...block.columns, ...block.rows.flat()];
+    case "faq":
+      return block.items.flatMap((item) => [item.question, item.answer]);
+  }
+}
+
+/** External hrefs the post's body links inline, in order of first appearance. */
+export function inlineLinks(blocks: BlogBlock[]): string[] {
+  const urls = blocks.flatMap(blockRawText).flatMap((t) => parseInline(t).flatMap((p) => (p.kind === "link" && /^https?:\/\//.test(p.href) ? [p.href] : [])));
+  return [...new Set(urls)];
+}
+
+/** Every external URL the article links: inline links, then the linked entries of the Sources list. */
+export function linkedUrls(post: RenderedPost): string[] {
+  return [...new Set([...inlineLinks(post.blocks), ...post.sources.filter((s) => s.linked).map((s) => s.url)])];
+}
+
 export function tableOfContents(blocks: BlogBlock[]) {
   return blocks.flatMap((block) => (block.type === "h2" ? [{ id: block.id, text: block.text }] : []));
 }
@@ -49,7 +79,7 @@ export function blockToMarkdown(block: BlogBlock, site: string): string {
       return block.items.map((item, index) => `${block.ordered ? `${index + 1}.` : "-"} ${inlineMarkdown(item, site)}`).join("\n");
     case "table":
       return [
-        `*${block.caption}*`,
+        `*${inlineMarkdown(block.caption, site)}*`,
         "",
         `| ${block.columns.map(cell).join(" | ")} |`,
         `|${block.columns.map(() => "---").join("|")}|`,
@@ -67,8 +97,8 @@ export function postToMarkdown(post: RenderedPost) {
       `# ${post.title}`,
       [`Canonical: ${site}${post.path}`, `By: ${BYLINE}`, `Published: ${post.datePublished}`, `Updated: ${post.dateModified}`].join("\n"),
       ...post.blocks.map((block) => blockToMarkdown(block, site)),
-      "## Sources",
-      post.sources.map((s) => `- [${s.label}](${s.url}), checked ${fmtDate(s.checked)}`).join("\n"),
+      `## ${SOURCES_HEADING}`,
+      post.sources.map((s) => `- ${s.linked ? `[${s.label}](${s.url})` : s.label}, checked ${fmtDate(s.checked)}`).join("\n"),
       `> ${CLOSING_DISCLOSURE}`,
     ].join("\n\n") + "\n"
   );
@@ -94,6 +124,8 @@ export function postJsonLd(post: RenderedPost) {
         inLanguage: "en",
         author: org,
         publisher: org,
+        citation: linkedUrls(post),
+        mentions: mentionsIn([post.title, post.description, ...post.blocks.flatMap(blockRawText).map(plainText)].join("\n")),
       },
       {
         "@type": "BreadcrumbList",

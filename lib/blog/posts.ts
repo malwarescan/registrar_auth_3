@@ -1,4 +1,4 @@
-import { source } from "./facts";
+import { isOwnerUrl, source } from "./facts";
 import { domainFlippingPost } from "./posts/domain-flipping-break-even";
 import { buyListedDomainPost } from "./posts/buy-listed-domain";
 import { escrowStepByStepPost } from "./posts/escrow-step-by-step";
@@ -10,7 +10,7 @@ import { takenDomainRoutePost } from "./posts/taken-domain-route";
 import { udrpOrBuyPost } from "./posts/udrp-or-buy";
 import { whereToSellPost } from "./posts/where-to-sell-a-domain";
 import { whoOwnsThisDomainPost } from "./posts/who-owns-this-domain";
-import type { BlogPost, RenderedPost } from "./types";
+import type { BlogBlock, BlogPost, RenderedPost } from "./types";
 
 export const BLOG_PATH = "/blog";
 
@@ -36,13 +36,35 @@ export function listPosts(includeDrafts = blogPreview()): BlogPost[] {
 
 export const blogPostPath = (slug: string) => `${BLOG_PATH}/${slug}`;
 
+const LINK = /\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g;
+
+/** [label](owner url) -> label: the owner page is still named, as plain text. */
+export const unlinkOwner = (text: string) => text.replace(LINK, (match, label: string, url: string) => (isOwnerUrl(url) ? label : match));
+
+export function mapBlockText(block: BlogBlock, fn: (text: string) => string): BlogBlock {
+  switch (block.type) {
+    case "p":
+      return { ...block, text: fn(block.text) };
+    case "h2":
+      return block;
+    case "list":
+      return { ...block, items: block.items.map(fn) };
+    case "table":
+      return { ...block, caption: fn(block.caption), rows: block.rows.map((row) => row.map(fn)) };
+    case "faq":
+      return { ...block, items: block.items.map((item) => ({ ...item, answer: fn(item.answer) })) };
+  }
+}
+
 export function renderPost(post: BlogPost): RenderedPost {
   const { build, ...meta } = post;
   const body = build();
-  const sources = body.sources.map(source);
+  const linkOwner = Boolean(post.linkOwner);
+  const sources = body.sources.map(source).map((s) => ({ ...s, linked: linkOwner || s.kind !== "owner" }));
+  const blocks = linkOwner ? body.blocks : body.blocks.map((block) => mapBlockText(block, unlinkOwner));
   // dateModified follows the newest source check, never build time, and never precedes publication.
   const dateModified = [...sources.map((s) => s.checked), post.datePublished].sort().at(-1)!;
-  return { ...meta, blocks: body.blocks, sources, dateModified, path: blogPostPath(post.slug) };
+  return { ...meta, linkOwner, blocks, sources, dateModified, path: blogPostPath(post.slug) };
 }
 
 export function getPost(slug: string, includeDrafts = blogPreview()): RenderedPost | null {

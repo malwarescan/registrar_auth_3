@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { CopyPageButton } from "@/components/ui/CopyPageButton";
 import { fmtDate } from "@/lib/blog/facts";
-import { BYLINE, CLOSING_DISCLOSURE, parseInline, tableOfContents } from "@/lib/blog/render";
+import { BYLINE, CLOSING_DISCLOSURE, SOURCES_HEADING, parseInline, tableOfContents } from "@/lib/blog/render";
 import type { BlogBlock, RenderedPost } from "@/lib/blog/types";
 
 const h2 = "scroll-mt-24 pt-2 text-xl font-bold text-[var(--on-surface)]";
@@ -58,7 +58,9 @@ function Block({ block }: { block: BlogBlock }): ReactNode {
       return (
         <div className="overflow-x-auto">
           <table className="w-full min-w-[640px] border-collapse text-sm">
-            <caption className={`mb-2 text-left text-xs ${muted}`}>{block.caption}</caption>
+            <caption className={`mb-2 text-left text-xs ${muted}`}>
+              <Inline text={block.caption} />
+            </caption>
             <thead>
               <tr className="border-b border-[var(--outline-variant)] text-left">
                 {block.columns.map((column) => (
@@ -165,14 +167,18 @@ export function BlogPostView({ post }: { post: RenderedPost }) {
 
       <section className="space-y-2" aria-labelledby="sources">
         <h2 id="sources" className={h2}>
-          Sources
+          {SOURCES_HEADING}
         </h2>
         <ul className={`list-disc space-y-1 pl-6 text-sm ${muted}`}>
           {post.sources.map((s) => (
-            <li key={s.url}>
-              <a href={s.url} rel="noopener" className={link}>
-                {s.label}
-              </a>
+            <li key={s.id}>
+              {s.linked ? (
+                <a href={s.url} rel="noopener" className={link}>
+                  {s.label}
+                </a>
+              ) : (
+                <span>{s.label}</span>
+              )}
               , checked {fmtDate(s.checked)}
             </li>
           ))}

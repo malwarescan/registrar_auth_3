@@ -112,7 +112,7 @@ export const hostVsRegistrarPost: BlogPost = {
           type: "list",
           items: [
             "**Is the problem the domain or the content?** A registrar acts on the whole domain; a host can remove a single page. Phishing and malware concern both; a copyright complaint about one page concerns the host.",
-            `**Which company holds which role.** Domain RDAP names the registrar, the NS record names the DNS operator, and the IP's network names the host or a CDN in front of it. On ${run} example.com used Cloudflare for DNS and for its addresses, while its registrar entry read "${H.exampleRegistrar.value}" (IANA ID ${H.exampleRegistrar.ianaId}).`,
+            `**Which company holds which role.** Domain RDAP names the registrar, the NS record names the DNS operator, and the IP's network names the host or a CDN in front of it. On ${run} example.com used Cloudflare for DNS and for its addresses, while its registrar entry read "${H.exampleRegistrar.value}" (IANA ID ${H.exampleRegistrar.ianaId}; ${cite("Verisign RDAP for example.com", "rdapExampleCom")}).`,
             `**Whether a CDN sits in front.** If the IP's network is a CDN, the three lookups won't show the origin host. ${cf("Cloudflare")} gives the origin IP to the hosting provider, not as a rule to the reporter.`,
             `**What you want from the contact.** An abuse report needs evidence; a purchase needs the registrant, reached as in [reaching a redacted owner](${REACH_POST}); a trademark claim needs the registrant and possibly UDRP.`,
             "**Whether the extension is generic or a country code.** ICANN's registrar contract covers its accredited registrars for generic extensions; country-code registries set their own rules.",
@@ -129,7 +129,7 @@ export const hostVsRegistrarPost: BlogPost = {
             `**Read the A records, following any CNAME (seconds; no fee stated).** The A query for example.com returned ${exA.join(" and ")}; www.python.org is a CNAME to ${H.pythonA.wwwCname}, which returned ${pyA.length} addresses from ${pyA[0]} to ${pyA.at(-1)}. These are the IPv4 addresses visitors connect to; IPv6 (AAAA) addresses need their own IP lookup, since they can sit in a different network.`,
             `**Look up the IP's network in RDAP (seconds; no fee stated).** Query ${cite("ARIN's RDAP", "arinRdap")}; its bootstrap server sends the query to the regional registry that holds the address, and ${cite("RIPE's", "ripeRdap")} answers with an HTTP 301 redirect. Read the network range, the organization and its abuse entity. 104.20.23.154 belonged to ${H.exampleIpNet.value}, ${H.exampleIpNet.net104.split(" (")[0]}, abuse ${H.exampleIpNet.abuse} (${cite("ARIN", "arinIpCloudflare")}).`,
             `**Decide whether that network is the host or a CDN (minutes; no fee stated).** Read the network's abuse policy. ${cf()} says it doesn't host content behind its CDN and can't remove it; content stored through its Pages, Workers, Stream, Workers KV or Images products is the exception, where Cloudflare may be the host.`,
-            `**Send the report to the right party and keep a copy (no fee stated; registrar records kept ${H.raaRecords.years} years).** Domain abuse goes to the registrar's abuse contact, which must confirm receipt (section ${H.raaAbuseContact.section}); content goes to the host or the CDN's form. The registrar must document reports and responses and keep the records for the shorter of ${H.raaRecords.years} years or the legal maximum (section ${H.raaRecords.section}).`,
+            `**Send the report to the right party and keep a copy (no fee stated; registrar records kept ${H.raaRecords.years} years).** Domain abuse goes to the registrar's abuse contact, which must confirm receipt (${cite("Registrar Accreditation Agreement", "icannRaa")} section ${H.raaAbuseContact.section}); content goes to the host or the CDN's form. The registrar must document reports and responses and keep the records for the shorter of ${H.raaRecords.years} years or the legal maximum (section ${H.raaRecords.section}).`,
           ],
         },
 
@@ -165,7 +165,7 @@ export const hostVsRegistrarPost: BlogPost = {
         },
         {
           type: "p",
-          text: `The registrar entry for example.com is a reserved IANA entry rather than a commercial registrar, and its abuse entity was blank, so for that domain lookup 1 names no one to write to. Both sites' addresses belonged to CDN networks, Cloudflare and Fastly, so lookup 3 named the company in front of the site, not where its files are kept.`,
+          text: `The ${cite("registrar entry for example.com", "rdapExampleCom")} is a reserved IANA entry rather than a commercial registrar, and its abuse entity was blank, so for that domain lookup 1 names no one to write to. Both sites' addresses belonged to CDN networks, ${cite("Cloudflare", "arinIpCloudflare")} and ${cite("Fastly", "arinIpFastly")}, so lookup 3 named the company in front of the site, not where its files are kept.`,
         },
 
         { type: "h2", id: "what-would-change-this-answer", text: "What would change this answer" },
@@ -174,7 +174,7 @@ export const hostVsRegistrarPost: BlogPost = {
           items: [
             `**The site uses a CDN's own hosting.** ${cf("Cloudflare")} lists Pages, Workers, Workers KV, Stream and Images as services where it may be the origin host and may remove content itself.`,
             `**The records change.** The A records above carried a ${H.exampleA.ttlSeconds}-second TTL, so a site can move to new addresses quickly; rerun lookups 2 and 3 on the day you report.`,
-            `**The extension is a country code without RDAP.** ${cov.ccWithRdap} of ${cov.ccTlds} two-letter extensions had an RDAP server in IANA's file of ${fmtDate("2026-12-02")}; for the rest, the registry's own lookup and rules apply.`,
+            `**The extension is a country code without RDAP.** ${cov.ccWithRdap} of ${cov.ccTlds} two-letter extensions had an RDAP server in ${cite("IANA's file", "ianaRdapBootstrap")} of ${fmtDate("2026-12-02")}; for the rest, the registry's own lookup and rules apply.`,
             `**The registrant is redacted and you need them, not the registrar.** That is a separate route with its own deadlines, covered in [reaching a redacted owner](${REACH_POST}).`,
             `**ICANN amends the contract.** The section ${H.raaDnsAbuse.section} mitigation duty is in the current text of the ${raa()}; a later amendment would change what a registrar must do.`,
           ],
@@ -190,7 +190,7 @@ export const hostVsRegistrarPost: BlogPost = {
             },
             {
               question: "Can the registrar take one page down, or only the whole domain?",
-              answer: "A registrar acts on the domain as a whole, which takes every page offline with it. Cloudflare's abuse policy says content complaints are generally not properly addressed by registrars for that reason; a host can remove a single page.",
+              answer: `A registrar acts on the domain as a whole, which takes every page offline with it. ${cite("Cloudflare's abuse policy", "cloudflareAbuse")} says content complaints are generally not properly addressed by registrars for that reason; a host can remove a single page.`,
             },
             {
               question: "Why does the IP lookup show Cloudflare and not the real host?",
@@ -202,7 +202,7 @@ export const hostVsRegistrarPost: BlogPost = {
             },
             {
               question: "WHOIS or RDAP: which lookup should I use?",
-              answer: `RDAP where it exists. ICANN no longer requires WHOIS from generic registries and registrars except for .com, .name and .post, and ${cov.value.toLocaleString("en-US")} of ${cov.rootTlds.toLocaleString("en-US")} extensions listed an RDAP server; for IP addresses, ARIN and RIPE answer RDAP queries too.`,
+              answer: `RDAP where it exists. ${cite("ICANN", "icannRdap")} no longer requires WHOIS from generic registries and registrars except for .com, .name and .post, and ${cov.value.toLocaleString("en-US")} of ${cov.rootTlds.toLocaleString("en-US")} extensions listed an RDAP server; for IP addresses, ARIN and RIPE answer RDAP queries too.`,
             },
           ],
         },
