@@ -40,6 +40,7 @@ export const ENTITIES: Entity[] = [
   { name: "Amazon Web Services", url: "https://aws.amazon.com/", sameAs: wiki("Amazon_Web_Services", "Q456157"), match: /\bAmazon\b|\bAWS\b/ },
   { name: "Fastly", url: "https://www.fastly.com/", match: /\bFastly\b/ },
   { name: "catch.club", url: "https://catch.club/", match: /\bcatch\.club\b/i },
+  { name: "DNJournal", url: "https://www.dnjournal.com/", match: /\bDNJournal\b/ },
   { name: "Bodis", url: "https://www.bodis.com/", match: /\bBodis\b/ },
 ];
 

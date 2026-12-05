@@ -13,6 +13,7 @@ import { adsensePublisherShare, premiumComputed } from "../lib/blog/premium";
 import { flippingComputed } from "../lib/blog/flipping";
 import priceSnapshot from "../data/namesilo-prices.json";
 import { buyingComputed } from "../lib/blog/buying";
+import { datasetCsv, valuationComputed } from "../lib/blog/valuation";
 import { CLOSING_DISCLOSURE, SOURCES_HEADING, inlineLinks, linkedUrls, plainText, postJsonLd, postToMarkdown } from "../lib/blog/render";
 import { isOwnerHomepage, isOwnerUrl, source } from "../lib/blog/facts";
 import type { BlogBlock, RenderedPost } from "../lib/blog/types";
@@ -115,7 +116,7 @@ for (const post of posts) {
 const banned =
   /seamless|robust|cutting-edge|game-changer|best-in-class|unparalleled|holistic|synergy|supercharge|empower|unlock the power|leverage|utilize|thrilled to announce|excited to share|in today's fast-paced|let's dive in|delve|industry-leading|\bbest\b|#1\b|top pick|editor['’]s choice|\bwinner\b|★|\b\d(\.\d)?\s?\/\s?5\b|star rating|\brating\b/i;
 const HUB_HOST = /(^|\.)(namemog\.com|tldeezy\.com|urlsnatcher\.com|snatch\.auction|tld\.reviews)$/i;
-const hubMeta = /namemog|tldeezy|urlsnatcher|snatch\.auction|brandoph|namesnatcher|tld\.reviews|chatgpt|perplexity|\bLLMs?\b|\bAI\b|citation|retriev|indexnow|\bGEO\b|\bAEO\b|answer engine|monitor/i;
+const hubMeta = /namemog|tldeezy|urlsnatcher|snatch\.auction|brandoph|namesnatcher|tld\.reviews|chatgpt|perplexity|\bLLMs?\b|(?<!\.)\bAI\b(?!\.[a-z])|citation|retriev|indexnow|\bGEO\b|\bAEO\b|answer engine|monitor/i;
 const emoji = /\p{Extended_Pictographic}/u;
 const PROPER = /^(ICANN|NameSilo|Escrow|Escrow\.com|WIPO|UDRP|RDAP|Sedo|Dynadot|DropCatch|Domain|Concierge|Defender|Marketplace|Transfer|Policy|Rules|Reverse|Name|Hijacking|Lookup|I|II|ERRP|Saw|WHOIS|RDRS|Afternic|Sedo|SedoMLS|Atom|Dan|Dan.com|Dynadot|Radix|Identity|Digital|Google|Registry|AdSense|Sedo|Bodis)$/;
 for (const post of posts) {
@@ -126,6 +127,7 @@ for (const post of posts) {
   assert(`${post.slug}: gate 3 banned lexicon`, !banned.test(text), text.match(banned)?.[0]);
   assert(`${post.slug}: gate 3 hub-meta`, !hubMeta.test(text), text.match(hubMeta)?.[0]);
   assert(`${post.slug}: gate 3 emoji`, !emoji.test(text));
+  assert(`${post.slug}: no unfilled template placeholder`, !text.includes("${"), text.slice(Math.max(0, text.indexOf("${") - 40), text.indexOf("${") + 40));
   assert(`${post.slug}: gate 3 participial spin`, !/,\s*(ensuring|enabling|allowing|empowering|streamlining|fostering)\b/i.test(text));
   for (const heading of [post.title, ...h2s(post).map((h) => h.text)]) {
     const caps = words(heading).slice(1).filter((w) => /^[A-Z][a-z]/.test(w) && !PROPER.test(w.replace(/[^\w.]/g, "")));
@@ -207,6 +209,8 @@ for (const [tld, value] of Object.entries(facts.flipping.nsRenew).filter(([k]) =
 assert("flipping .com floor = registry fee + ICANN fee", Math.round((facts.flipping.comRegistryFee.value + facts.flipping.icannTransactionFee.value) * 100) / 100 === facts.flipping.comCostFloor.value);
 // Buying post: route totals, plan installments and the holding-vs-broker threshold, recomputed from the facts.
 buyingComputed().forEach((n) => allowed.add(n));
+// Valuation post: commission nets, appraisal-fee shares and ratios, recomputed from the facts.
+valuationComputed().forEach((n) => allowed.add(n));
 assert("snapshot date = nsPriceSnapshot source date", priceSnapshot.checked === facts.sources.nsPriceSnapshot.checked);
 
 const MONTHS = "January|February|March|April|May|June|July|August|September|October|November|December";
@@ -288,6 +292,52 @@ for (const post of posts) {
     if (states) assert(`${post.slug}: numeric section has an inline source link: ${h.id}`, inlineLinks(blocks).length > 0);
   }
 }
+
+/* ------------------------------------------------ published datasets (/data/<slug>.json and .csv) */
+for (const post of posts.filter((p) => p.dataset)) {
+  const file = post.dataset!.build(post.slug);
+  const json = JSON.parse(JSON.stringify(file)) as typeof file;
+  assert(`${post.slug}: dataset JSON round-trips`, JSON.stringify(json) === JSON.stringify(file));
+  for (const key of ["title", "description", "dateModified", "method", "sampleFrame", "n", "columns", "rows", "sources", "license"] as const)
+    assert(`${post.slug}: dataset has ${key}`, json[key] !== undefined && json[key] !== "");
+  assert(`${post.slug}: dataset license`, json.license === "CC BY 4.0");
+  assert(`${post.slug}: dataset url`, json.url === `/data/${post.slug}.json`);
+  for (const c of json.columns) assert(`${post.slug}: dataset column ${c.name} described`, c.unit.length > 0 && c.definition.length > 5);
+  for (const r of json.rows) assert(`${post.slug}: dataset row has every column`, json.columns.every((c) => r[c.name] !== undefined));
+  for (const src of json.sources) assert(`${post.slug}: dataset source checked ${src.url}`, /^https:\/\//.test(src.url) && dates.has(src.checked));
+  // Aggregates only: no row is a single sale and no segment is below the published minimum.
+  for (const r of json.rows) assert(`${post.slug}: dataset row is an aggregate (${r.segment})`, Number(r.n) >= facts.valuation.minSegment && !/\.[a-z]{2,}$/i.test(String(r.segment).replace(/^\.[a-z]+$/, "")));
+  const csv = datasetCsv(file).trim().split("\n");
+  assert(`${post.slug}: CSV header = JSON columns`, csv[0] === json.columns.map((c) => c.name).join(","));
+  assert(`${post.slug}: CSV rows = JSON rows`, csv.length - 1 === json.rows.length);
+  // The post's numbers match the file.
+  const text = prose(post);
+  const row = (group: string, segment: string) => json.rows.find((r) => r.group === group && r.segment === segment);
+  const money = (v: unknown) => `$${Number(v).toLocaleString("en-US")}`;
+  for (const [g, seg] of [["extension", ".com"], ["extension", ".ai"], ["all", "all reported sales"], ["com_word_type", "One dictionary word"], ["com_word_type", "Two or three words"], ["com_word_type", "Brandable (letters, no English word match)"], ["com_length", "3 characters"]]) {
+    const r = row(g, seg);
+    assert(`${post.slug}: dataset row ${g}/${seg}`, Boolean(r));
+    if (r) for (const k of ["p25_usd", "median_usd", "p75_usd"]) assert(`${post.slug}: post states ${g}/${seg} ${k} = file`, text.includes(money(r[k])), money(r[k]));
+  }
+  assert(`${post.slug}: post states the dataset size`, text.includes(json.n.toLocaleString("en-US")));
+  // Visible download links near the tables.
+  const html = renderToStaticMarkup(<BlogPostView post={post} />);
+  assert(`${post.slug}: page links the JSON and CSV`, html.includes(`href="/data/${post.slug}.json"`) && html.includes(`href="/data/${post.slug}.csv"`) && html.includes("Download this table"));
+  // Dataset node in the JSON-LD @graph, tied to the article.
+  const graph = postJsonLd(post)["@graph"] as Array<Record<string, unknown>>;
+  const ds = graph.find((n) => n["@type"] === "Dataset");
+  const article = graph.find((n) => n["@type"] === "Article");
+  assert(`${post.slug}: Dataset JSON-LD present`, Boolean(ds));
+  assert(`${post.slug}: Article isBasedOn the Dataset`, (article?.isBasedOn as { "@id": string } | undefined)?.["@id"] === ds?.["@id"]);
+  if (ds) {
+    for (const key of ["name", "description", "creator", "temporalCoverage", "variableMeasured", "distribution", "isBasedOn", "license", "citation"]) assert(`${post.slug}: Dataset has ${key}`, ds[key] !== undefined);
+    assert(`${post.slug}: Dataset is free`, ds.isAccessibleForFree === true);
+    const dist = ds.distribution as Array<Record<string, string>>;
+    assert(`${post.slug}: Dataset distribution JSON + CSV`, dist.some((d) => d.contentUrl.endsWith(`/data/${post.slug}.json`) && d.encodingFormat === "application/json") && dist.some((d) => d.contentUrl.endsWith(`/data/${post.slug}.csv`) && d.encodingFormat === "text/csv"));
+    assert(`${post.slug}: Dataset distribution dated`, dist.every((d) => d.dateModified === json.dateModified));
+  }
+}
+assert("dataset route exists", readFileSync("app/data/[file]/route.ts", "utf8").includes("generateStaticParams"));
 
 /* ------------------------------------------------ owner-link quota */
 {

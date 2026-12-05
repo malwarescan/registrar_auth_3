@@ -30,6 +30,28 @@ export type BlogBody = {
   sources: string[];
 };
 
+/** A post's machine-readable table, served at /data/<slug>.json and /data/<slug>.csv (app/data/[file]/route.ts). Aggregates only. */
+export type DatasetFile = {
+  title: string;
+  description: string;
+  dateModified: string;
+  method: string;
+  sampleFrame: string;
+  n: number;
+  columns: Array<{ name: string; unit: string; definition: string }>;
+  rows: Array<Record<string, string | number>>;
+  sources: Array<{ url: string; checked: string }>;
+  license: string;
+  url: string;
+};
+
+export type PostDataset = {
+  /** ISO 8601 interval, e.g. "2025-12-22/2026-11-29". */
+  temporalCoverage: string;
+  variableMeasured: string[];
+  build: (slug: string) => DatasetFile;
+};
+
 export type BlogPost = {
   slug: string;
   /** Sentence case; states the decision. */
@@ -53,6 +75,8 @@ export type BlogPost = {
    * and only on posts that also link 2 or more neutral authorities (scripts/qa-blog.tsx).
    */
   linkOwner?: boolean;
+  /** Optional dataset published with the post (JSON + CSV) and described by a schema.org Dataset node. */
+  dataset?: PostDataset;
   build: () => BlogBody;
 };
 

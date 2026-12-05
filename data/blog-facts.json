@@ -654,6 +654,69 @@
       "label": "NameSilo blog: How to flip domains? Buy low and sell high (6 March 2026, updated 13 November 2026)",
       "checked": "2026-12-05",
       "quote": "Paying retail renewal rates: At $15-20/year per domain, a 100-domain portfolio costs $1,500-2,000 annually."
+    },
+    "dnjArchive": {
+      "url": "https://www.dnjournal.com/archive/domainsales-archive.htm",
+      "label": "DNJournal: Domain sales archive (2026 sales reports)",
+      "checked": "2026-12-05",
+      "kind": "vendor",
+      "quote": "Domain Sales Archive 2026 Story Title Date Archived"
+    },
+    "dnjLatest": {
+      "url": "https://www.dnjournal.com/domainsales.htm",
+      "label": "DNJournal: Latest domain sales report (two weeks ending 29 November 2026)",
+      "checked": "2026-12-05",
+      "kind": "vendor",
+      "quote": "Keep in mind that these are the highest value cash only sales that have been reported to us in the past two weeks."
+    },
+    "dnjYtd": {
+      "url": "https://www.dnjournal.com/ytd-sales-charts.htm",
+      "label": "DNJournal: 2026 year-to-date top sales charts",
+      "checked": "2026-12-05",
+      "kind": "vendor",
+      "quote": "Shop.com $99,000,000 Private Sale"
+    },
+    "dnjVerification": {
+      "url": "https://www.dnjournal.com/sales-verification.htm",
+      "label": "DNJournal: Procedure for verifying reported domain sales",
+      "checked": "2026-12-05",
+      "kind": "vendor",
+      "quote": "our sales column is meant to be an educational tool, not a complete list documenting ALL high value domain sales. Such a list is impossible to produce because many sales are kept private at the insistence of buyers, sellers or both."
+    },
+    "sedoAppraisal": {
+      "url": "https://sedo.com/us/services/domain-appraisal/",
+      "label": "Sedo: Professional domain appraisals",
+      "checked": "2026-12-05",
+      "kind": "vendor",
+      "quote": "Includes market indicators: List of comparable domain names and previously achieved selling prices Appraisal is sent via email within 5 business days 99 $ per appraisal"
+    },
+    "godaddyGoValue": {
+      "url": "https://www.godaddy.com/resources/news/godaddys-domain-value-appraisal",
+      "label": "GoDaddy: Rebuilt Domain Value Appraisal (GoValue)",
+      "checked": "2026-12-05",
+      "kind": "vendor",
+      "quote": "We began rebuilding our Domain Value Appraisal, the automated domain appraisal model, in November 2025 ... The appraisal cap has risen from $25,000 to $1 million, with domains appraised above that amount displayed as $1,000,000+. ... An automated appraisal is one aspect of valuing a domain. It can help inform a decision, but it cannot guarantee what a particular buyer will pay. ... The new model draws on a wide range of training data, although comparable sales are not displayed with its appraisals yet. ... For an Afternic listing, GoValue appears only when the appraised value exceeds the Buy Now (BIN) price."
+    },
+    "nsAppraisalTools": {
+      "url": "https://www.namesilo.com/questions/developers-and-investors/how-reliable-are-automated-domain-appraisal-tools",
+      "label": "NameSilo question page: How reliable are automated domain appraisal tools?",
+      "checked": "2026-12-05",
+      "kind": "owner",
+      "quote": "Automated appraisals provide estimates based on a tool's model and available data, not guaranteed sale prices."
+    },
+    "nsComparableSales": {
+      "url": "https://www.namesilo.com/questions/developers-and-investors/how-should-i-evaluate-comparable-domain-sales",
+      "label": "NameSilo question page: How should I evaluate comparable domain sales?",
+      "checked": "2026-12-05",
+      "kind": "owner",
+      "quote": "Comparable sales provide context rather than a guaranteed price, especially when the sample is small or unusually successful examples dominate it. Asking prices are different from completed transaction evidence."
+    },
+    "nsAppraisalScam": {
+      "url": "https://www.namesilo.com/questions/privacy-and-security/what-is-an-advance-fee-appraisal-scam-in-domain-sales",
+      "label": "NameSilo question page: What is an advance-fee appraisal scam in domain sales?",
+      "checked": "2026-12-05",
+      "kind": "owner",
+      "quote": "It is a scheme where a supposed buyer requires you to pay a particular appraisal or service before a promised purchase."
     }
   },
   "escrow": {
@@ -3330,6 +3393,343 @@
       "shared": 89,
       "other": 34,
       "note": "perDomainRelay: anonymised.email, whoisprotectservice.net, contact.gandi.net or a 16+ hex code; shared: domain-contact.org, gdpr-masked.com, maskeddetails.com or a registrar's own domain; other: addresses at other domains, on reading mostly the registrant organisation's own (emailsplit.py)"
+    }
+  },
+  "valuation": {
+    "_about": "Aggregates of DNJournal's 2026 reported domain sales (24 biweekly reports, sales periods 2025-12-22 to 2026-11-29), built by citations/tld_hubs/analysis/datasets-2026-12-05/domain-value-reported-sales (parse.py, build.py; raw report HTML kept there, never republished). Medians and quartiles in USD as reported; quartiles = Python statistics.quantiles(method='inclusive'). Segments with fewer than 20 sales are not published.",
+    "source": "dnjArchive",
+    "builtOn": "2026-12-05",
+    "periodFrom": "2025-12-22",
+    "periodTo": "2026-11-29",
+    "reports": 24,
+    "rowsParsed": 5364,
+    "duplicatesDropped": 6,
+    "n": 5358,
+    "fromTables": 4438,
+    "fromNarrative": 920,
+    "min": 1000,
+    "p10": 2012,
+    "shareUnder2000Pct": 9.0,
+    "share2000PlusPct": 91.0,
+    "shareUnder5000Pct": 59,
+    "count100kPlus": 122,
+    "share100kPlusPct": 2.3,
+    "count1mPlus": 13,
+    "minSegment": 20,
+    "venueTableFloors": {
+      "value": "Sedo and Atom list their extra sales from $2,000; Nameshift's tables go down to about $1,000",
+      "sedoAtomFrom": 2000,
+      "nameshiftFrom": 1000,
+      "source": "dnjLatest",
+      "lowFloorExtensions": ".nl, .ch, .uk and .fr"
+    },
+    "all": {
+      "n": 5358,
+      "p25": 2900,
+      "median": 4298,
+      "p75": 7748,
+      "share10kPlus": 18
+    },
+    "byExtension": {
+      "com": {
+        "n": 2776,
+        "p25": 3499,
+        "median": 4888,
+        "p75": 8324,
+        "share10kPlus": 19
+      },
+      "de": {
+        "n": 450,
+        "p25": 2577,
+        "median": 3244,
+        "p75": 4640,
+        "share10kPlus": 6
+      },
+      "other ccTLD": {
+        "n": 381,
+        "p25": 2222,
+        "median": 3500,
+        "p75": 5800,
+        "share10kPlus": 10
+      },
+      "org": {
+        "n": 300,
+        "p25": 2700,
+        "median": 3650,
+        "p75": 6794,
+        "share10kPlus": 16
+      },
+      "ai": {
+        "n": 218,
+        "p25": 7999,
+        "median": 34942,
+        "p75": 78750,
+        "share10kPlus": 69
+      },
+      "other gTLD": {
+        "n": 216,
+        "p25": 2658,
+        "median": 4000,
+        "p75": 8125,
+        "share10kPlus": 20
+      },
+      "nl": {
+        "n": 207,
+        "p25": 1154,
+        "median": 1450,
+        "p75": 2158,
+        "share10kPlus": 1
+      },
+      "eu": {
+        "n": 176,
+        "p25": 2872,
+        "median": 4008,
+        "p75": 4794,
+        "share10kPlus": 11
+      },
+      "net": {
+        "n": 137,
+        "p25": 2995,
+        "median": 3999,
+        "p75": 6750,
+        "share10kPlus": 15
+      },
+      "si": {
+        "n": 129,
+        "p25": 4000,
+        "median": 6720,
+        "p75": 10320,
+        "share10kPlus": 27
+      },
+      "uk": {
+        "n": 102,
+        "p25": 1340,
+        "median": 2018,
+        "p75": 4038,
+        "share10kPlus": 9
+      },
+      "fr": {
+        "n": 80,
+        "p25": 1740,
+        "median": 2915,
+        "p75": 4388,
+        "share10kPlus": 5
+      },
+      "ch": {
+        "n": 79,
+        "p25": 1254,
+        "median": 2320,
+        "p75": 3519,
+        "share10kPlus": 3
+      },
+      "io": {
+        "n": 55,
+        "p25": 3324,
+        "median": 4800,
+        "p75": 14998,
+        "share10kPlus": 27
+      },
+      "co": {
+        "n": 52,
+        "p25": 3633,
+        "median": 6800,
+        "p75": 17500,
+        "share10kPlus": 42
+      }
+    },
+    "comByLength": {
+      "3": {
+        "n": 42,
+        "p25": 8165,
+        "median": 16526,
+        "p75": 121250,
+        "share10kPlus": 69
+      },
+      "4": {
+        "n": 239,
+        "p25": 4200,
+        "median": 7320,
+        "p75": 15000,
+        "share10kPlus": 38
+      },
+      "5-6": {
+        "n": 597,
+        "p25": 3501,
+        "median": 4995,
+        "p75": 8800,
+        "share10kPlus": 20
+      },
+      "7-8": {
+        "n": 638,
+        "p25": 3499,
+        "median": 4869,
+        "p75": 7944,
+        "share10kPlus": 18
+      },
+      "9-10": {
+        "n": 540,
+        "p25": 3400,
+        "median": 4500,
+        "p75": 6940,
+        "share10kPlus": 15
+      },
+      "11-14": {
+        "n": 491,
+        "p25": 3300,
+        "median": 4499,
+        "p75": 6940,
+        "share10kPlus": 14
+      },
+      "15+": {
+        "n": 224,
+        "p25": 3097,
+        "median": 3995,
+        "p75": 5816,
+        "share10kPlus": 9
+      }
+    },
+    "comByType": {
+      "acronym": {
+        "n": 220,
+        "p25": 4348,
+        "median": 7502,
+        "p75": 17512,
+        "share10kPlus": 40
+      },
+      "brandable": {
+        "n": 1347,
+        "p25": 3385,
+        "median": 4500,
+        "p75": 7400,
+        "share10kPlus": 15
+      },
+      "dictionary-1": {
+        "n": 41,
+        "p25": 20000,
+        "median": 110000,
+        "p75": 600000,
+        "share10kPlus": 85
+      },
+      "dictionary-2": {
+        "n": 1025,
+        "p25": 3456,
+        "median": 4700,
+        "p75": 7251,
+        "share10kPlus": 16
+      },
+      "mixed": {
+        "n": 132,
+        "p25": 3721,
+        "median": 5550,
+        "p75": 9811,
+        "share10kPlus": 23
+      }
+    },
+    "aiByType": {
+      "acronym": {
+        "n": 41,
+        "p25": 5599,
+        "median": 11700,
+        "p75": 45000,
+        "share10kPlus": 61
+      },
+      "brandable": {
+        "n": 54,
+        "p25": 4198,
+        "median": 8000,
+        "p75": 19728,
+        "share10kPlus": 48
+      },
+      "dictionary-1": {
+        "n": 77,
+        "p25": 67500,
+        "median": 90000,
+        "p75": 115000,
+        "share10kPlus": 94
+      },
+      "dictionary-2": {
+        "n": 44,
+        "p25": 5550,
+        "median": 20000,
+        "p75": 47249,
+        "share10kPlus": 59
+      }
+    },
+    "suppressed": {
+      "value": "Segments under 20 sales: .com names of 1-2 characters (5 sales), numeric .com (11), numeric and mixed .ai (1 each)",
+      "com12": 5,
+      "comNumeric": 11
+    },
+    "classifierCheck": {
+      "value": "Manual check of 30 random .com labels per class: about 4 of 30 'brandable' labels were really word phrases or single words missing from the list; 1 of 30 'two-word' labels was a false split",
+      "brandableMiss": 4,
+      "twoWordMiss": 1,
+      "sample": 30
+    },
+    "parserCheck": {
+      "value": "Spot check of 35 random narrative pairs found 2 mispairings (a seller's domain and a bare co.uk); both were fixed by rule changes before the final run",
+      "sample": 35,
+      "errorsFixed": 2
+    },
+    "topSales": {
+      "value": "Shop.com $99,000,000; AI.com $70,000,000; Club.com $10,000,000; Green.com $7,500,000; Tokens.com $5,000,000",
+      "shop": 99000000,
+      "ai": 70000000,
+      "club": 10000000,
+      "green": 7500000,
+      "tokens": 5000000,
+      "source": "dnjYtd"
+    },
+    "latestTop": {
+      "value": "Pump.ai $250,000 (top sale of the two weeks ending 29 November 2026); AITriangle.net $1,888 (last row of that report's non-.com gTLD chart)",
+      "pump": 250000,
+      "lastRow": 1888,
+      "source": "dnjLatest"
+    },
+    "sedoAppraisalFee": {
+      "value": 99,
+      "days": 5,
+      "factors": 10,
+      "source": "sedoAppraisal"
+    },
+    "goValueCap": {
+      "value": 1000000,
+      "previous": 25000,
+      "rebuilt": "November 2025",
+      "source": "godaddyGoValue"
+    },
+    "namebio": {
+      "value": "Not verified",
+      "note": "namebio.com answered a plain request with a 403 challenge on 2026-12-05; not bypassed"
+    },
+    "blockedAppraisalPages": {
+      "value": "Not verified",
+      "note": "godaddy.com/domain-value-appraisal, atom.com/domain-appraisal and dynadot.com/domain/appraisal returned HTTP 403 on 2026-12-05; estibot.com did not answer"
+    },
+    "feeSharePct": 5,
+    "appraisalTrigger": {
+      "value": "A group is thin below 50 sales and wide when its upper quartile is 3 times its lower quartile or more",
+      "thinN": 50,
+      "wideRatio": 3
+    },
+    "verificationCopyright": {
+      "value": "DNJournal's verification page carries a 2007 copyright line and no date",
+      "year": 2007,
+      "source": "dnjVerification"
+    },
+    "shortMix": {
+      "value": "3-character .com: 18 acronyms, 20 letters with digits or a hyphen, 3 words, 1 numeric (42); 4-character .com: 200 acronyms of 239",
+      "c3Acronym": 18,
+      "c3Mixed": 20,
+      "c3Total": 42,
+      "c4Acronym": 200,
+      "c4Total": 239
+    },
+    "textAmountsDropped": 223,
+    "under2000": {
+      "value": "481 sales under $2,000, most in .nl (152), other ccTLDs (80), .de (61), .uk (49) and .ch (34); every extension group has a few",
+      "count": 481,
+      "groups": ".nl, other ccTLDs, .de, .uk and .ch"
     }
   }
 }

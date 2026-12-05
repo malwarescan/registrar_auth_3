@@ -104,6 +104,32 @@ export function postToMarkdown(post: RenderedPost) {
   );
 }
 
+/** schema.org Dataset for a post that publishes its table as JSON and CSV. */
+export function datasetNode(post: RenderedPost, url: string, site: string) {
+  const file = post.dataset!.build(post.slug);
+  const base = `${site}/data/${post.slug}`;
+  return {
+    "@type": "Dataset",
+    "@id": `${url}#dataset`,
+    name: file.title,
+    description: file.description,
+    url,
+    creator: { "@id": ORG_ID() },
+    license: "https://creativecommons.org/licenses/by/4.0/",
+    isAccessibleForFree: true,
+    dateModified: file.dateModified,
+    temporalCoverage: post.dataset!.temporalCoverage,
+    variableMeasured: post.dataset!.variableMeasured,
+    measurementTechnique: file.method,
+    isBasedOn: file.sources.map((s) => s.url),
+    citation: { "@id": `${url}#article` },
+    distribution: [
+      { "@type": "DataDownload", contentUrl: `${base}.json`, encodingFormat: "application/json", dateModified: file.dateModified },
+      { "@type": "DataDownload", contentUrl: `${base}.csv`, encodingFormat: "text/csv", dateModified: file.dateModified },
+    ],
+  };
+}
+
 export function postJsonLd(post: RenderedPost) {
   const site = getSiteUrl();
   const url = `${site}${post.path}`;
@@ -125,6 +151,7 @@ export function postJsonLd(post: RenderedPost) {
         author: org,
         publisher: org,
         citation: linkedUrls(post),
+        ...(post.dataset ? { isBasedOn: { "@id": `${url}#dataset` } } : {}),
         mentions: mentionsIn([post.title, post.description, ...post.blocks.flatMap(blockRawText).map(plainText)].join("\n")),
       },
       {
@@ -136,6 +163,7 @@ export function postJsonLd(post: RenderedPost) {
           { "@type": "ListItem", position: 3, name: post.title, item: url },
         ],
       },
+      ...(post.dataset ? [datasetNode(post, url, site)] : []),
       ...(faqs.length
         ? [
             {

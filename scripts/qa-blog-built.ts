@@ -21,8 +21,10 @@ function assert(name: string, condition: boolean, detail?: string) {
 }
 
 const ROOT = ".next/server/app";
+// BLOG_PREVIEW=1 builds include drafts; check whatever the build served.
+const served = listPosts(process.env.BLOG_PREVIEW === "1");
 const pages = [
-  ...listPosts(false).map((p) => join(ROOT, "blog", `${p.slug}.html`)),
+  ...served.map((p) => join(ROOT, "blog", `${p.slug}.html`)),
   ...readdirSync(join(ROOT, "guides")).filter((f) => f.endsWith(".html")).map((f) => join(ROOT, "guides", f)),
   join(ROOT, "index.html"),
   join(ROOT, "blog.html"),
@@ -49,6 +51,26 @@ for (const file of pages.filter(existsSync)) {
     const body = html.slice(html.indexOf("<article"), html.indexOf("</article>"));
     const linked = [...new Set([...body.matchAll(/href="(https?:\/\/[^"]+)"/g)].map((m) => m[1].replace(/&amp;/g, "&")))].sort();
     assert(`${file}: citation = article's external hrefs`, JSON.stringify([...article.citation].sort()) === JSON.stringify(linked), `${article?.citation?.length} vs ${linked.length}`);
+  }
+}
+
+// Posts that publish a dataset: the Dataset node sits in the first 32KB, and the JSON/CSV files were built and parse.
+for (const post of served.filter((p) => p.dataset)) {
+  const file = join(ROOT, "blog", `${post.slug}.html`);
+  if (!existsSync(file)) continue;
+  const html = readFileSync(file, "utf8");
+  const at = html.indexOf('"@type":"Dataset"');
+  const offset = at === -1 ? -1 : Buffer.byteLength(html.slice(0, at));
+  assert(`${file}: Dataset JSON-LD within the first 32KB`, offset >= 0 && offset < 32768, `${offset}`);
+  for (const ext of ["json", "csv"]) {
+    const body = join(ROOT, "data", `${post.slug}.${ext}.body`);
+    assert(`${post.slug}: built /data/${post.slug}.${ext}`, existsSync(body), body);
+    if (!existsSync(body)) continue;
+    const text = readFileSync(body, "utf8");
+    if (ext === "json") {
+      const data = JSON.parse(text);
+      assert(`${post.slug}: built JSON matches the post's dataset`, JSON.stringify(data) === JSON.stringify(post.dataset!.build(post.slug)));
+    } else assert(`${post.slug}: built CSV has a header and rows`, text.trim().split("\n").length > 2 && text.startsWith("group,segment,n,"));
   }
 }
 
