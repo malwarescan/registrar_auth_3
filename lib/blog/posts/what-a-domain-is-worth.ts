@@ -16,7 +16,8 @@ export const whatADomainIsWorthPost: BlogPost = {
   archetype: "explainer_guide",
   primaryChannel: "seo_aeo",
   datePublished: "2026-12-05",
-  status: "draft",
+  status: "approved",
+  approval: { by: "site owner (in chat: \"approve everything\")", date: "2026-12-05" },
   // The rule and numbers here come from DNJournal's reports; NameSilo's question pages only restate general cautions, so they stay plain text.
   linkOwner: false,
   critic: { date: "2026-12-05", passes: 21, result: "clean on confirming pass 21 (2026-12-05); passes 1-20 found items, all fixed; scope narrowed after pass 12" },
