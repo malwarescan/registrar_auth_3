@@ -1,9 +1,10 @@
 import { blogPostPath, listPosts } from "@/lib/blog/posts";
 import { GUIDES } from "@/lib/guides/guides";
 import { hasMarkdown } from "@/lib/guides/markdown";
+import { ANSWERS, answerPath } from "@/lib/answers/answers";
 import { OPERATOR_DISCLOSURE, SITE_DESCRIPTION, SITE_NAME, getSiteUrl } from "@/lib/site";
 
-/** /llms.txt (llmstxt.org format): guides and published blog posts, with their Markdown twins. */
+/** /llms.txt (llmstxt.org format): guides, published blog posts and /answers pages, with their Markdown twins. */
 export function buildLlmsTxt(includeDrafts?: boolean): string {
   const site = getSiteUrl();
   const posts = listPosts(includeDrafts);
@@ -19,5 +20,6 @@ export function buildLlmsTxt(includeDrafts?: boolean): string {
   if (posts.length) {
     lines.push("", "## Blog", "", ...posts.map((p) => `- [${p.title}](${site}${blogPostPath(p.slug)}.md): ${p.description}`));
   }
+  lines.push("", "## Answers", "", ...ANSWERS.map((a) => `- [${a.question}](${site}${answerPath(a.slug)}.md): ${a.metaDescription}`));
   return lines.join("\n") + "\n";
 }

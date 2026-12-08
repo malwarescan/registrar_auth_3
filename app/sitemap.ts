@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { listPosts, renderPost } from "@/lib/blog/posts";
 import { GUIDES } from "@/lib/guides/guides";
+import { ANSWERS, ANSWERS_PATH, answerPath } from "@/lib/answers/answers";
 import { getSiteUrl } from "@/lib/site";
 
 /** Last real content change to the home, compare, about and methodology pages. Bump when their copy changes. */
@@ -38,5 +39,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       ]
     : [];
 
-  return [...staticRoutes, ...guideRoutes, ...blogRoutes];
+  const answerRoutes: MetadataRoute.Sitemap = [
+    { url: `${siteUrl}${ANSWERS_PATH}`, lastModified: ANSWERS.map((a) => a.dateModified).sort().at(-1), changeFrequency: "weekly", priority: 0.7 },
+    ...ANSWERS.map((a) => ({ url: `${siteUrl}${answerPath(a.slug)}`, lastModified: a.dateModified, changeFrequency: "monthly" as const, priority: 0.7 })),
+  ];
+
+  return [...staticRoutes, ...guideRoutes, ...blogRoutes, ...answerRoutes];
 }

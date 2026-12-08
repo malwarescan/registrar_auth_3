@@ -19,6 +19,7 @@ const nextConfig: NextConfig = {
       beforeFiles: [
         { source: "/guides/:slug.md", destination: "/guides-md/:slug" },
         { source: "/blog/:slug.md", destination: "/blog-md/:slug" },
+        { source: "/answers/:slug.md", destination: "/answers-md/:slug" },
       ],
       afterFiles: [],
       fallback: [],
