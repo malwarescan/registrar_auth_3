@@ -717,6 +717,90 @@
       "checked": "2026-12-05",
       "kind": "owner",
       "quote": "It is a scheme where a supposed buyer requires you to pay a particular appraisal or service before a promised purchase."
+    },
+    "sawFeeSchedule": {
+      "url": "https://saw.com/fee-schedule",
+      "label": "Saw.com: Fee schedule (brokerage, payment plans, appraisals)",
+      "checked": "2026-12-08",
+      "quote": "Buyer Brokerage Services 15% of the sale price +$19.99 consultative fee or $500 ... Premium Brokerage Services 15% of the sale price or $250"
+    },
+    "sedoPriceList": {
+      "url": "https://sedo.com/us/what-we-offer/price-list/",
+      "label": "Sedo: Price list (brokerage commissions, minimum fees, publicity waiver)",
+      "checked": "2026-12-08",
+      "quote": "Sedo charges a fee of 20% of the gross selling price (note the minimum fee)"
+    },
+    "sedoBrokerPage": {
+      "url": "https://sedo.com/us/services/broker-service/",
+      "label": "Sedo: Domain broker service (buyer and seller fees)",
+      "checked": "2026-12-08",
+      "quote": "Domain brokerage fees $99: One-time, non-refundable fee upon acceptance of your request 20% commission: Only upon successful domain brokerage"
+    },
+    "sedoBrokerTerms": {
+      "url": "https://sedo.com/us/about-us/policies/domain-brokerage-services-terms-and-conditions/",
+      "label": "Sedo: Domain brokerage services terms and conditions",
+      "checked": "2026-12-08",
+      "quote": "you will be presented with Exclusive Brokerage Agreement for a minimum period of six (6) months"
+    },
+    "atomBroker": {
+      "url": "https://www.atom.com/domain-broker",
+      "label": "Atom: Domain broker service",
+      "checked": "2026-12-08",
+      "quote": "A one-time $64 fee to get started — that covers research and broker time. If we land the domain, we charge 10% on top."
+    },
+    "dynadotBuyBroker": {
+      "url": "https://www.dynadot.com/help/question/buy-domain-broker-service",
+      "label": "Dynadot help: Buy domain broker service",
+      "checked": "2026-12-08",
+      "quote": "The $19.99 brokerage fee is non-refundable. Dynadot's commission fee is 10% of a successful sale (with a $50 minimum regardless of the final sale price)."
+    },
+    "dynadotSellBroker": {
+      "url": "https://www.dynadot.com/help/question/sell-domain-broker-service",
+      "label": "Dynadot help: Sell domain broker service",
+      "checked": "2026-12-08",
+      "quote": "Our commission rate for inbound seller brokerage is 10%, with a minimum fee of $50, regardless of the final sale price."
+    },
+    "mediaOptionsBuy": {
+      "url": "https://mediaoptions.com/domain-aquisitions/",
+      "label": "MediaOptions: Domain acquisitions (buyer brokerage)",
+      "checked": "2026-12-08",
+      "quote": "Our fee for a successful sale is typically 10% of the final acquisition price, with a minimum of $2,500."
+    },
+    "mediaOptionsSell": {
+      "url": "https://mediaoptions.com/domain-broker/",
+      "label": "MediaOptions: Domain broker (seller brokerage)",
+      "checked": "2026-12-08",
+      "quote": "Our commission is 15% of the final sale price, with a $1,000 minimum."
+    },
+    "brannansBuy": {
+      "url": "https://www.brannans.com/buy-a-domain/",
+      "label": "Brannans: Buy a domain (buyer brokerage)",
+      "checked": "2026-12-08",
+      "quote": "Even if it's taken, we can help you get it. $69.99 per domain + 15% commission."
+    },
+    "atomPlusBrokerage": {
+      "url": "https://www.atom.com/help/article/what-are-standard-plus-and-premium-listings",
+      "label": "Atom help: Standard, Plus and Premium listings (Plus includes brokerage access)",
+      "checked": "2026-12-08",
+      "quote": "No listing fees & a flat 15% commission when one of your Plus domains sell ... Access to our brokerage service, with sales assistance from our expert team ... No Exclusivity: List your domains on any platforms outside our marketplace"
+    },
+    "porkbunMarketplaceTerms": {
+      "url": "https://porkbun.com/legal/agreement/marketplace_agreement",
+      "label": "Porkbun: Marketplace agreement (seller commission, payout)",
+      "checked": "2026-12-08",
+      "quote": "Porkbun will take a 7% commission on all domain names sold through its marketplace."
+    },
+    "porkbunAuctionTerms": {
+      "url": "https://porkbun.com/legal/agreement/userAuction_agreement",
+      "label": "Porkbun: User auction agreement",
+      "checked": "2026-12-08",
+      "quote": "Porkbun will take a 15% commission on all domain names sold through the user auctions."
+    },
+    "namecheapMarketCommission": {
+      "url": "https://www.namecheap.com/support/knowledgebase/article.aspx/499/15/do-you-charge-a-commission-for-sellingbuying-domains-on-the-namecheap-market-buy-now-platform/",
+      "label": "Namecheap: Commission on Namecheap Market Buy Now sales",
+      "checked": "2026-12-08",
+      "quote": "Namecheap charges a flat commission of 10% for each Namecheap Market Buy Now transaction."
     }
   },
   "escrow": {
@@ -1256,9 +1340,10 @@
       "source": "sedoMls"
     },
     "sedoMinCommission": {
-      "value": "Not verified",
-      "note": "A minimum fee based on the extension applies; the amounts are on the price list, which returned HTTP 503",
-      "source": "sedoCost"
+      "value": "Category I extensions (including .com): no minimum fee; Category II: minimum fee 200 USD/EUR",
+      "categoryTwoMin": 200,
+      "source": "sedoPriceList",
+      "previous": "Not verified (price list returned HTTP 503 on 2026-12-03)"
     },
     "sedoMlsPct": {
       "value": 20,
@@ -1411,6 +1496,41 @@
     "dynadotMinimum": {
       "value": "Not verified",
       "source": "dynadotMarket"
+    },
+    "sawMarketplacePct": {
+      "value": 9,
+      "minCommission": 75,
+      "note": "Self Brokerage Services: 9% of the purchase price or $75 (fee schedule)",
+      "source": "sawFeeSchedule",
+      "label": "Self Brokerage Services"
+    },
+    "porkbunMarketplacePct": {
+      "value": 7,
+      "source": "porkbunMarketplaceTerms"
+    },
+    "porkbunAuctionPct": {
+      "value": 15,
+      "source": "porkbunAuctionTerms"
+    },
+    "namecheapBuyNowPct": {
+      "value": 10,
+      "source": "namecheapMarketCommission"
+    },
+    "spaceshipSellerHub": {
+      "value": "Not verified",
+      "note": "spaceship.com/sellerhub returned HTTP 403 to a plain request on 2026-12-08; not bypassed"
+    },
+    "sawPaymentPlan": {
+      "value": "Minimum Payment Plan Commission: 15% of the sale price plus cost of domain transfer or $250.00 plus cost of domain transfer; footnote: minimum payment plan commission is $500.00",
+      "pct": 15,
+      "min": 250,
+      "footnoteMin": 500,
+      "source": "sawFeeSchedule"
+    },
+    "porkbunPayout": {
+      "value": "Cash payouts by PayPal only; account credit cannot be withdrawn or paid out; payouts every weekday on sales 15 days old or older",
+      "days": 15,
+      "source": "porkbunMarketplaceTerms"
     }
   },
   "disclosure": {
@@ -2090,8 +2210,9 @@
       "source": "sedoBuyerCost"
     },
     "sedoBrokerMinimum": {
-      "value": "Not verified",
-      "source": "sedoBrokerService"
+      "value": "Not stated",
+      "note": "Sedo's broker page (loaded 2026-12-08) states no minimum deal size; the price list applies the category minimum fee (none for Category I, including .com)",
+      "source": "sedoBrokerPage"
     },
     "sawBuyerBrokerage": {
       "value": "Not verified",
@@ -3731,6 +3852,144 @@
       "value": "481 sales under $2,000, most in .nl (152), other ccTLDs (80), .de (61), .uk (49) and .ch (34); every extension group has a few",
       "count": 481,
       "groups": ".nl, other ccTLDs, .de, .uk and .ch"
+    }
+  },
+  "brokers": {
+    "_note": "Inputs for the broker-fees post (lib/blog/brokers.ts). Pages captured by plain GET on 2026-12-08 (UTC 15:57-16:00): citations/tld_hubs/analysis/namemog-compare-2026-12-08/manifest.json (sha256) and quote-check.json. A broker whose page refused the request is Not verified, never filled from another site.",
+    "examplePrices": {
+      "value": [
+        2500,
+        10000,
+        50000
+      ],
+      "note": "Illustrative agreed prices"
+    },
+    "sawBuyer": {
+      "value": "15% of the sale price +$19.99 consultative fee or $500.00 + $19.99 consultative fee, whichever is higher",
+      "pct": 15,
+      "consultFee": 19.99,
+      "minCommission": 500,
+      "source": "sawFeeSchedule"
+    },
+    "sawSeller": {
+      "value": "Premium Brokerage Services: 15% of the sale price or $250",
+      "pct": 15,
+      "minCommission": 250,
+      "source": "sawFeeSchedule"
+    },
+    "sawUnstated": {
+      "value": "Not verified",
+      "note": "The fee schedule does not say whether the $19.99 consultative fee is charged when no deal closes, or whether seller brokerage is exclusive; the schedule adds that prices are not inclusive of bank, processing, currency risk or other transaction fees"
+    },
+    "sedoBuyer": {
+      "value": "$99 one-time, non-refundable fee upon acceptance of the request; 20% commission only on a successful brokerage",
+      "pct": 20,
+      "serviceFee": 99,
+      "source": "sedoBrokerPage"
+    },
+    "sedoMinimumFee": {
+      "value": "Category I extensions (including .com): no minimum fee; Category II: minimum fee 200 USD/EUR",
+      "categoryTwoMin": 200,
+      "source": "sedoPriceList"
+    },
+    "sedoPublicityWaiver": {
+      "value": "Sedo publishes a brokered sale and its price unless a 2.5% waiver fee is paid",
+      "pct": 2.5,
+      "source": "sedoPriceList"
+    },
+    "sedoSeller": {
+      "value": "No upfront fees; 15% commission only on a successful sale; exclusive brokerage agreement for a minimum of six months",
+      "pct": 15,
+      "exclusiveMonths": 6,
+      "source": "sedoBrokerTerms"
+    },
+    "atomBuyer": {
+      "value": "$64 one-time fee to start; 10% on top if the domain is landed; most deals take two to eight weeks",
+      "startFee": 64,
+      "pct": 10,
+      "weeksMin": 2,
+      "weeksMax": 8,
+      "source": "atomBroker"
+    },
+    "atomFeeRefund": {
+      "value": "Not verified",
+      "note": "Atom says 'If we don't land it, you don't pay anything more' without saying whether the $64 is refunded"
+    },
+    "dynadotBuyer": {
+      "value": "$19.99 non-refundable brokerage fee; 10% commission on a successful sale, $50 minimum",
+      "fee": 19.99,
+      "pct": 10,
+      "minCommission": 50,
+      "source": "dynadotBuyBroker"
+    },
+    "dynadotSeller": {
+      "value": "Inbound seller brokerage 10% with a $50 minimum; outbound seller brokerage for ultra-premium names 15%",
+      "pct": 10,
+      "minCommission": 50,
+      "outboundPct": 15,
+      "source": "dynadotSellBroker",
+      "inboundMeaning": "Inbound: the domain is listed on Dynadot's marketplace and its seller broker team handles incoming leads",
+      "outboundTypicalValue": 200000
+    },
+    "mediaOptionsBuyer": {
+      "value": "No upfront costs; typically 10% of the final acquisition price, $2,500 minimum; 2-8 weeks possible",
+      "pct": 10,
+      "minCommission": 2500,
+      "weeksMin": 2,
+      "weeksMax": 8,
+      "source": "mediaOptionsBuy",
+      "note": "Fee is 'typically' 10%; 'fees may vary' and MediaOptions says it will 'custom-tailor our service and commission structure'"
+    },
+    "mediaOptionsSeller": {
+      "value": "15% of the final sale price, $1,000 minimum; exclusive brokerage agreement required",
+      "pct": 15,
+      "minCommission": 1000,
+      "source": "mediaOptionsSell",
+      "sellThroughClaimPct": 80,
+      "claim": "we sell, on average, 80% of the names we take"
+    },
+    "brannansBuyer": {
+      "value": "$69.99 deposit per domain + 15% commission; typically two to six weeks from first contact to closing",
+      "deposit": 69.99,
+      "pct": 15,
+      "weeksMin": 2,
+      "weeksMax": 6,
+      "source": "brannansBuy"
+    },
+    "brannansUnstated": {
+      "value": "Not verified",
+      "note": "Brannans does not say whether the $69.99 deposit is refunded or credited against the commission, and publishes no seller commission"
+    },
+    "blocked": {
+      "value": "Not verified",
+      "note": "godaddy.com/domains/domain-broker and acquire.domainagents.com returned HTTP 403 to a plain request on 2026-12-08; not bypassed",
+      "http": 403
+    },
+    "sedoTransferIncluded": {
+      "value": "Sedo's free Domain Transfer Service is included with buyer brokerage",
+      "source": "sedoBrokerPage"
+    },
+    "atomHandlesEscrow": {
+      "value": "Negotiation, escrow, payment and transfer handled by Atom; escrow cost not stated",
+      "source": "atomBroker"
+    },
+    "brannansEscrow": {
+      "value": "Buyer pays the price plus a 15% commission and fees at Escrow.com",
+      "source": "brannansBuy"
+    },
+    "sedoSellerQualification": {
+      "value": "At least 2,500 unique visitors per month per domain, or $500 USD per domain per month in parking revenue (among other conditions)",
+      "visitors": 2500,
+      "parkingPerMonth": 500,
+      "source": "sedoBrokerTerms"
+    },
+    "sedoPublishes": {
+      "value": "Sedo records and publishes the sale price and domain name(s) only",
+      "source": "sedoBrokerTerms"
+    },
+    "atomPlusExclusive": {
+      "value": "Not exclusive: Plus offers everything in Standard, and Standard has No Exclusivity (only self-brokerage is excluded from Plus)",
+      "source": "atomPlusBrokerage"
     }
   }
 }

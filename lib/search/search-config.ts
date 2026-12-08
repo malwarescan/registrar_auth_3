@@ -43,7 +43,7 @@ export const SEARCH_MODES: SearchModeOption[] = [
 ];
 
 export const OPTIMIZE_CHIPS: { value: OptimizeMode; label: string }[] = [
-  { value: "overall", label: "Best overall" },
+  { value: "overall", label: "Highest overall score" },
   { value: "brand", label: "Brand" },
   { value: "seo", label: "SEO" },
   { value: "ai", label: "AI visibility" },
@@ -126,10 +126,10 @@ export const WHAT_YOU_GET = [
 ] as const;
 
 export const SAMPLE_DECISION_STACK = [
-  { label: "Best Brand", domain: "BrightNest.com" },
-  { label: "Best SEO", domain: "EcoHomeTech.com" },
-  { label: "Best AI Visibility", domain: "SmartEcoHome.com" },
-  { label: "Best Value", domain: "EcoHome.tech" },
+  { label: "Strongest brand", domain: "BrightNest.com" },
+  { label: "Strongest SEO fit", domain: "EcoHomeTech.com" },
+  { label: "Strongest AI visibility", domain: "SmartEcoHome.com" },
+  { label: "Strongest value", domain: "EcoHome.tech" },
 ];
 
 export const PREVIEW_CARDS = [
