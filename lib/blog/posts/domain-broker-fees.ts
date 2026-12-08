@@ -14,8 +14,9 @@ export const domainBrokerFeesPost: BlogPost = {
     "Buyer-side and seller-side brokerage fees at Saw.com, Sedo, Atom, Dynadot, MediaOptions and Brannans, from each broker's own fee page: the upfront fee, the commission, the minimum, the total at three deal sizes and the prices where the order changes.",
   archetype: "explainer_guide",
   primaryChannel: "seo_aeo",
-  datePublished: "2026-12-08",
-  status: "draft",
+  datePublished: "2026-12-09",
+  status: "approved",
+  approval: { by: "site owner (in chat: \"approve everything\")", date: "2026-12-09" },
   critic: { date: "2026-12-09", passes: 2, result: "clean on pass 2 (pass 1: 14 findings fixed; pass 2: 6 low wording fixes applied, owner-link request declined per the link quota)" },
   // saw.com's fee schedule is the primary source for Saw.com's buyer and seller brokerage terms.
   linkOwner: true,
