@@ -3990,6 +3990,10 @@
     "atomPlusExclusive": {
       "value": "Not exclusive: Plus offers everything in Standard, and Standard has No Exclusivity (only self-brokerage is excluded from Plus)",
       "source": "atomPlusBrokerage"
+    },
+    "postPublished": {
+      "value": "2026-12-09",
+      "note": "Date the broker-fees post was approved and published (site owner, in chat: \"approve everything\")"
     }
   }
 }

@@ -1,6 +1,13 @@
 {
  "reports": [
   {
+   "slug": "domain-broker-fees-buyer-and-seller",
+   "path": "/reports/domain-broker-fees-buyer-and-seller.pdf",
+   "pages": 6,
+   "bytes": 291294,
+   "sha256": "f57d74fac7e2d2a10d0729cd0c081a0ac27a4a9e47f399e3318020d3e371837a"
+  },
+  {
    "slug": "who-owns-this-domain-what-a-lookup-shows",
    "path": "/reports/who-owns-this-domain-what-a-lookup-shows.pdf",
    "pages": 9,
