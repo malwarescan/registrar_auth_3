@@ -234,9 +234,24 @@ export const ANSWERS: Answer[] = [
         sources: ["dynadotMarket"],
       },
       {
+        name: "Namecheap Market",
+        cells: [`${fmt("namecheapBuyNow")} (Buy Now sales)`, NOT_VERIFIED, NOT_VERIFIED],
+        sources: ["namecheapMarketCommission"],
+      },
+      {
         name: "NameSilo Marketplace",
         cells: [`${fmt("nsCommission")}, no separate escrow fees`, NOT_VERIFIED, NOT_VERIFIED],
         sources: ["nsBrokerBlog"],
+      },
+      {
+        name: "Porkbun",
+        cells: [`${fmt("porkbunMarketplace")} (marketplace sales)`, NOT_VERIFIED, NOT_VERIFIED],
+        sources: ["porkbunMarketplaceTerms"],
+      },
+      {
+        name: "Saw.com",
+        cells: [`${fmt("sawSelf")} self brokerage, or ${fmt("sawSelfMin")} if higher`, NOT_VERIFIED, NOT_VERIFIED],
+        sources: ["sawFeeSchedule"],
       },
       {
         name: "Sedo",
