@@ -1,0 +1,147 @@
+import { mentionsIn } from "@/lib/entities";
+import { getSiteUrl, ORG_ID, WEBSITE_ID, OG_IMAGE } from "@/lib/site";
+import { ANSWERS, ANSWERS_DISCLOSURE, ANSWERS_PATH, PILLARS, answerPath, answerSources, answersForPillar, getAnswer, pillar, type Answer } from "./answers";
+import { SRC, fmtDate } from "./facts";
+
+const plain = (t: string) => t.replace(/\[([^\]]+)\]\([^)\s]+\)/g, "$1");
+
+/** Checked date of a row: the latest check date among its sources. */
+export const rowChecked = (sources: (keyof typeof SRC)[]) => sources.map((s) => SRC[s].checked).sort().at(-1)!;
+
+/** External URLs the page links (every row source). */
+export const answerCitations = (a: Answer) => answerSources(a).map((id) => SRC[id].url);
+
+export const relatedAnswers = (a: Answer) => a.related.map(getAnswer).filter((x): x is Answer => Boolean(x));
+
+export function answerJsonLd(a: Answer) {
+  const site = getSiteUrl();
+  const url = `${site}${answerPath(a.slug)}`;
+  const org = { "@id": ORG_ID() };
+  const text = plain([a.question, a.answer, ...a.notes, ...a.faqs.flatMap((f) => [f.q, f.a])].join(" "));
+  const mentions = mentionsIn(text);
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": `${url}#article`,
+        headline: a.question,
+        description: a.metaDescription,
+        abstract: a.answer,
+        datePublished: a.datePublished,
+        dateModified: a.dateModified,
+        mainEntityOfPage: { "@id": url },
+        isPartOf: { "@id": WEBSITE_ID() },
+        url,
+        image: `${site}${OG_IMAGE.path}`,
+        inLanguage: "en",
+        author: org,
+        publisher: org,
+        citation: answerCitations(a),
+        ...(mentions.length ? { mentions } : {}),
+      },
+      {
+        "@type": "WebPage",
+        "@id": url,
+        url,
+        name: a.question,
+        isPartOf: { "@id": WEBSITE_ID() },
+        breadcrumb: { "@id": `${url}#breadcrumb` },
+        inLanguage: "en",
+      },
+      {
+        "@type": "FAQPage",
+        "@id": `${url}#faq`,
+        isPartOf: { "@id": url },
+        mainEntity: a.faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${url}#breadcrumb`,
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: `${site}/` },
+          { "@type": "ListItem", position: 2, name: "Answers", item: `${site}${ANSWERS_PATH}` },
+          { "@type": "ListItem", position: 3, name: a.question, item: url },
+        ],
+      },
+    ],
+  };
+}
+
+export function answersIndexJsonLd() {
+  const site = getSiteUrl();
+  const url = `${site}${ANSWERS_PATH}`;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": url,
+        name: "Domain marketplace answers",
+        url,
+        isPartOf: { "@id": WEBSITE_ID() },
+        publisher: { "@id": ORG_ID() },
+        breadcrumb: { "@id": `${url}#breadcrumb` },
+        mainEntity: {
+          "@type": "ItemList",
+          itemListElement: PILLARS.flatMap((p) => answersForPillar(p.id)).map((a, i) => ({
+            "@type": "ListItem",
+            position: i + 1,
+            url: `${site}${answerPath(a.slug)}`,
+            name: a.question,
+          })),
+        },
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${url}#breadcrumb`,
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: `${site}/` },
+          { "@type": "ListItem", position: 2, name: "Answers", item: url },
+        ],
+      },
+    ],
+  };
+}
+
+const cell = (t: string) => t.replace(/\|/g, "\\|").replace(/\n/g, " ");
+
+/** Markdown twin, served at /answers/<slug>.md. Same content as the HTML page; links absolute. */
+export function answerToMarkdown(a: Answer): string {
+  const site = getSiteUrl();
+  const up = pillar(a.pillar);
+  const cols = ["Marketplace", ...a.columns, "Checked", "Source"];
+  const parts = [
+    `# ${a.question}`,
+    `Source: ${site}${answerPath(a.slug)} · Updated ${fmtDate(a.dateModified)}`,
+    a.answer,
+    `Full comparison: [${up.title}](${site}${up.href})`,
+    `> **Disclosure:** ${ANSWERS_DISCLOSURE}`,
+    `## ${a.tableHeading}`,
+    `*${a.tableCaption}*`,
+    [
+      `| ${cols.join(" | ")} |`,
+      `| ${cols.map(() => "---").join(" | ")} |`,
+      ...a.rows.map(
+        (r) =>
+          `| ${[r.name, ...r.cells, fmtDate(rowChecked(r.sources)), r.sources.map((s) => `[${SRC[s].label}](${SRC[s].url})`).join("; ")].map(cell).join(" | ")} |`,
+      ),
+    ].join("\n"),
+    ...a.notes,
+  ];
+  if (a.steps) parts.push(`## ${a.steps.heading}`, a.steps.items.map((s, i) => `${i + 1}. ${s}`).join("\n"));
+  parts.push("## Frequently asked questions", ...a.faqs.map((f) => `### ${f.q}\n\n${f.a}`));
+  parts.push(
+    "## How this was checked",
+    `Each value comes from the marketplace's own page, fetched with a plain request on ${fmtDate(a.dateModified)}. Pages that returned a bot challenge or an error support no value and are marked Not verified.`,
+    `## Sources\n\n${answerSources(a)
+      .map((s) => `- [${SRC[s].label}](${SRC[s].url}), checked ${fmtDate(SRC[s].checked)}`)
+      .join("\n")}`,
+  );
+  const related = relatedAnswers(a);
+  if (related.length) parts.push(`## Related answers\n\n${related.map((r) => `- [${r.question}](${site}${answerPath(r.slug)}.md)`).join("\n")}`);
+  parts.push(`Full comparison: [${up.title}](${site}${up.href})`);
+  return parts.join("\n\n") + "\n";
+}
+
+export { ANSWERS };
