@@ -16,6 +16,7 @@ export const domainBrokerFeesPost: BlogPost = {
   primaryChannel: "seo_aeo",
   datePublished: "2026-12-08",
   status: "draft",
+  critic: { date: "2026-12-09", passes: 2, result: "clean on pass 2 (pass 1: 14 findings fixed; pass 2: 6 low wording fixes applied, owner-link request declined per the link quota)" },
   // saw.com's fee schedule is the primary source for Saw.com's buyer and seller brokerage terms.
   linkOwner: true,
   evidence: {
@@ -124,7 +125,7 @@ export const domainBrokerFeesPost: BlogPost = {
         {
           type: "list",
           items: [
-            `**Your ceiling price.** Minimums set the fee on small deals: Saw.com's ${usd(K.sawBuyer.minCommission)} applies below ${usd(sawMinCeiling)} (${cite("fee schedule", "sawFeeSchedule")}), MediaOptions' ${usd(K.mediaOptionsBuyer.minCommission)} below ${usd(moMinCeiling)} (${cite("MediaOptions", "mediaOptionsBuy")}).`,
+            `**Your ceiling price.** Minimums set the fee on small deals: Saw.com's ${usd(K.sawBuyer.minCommission)} applies below ${usd(sawMinCeiling)} (${cite("fee schedule", "sawFeeSchedule")}), MediaOptions' typical ${usd(K.mediaOptionsBuyer.minCommission)} below ${usd(moMinCeiling)} (${cite("MediaOptions", "mediaOptionsBuy")}).`,
             `**Whether the name is listed.** A listed name has a price and a checkout; a broker is for names with no listing or an owner who hasn't answered.`,
             `**What you can afford to lose.** The upfront fee is paid whether or not a deal closes at Dynadot (${usd(K.dynadotBuyer.fee)}) and Sedo (${usd(K.sedoBuyer.serviceFee)}, ${cite("Sedo", "sedoBrokerPage")}); MediaOptions charges nothing upfront.`,
             `**Who holds the name now.** ${cite("ICANN Lookup", "icannLookup")} shows the registrar and status, which tells you whether the name is held, expiring or locked before you pay anyone.`,
@@ -158,14 +159,14 @@ export const domainBrokerFeesPost: BlogPost = {
         },
         {
           type: "p",
-          text: `The order is not fixed. ${cite("Saw.com's", "sawFeeSchedule")} ${usd(K.sawBuyer.minCommission)} minimum means it charges ${usd(sawFloor)} on any price up to ${usd(sawMinCeiling)}, and ${cite("MediaOptions'", "mediaOptionsBuy")} ${usd(K.mediaOptionsBuyer.minCommission)} minimum applies up to ${usd(moMinCeiling)}, so a ${pct(K.mediaOptionsBuyer.pct)} broker can cost more than a ${pct(K.sawBuyer.pct)} one.`,
+          text: `The order is not fixed. ${cite("Saw.com's", "sawFeeSchedule")} ${usd(K.sawBuyer.minCommission)} minimum means it charges ${usd(sawFloor)} on any price up to ${usd(sawMinCeiling)}, and ${cite("MediaOptions'", "mediaOptionsBuy")} typical ${usd(K.mediaOptionsBuyer.minCommission)} minimum applies up to ${usd(moMinCeiling)}, so a ${pct(K.mediaOptionsBuyer.pct)} broker can cost more than a ${pct(K.sawBuyer.pct)} one.`,
         },
         {
           type: "table",
-          caption: `Prices where the cheaper broker changes, computed from the terms in the table above (${cite("Saw.com", "sawFeeSchedule")}, ${cite("Sedo", "sedoBrokerPage")}, ${cite("Brannans", "brannansBuy")}, ${cite("MediaOptions", "mediaOptionsBuy")}).`,
+          caption: `Prices where the cheaper broker changes, computed from the terms in the table above (${cite("Dynadot", "dynadotBuyBroker")}, ${cite("Atom", "atomBroker")}, ${cite("Saw.com", "sawFeeSchedule")}, ${cite("Sedo", "sedoBrokerPage")}, ${cite("Brannans", "brannansBuy")}, ${cite("MediaOptions", "mediaOptionsBuy")}).`,
           columns: ["Pair", "Below this price", "Above it"],
           rows: [
-            ["Dynadot or Atom, against Saw.com", "Dynadot and Atom cost less at every price", "Dynadot and Atom cost less"],
+            ["Dynadot or Atom, against Saw.com", "No crossover: Dynadot and Atom cost less at every price", "No crossover"],
             [`Sedo or Saw.com`, `Sedo costs less below ${usd(sedoBelow)}`, "Saw.com costs less"],
             [`Brannans or Saw.com`, `Brannans costs less below ${usd(brannansBelow)}`, "Saw.com costs less"],
             [`Saw.com or MediaOptions (typical fee)`, `Saw.com costs less below ${usd(sawBelowMediaOptionsMinimum())}`, "MediaOptions costs less"],
@@ -187,7 +188,7 @@ export const domainBrokerFeesPost: BlogPost = {
         },
         {
           type: "p",
-          text: `Dynadot's ${pct(K.dynadotSeller.outboundPct)} outbound brokerage is for names typically worth ${usd(K.dynadotSeller.outboundTypicalValue)} or more (${cite("Dynadot", "dynadotSellBroker")}). MediaOptions says it sells, on average, ${K.mediaOptionsSeller.sellThroughClaimPct}% of the names it takes, its own unaudited figure (${cite("MediaOptions", "mediaOptionsSell")}). Sedo's minimum fee for its Category II extensions is ${K.sedoMinimumFee.categoryTwoMin} USD (${cite("Sedo price list", "sedoPriceList")}).`,
+          text: `Dynadot's ${pct(K.dynadotSeller.outboundPct)} outbound brokerage is for names typically worth ${usd(K.dynadotSeller.outboundTypicalValue)} or more (${cite("Dynadot", "dynadotSellBroker")}). MediaOptions says it sells, on average, ${K.mediaOptionsSeller.sellThroughClaimPct}% of the names it takes, its own figure, which we could not check (${cite("MediaOptions", "mediaOptionsSell")}). Sedo's minimum fee for its Category II extensions is ${K.sedoMinimumFee.categoryTwoMin} USD (${cite("Sedo price list", "sedoPriceList")}).`,
         },
 
         { type: "h2", id: "what-would-change-this-answer", text: "What would change this answer" },

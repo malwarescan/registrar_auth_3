@@ -21,7 +21,7 @@ export const whereToSellPost: BlogPost = {
   // namesilo.com's Marketplace support page is the primary source for the 7.5% base rate every comparison here starts from.
   linkOwner: true,
   approval: { by: "site owner (in chat: \"work autonomously\" / \"publish all of them now\")", date: "2026-12-03" },
-  critic: { date: "2026-12-04", passes: 5, result: "clean on pass 5 (pass 1: 18 findings fixed; pass 2: 10; pass 3: 1; pass 4: 1)" },
+  critic: { date: "2026-12-09", passes: 7, result: "clean on pass 7 (pass 1: 18 findings fixed; pass 2: 10; pass 3: 1; pass 4: 1; 9 Dec Porkbun/Saw.com/Namecheap edit, pass 6: 5 findings fixed, pass 7 clean)" },
   evidence: {
     trigger:
       "\"how to sell a domain name\" had 745 impressions at position 27.5 with 0 clicks on namesilo.com (GSC, 90 days); the marketplace fee pages that decide what a seller keeps are spread over six sites, and NameSilo's own pages give two different commission figures (7.5%, and \"between 3.0-7.5%\").",
@@ -184,7 +184,7 @@ export const whereToSellPost: BlogPost = {
         },
         {
           type: "table",
-          caption: `Sale price needed to keep what a ${pct(floor)} sale at Porkbun keeps (${keep(floor).join(", ")}), at the commissions of ${cite("Afternic", "afternicSell")} and ${cite("SedoMLS", "sedoMls")}.`,
+          caption: `Sale price needed to keep what a ${pct(floor)} sale at Porkbun keeps (up to ${keep(floor).join(", ")}; Porkbun's minimum is Not verified), at the commissions of ${cite("Afternic", "afternicSell")} and ${cite("SedoMLS", "sedoMls")}.`,
           columns: ["Commission", `Matches ${usd(small)} at ${pct(floor)}`, `Matches ${usd(mid)} at ${pct(floor)}`, `Matches ${usd(large)} at ${pct(floor)}`],
           rows: matchRates.map((rate) => [pct(rate), ...sizes.map((p) => usd(priceToMatch(p, floor, rate), true))]),
         },
