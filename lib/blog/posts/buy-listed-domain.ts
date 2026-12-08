@@ -1,4 +1,5 @@
 import { escrowDirectTotal, escrowHeldPlanTotal, escrowHoldingMinimumCeiling, escrowHoldingFee, escrowHoldingPerMonth, forfeitedOnFinalMissed, installment, sedoBrokerTotal, sedoExpressFee } from "../buying";
+import { buyerCost } from "../brokers";
 import { FACTS, cite, fmtDate, pct, usd } from "../facts";
 import type { BlogPost } from "../types";
 
@@ -53,7 +54,7 @@ export const buyListedDomainPost: BlogPost = {
       sources: [
         "afternicFastTransferBuy", "afternicLeaseToOwn", "afternicBroker", "afternicHelp",
         "atomBuyerTransfer", "atomBuyerTerms", "atomPaymentPlan", "atomPaymentPlanTerms", "atomInstallmentOption",
-        "sedoBuyerCost", "sedoCost", "sedoBrokerTransfer", "sedoBrokerService", "godaddyBroker", "sawFeeSchedule",
+        "sedoBuyerCost", "sedoCost", "sedoBrokerTransfer", "sedoBrokerService", "godaddyBroker", "sawFeeSchedule", "dynadotBuyBroker", "atomBroker",
         "escrowHoldingFees", "escrowFees", "escrowTransferTime", "escrowInspection", "icannTransferPolicy", "icannBoardTransfer", "gnsoTprReport",
       ],
       blocks: [
@@ -95,7 +96,7 @@ export const buyListedDomainPost: BlogPost = {
             [
               "The name isn't listed, or you want someone else to negotiate",
               `Hire a buyer-side broker (choosing between broker, backorder and other routes is covered in [the taken-domain route post](${ROUTE_POST})). Cost at Sedo, if it approves your brokerage application and a deal is reached: the agreed price plus ${pct(broker.pct)} plus a ${usd(broker.serviceFee)} service fee, ${usd(sedoBrokerTotal(small))} on ${usd(small)}; the ${usd(broker.serviceFee)} is kept if no deal is reached.`,
-              `Sedo's ${cite("buyer cost FAQ", "sedoBuyerCost")} states the ${pct(broker.pct)} and the non-refundable ${usd(broker.serviceFee)}. Saw.com charges ${pct(FACTS.brokers.sawBuyer.pct)} plus a ${usd(FACTS.brokers.sawBuyer.consultFee)} consultative fee, or ${usd(FACTS.brokers.sawBuyer.minCommission)} plus that fee if higher (${cite("Saw.com fee schedule", "sawFeeSchedule")}); GoDaddy's broker fee is Not verified (its page returned HTTP 403 on ${checked}).`,
+              `Sedo's ${cite("buyer cost FAQ", "sedoBuyerCost")} states the ${pct(broker.pct)} and the non-refundable ${usd(broker.serviceFee)}. Other brokers' terms: Dynadot ${pct(FACTS.brokers.dynadotBuyer.pct)} plus a ${usd(FACTS.brokers.dynadotBuyer.fee)} fee (${cite("Dynadot", "dynadotBuyBroker")}), Atom ${pct(FACTS.brokers.atomBuyer.pct)} plus ${usd(FACTS.brokers.atomBuyer.startFee)} (${cite("Atom", "atomBroker")}), Saw.com ${pct(FACTS.brokers.sawBuyer.pct)} plus a ${usd(FACTS.brokers.sawBuyer.consultFee)} consultative fee with a minimum of ${usd(FACTS.brokers.sawBuyer.minCommission)} plus that fee (${cite("Saw.com fee schedule", "sawFeeSchedule")}), which is ${usd(buyerCost.saw(small))} on ${usd(small)} against Sedo's ${usd(round2(sedoBrokerTotal(small) - small))}; GoDaddy's broker fee is Not verified (its page returned HTTP 403 on ${checked}).`,
               `Any minimum price for the broker service (Sedo's is ${B.sedoBrokerMinimum.value}: its broker page returned HTTP 503).`,
             ],
           ],
@@ -197,7 +198,7 @@ export const buyListedDomainPost: BlogPost = {
         },
         {
           type: "p",
-          text: `Other brokers charge differently: ${cite("Saw.com", "sawFeeSchedule")} takes ${pct(FACTS.brokers.sawBuyer.pct)} plus a ${usd(FACTS.brokers.sawBuyer.consultFee)} consultative fee, or ${usd(FACTS.brokers.sawBuyer.minCommission)} plus that fee if higher, while ${cite("GoDaddy's", "godaddyBroker")} and ${cite("Afternic's", "afternicBroker")} buyer-side rates are Not verified, so Sedo's ${pct(broker.pct)} is one broker's published rate, not a market rate.`,
+          text: `Other brokers charge differently: ${cite("Dynadot", "dynadotBuyBroker")} and ${cite("Atom", "atomBroker")} take ${pct(FACTS.brokers.atomBuyer.pct)} plus a fixed fee, ${cite("Saw.com", "sawFeeSchedule")} ${pct(FACTS.brokers.sawBuyer.pct)} plus a ${usd(FACTS.brokers.sawBuyer.consultFee)} consultative fee with a ${usd(FACTS.brokers.sawBuyer.minCommission)} minimum, while ${cite("GoDaddy's", "godaddyBroker")} and ${cite("Afternic's", "afternicBroker")} buyer-side rates are Not verified, so Sedo's ${pct(broker.pct)} is one broker's published rate, not a market rate.`,
         },
 
         { type: "h2", id: "what-would-change-this-answer", text: "What would change this answer" },
@@ -227,7 +228,7 @@ export const buyListedDomainPost: BlogPost = {
             },
             {
               question: "What percentage does a domain broker charge a buyer, and who pays it?",
-              answer: `At ${cite("Sedo", "sedoBuyerCost")} the buyer pays it: ${pct(broker.pct)} of the agreed price on top of the price, plus a ${usd(broker.serviceFee)} service fee that is non-refundable if no deal is reached. On ${usd(large)} that is ${usd(sedoBrokerTotal(large))} in total. Sedo's ${pct(B.sedoSellerBrokerage.pct)} is the seller's rate. Saw.com charges ${pct(FACTS.brokers.sawBuyer.pct)} plus ${usd(FACTS.brokers.sawBuyer.consultFee)} (${usd(FACTS.brokers.sawBuyer.minCommission)} minimum); GoDaddy's and Afternic's are Not verified.`,
+              answer: `At ${cite("Sedo", "sedoBuyerCost")} the buyer pays it: ${pct(broker.pct)} of the agreed price on top of the price, plus a ${usd(broker.serviceFee)} service fee that is non-refundable if no deal is reached. On ${usd(large)} that is ${usd(sedoBrokerTotal(large))} in total. Sedo's ${pct(B.sedoSellerBrokerage.pct)} is the seller's rate. Dynadot and Atom charge ${pct(FACTS.brokers.atomBuyer.pct)} plus a fixed fee, Saw.com ${pct(FACTS.brokers.sawBuyer.pct)} plus ${usd(FACTS.brokers.sawBuyer.consultFee)}; GoDaddy's and Afternic's are Not verified.`,
             },
             {
               question: "Can a domain be leased without buying it?",

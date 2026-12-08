@@ -141,7 +141,7 @@ export const REPORT_CHARTS: Record<string, ChartSpec[]> = {
     { table: "Route", columns: ["$500"], kind: "money", title: "Amount the seller keeps after the commission on a $500 sale", axis: "Seller keeps (USD)" },
     { table: "Route", columns: ["$5,000"], kind: "money", title: "Amount the seller keeps after the commission on a $5,000 sale", axis: "Seller keeps (USD)" },
     { table: "Route", columns: ["$50,000"], kind: "money", title: "Amount the seller keeps after the commission on a $50,000 sale", axis: "Seller keeps (USD)" },
-    { table: "Commission", columns: ["Matches $5,000 at 7.5%"], kind: "money", title: "Sale price needed to keep what a 7.5% sale of $5,000 keeps, by commission", axis: "Sale price needed (USD)" },
+    { table: "Commission", columns: ["Matches $5,000 at 7%"], kind: "money", title: "Sale price needed to keep what a 7% sale of $5,000 at Porkbun keeps, by commission", axis: "Sale price needed (USD)" },
   ],
   "reach-a-domain-owner-when-whois-is-redacted": [
     {

@@ -56,5 +56,6 @@ export function brokersComputed(): number[] {
     out.push(...Object.values(sellerCost).map((f) => round2(p - f(p))));
     out.push(round2((p * FACTS.brokers.sedoPublicityWaiver.pct) / 100));
   }
+  for (const p of FACTS.buying.examplePrices.value) out.push(...Object.values(buyerCost).map((f) => f(p)));
   return out;
 }
