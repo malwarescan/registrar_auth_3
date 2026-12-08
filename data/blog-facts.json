@@ -1340,9 +1340,10 @@
       "source": "sedoMls"
     },
     "sedoMinCommission": {
-      "value": "Not verified",
-      "note": "A minimum fee based on the extension applies; the amounts are on the price list, which returned HTTP 503",
-      "source": "sedoCost"
+      "value": "Category I extensions (including .com): no minimum fee; Category II: minimum fee 200 USD/EUR",
+      "categoryTwoMin": 200,
+      "source": "sedoPriceList",
+      "previous": "Not verified (price list returned HTTP 503 on 2026-12-03)"
     },
     "sedoMlsPct": {
       "value": 20,
@@ -2209,8 +2210,9 @@
       "source": "sedoBuyerCost"
     },
     "sedoBrokerMinimum": {
-      "value": "Not verified",
-      "source": "sedoBrokerService"
+      "value": "Not stated",
+      "note": "Sedo's broker page (loaded 2026-12-08) states no minimum deal size; the price list applies the category minimum fee (none for Category I, including .com)",
+      "source": "sedoBrokerPage"
     },
     "sawBuyerBrokerage": {
       "value": "Not verified",

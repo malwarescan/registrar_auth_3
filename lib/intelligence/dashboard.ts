@@ -198,13 +198,13 @@ export function buildWinners(
   const bestResale = pickUnique((a, b) => b.signals.resale - a.signals.resale, (c) => c.signals.resale);
 
   return [
-    winner("overall", "Best Overall", bestOverall, compositeScore(bestOverall, weights), bestOverall.analysis.recommendedAction),
-    winner("brand", "Best Brand", bestBrand, bestBrand.signals.brand, bestBrand.analysis.signalEvidence?.brand ?? ""),
-    winner("seo", "Best SEO Fit", bestSeo, bestSeo.signals.search, bestSeo.analysis.signalEvidence?.seo ?? ""),
-    winner("ai", "Best AI Visibility", bestAi, bestAi.signals.ai, bestAi.analysis.signalEvidence?.ai ?? ""),
-    winner("value", "Best Value", bestValue, bestValue.valueScore ?? 0, bestValue.analysis.signalEvidence?.value ?? ""),
+    winner("overall", "Highest overall score", bestOverall, compositeScore(bestOverall, weights), bestOverall.analysis.recommendedAction),
+    winner("brand", "Strongest brand", bestBrand, bestBrand.signals.brand, bestBrand.analysis.signalEvidence?.brand ?? ""),
+    winner("seo", "Strongest SEO fit", bestSeo, bestSeo.signals.search, bestSeo.analysis.signalEvidence?.seo ?? ""),
+    winner("ai", "Strongest AI visibility", bestAi, bestAi.signals.ai, bestAi.analysis.signalEvidence?.ai ?? ""),
+    winner("value", "Strongest value", bestValue, bestValue.valueScore ?? 0, bestValue.analysis.signalEvidence?.value ?? ""),
     winner("risk", "Lowest Risk", lowestRisk, 100 - (lowestRisk.riskScore ?? 0), lowestRisk.analysis.signalEvidence?.risk ?? ""),
-    winner("resale", "Best Resale", bestResale, bestResale.signals.resale, bestResale.analysis.signalEvidence?.resale ?? ""),
+    winner("resale", "Strongest resale", bestResale, bestResale.signals.resale, bestResale.analysis.signalEvidence?.resale ?? ""),
   ];
 }
 

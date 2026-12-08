@@ -54,7 +54,7 @@ export const buyListedDomainPost: BlogPost = {
       sources: [
         "afternicFastTransferBuy", "afternicLeaseToOwn", "afternicBroker", "afternicHelp",
         "atomBuyerTransfer", "atomBuyerTerms", "atomPaymentPlan", "atomPaymentPlanTerms", "atomInstallmentOption",
-        "sedoBuyerCost", "sedoCost", "sedoBrokerTransfer", "sedoBrokerService", "godaddyBroker", "sawFeeSchedule", "dynadotBuyBroker", "atomBroker",
+        "sedoBuyerCost", "sedoCost", "sedoBrokerTransfer", "sedoBrokerService", "godaddyBroker", "sawFeeSchedule", "sedoBrokerPage", "sedoPriceList", "dynadotBuyBroker", "atomBroker",
         "escrowHoldingFees", "escrowFees", "escrowTransferTime", "escrowInspection", "icannTransferPolicy", "icannBoardTransfer", "gnsoTprReport",
       ],
       blocks: [
@@ -97,7 +97,7 @@ export const buyListedDomainPost: BlogPost = {
               "The name isn't listed, or you want someone else to negotiate",
               `Hire a buyer-side broker (choosing between broker, backorder and other routes is covered in [the taken-domain route post](${ROUTE_POST})). Cost at Sedo, if it approves your brokerage application and a deal is reached: the agreed price plus ${pct(broker.pct)} plus a ${usd(broker.serviceFee)} service fee, ${usd(sedoBrokerTotal(small))} on ${usd(small)}; the ${usd(broker.serviceFee)} is kept if no deal is reached.`,
               `Sedo's ${cite("buyer cost FAQ", "sedoBuyerCost")} states the ${pct(broker.pct)} and the non-refundable ${usd(broker.serviceFee)}. Other brokers' terms: Dynadot ${pct(FACTS.brokers.dynadotBuyer.pct)} (${usd(FACTS.brokers.dynadotBuyer.minCommission)} minimum) plus a ${usd(FACTS.brokers.dynadotBuyer.fee)} fee (${cite("Dynadot", "dynadotBuyBroker")}), Atom ${pct(FACTS.brokers.atomBuyer.pct)} plus ${usd(FACTS.brokers.atomBuyer.startFee)} (${cite("Atom", "atomBroker")}), Saw.com ${pct(FACTS.brokers.sawBuyer.pct)} plus a ${usd(FACTS.brokers.sawBuyer.consultFee)} consultative fee with a minimum of ${usd(FACTS.brokers.sawBuyer.minCommission)} plus that fee (${cite("Saw.com fee schedule", "sawFeeSchedule")}), which is ${usd(buyerCost.saw(small))} on ${usd(small)} against Sedo's ${usd(round2(sedoBrokerTotal(small) - small))}; GoDaddy's broker fee is Not verified (its page returned HTTP 403 on ${checked}).`,
-              `Any minimum price for the broker service (Sedo's is ${B.sedoBrokerMinimum.value}: its broker page returned HTTP 503).`,
+              `Any minimum price for the broker service: Sedo's ${cite("broker page", "sedoBrokerPage")} states none, and its ${cite("price list", "sedoPriceList")} charges no minimum fee on .com.`,
             ],
           ],
         },

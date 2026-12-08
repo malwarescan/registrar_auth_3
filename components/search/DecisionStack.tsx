@@ -26,15 +26,15 @@ type SlotConfig = {
 };
 
 const SLOTS: SlotConfig[] = [
-  { key: "overall", label: "Best Overall", reason: (c) => c.analysis.recommendedAction },
-  { key: "brand", label: "Best Brand", reason: (c) => c.analysis.signalEvidence?.brand },
-  { key: "seo", label: "Best SEO Fit", reason: (c) => c.analysis.signalEvidence?.seo },
-  { key: "ai", label: "Best AI Visibility", reason: (c) => c.analysis.signalEvidence?.ai },
-  { key: "value", label: "Best Value", reason: (c) => c.analysis.signalEvidence?.value },
+  { key: "overall", label: "Highest overall score", reason: (c) => c.analysis.recommendedAction },
+  { key: "brand", label: "Strongest brand", reason: (c) => c.analysis.signalEvidence?.brand },
+  { key: "seo", label: "Strongest SEO fit", reason: (c) => c.analysis.signalEvidence?.seo },
+  { key: "ai", label: "Strongest AI visibility", reason: (c) => c.analysis.signalEvidence?.ai },
+  { key: "value", label: "Strongest value", reason: (c) => c.analysis.signalEvidence?.value },
   { key: "risk", label: "Lowest Risk", reason: (c) => c.analysis.signalEvidence?.risk },
   {
     key: "resale",
-    label: "Best Resale Potential",
+    label: "Strongest resale potential",
     reason: (c) => c.analysis.signalEvidence?.resale,
   },
 ];
