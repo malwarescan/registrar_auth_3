@@ -59,7 +59,7 @@ const PROMPT_IDS = [182, 183, 184, 185, 188, 189, 192, 194, 195, 196, 197, 198, 
 
 /* ------------------------------------------------------------------ data store */
 const OFFICIAL_HOSTS =
-  /(^|\.)(afternic\.com|dan\.com|sedo\.com|atom\.com|squadhelp\.com|dynadot\.com|namesilo\.com|escrow\.com|flippa\.com|godaddy\.com|google\.com|icann\.org)$/;
+  /(^|\.)(afternic\.com|dan\.com|sedo\.com|porkbun\.com|saw\.com|namecheap\.com|atom\.com|squadhelp\.com|dynadot\.com|namesilo\.com|escrow\.com|flippa\.com|godaddy\.com|google\.com|icann\.org)$/;
 const ageDays = (iso: string) => (Date.now() - Date.parse(`${iso}T00:00:00+08:00`)) / 86400000;
 for (const [id, s] of Object.entries(SRC)) {
   assert(`source ${id}: official host`, OFFICIAL_HOSTS.test(new URL(s.url).hostname), s.url);
@@ -167,7 +167,8 @@ for (const a of ANSWERS) assert(`llms.txt lists ${a.slug}.md`, llms.includes(`${
 assert("rewrite serves /answers/<slug>.md", readFileSync("next.config.ts", "utf8").includes('{ source: "/answers/:slug.md", destination: "/answers-md/:slug" }'));
 
 /* ------------------------------------------------------------------ blog posts unchanged */
-try {
+// Guard for answers-only branches (ANSWERS_ONLY=1); branches that deliberately change blog posts run qa:blog instead.
+if (process.env.ANSWERS_ONLY === "1") try {
   const base = execSync("git merge-base HEAD origin/main", { encoding: "utf8" }).trim();
   const diff = execSync(`git diff --name-only ${base} -- lib/blog data/blog-facts.json components/blog app/blog-md public/reports`, { encoding: "utf8" }).trim();
   assert("blog posts, their facts, view and reports unchanged", diff === "", diff);

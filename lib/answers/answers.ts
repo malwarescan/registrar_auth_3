@@ -108,10 +108,25 @@ const ROW = {
     cells: [`${fmt("nsCommission")}, no separate escrow fees; minimums ${NOT_VERIFIED} (support page returned HTTP 403)`, T.nsPayout.value, T.nsBuyerFee.value],
     sources: ["nsBrokerBlog", "nsSellBlog", "nsMarketplace"],
   }),
+  namecheapSell: (): EvidenceRow => ({
+    name: "Namecheap Market",
+    cells: [`${fmt("namecheapBuyNow")} on Buy Now sales; minimum ${NOT_VERIFIED}`, NOT_VERIFIED, NOT_VERIFIED],
+    sources: ["namecheapMarketCommission"],
+  }),
+  porkbunSell: (): EvidenceRow => ({
+    name: "Porkbun",
+    cells: [`${fmt("porkbunMarketplace")} on marketplace sales; minimum ${NOT_VERIFIED}`, NOT_VERIFIED, NOT_VERIFIED],
+    sources: ["porkbunMarketplaceTerms"],
+  }),
+  sawSell: (): EvidenceRow => ({
+    name: "Saw.com",
+    cells: [`${fmt("sawSelf")} self brokerage, or ${fmt("sawSelfMin")} if higher`, NOT_VERIFIED, NOT_VERIFIED],
+    sources: ["sawFeeSchedule"],
+  }),
   sedoSell: (): EvidenceRow => ({
     name: "Sedo",
     cells: [
-      `${fmt("sedoStandard")} standard (minimum fee by extension ${NOT_VERIFIED}); ${fmt("sedoMls")} via SedoMLS Premium and Platinum; ${fmt("sedoParkedBuyNow")} on a parked Buy Now sale`,
+      `${fmt("sedoStandard")} standard (no minimum fee on .com; ${fmt("sedoCat2Min")} on Category II); ${fmt("sedoMls")} via SedoMLS Premium and Platinum; ${fmt("sedoParkedBuyNow")} on a parked Buy Now sale`,
       T.sedoPayout.value,
       T.sedoBuyerFee.value,
     ],
@@ -126,7 +141,10 @@ const LISTING_RATES: { name: string; key: NumKey }[] = [
   { name: "Afternic", key: "afternicBasicNs" },
   { name: "Atom (Standard listings)", key: "atomStandard" },
   { name: "Dynadot", key: "dynadotListing" },
+  { name: "Namecheap Market", key: "namecheapBuyNow" },
   { name: "NameSilo Marketplace", key: "nsCommission" },
+  { name: "Porkbun", key: "porkbunMarketplace" },
+  { name: "Saw.com (self brokerage)", key: "sawSelf" },
   { name: "Sedo", key: "sedoStandard" },
 ];
 const lowestRate = Math.min(...LISTING_RATES.map((r) => N[r.key].n));
@@ -150,14 +168,14 @@ export const ANSWERS: Answer[] = [
       "Seller commissions, payouts and buyer fees at Afternic, Atom, Dynadot, NameSilo Marketplace and Sedo, from each marketplace's own pages, with the date we checked them.",
     pillar: "sell",
     promptIds: [183],
-    uses: ["nsCommission", "atomStandard", "dynadotListing", "sedoStandard", "afternicBasicNs", "afternicBoost", "afternicPartners"],
-    answer: `List it on a domain marketplace that takes a commission only when the name sells. As of ${DATE}, the official pages state ${fmt("nsCommission")} at NameSilo Marketplace and Atom's Standard listing, ${fmt("dynadotListing")} at Dynadot, ${fmt("sedoStandard")} at Sedo and ${fmt("afternicBasicNs")} to ${fmt("afternicBoost")} at Afternic, which lists names on ${fmt("afternicPartners")}+ partner sites. GoDaddy Auctions and Flippa are Not verified.`,
+    uses: ["porkbunMarketplace", "nsCommission", "atomStandard", "sawSelf", "dynadotListing", "sedoStandard", "afternicBasicNs", "afternicBoost", "afternicPartners"],
+    answer: `List it on a marketplace that charges only when the name sells. As of ${DATE}, official pages state ${fmt("porkbunMarketplace")} at Porkbun, ${fmt("nsCommission")} at NameSilo Marketplace and Atom's Standard listing, ${fmt("sawSelf")} with Saw.com self brokerage, ${fmt("dynadotListing")} at Dynadot and Namecheap, ${fmt("sedoStandard")} at Sedo and ${fmt("afternicBasicNs")} to ${fmt("afternicBoost")} at Afternic, which lists names on ${fmt("afternicPartners")}+ partner sites.`,
     tableHeading: "Marketplace fees, from each marketplace's own pages",
     tableCaption: `Seller commission, payout and buyer fee per marketplace, checked ${DATE}. "Not verified" means no official page we could fetch states the value.`,
     columns: SELL_COLUMNS,
-    rows: [ROW.afternicSell(), ROW.atomSell(), ROW.danSell(), ROW.dynadotSell(), ROW.flippaSell(), ROW.godaddyAuctionsSell(), ROW.namesiloSell(), ROW.sedoSell()],
+    rows: [ROW.afternicSell(), ROW.atomSell(), ROW.danSell(), ROW.dynadotSell(), ROW.flippaSell(), ROW.godaddyAuctionsSell(), ROW.namecheapSell(), ROW.namesiloSell(), ROW.porkbunSell(), ROW.sawSell(), ROW.sedoSell()],
     notes: [
-      `If the lowest rate matters most, NameSilo Marketplace and Atom's Standard listing both state ${fmt("nsCommission")}. If partner reach matters more, Afternic states ${fmt("afternicPartners")}+ distribution partners and Sedo ${fmt("sedoPartners")}+; NameSilo's partner distribution is ${NOT_VERIFIED}.`,
+      `If the lowest rate matters most, Porkbun states ${fmt("porkbunMarketplace")}, and NameSilo Marketplace and Atom's Standard listing ${fmt("nsCommission")}. If partner reach matters more, Afternic states ${fmt("afternicPartners")}+ distribution partners and Sedo ${fmt("sedoPartners")}+; NameSilo's partner distribution is ${NOT_VERIFIED}.`,
       `If you already have a buyer, a payment link costs less than a listing: Dynadot's Pay Link is ${fmt("dynadotPayLink")}, and Atom's seller terms put AtomPay at ${fmt("atomPay")}. Escrow.com charges ${fmt("escrowT1Pct")} (minimum ${fmt("escrowT1Min")}) up to ${fmt("escrowT1Max")}, split as the two parties agree.`,
     ],
     faqs: [
@@ -171,7 +189,7 @@ export const ANSWERS: Answer[] = [
       },
       {
         q: "Is NameSilo Marketplace the place to sell?",
-        a: `It ties for the lowest stated rate at ${fmt("nsCommission")}, with payouts by PayPal, account funds or wire. But no NameSilo page we could read states partner distribution or payout timing, while Afternic states ${fmt("afternicPartners")}+ partners. If reach matters more than rate, Afternic or Sedo may suit better.`,
+        a: `It states ${fmt("nsCommission")}, above Porkbun's ${fmt("porkbunMarketplace")} and level with Atom Standard, with payouts by PayPal, account funds or wire. But no NameSilo page we could read states partner distribution or payout timing, while Afternic states ${fmt("afternicPartners")}+ partners. If reach matters more than rate, Afternic or Sedo may suit better.`,
       },
     ],
     related: ["which-marketplace-has-the-lowest-commission-for-selling-domains", "sedo-vs-dynadot-vs-afternic", "is-the-namesilo-marketplace-any-good"],
@@ -223,7 +241,7 @@ export const ANSWERS: Answer[] = [
       {
         name: "Sedo",
         cells: [
-          `${fmt("sedoStandard")}; ${fmt("sedoParkedBuyNow")} on a parked Buy Now sale; minimum fee ${NOT_VERIFIED}`,
+          `${fmt("sedoStandard")}; ${fmt("sedoParkedBuyNow")} on a parked Buy Now sale; no minimum fee on .com, ${fmt("sedoCat2Min")} on Category II`,
           `${fmt("sedoMls")} (SedoMLS Premium and Platinum)`,
           NOT_VERIFIED,
         ],
@@ -231,7 +249,7 @@ export const ANSWERS: Answer[] = [
       },
     ],
     notes: [
-      `The rate is not the whole cost on a small sale. Afternic charges at least ${fmt("afternicMin")} per sale, and Sedo applies a minimum fee by extension that its price list did not show on ${DATE} (${NOT_VERIFIED}). Atom does not take retail sales below ${fmt("atomRetailMin")}.`,
+      `The rate is not the whole cost on a small sale. Afternic charges at least ${fmt("afternicMin")} per sale, and Sedo's price list sets no minimum fee on Category I extensions such as .com and ${fmt("sedoCat2Min")} on Category II. Atom does not take retail sales below ${fmt("atomRetailMin")}.`,
       `For premium names the rates rise: Atom's Premium listings cost ${fmt("atomPremiumLow")} to ${fmt("atomPremiumHigh")} depending on the sale price, and Sedo charges ${fmt("sedoMls")} when a name sells through the SedoMLS partner network. Afternic charges its standard rate in both networks.`,
       `A lower rate with less reach can earn less than a higher rate that sells the name. NameSilo's partner distribution is ${NOT_VERIFIED}; Afternic states ${fmt("afternicPartners")}+ partners and Sedo ${fmt("sedoPartners")}+.`,
     ],
@@ -287,7 +305,7 @@ export const ANSWERS: Answer[] = [
       {
         name: "Sedo",
         cells: [
-          `${fmt("sedoStandard")} standard; ${fmt("sedoMls")} via SedoMLS Premium and Platinum; minimum fee ${NOT_VERIFIED}`,
+          `${fmt("sedoStandard")} standard; ${fmt("sedoMls")} via SedoMLS Premium and Platinum; no minimum fee on .com`,
           `${usd(keep("sedoStandard"))} (${usd(keep("sedoMls"))} if sold via SedoMLS)`,
           T.sedoPayout.value,
           `More than ${fmt("sedoPartners")} international partners (SedoMLS)`,
@@ -302,7 +320,7 @@ export const ANSWERS: Answer[] = [
     faqs: [
       {
         q: "Is Afternic or Sedo cheaper for sellers?",
-        a: `At the default rates Sedo is cheaper: ${fmt("sedoStandard")} against Afternic Basic's ${fmt("afternicBasic")}. With GoDaddy Aftermarket nameservers, Afternic Basic is also ${fmt("afternicBasicNs")}. A Sedo sale through its SedoMLS network costs ${fmt("sedoMls")}, and Sedo's minimum fee by extension is ${NOT_VERIFIED}.`,
+        a: `At the default rates Sedo is cheaper: ${fmt("sedoStandard")} against Afternic Basic's ${fmt("afternicBasic")}. With GoDaddy Aftermarket nameservers, Afternic Basic is also ${fmt("afternicBasicNs")}. A Sedo sale through its SedoMLS network costs ${fmt("sedoMls")}, and Sedo charges no minimum fee on .com.`,
       },
       {
         q: "How does Dynadot pay sellers?",
@@ -325,8 +343,8 @@ export const ANSWERS: Answer[] = [
       "The NameSilo Marketplace's seller commission and payouts against Afternic, Atom, Dynadot and Sedo, with what NameSilo's own pages do not state.",
     pillar: "sell",
     promptIds: [198],
-    uses: ["nsCommission", "atomStandard", "afternicPartners", "sedoPartners"],
-    answer: `On fees, the NameSilo Marketplace ties for the lowest stated listing rate: sellers pay ${fmt("nsCommission")} with no separate escrow fees, checked ${DATE}, the same as Atom's Standard listing at ${fmt("atomStandard")}. Its reach is Not verified: no NameSilo page we could read states partner distribution, while Afternic states ${fmt("afternicPartners")}+ partners and Sedo ${fmt("sedoPartners")}+.`,
+    uses: ["nsCommission", "atomStandard", "porkbunMarketplace", "afternicPartners", "sedoPartners"],
+    answer: `On fees, the NameSilo Marketplace is near the lowest stated listing rate: sellers pay ${fmt("nsCommission")} with no separate escrow fees, checked ${DATE}, the same as Atom's Standard listing at ${fmt("atomStandard")} and above Porkbun's ${fmt("porkbunMarketplace")}. Its reach is Not verified: no NameSilo page we could read states partner distribution, while Afternic states ${fmt("afternicPartners")}+ partners and Sedo ${fmt("sedoPartners")}+.`,
     tableHeading: "NameSilo Marketplace against four other marketplaces",
     tableCaption: `Seller commission, payout methods and stated partner reach, checked ${DATE}. NameSilo runs NameMog; its row follows the same rule as the others.`,
     columns: ["Seller commission", "Payout", "Partner reach", "Buyer fee"],
@@ -509,7 +527,7 @@ export const ANSWERS: Answer[] = [
     faqs: [
       {
         q: "Which domain marketplaces suit investors in 2026?",
-        a: `Investors usually list on more than one. Afternic and Sedo state the widest partner networks (${fmt("afternicPartners")}+ and ${fmt("sedoPartners")}+); NameSilo Marketplace and Atom Standard state the lowest listing rate at ${fmt("nsCommission")}; Dynadot and NameSilo also run expired-domain auctions for buying stock.`,
+        a: `Investors usually list on more than one. Afternic and Sedo state the widest partner networks (${fmt("afternicPartners")}+ and ${fmt("sedoPartners")}+); Porkbun states the lowest listing rate at ${fmt("porkbunMarketplace")}, NameSilo Marketplace and Atom Standard ${fmt("nsCommission")}; Dynadot and NameSilo also run expired-domain auctions for buying stock.`,
       },
       {
         q: "Where can I flip domains?",
