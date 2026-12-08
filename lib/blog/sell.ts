@@ -51,6 +51,16 @@ export function sellRates(): number[] {
     S.atomPayPct.value,
     S.dynadotListingPct.value,
     S.dynadotPayLinkPct.value,
+    S.porkbunMarketplacePct.value,
+    S.porkbunAuctionPct.value,
+    S.sawMarketplacePct.value,
+    S.namecheapBuyNowPct.value,
     ...S.atomPremiumTiers.value.map((t) => t.pct),
   ];
+}
+
+/** Saw.com's marketplace keeps the larger of 9% and its $75 minimum: what a seller keeps at each sale size, and where the minimum stops applying. */
+export function sawMarketplaceComputed(): number[] {
+  const { value: rate, minCommission } = FACTS.sell.sawMarketplacePct;
+  return [...FACTS.sell.saleSizes.value.map((p) => netPayout(p, rate, minCommission)), round2(minCommission / (rate / 100))];
 }

@@ -7,12 +7,13 @@ import facts from "../data/blog-facts.json";
 import { BlogPostView } from "../components/blog/BlogPostView";
 import { conciergeFee, escrowFee, maxPriceUnder, minimumFeeCeiling } from "../lib/blog/escrow";
 import { WEEKDAYS, ackLatestDay, answerLatestDay } from "../lib/blog/disclosure";
-import { atomPremiumPct, commission, escrowMinBreakEven, escrowNetSellerPays, netPayout, priceToMatch, sellRates } from "../lib/blog/sell";
+import { atomPremiumPct, commission, escrowMinBreakEven, escrowNetSellerPays, netPayout, priceToMatch, sawMarketplaceComputed, sellRates } from "../lib/blog/sell";
 import { BLOG_POSTS, getPost, listPosts, renderPost } from "../lib/blog/posts";
 import { adsensePublisherShare, premiumComputed } from "../lib/blog/premium";
 import { flippingComputed } from "../lib/blog/flipping";
 import priceSnapshot from "../data/namesilo-prices.json";
 import { buyingComputed } from "../lib/blog/buying";
+import { brokersComputed } from "../lib/blog/brokers";
 import { datasetCsv, valuationComputed } from "../lib/blog/valuation";
 import { CLOSING_DISCLOSURE, SOURCES_HEADING, inlineLinks, linkedUrls, plainText, postJsonLd, postToMarkdown } from "../lib/blog/render";
 import { isOwnerHomepage, isOwnerUrl, source } from "../lib/blog/facts";
@@ -189,6 +190,7 @@ for (const price of sellPrices) {
   }
 }
 for (const rate of sellRates()) allowed.add(escrowMinBreakEven(rate));
+sawMarketplaceComputed().forEach((n) => allowed.add(n));
 allowed.add(Math.round((facts.escrow.tiers[0].minFee / facts.sell.saleSizes.value[0]) * 10000) / 100); // escrow minimum as % of the small sale
 // Disclosure post: deadline days by weekday of receipt.
 for (const day of WEEKDAYS) [ackLatestDay(day), answerLatestDay(day)].forEach((n) => allowed.add(n));
@@ -209,6 +211,8 @@ for (const [tld, value] of Object.entries(facts.flipping.nsRenew).filter(([k]) =
 assert("flipping .com floor = registry fee + ICANN fee", Math.round((facts.flipping.comRegistryFee.value + facts.flipping.icannTransactionFee.value) * 100) / 100 === facts.flipping.comCostFloor.value);
 // Buying post: route totals, plan installments and the holding-vs-broker threshold, recomputed from the facts.
 buyingComputed().forEach((n) => allowed.add(n));
+// Broker post: totals at each example price, minimum ceilings and the prices where the cheaper broker changes.
+brokersComputed().forEach((n) => allowed.add(n));
 // Valuation post: commission nets, appraisal-fee shares and ratios, recomputed from the facts.
 valuationComputed().forEach((n) => allowed.add(n));
 assert("snapshot date = nsPriceSnapshot source date", priceSnapshot.checked === facts.sources.nsPriceSnapshot.checked);

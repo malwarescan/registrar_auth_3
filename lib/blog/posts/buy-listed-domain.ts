@@ -32,7 +32,7 @@ export const buyListedDomainPost: BlogPost = {
     rejectedAlternatives: [
       { option: "Rank marketplaces by buyer reviews", why: "Review scores are opinion, not an official term; the post compares the published terms instead." },
       { option: "Say whether a listed price is fair or worth paying", why: "That is valuation advice; the post prices each route on the same agreed price and leaves the price to the buyer." },
-      { option: "Quote Saw.com's buyer brokerage fee from a third-party page", why: "Saw.com's own site returned HTTP 403 on 4 December 2026, so its terms stay Not verified." },
+      { option: "Quote Saw.com's buyer brokerage fee from a third-party page", why: "Saw.com's own site returned HTTP 403 on 4 December 2026; its fee schedule loaded on 8 December 2026 and is cited directly instead." },
     ],
     artifacts: ["data/blog-facts.json", "lib/blog/buying.ts", "citations/tld_hubs/analysis/namemog-buy-listed-2026-12-04/manifest.jsonl"],
   },
@@ -53,7 +53,7 @@ export const buyListedDomainPost: BlogPost = {
       sources: [
         "afternicFastTransferBuy", "afternicLeaseToOwn", "afternicBroker", "afternicHelp",
         "atomBuyerTransfer", "atomBuyerTerms", "atomPaymentPlan", "atomPaymentPlanTerms", "atomInstallmentOption",
-        "sedoBuyerCost", "sedoCost", "sedoBrokerTransfer", "sedoBrokerService", "godaddyBroker",
+        "sedoBuyerCost", "sedoCost", "sedoBrokerTransfer", "sedoBrokerService", "godaddyBroker", "sawFeeSchedule",
         "escrowHoldingFees", "escrowFees", "escrowTransferTime", "escrowInspection", "icannTransferPolicy", "icannBoardTransfer", "gnsoTprReport",
       ],
       blocks: [
@@ -95,7 +95,7 @@ export const buyListedDomainPost: BlogPost = {
             [
               "The name isn't listed, or you want someone else to negotiate",
               `Hire a buyer-side broker (choosing between broker, backorder and other routes is covered in [the taken-domain route post](${ROUTE_POST})). Cost at Sedo, if it approves your brokerage application and a deal is reached: the agreed price plus ${pct(broker.pct)} plus a ${usd(broker.serviceFee)} service fee, ${usd(sedoBrokerTotal(small))} on ${usd(small)}; the ${usd(broker.serviceFee)} is kept if no deal is reached.`,
-              `Sedo's ${cite("buyer cost FAQ", "sedoBuyerCost")} states the ${pct(broker.pct)} and the non-refundable ${usd(broker.serviceFee)}. Saw.com's and GoDaddy's broker fees are Not verified (both returned HTTP 403 on ${checked}).`,
+              `Sedo's ${cite("buyer cost FAQ", "sedoBuyerCost")} states the ${pct(broker.pct)} and the non-refundable ${usd(broker.serviceFee)}. Saw.com charges ${pct(FACTS.brokers.sawBuyer.pct)} plus a ${usd(FACTS.brokers.sawBuyer.consultFee)} consultative fee, or ${usd(FACTS.brokers.sawBuyer.minCommission)} plus that fee if higher (${cite("Saw.com fee schedule", "sawFeeSchedule")}); GoDaddy's broker fee is Not verified (its page returned HTTP 403 on ${checked}).`,
               `Any minimum price for the broker service (Sedo's is ${B.sedoBrokerMinimum.value}: its broker page returned HTTP 503).`,
             ],
           ],
@@ -197,7 +197,7 @@ export const buyListedDomainPost: BlogPost = {
         },
         {
           type: "p",
-          text: `Other brokers' buyer-side rates (Saw.com, ${cite("GoDaddy", "godaddyBroker")}, ${cite("Afternic", "afternicBroker")}) are Not verified, so Sedo's ${pct(broker.pct)} is one broker's published rate, not a market rate.`,
+          text: `Other brokers charge differently: ${cite("Saw.com", "sawFeeSchedule")} takes ${pct(FACTS.brokers.sawBuyer.pct)} plus a ${usd(FACTS.brokers.sawBuyer.consultFee)} consultative fee, or ${usd(FACTS.brokers.sawBuyer.minCommission)} plus that fee if higher, while ${cite("GoDaddy's", "godaddyBroker")} and ${cite("Afternic's", "afternicBroker")} buyer-side rates are Not verified, so Sedo's ${pct(broker.pct)} is one broker's published rate, not a market rate.`,
         },
 
         { type: "h2", id: "what-would-change-this-answer", text: "What would change this answer" },
@@ -208,7 +208,7 @@ export const buyListedDomainPost: BlogPost = {
             `**An Atom plan of ${B.atomPlanCharge.adminFeeFromMonths} months or more.** Atom says "a small administrative fee may apply"; its amount is ${B.atomPlanCharge.adminFeeAmount}, but it is included in the monthly amount shown before you commit. Some Atom names offer plans up to ${B.atomPlanLength.commonMonths} months and others ${B.atomPlanLength.extendedMonths} months or more; the seller decides whether a plan is offered at all (${cite("Atom", "atomInstallmentOption")}).`,
             `**Paying by card or PayPal.** ${cite("Sedo", "sedoBuyerCost")} adds ${pct(express.pct)} above ${usd(express.over)}; ${cite("Escrow.com", "escrowFees")} adds ${pct(E.cardOrPaypalExtraPct.value)} on card or PayPal and offers them only up to ${usd(E.cardOrPaypalMaxAmount.value)}.`,
             `**Changes during an Escrow.com holding plan.** At ${cite("Escrow.com", "escrowHoldingFees")}, each change to the agreed payment schedule costs ${usd(B.escrowHoldingChangeFees.scheduleChange)} and each request for administrative changes to the held domain ${usd(B.escrowHoldingChangeFees.dnsAdmin)}, on top of the totals above.`,
-            `**Broker terms elsewhere.** Saw.com's and GoDaddy's buyer brokerage fees and Sedo's broker minimum are Not verified; the broker add-on above is computed on the agreed price, and no official page we read states how much a broker lowers it.`,
+            `**Broker terms elsewhere.** GoDaddy's buyer brokerage fee and Sedo's broker minimum are Not verified; the broker add-on above is computed on the agreed price, and no official page we read states how much a broker lowers it.`,
             `**ICANN's revised Transfer Policy.** The ICANN Board adopted the Transfer Policy Review recommendations on ${fmtDate(I.boardAdoptedTransferRecs.value)} (${cite("resolution", "icannBoardTransfer")}); recommendation ${I.corLockRemoved.recommendation} of the ${cite("GNSO final report", "gnsoTprReport")} removes the ${I.lockAfterChangeOfRegistrantDays.value}-day lock after a change of registrant, and recommendations 3 and 18 set a ${I.newLockHours.value}-hour (${I.newLockHours.days}-day) restriction on moving registrars after a registration and after a transfer. The effective date is ${I.newPolicyEffectiveDate.value}.`,
           ],
         },
@@ -227,7 +227,7 @@ export const buyListedDomainPost: BlogPost = {
             },
             {
               question: "What percentage does a domain broker charge a buyer, and who pays it?",
-              answer: `At ${cite("Sedo", "sedoBuyerCost")} the buyer pays it: ${pct(broker.pct)} of the agreed price on top of the price, plus a ${usd(broker.serviceFee)} service fee that is non-refundable if no deal is reached. On ${usd(large)} that is ${usd(sedoBrokerTotal(large))} in total. Sedo's ${pct(B.sedoSellerBrokerage.pct)} is the seller's rate. Saw.com's, GoDaddy's and Afternic's buyer broker fees are Not verified.`,
+              answer: `At ${cite("Sedo", "sedoBuyerCost")} the buyer pays it: ${pct(broker.pct)} of the agreed price on top of the price, plus a ${usd(broker.serviceFee)} service fee that is non-refundable if no deal is reached. On ${usd(large)} that is ${usd(sedoBrokerTotal(large))} in total. Sedo's ${pct(B.sedoSellerBrokerage.pct)} is the seller's rate. Saw.com charges ${pct(FACTS.brokers.sawBuyer.pct)} plus ${usd(FACTS.brokers.sawBuyer.consultFee)} (${usd(FACTS.brokers.sawBuyer.minCommission)} minimum); GoDaddy's and Afternic's are Not verified.`,
             },
             {
               question: "Can a domain be leased without buying it?",
