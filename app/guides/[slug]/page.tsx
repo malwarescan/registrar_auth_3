@@ -10,6 +10,7 @@ import { REGISTRARS, REGISTRAR_ORDER, fmtDate, registrarRows } from "@/lib/guide
 import { hasMarkdown } from "@/lib/guides/markdown";
 import { CopyPageButton } from "@/components/ui/CopyPageButton";
 import { RelatedArticles } from "@/components/blog/RelatedArticles";
+import { AnswersBlock } from "@/components/answers/AnswersBlock";
 import { getSiteUrl, jsonLdString, ogBase, SITE_NAME } from "@/lib/site";
 
 type PageProps = {
@@ -531,6 +532,8 @@ export default async function GuidePage({ params }: PageProps) {
             </ul>
           </section>
         )}
+
+        <AnswersBlock path={`/guides/${guide.slug}`} />
 
         <RelatedArticles path={`/guides/${guide.slug}`} />
 

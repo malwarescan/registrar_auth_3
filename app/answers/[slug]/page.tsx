@@ -1,0 +1,182 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { PageShell } from "@/components/layout/PageShell";
+import { CopyPageButton } from "@/components/ui/CopyPageButton";
+import { ANSWERS, ANSWERS_DISCLOSURE, ANSWERS_PATH, answerPath, answerSources, getAnswer, pillar } from "@/lib/answers/answers";
+import { SRC, fmtDate } from "@/lib/answers/facts";
+import { answerJsonLd, relatedAnswers, rowChecked } from "@/lib/answers/render";
+import { getSiteUrl, jsonLdString, ogBase, SITE_NAME } from "@/lib/site";
+
+type PageProps = { params: Promise<{ slug: string }> };
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return ANSWERS.map((a) => ({ slug: a.slug }));
+}
+
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const a = getAnswer(slug);
+  if (!a) return {};
+  const url = `${getSiteUrl()}${answerPath(a.slug)}`;
+  return {
+    title: a.metaTitle,
+    description: a.metaDescription,
+    alternates: { canonical: url, types: { "text/markdown": `${url}.md` } },
+    openGraph: { ...ogBase(), title: a.metaTitle, description: a.metaDescription, type: "article", url, publishedTime: a.datePublished, modifiedTime: a.dateModified },
+  };
+}
+
+const h2 = "text-xl font-bold text-[var(--on-surface)]";
+const muted = "text-[var(--on-surface-variant)]";
+const card = "rounded-[var(--radius-lg)] border border-[var(--outline-variant)] bg-white p-4";
+const link = "font-medium text-[var(--theme-primary)] underline";
+
+export default async function AnswerPage({ params }: PageProps) {
+  const { slug } = await params;
+  const a = getAnswer(slug);
+  if (!a) notFound();
+  const up = pillar(a.pillar);
+  const related = relatedAnswers(a);
+  const fullComparison = (
+    <p className="text-sm">
+      Full comparison:{" "}
+      <Link href={up.href} className={link}>
+        {up.title}
+      </Link>
+    </p>
+  );
+  return (
+    <PageShell headerTitle="Answers" showSearch={false} backHref={ANSWERS_PATH}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(answerJsonLd(a)) }} />
+      <article className="mx-auto max-w-3xl space-y-8 text-[var(--on-surface)]">
+        <nav aria-label="Breadcrumb" className={`text-sm ${muted}`}>
+          <Link href="/" className="hover:underline">Home</Link>
+          <span aria-hidden> / </span>
+          <Link href={ANSWERS_PATH} className="hover:underline">Answers</Link>
+        </nav>
+
+        <header className="space-y-3">
+          <h1 className="text-2xl font-bold md:text-3xl">{a.question}</h1>
+          <p className="text-lg leading-relaxed" data-answer>{a.answer}</p>
+          <p className={`text-xs ${muted}`}>
+            Checked <time dateTime={a.dateModified}>{fmtDate(a.dateModified)}</time> · {SITE_NAME}
+          </p>
+          <div className="flex flex-wrap items-center gap-3 text-xs">
+            <CopyPageButton mdHref={`${answerPath(a.slug)}.md`} />
+            <a href={`${answerPath(a.slug)}.md`} className={link}>View as Markdown</a>
+          </div>
+          {fullComparison}
+        </header>
+
+        <aside aria-label="Ownership disclosure" className={`${card} bg-[var(--surface-container-low)] text-sm`}>
+          <strong>Disclosure:</strong> {ANSWERS_DISCLOSURE}
+        </aside>
+
+        <section className="space-y-3" aria-labelledby="evidence">
+          <h2 id="evidence" className={h2}>{a.tableHeading}</h2>
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[640px] border-collapse text-sm">
+              <caption className={`mb-2 text-left text-xs ${muted}`}>{a.tableCaption}</caption>
+              <thead>
+                <tr className="border-b border-[var(--outline-variant)] text-left align-bottom">
+                  <th scope="col" className="py-2 pr-3 font-semibold">Marketplace</th>
+                  {a.columns.map((c) => (
+                    <th key={c} scope="col" className="py-2 pr-3 font-semibold">{c}</th>
+                  ))}
+                  <th scope="col" className="py-2 pr-3 font-semibold">Checked</th>
+                  <th scope="col" className="py-2 pr-3 font-semibold">Source</th>
+                </tr>
+              </thead>
+              <tbody>
+                {a.rows.map((r) => (
+                  <tr key={r.name} className="border-b border-[var(--outline-variant)] align-top">
+                    <th scope="row" className="py-2 pr-3 text-left font-medium">{r.name}</th>
+                    {r.cells.map((c, i) => (
+                      <td key={i} className="break-words py-2 pr-3">{c}</td>
+                    ))}
+                    <td className="whitespace-nowrap py-2 pr-3">
+                      <time dateTime={rowChecked(r.sources)}>{rowChecked(r.sources)}</time>
+                    </td>
+                    <td className="py-2 pr-3">
+                      {r.sources.map((s, i) => (
+                        <span key={s}>
+                          {i > 0 && ", "}
+                          <a href={SRC[s].url} rel="noopener" className="underline" title={SRC[s].label}>
+                            {new URL(SRC[s].url).hostname.replace(/^www\./, "")}
+                            {SRC[s].status !== 200 ? ` (HTTP ${SRC[s].status})` : ""}
+                          </a>
+                        </span>
+                      ))}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          {a.notes.map((n) => (
+            <p key={n} className="leading-relaxed">{n}</p>
+          ))}
+        </section>
+
+        {a.steps && (
+          <section className="space-y-3">
+            <h2 className={h2}>{a.steps.heading}</h2>
+            <ol className="list-decimal space-y-2 pl-6">
+              {a.steps.items.map((s) => (
+                <li key={s}>{s}</li>
+              ))}
+            </ol>
+          </section>
+        )}
+
+        <section className="space-y-3">
+          <h2 className={h2}>Frequently asked questions</h2>
+          <div className="space-y-4">
+            {a.faqs.map((f) => (
+              <div key={f.q}>
+                <h3 className="font-semibold">{f.q}</h3>
+                <p className="mt-1">{f.a}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="space-y-2">
+          <h2 className={h2}>How this was checked</h2>
+          <p className="text-sm leading-relaxed">
+            Each value comes from the marketplace&apos;s own page, fetched with a plain request on {fmtDate(a.dateModified)}. Pages that
+            returned a bot challenge or an error support no value and are marked Not verified. NameSilo&apos;s rows follow the same rule.
+          </p>
+          <ul className={`list-disc space-y-1 pl-6 text-sm ${muted}`}>
+            {answerSources(a).map((s) => (
+              <li key={s}>
+                <a href={SRC[s].url} rel="noopener" className="underline">{SRC[s].label}</a>, checked {fmtDate(SRC[s].checked)}
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        {related.length > 0 && (
+          <section className="space-y-2">
+            <h2 className={h2}>Related answers</h2>
+            <ul className="list-disc space-y-1 pl-6">
+              {related.map((r) => (
+                <li key={r.slug}>
+                  <Link href={answerPath(r.slug)} className={link}>{r.question}</Link>
+                </li>
+              ))}
+            </ul>
+            <p className="text-sm">
+              <Link href={ANSWERS_PATH} className={link}>All answers</Link>
+            </p>
+          </section>
+        )}
+
+        {fullComparison}
+      </article>
+    </PageShell>
+  );
+}

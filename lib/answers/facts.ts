@@ -1,0 +1,246 @@
+/**
+ * Dated, sourced facts for the /answers pages (SPEC: citations/tld_hubs/analysis/answer-hubs-2026-12-09/SPEC.md).
+ *
+ * Rule: no number, fee or capability enters an answer page unless it is here with an official source that was
+ * fetched on the check date, and the exact words on that page (`quote`). Unknown = "Not verified", never a ✗.
+ * Every page was fetched with a plain curl GET on 9 December 2026 (local time, UTC+8); raw HTML, HTTP status and
+ * sha256 per page: citations/tld_hubs/analysis/answer-hubs-2026-12-09/namemog-captures/manifest.jsonl.
+ * A page that answered with a bot challenge or an error (HTTP 403/404) is recorded with its status and supports
+ * no value. Values were first taken from data/blog-facts.json and re-confirmed against today's capture.
+ */
+
+export const ANSWERS_CHECKED = "2026-12-09";
+export const NOT_VERIFIED = "Not verified";
+
+export type AnswerSource = {
+  url: string;
+  label: string;
+  /** Date the page was fetched for this store (YYYY-MM-DD). */
+  checked: string;
+  /** HTTP status of the plain GET. Only 200 pages support values. */
+  status: number;
+};
+
+const s = (url: string, label: string, status = 200): AnswerSource => ({ url, label, checked: ANSWERS_CHECKED, status });
+
+export const SRC = {
+  afternicSell: s("https://www.afternic.com/sell-domains", "Afternic: Sell your domains (commission rates, $15 minimum)"),
+  afternicAbout: s("https://www.afternic.com/afternic-domain-marketplace", "Afternic: About Afternic (a GoDaddy brand; 100+ distribution partners)"),
+  afternicFastTransfer: s("https://www.afternic.com/fast-transfer", "Afternic: Fast Transfer (Standard and Premium Network, payout timing)"),
+  danCom: s("https://dan.com/", "dan.com: answers with HTTP 301 to afternic.com/?origin=dancom", 301),
+  sedoCost: s("https://faq-us.sedo.com/app/answers/detail/a_id/593", "Sedo FAQ: What is the cost to sell a domain through Sedo?"),
+  sedoMls: s("https://faq-us.sedo.com/app/answers/detail/a_id/4288", "Sedo FAQ: SedoMLS Platinum and Premium 20% commission instead of 15%"),
+  sedoParked: s("https://faq-us.sedo.com/app/answers/detail/a_id/988", "Sedo FAQ: Should I park my domain if I want to sell it? (10% on parked Buy Now sales)"),
+  sedoPayouts: s("https://faq-us.sedo.com/app/answers/detail/a_id/1246", "Sedo FAQ: How can I receive payments from Sedo?"),
+  sedoBuyerCost: s("https://faq-us.sedo.com/app/answers/detail/a_id/1127", "Sedo FAQ: How much will it cost me to buy a domain listed on Sedo?"),
+  sedoSell: s("https://sedo.com/us/sell-domains/", "Sedo: Sell domains (SedoMLS, 650+ partners)"),
+  sedoPriceList: s("https://sedo.com/us/about-us/policies/price-list/", "Sedo: Price list (HTTP 404 on the check date; minimum fees Not verified)", 404),
+  atomSellerTerms: s("https://www.atom.com/help/article/domain-marketplace-terms-conditions-sellers", "Atom: Domain Marketplace terms and conditions for sellers (Squadhelp LLC dba Atom)"),
+  atomCommission: s("https://www.atom.com/help/article/atom-com-marketplace-commission-structure", "Atom: Marketplace commission structure ($100 retail minimum)"),
+  atomBuyerTerms: s("https://www.atom.com/help/article/domain-marketplace-terms-conditions-buyers", "Atom: Domain Marketplace terms and conditions for buyers"),
+  squadhelp: s("https://www.squadhelp.com/", "squadhelp.com (HTTP 403 bot challenge on the check date)", 403),
+  dynadotMarket: s("https://www.dynadot.com/market", "Dynadot: Domain marketplace (10% on user listings and auctions, 5% Pay Link)"),
+  dynadotPayout: s("https://www.dynadot.com/help/question/request-payout", "Dynadot help: How do I withdraw my Dynadot account balance?"),
+  dynadotExpiredHelp: s("https://www.dynadot.com/help/question/what-is-expired-auction", "Dynadot help: Expired domain auctions, how bidding works"),
+  nsBrokerBlog: s(
+    "https://www.namesilo.com/blog/en/domain-investing/how-to-use-a-domain-broker-to-buy-a-taken-domain-anonymously",
+    "NameSilo blog: How to use a domain broker to buy a taken domain anonymously (Marketplace 7.5%, no escrow fees)",
+  ),
+  nsSellBlog: s("https://www.namesilo.com/blog/en/domain-names/how-to-sell-a-domain-name", "NameSilo blog: How to sell a domain name (payouts by PayPal, Account Funds or Wire Transfer)"),
+  nsMarketplace: s("https://www.namesilo.com/support/v2/articles/account-options/marketplace", "NameSilo support: Marketplace (HTTP 403 bot challenge on the check date)", 403),
+  nsHowToBuy: s("https://www.namesilo.com/support/v2/articles/about/how-to-buy-domains-registered", "NameSilo support: How to buy domains registered with NameSilo"),
+  nsExpiredAuctions: s("https://www.namesilo.com/support/v2/articles/account-options/expired-domain-auction-frequently-asked-questions", "NameSilo support: Expired domain auction FAQ"),
+  nsBlogBackorders: s("https://www.namesilo.com/blog/en/domain-backorder/how-multiple-backorders-are-resolved", "NameSilo blog: How multiple backorders are resolved (catch.club 20% plus registration)"),
+  escrowFees: s("https://www.escrow.com/fee-calculator", "Escrow.com: Fees and calculator (USD tiers)"),
+  escrowWhoPays: s("https://www.escrow.com/support/faqs/who-is-responsible-for-paying-escrow-fees-to-escrowcom", "Escrow.com FAQ: Who is responsible for paying escrow fees?"),
+  flippaPricing: s("https://flippa.com/pricing", "Flippa: Pricing (online-business listings; no domain-specific fee stated)"),
+  godaddyAuctions: s("https://auctions.godaddy.com/", "GoDaddy Auctions (HTTP 403 bot challenge on the check date)", 403),
+  googleSpam: s("https://developers.google.com/search/docs/essentials/spam-policies", "Google Search Central: Spam policies (expired domain abuse)"),
+  icannRenewalFaq: s("https://www.icann.org/resources/pages/domain-name-renewal-expiration-faqs-2018-12-07-en", "ICANN: FAQs for registrants, domain name renewals and expiration"),
+  icannLookup: s("https://lookup.icann.org/", "ICANN Lookup (registration data via RDAP)"),
+} as const satisfies Record<string, AnswerSource>;
+
+export type SrcId = keyof typeof SRC;
+
+/** A number used in answer prose: the value, its unit, the page that states it and the page's own words. */
+export type Num = { n: number; unit: "%" | "$" | "days" | "hours" | "count"; src: SrcId; quote: string };
+
+const AFTERNIC_RATES =
+  "By default, domain sales are charged at a standard commission rate of 30% of the Sale Price with the Afternic Boost plan, or 25% of the Sale Price with Afternic Basic. By pointing your domain names to GoDaddy Aftermarket nameservers, sales are charged at a reduced commission rate of 20% of the Sale price with the Afternic Boost plan or 15% of the Sale Price with Afternic Basic. There is a $15 minimum commission fee with all sales.";
+const ATOM_RATES = "From 4.5% (AtomPay) and 7.5% (Standard) up to 15% (Plus) and 15% to 30% (Premium), taken from the sale price.";
+const DYNADOT_RATES =
+  "Dynadot charges a 10% fee for User Auctions and User Listings. If you already found a buyer outside the marketplace and only need to complete the transaction through a Pay Link, the fee is 5%.";
+const SEDO_MLS = "Why and when do domains sold through SedoMLS Platinum and Premium have 20% commission instead of 15%?";
+const ESCROW_T1 = "$0 - $5,000.00 Standard 2.6% ($50.00 minimum)";
+const ESCROW_T2 = "$5,000.01 - $50,000.00 Standard 2.4% ($130.00 minimum)";
+const NS_EXPIRED_START = "Expired domain auctions occur between 5 days after the expiration date and entering the restoration period.";
+const NS_EXPIRED =
+  "Expired domain auctions run until day 41 of expiration, but the original registrant may renew the domain only up to (and not including) day 31.";
+const DD_EXPIRED =
+  "To participate, you need a Dynadot account with at least $5 in account spending, and if you win, you pay your winning bid plus the renewal fee within 48 hours.";
+const DD_DEPOSIT = "To place a bid of $2,000 or more, a deposit of 10% of the bid amount is required.";
+const SEDO_BUYER =
+  "If a buyer uses Sedo's buyer-side brokerage service, the application is approved, and a sales agreement is reached, the buyer will be required to pay a 20% sales commission fee in addition to the agreed purchase price and the brokerage service fee. Keep in mind that if the brokerage process is unsuccessful, the buyer is still liable for the non-refundable $99 brokerage service fee.";
+const SEDO_EXPRESS = "Please note that a 3% express payment fee occurs for amounts over 500 USD/EUR/GBP when using Credit Card, Paypal or Alipay.";
+const ICANN_RGP =
+  "If deleted, the domain name will enter into a redemption period for 30 days, under which it remains available to restore. If it is not restored, the domain name will enter into PendingDelete status for 5 days.";
+
+/** Every number an answer may print. Keys are referenced by each answer's `uses` list (qa-answers checks parity). */
+export const N = {
+  nsCommission: { n: 7.5, unit: "%", src: "nsBrokerBlog", quote: "NameSilo Marketplace charges sellers 7.5% with no escrow fees." },
+  atomPay: { n: 4.5, unit: "%", src: "atomSellerTerms", quote: ATOM_RATES },
+  atomPayFrom: { n: 2, unit: "%", src: "atomCommission", quote: "Commission: Starting at 2% (Based on Selling Price)" },
+  atomStandard: { n: 7.5, unit: "%", src: "atomSellerTerms", quote: ATOM_RATES },
+  atomPlus: { n: 15, unit: "%", src: "atomSellerTerms", quote: ATOM_RATES },
+  atomPremiumLow: { n: 15, unit: "%", src: "atomSellerTerms", quote: ATOM_RATES },
+  atomPremiumHigh: { n: 30, unit: "%", src: "atomSellerTerms", quote: ATOM_RATES },
+  atomRetailMin: { n: 100, unit: "$", src: "atomCommission", quote: "The minimum amount supported for retail transactions is $100." },
+  atomCancelFee: {
+    n: 5,
+    unit: "%",
+    src: "atomBuyerTerms",
+    quote: "Purchases are non-refundable. A same-day refund may be possible for an outright purchase if the transfer has not started (5% fee).",
+  },
+  dynadotListing: { n: 10, unit: "%", src: "dynadotMarket", quote: DYNADOT_RATES },
+  dynadotPayLink: { n: 5, unit: "%", src: "dynadotMarket", quote: DYNADOT_RATES },
+  sedoStandard: { n: 15, unit: "%", src: "sedoMls", quote: SEDO_MLS },
+  sedoMls: { n: 20, unit: "%", src: "sedoMls", quote: SEDO_MLS },
+  sedoParkedBuyNow: {
+    n: 10,
+    unit: "%",
+    src: "sedoParked",
+    quote: "If a domain is sold at a Buy Now price through our marketplace and the domain is parked, then the commission fee is 10% (minimum commission always applies).",
+  },
+  sedoBrokerSeller: { n: 15, unit: "%", src: "sedoCost", quote: "Should you sell a domain using our brokerage service, the commission fee is 15%." },
+  sedoBuyerBrokerPct: { n: 20, unit: "%", src: "sedoBuyerCost", quote: SEDO_BUYER },
+  sedoBuyerBrokerFee: { n: 99, unit: "$", src: "sedoBuyerCost", quote: SEDO_BUYER },
+  sedoExpressPct: { n: 3, unit: "%", src: "sedoBuyerCost", quote: SEDO_EXPRESS },
+  sedoExpressOver: { n: 500, unit: "count", src: "sedoBuyerCost", quote: SEDO_EXPRESS },
+  sedoPartners: { n: 650, unit: "count", src: "sedoSell", quote: "Our global sales network with more than 650 international partners" },
+  afternicBasic: { n: 25, unit: "%", src: "afternicSell", quote: AFTERNIC_RATES },
+  afternicBoost: { n: 30, unit: "%", src: "afternicSell", quote: AFTERNIC_RATES },
+  afternicBasicNs: { n: 15, unit: "%", src: "afternicSell", quote: AFTERNIC_RATES },
+  afternicBoostNs: { n: 20, unit: "%", src: "afternicSell", quote: AFTERNIC_RATES },
+  afternicMin: { n: 15, unit: "$", src: "afternicSell", quote: AFTERNIC_RATES },
+  afternicPartners: {
+    n: 100,
+    unit: "count",
+    src: "afternicAbout",
+    quote: "Today, there are 100+ distribution partners, including 8 of the top 10 registrars",
+  },
+  afternicTop: { n: 8, unit: "count", src: "afternicAbout", quote: "Today, there are 100+ distribution partners, including 8 of the top 10 registrars" },
+  afternicTopOf: { n: 10, unit: "count", src: "afternicAbout", quote: "Today, there are 100+ distribution partners, including 8 of the top 10 registrars" },
+  atomPremiumNoticeDays: {
+    n: 30,
+    unit: "days",
+    src: "atomSellerTerms",
+    quote: "Premium listings are exclusive, must use Atom name servers, and need 30 days’ notice to remove. Plus and Standard listings are non-exclusive",
+  },
+  escrowT1Pct: { n: 2.6, unit: "%", src: "escrowFees", quote: ESCROW_T1 },
+  escrowT1Min: { n: 50, unit: "$", src: "escrowFees", quote: ESCROW_T1 },
+  escrowT1Max: { n: 5000, unit: "$", src: "escrowFees", quote: ESCROW_T1 },
+  escrowT2Max: { n: 50000, unit: "$", src: "escrowFees", quote: ESCROW_T2 },
+  escrowT2Pct: { n: 2.4, unit: "%", src: "escrowFees", quote: ESCROW_T2 },
+  escrowT2Min: { n: 130, unit: "$", src: "escrowFees", quote: ESCROW_T2 },
+  nsExpiredStart: { n: 5, unit: "days", src: "nsExpiredAuctions", quote: NS_EXPIRED_START },
+  nsExpiredEnd: { n: 41, unit: "days", src: "nsExpiredAuctions", quote: NS_EXPIRED },
+  nsRenewBefore: { n: 31, unit: "days", src: "nsExpiredAuctions", quote: NS_EXPIRED },
+  catchClubPct: {
+    n: 20,
+    unit: "%",
+    src: "nsBlogBackorders",
+    quote: "They pay the standard backorder commission 20% plus the domain's registration cost",
+  },
+  dynadotExpiredSpend: { n: 5, unit: "$", src: "dynadotExpiredHelp", quote: DD_EXPIRED },
+  dynadotExpiredPayHours: { n: 48, unit: "hours", src: "dynadotExpiredHelp", quote: DD_EXPIRED },
+  dynadotDepositPct: { n: 10, unit: "%", src: "dynadotExpiredHelp", quote: DD_DEPOSIT },
+  dynadotDepositFrom: { n: 2000, unit: "$", src: "dynadotExpiredHelp", quote: DD_DEPOSIT },
+  icannRedemption: { n: 30, unit: "days", src: "icannRenewalFaq", quote: ICANN_RGP },
+  icannPendingDelete: { n: 5, unit: "days", src: "icannRenewalFaq", quote: ICANN_RGP },
+} as const satisfies Record<string, Num>;
+
+export type NumKey = keyof typeof N;
+
+/** "7.5%", "$5,000", "41" — how a number is printed in prose and tables. */
+export function fmt(key: NumKey): string {
+  const { n, unit } = N[key];
+  const s = n.toLocaleString("en-US", { maximumFractionDigits: 2 });
+  return unit === "%" ? `${s}%` : unit === "$" ? `$${s}` : s;
+}
+
+/** Text facts (no number in prose comes from these; table cells only). Each carries the page's own words. */
+export type TextFact = { value: string; src?: SrcId; quote?: string };
+const nv = (src?: SrcId, why?: string): TextFact => ({ value: why ? `${NOT_VERIFIED} (${why})` : NOT_VERIFIED, src });
+
+export const T = {
+  afternicPayout: {
+    value: "Released once the domain is transferred to the buyer; with Fast Transfer the domain moves when the buyer pays",
+    src: "afternicFastTransfer",
+    quote: "When a domain with Fast Transfer enabled is sold, the domain is transferred to the buyer instantly.",
+  },
+  afternicSameRate: {
+    value: "Standard rates apply in both the Standard and Premium Network",
+    src: "afternicFastTransfer",
+    quote: "Standard Afternic commission rates apply for names sold through both the Standard and Premium Network.",
+  },
+  afternicBuyerFee: nv("afternicSell", "no buyer fee stated on the seller pages"),
+  afternicOwner: { value: "Afternic is a GoDaddy brand", src: "afternicAbout", quote: "Afternic, a GoDaddy brand, is the world's premier domain marketplace" },
+  danCom: { value: "dan.com redirects (HTTP 301) to afternic.com", src: "danCom", quote: "HTTP 301 Location: https://afternic.com/?origin=dancom" },
+  sedoPayout: {
+    value: "PayPal (up to 20,000 USD, free), wire transfer, or ACH for US/Canadian accounts; sent once Sedo confirms the change of ownership",
+    src: "sedoPayouts",
+    quote: "Money from domain sales is sent once we've confirmed a change of ownership.",
+  },
+  sedoBuyerFee: {
+    value: "None on the standard marketplace (the seller pays the commission); 3% express payment fee over 500 USD/EUR/GBP by card, PayPal or Alipay",
+    src: "sedoBuyerCost",
+    quote: "Sedo requires you to pay the agreed purchase price and nothing more. The sales commission fee is covered by the seller.",
+  },
+  sedoMinimum: nv("sedoPriceList", "a minimum fee by extension applies; the price list returned HTTP 404"),
+  atomPayout: nv("atomSellerTerms", "payout methods not stated in the seller terms"),
+  atomBuyerFee: nv("atomBuyerTerms", "no buyer fee stated; a same-day cancellation costs 5%"),
+  atomIsSquadhelp: {
+    value: "Squadhelp LLC does business as Atom",
+    src: "atomSellerTerms",
+    quote: "you authorize Squadhelp LLC dba Atom (“Atom”) to act as your agent",
+  },
+  dynadotPayout: {
+    value: "Proceeds go to the Sales Balance and are withdrawn by payout request; PayPal may add a fee",
+    src: "dynadotPayout",
+    quote: "Domain sale proceeds are deposited into your \"Sales Balance\" by default.",
+  },
+  dynadotBuyerFee: nv("dynadotMarket", "no buyer fee stated"),
+  nsPayout: { value: "PayPal, Account Funds or Wire Transfer; timing Not verified", src: "nsSellBlog", quote: "Secure payouts via either PayPal, Account Funds, or Wire Transfer." },
+  nsBuyerFee: nv("nsBrokerBlog", "no buyer fee stated; the support page returned HTTP 403"),
+  nsReach: nv("nsSellBlog", "no NameSilo page we could read states partner distribution for Marketplace listings"),
+  nsNoEscrowFee: { value: "Sellers pay 7.5% with no separate escrow fees", src: "nsBrokerBlog", quote: "On NameSilo Marketplace, sellers pay 7.5% commission with no separate escrow fees." },
+  nsHowToBuy: {
+    value: "Search the NameSilo Marketplace, look for a \"Submit Offer\" link on a parked page, or contact the registrant",
+    src: "nsHowToBuy",
+    quote: "If the domain is not listed in our Marketplace and does not load a web site with the ability to inquire about or buy the domain, then your only other option is to contact the registrant directly.",
+  },
+  flippa: nv("flippaPricing", "the pricing page covers online-business listings and states no domain fee"),
+  godaddyAuctions: nv("godaddyAuctions", "HTTP 403 bot challenge"),
+  escrowWhoPays: {
+    value: "Buyer pays 100%, seller pays 100%, or each pays 50%, as the two agree",
+    src: "escrowWhoPays",
+    quote: "The Buyers and Sellers can agree to one of three payment options below: Buyer pays 100% Seller pays 100% Buyer and Seller each pays 50%",
+  },
+  nsOlderRange: {
+    value: "between 3.0-7.5%",
+    src: "nsSellBlog",
+    quote: "(between 3.0-7.5%)",
+  },
+  googleExpiredAbuse: {
+    value: "Buying an expired domain mainly to rank low-value content on its old reputation is expired domain abuse",
+    src: "googleSpam",
+    quote: "Expired domain abuse is where an expired domain name is purchased and repurposed primarily to manipulate search rankings by hosting content that provides little to no value to users.",
+  },
+} as const satisfies Record<string, TextFact>;
+
+/** "9 December 2026" from "2026-12-09". */
+export function fmtDate(iso: string): string {
+  const [y, m, d] = iso.split("-").map(Number);
+  const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  return `${d} ${months[m - 1]} ${y}`;
+}
