@@ -5,7 +5,7 @@ import type { BlogPost } from "../types";
 
 const P = FACTS.premium;
 const E = FACTS.escrow;
-const S = FACTS.sell;
+const V = FACTS.valuation;
 const first = E.tiers[0];
 const round2 = (n: number) => Math.round(n * 100) / 100;
 
@@ -43,15 +43,20 @@ export const premiumDomainCostPost: BlogPost = {
     const asOf = fmtDate(FACTS.sources.nsPriceSnapshot.checked);
     const [p1, p2, p3] = P.radixPricePoints.value;
     const R = P.baseRaRenewal;
+    const radixListed = P.radixPricePoints.value.reduce((n, pt) => n + pt.registrations, 0);
     return {
       sources: [
-        "icannBaseRa", "icannComRa", "radixPolicies", "radixPremiums", "radixReport", "idPriceCategories", "idEppCharge", "idPremiumCatalog",
-        "googleAppPricing", "googleDevPricing", "icannLookup", "escrowFees", "escrowWhoPays", "sedoBuy", "atomCommission", "afternicSell", "nsPriceSnapshot", "nsPremiumBlog",
+        "icannBaseRa", "icannComRa", "radixPolicies", "radixReport", "idPriceCategories", "idEppCharge",
+        "googleAppPricing", "googleDevPricing", "icannLookup", "dnjArchive", "dnjLatest", "escrowFees", "escrowWhoPays", "nsPriceSnapshot", "nsPremiumBlog",
       ],
       blocks: [
         {
           type: "p",
-          text: `A premium domain is priced one of two ways: a registry premium is an unregistered name the registry has put in a higher price tier, and an aftermarket premium is a registered name its current holder is selling. What it renews at decides the long-run cost: under section ${R.section} of ${cite("ICANN's base registry agreement", "icannBaseRa")}, a registry on that agreement must charge registrars uniform renewal prices unless you expressly agreed to a higher renewal at registration (your registrar sets its retail renewal separately), so over ${years} years a ${usd(price)} registry premium that renews at ${usd(price)} costs ${usd(registryRecurringCost(price, years))}, while a ${usd(price)} aftermarket .com bought through Escrow.com costs ${usd(aftermarketCost(price, years, com, 1), true)} (you pay the escrow fee, then ${renewals} renewals at ${usd(com)}). The ${cite(".com registry agreement", "icannComRa")} caps the registry's price for every new and renewal .com year, so a .com priced in the thousands is a seller's price, not a registry tier.`,
+          text: `A premium domain costs whatever its seller or registry sets: the middle half of the ${V.n.toLocaleString("en-US")} aftermarket sales in ${cite("DNJournal's 2026 sales reports", "dnjArchive")} went for ${usd(V.all.p25)} to ${usd(V.all.p75)} (median ${usd(V.all.median)}), and ${cite("Radix's H1 2026 report", "radixReport")} counts ${radixListed} of its ${P.radixPricePoints.newPremiumRegistrations.toLocaleString("en-US")} new registry premiums at ${usd(p1.perYear)} to ${usd(p3.perYear)} a year. An aftermarket .com is a one-time purchase followed by standard renewals (${usd(com)} a year at NameSilo); a registry premium renews at the extension's uniform price unless you agreed at registration to a premium renewal every year (section ${R.section} of ${cite("ICANN's base registry agreement", "icannBaseRa")}). Over ${years} years a ${usd(price)} price costs ${usd(aftermarketCost(price, years, com, 1), true)} as an aftermarket .com bought through Escrow.com, or ${usd(registryRecurringCost(price, years))} as a registry premium renewing at ${usd(price)}.`,
+        },
+        {
+          type: "p",
+          text: `Which kind of premium you are looking at decides that gap. A registry premium is an unregistered name the registry has put in a higher price tier; an aftermarket premium is a registered name its current holder is selling. The ${cite(".com registry agreement", "icannComRa")} caps the registry's price for every new and renewal .com year, so a .com priced in the thousands is a seller's price, not a registry tier.`,
         },
 
         { type: "h2", id: "answer-by-situation", text: "Answer by situation" },
@@ -170,24 +175,24 @@ export const premiumDomainCostPost: BlogPost = {
           type: "faq",
           items: [
             {
-              question: "Is a registry premium the same as a premium domain someone is selling?",
-              answer: `No. A registry premium is unregistered and the registry sets its price tier, which can apply to every renewal. An aftermarket premium is already registered; the holder sets a one-time asking price, and you then pay that name's renewal price, which for a generic extension is the uniform price unless the name carries a disclosed higher renewal.`,
+              question: "How much does a premium domain cost?",
+              answer: `Sellers set a one-time price: the middle half of ${V.n.toLocaleString("en-US")} aftermarket sales DNJournal reported in 2026 went for ${usd(V.all.p25)} to ${usd(V.all.p75)}, with a .com median of ${usd(V.byExtension.com.median)}; DNJournal lists only the higher-value reported sales. Registries set tiers: Radix counts ${radixListed} of its H1 2026 premiums at ${usd(p1.perYear)}, ${usd(p2.perYear)} or ${usd(p3.perYear)} a year. Identity Digital's and Google Registry's prices are Not verified.`,
             },
             {
-              question: "Does a premium domain renew at the premium price or the standard price?",
-              answer: `It depends on what you agreed to at registration. Under section ${R.section} renewals must be uniform unless the registrant expressly agreed to a higher renewal after clear and conspicuous disclosure. Radix tiers may carry their own renewal price; Identity Digital's and Google Registry's premium renewal rules are Not verified.`,
+              question: "Is a premium domain a one-time fee?",
+              answer: `An aftermarket premium .com is: you pay the seller's price once, plus any escrow fee, then the standard renewal (${usd(com)} a year at NameSilo). A registry premium may not be: under section ${R.section} it renews at the extension's uniform price unless you expressly agreed to a higher premium renewal at registration, after clear and conspicuous disclosure.`,
+            },
+            {
+              question: "Why do premium domains renew at a higher price?",
+              answer: `Because the registry put the name in a price tier and you accepted that tier's renewal price when you registered it. Section ${R.section} of ICANN's base registry agreement allows a higher renewal only with your express agreement at registration. Radix says each tier may carry its own renewal price; Identity Digital's and Google Registry's premium renewal rules are Not verified.`,
+            },
+            {
+              question: "What does a premium domain cost over 10 years?",
+              answer: `For a ${usd(price)} price: ${usd(registryRecurringCost(price, years))} if it renews at ${usd(price)} a year, ${usd(registryOneTimeCost(price, years, tech), true)} as a registry premium renewing at NameSilo's ${usd(tech)} standard .tech price, and ${usd(aftermarketCost(price, years, com, 1), true)} as an aftermarket .com with the ${usd(fee)} Escrow.com fee and ${usd(com)} renewals. A standard .com costs ${usd(round2(years * com), true)} over ${years} years at ${usd(com)}. Registrar markups and price increases would change these.`,
             },
             {
               question: "Does .com have registry premium names like .tech or .app?",
               answer: `No registry tier above the cap. Section ${P.comPriceCap.section} of the ${cite(".com agreement", "icannComRa")} caps the registry's price for each new and renewal year at the Maximum Price (US ${usd(P.comPriceCap.baseMaxPrice, true)}, raisable on the agreement's terms), and the agreement never mentions premium names. A .com priced in the thousands is being sold by its holder.`,
-            },
-            {
-              question: "Why are short names priced higher, and how do sellers decide the price?",
-              answer: `A registry decides by tier: ${cite("Radix", "radixPremiums")} says a name is premium "if it contains recognizable, short, and memorable dictionary words and phrases". An aftermarket seller sets the asking price; no marketplace page we read sets a rule for it. Sellers keep the price minus commission, such as ${pct(S.atomStandardPct.value)} on an Atom standard listing or ${pct(S.afternicBasicPct.value)} at Afternic basic; Sedo's general rate is Not verified.`,
-            },
-            {
-              question: "Can I negotiate a premium price, or is it fixed?",
-              answer: `An aftermarket price is negotiable when the listing takes offers; Sedo lists buy-now, make-offer and auction formats. A registry tier at a registrar checkout shows one price, and whether registries negotiate it is Not verified. Identity Digital sells its premium catalog through a broker, with financing on custom terms per deal.`,
             },
           ],
         },
