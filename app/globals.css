@@ -42,3 +42,8 @@ body {
 table td {
   overflow-wrap: anywhere;
 }
+
+.citation-guide header h1 { max-width: 24ch; font-size: clamp(1.85rem, 5vw, 3.25rem); line-height: 1.1; letter-spacing: -.04em; }
+.citation-guide header .citation-answer:first-of-type { padding: 1.2rem; background: #2c2532; color: #faf2f6; border-radius: 4px; }
+.citation-guide header .citation-answer:first-of-type a { color: #f8cce8; }
+.citation-guide section + section { padding-top: 1.25rem; border-top: 1px solid var(--outline-variant); }

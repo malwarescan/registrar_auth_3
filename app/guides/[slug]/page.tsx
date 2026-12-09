@@ -213,7 +213,7 @@ export default async function GuidePage({ params }: PageProps) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLdString(guideJsonLd(guide)) }}
       />
-      <article className="mx-auto max-w-3xl space-y-8 text-[var(--on-surface)]">
+      <article className={`mx-auto max-w-3xl space-y-8 text-[var(--on-surface)]${["alternatives-when-the-domain-name-you-want-is-taken", "how-to-find-out-who-owns-a-domain"].includes(guide.slug) ? " citation-guide" : ""}`}>
         <nav aria-label="Breadcrumb" className={`text-sm ${muted}`}>
           <Link href="/" className="hover:underline">Home</Link>
           <span aria-hidden> / </span>
@@ -223,7 +223,7 @@ export default async function GuidePage({ params }: PageProps) {
         <header className="space-y-3">
           <h1 className="text-2xl font-bold md:text-3xl">{guide.question}</h1>
           {(Array.isArray(guide.answer) ? guide.answer : [guide.answer]).map((para) => (
-            <p key={para} className="text-lg leading-relaxed"><Inline text={para} /></p>
+            <p key={para} className="citation-answer text-lg leading-relaxed"><Inline text={para} /></p>
           ))}
           <p className={`text-xs ${muted}`}>
             Updated <time dateTime={guide.dateModified}>{guide.dateModified}</time> · {SITE_NAME}
