@@ -1,11 +1,24 @@
 import type { Guide } from "../guides";
 import { DROPCATCH_PRICE, NS_PRICE as P, SRC, fmtDate, toLinks, type Source } from "../facts";
+import { FACTS as BLOG_FACTS } from "@/lib/blog/facts";
 
 /** [label](url) for inline prose. */
 const a = (label: string, s: Source) => `[${label}](${s.url})`;
 const d = (s: Source) => fmtDate(s.checked);
 
 const HISTORY = "how-to-check-a-used-domains-history-before-buying";
+
+/** Sister site's checklist for a taken domain (same operator; linked as a reader resource). */
+const NAT_TAKEN = "https://namealreadytaken.com/what-to-do-when-a-domain-is-taken";
+
+/* Buyer-side costs, from data/blog-facts.json (broker pages captured 8 December 2026; escrow tiers; catch.club). */
+const BR = BLOG_FACTS.brokers;
+const BUYER_BROKERS = [BR.atomBuyer, BR.brannansBuyer, BR.dynadotBuyer, BR.mediaOptionsBuyer, BR.sawBuyer, BR.sedoBuyer];
+const BROKER_LOW = Math.min(...BUYER_BROKERS.map((b) => b.pct));
+const BROKER_HIGH = Math.max(...BUYER_BROKERS.map((b) => b.pct));
+const CATCH_PCT = BLOG_FACTS.namesilo.catchClubFee.pct;
+const ESCROW_T1 = BLOG_FACTS.escrow.tiers[0];
+const money = (n: number) => `$${n.toLocaleString("en-US", { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 })}`;
 
 export const ALTERNATIVES_GUIDE: Guide = {
   slug: "alternatives-when-the-domain-name-you-want-is-taken",
@@ -14,14 +27,14 @@ export const ALTERNATIVES_GUIDE: Guide = {
   metaDescription:
     "When the domain you want is taken, you can buy it from the owner, backorder it, register another extension or modify the name. What each path costs, where it fails and when to use it, with prices and ICANN timelines and their check dates.",
   answer: [
-    `When the domain name you want is taken, you have four realistic options: buy it from its owner, backorder it in case it expires, register the same name in another extension, or modify the name. A fifth, a UDRP complaint, is only for trademark owners facing a bad-faith registration. A taken .com is normal, and checking it costs nothing: look the domain up in ${a("ICANN Lookup", SRC.icannLookup)} for its registrar, expiry date and status, then visit the domain to see whether it is in use, parked or for sale.`,
-    `The catch is choosing the wrong path. Pay a broker or seller before you have set a walk-away price and you can overpay for a name you could have replaced. Wait on a backorder and you may wait for nothing: under ICANN rules an expired .com, .net or .org can take up to about 80 days to be released, and the owner can renew for most of that time (${a("ICANN registrant FAQ", SRC.icannRenewalFaq)}). Settle for a weak workaround, such as a variation of a name an active business already uses, and your visitors may end up at that business.`,
-    "This guide compares your realistic options when a domain is taken—buying it, backordering it, switching extensions, or modifying the name—what each path costs, where it fails, and when to use it.",
+    `Yes, you can buy a domain that is already taken if its owner will sell. Look it up in ${a("ICANN Lookup", SRC.icannLookup)} (WHOIS/RDAP) for its registrar and expiry date, buy it from a marketplace listing (at NameSilo and Sedo the seller pays the commission), contact the owner or hire a broker (${BROKER_LOW}% to ${BROKER_HIGH}% commission at ${BUYER_BROKERS.length} brokers), or backorder it if it may expire (catch.club: ${CATCH_PCT}% plus registration, on success).`,
+    `If the owner won't sell, register the same name in another extension or modify the name; a UDRP complaint is only for trademark owners facing a bad-faith registration. Visit the domain before you choose: a live business, a parked page with an offer form and a for-sale page each point to a different route, and [namealreadytaken's checklist for a taken domain](${NAT_TAKEN}) walks through reading those signals.`,
+    `The catch is choosing the wrong path. Pay a broker or seller before you have set a walk-away price and you can overpay for a name you could have replaced. Wait on a backorder and you may wait for nothing: under ICANN rules an expired .com, .net or .org can take up to about 80 days to be released, and the owner can renew for most of that time (${a("ICANN registrant FAQ", SRC.icannRenewalFaq)}). This guide compares each path—buying, backordering, switching extensions, modifying the name—what it costs, where it fails, and when to use it.`,
   ],
   disclosure:
     "NameMog is run by NameSilo. NameSilo sells domain registrations and runs the NameSilo Marketplace and the catch.club backorder service described on this page. NameSilo's rows follow the same rule as everyone else's: a cell shows a value only when an official page supports it, with the date we checked it, and otherwise says \"Not verified\".",
   datePublished: "2026-11-04",
-  dateModified: "2026-11-30",
+  dateModified: "2026-12-08",
   shortVersion: {
     heading: "The short version",
     caption: `Costs are shown only where an official page states them; dates are when we checked. NameSilo prices: ${d(P.netRegister.source)}. DropCatch's price: ${DROPCATCH_PRICE.value} (no official page states it).`,
@@ -250,7 +263,6 @@ export const ALTERNATIVES_GUIDE: Guide = {
     },
     {
       heading: "Can I buy a domain name that someone else already owns?",
-      faq: true,
       paragraphs: [
         `You can buy a domain name that someone else owns if the owner is willing to sell. If it is listed with a buy-now price you can buy it straight away; on the NameSilo Marketplace, buy-now domains are delivered immediately for most sales (${a("NameSilo Marketplace", SRC.nsMarketplace)}, checked ${d(SRC.nsMarketplace)}).`,
         `Before you contact an owner or bid, set a walk-away price: add the cost of your best alternative to what the exact name would save you, such as type-in visitors and the cost of renaming later. Before you pay, also [check the domain's history](/guides/${HISTORY}) for spam, malware or a blocklist entry you would inherit.`,
@@ -322,7 +334,24 @@ export const ALTERNATIVES_GUIDE: Guide = {
     text: "Enter the taken name or a description of your business to see which variations and other extensions are available, with their NameSilo prices and scores.",
     links: [{ href: "/", label: "Search available alternatives" }],
   },
-  faqs: [],
+  faqs: [
+    {
+      q: "Can I buy a domain that is already taken?",
+      a: "Yes, if the owner agrees to sell. A taken domain stays registered to its owner until the term ends, so you need a listing, an accepted offer or a broker deal. If the owner won't sell, your options are a backorder in case it expires, another extension or a modified name. A UDRP complaint applies only to bad-faith registrations of your trademark.",
+    },
+    {
+      q: "How do I buy a domain someone else owns?",
+      a: "Look it up in ICANN Lookup for its registrar and expiry date, then visit it. Buy a listed domain through the marketplace checkout, or use a parked page's offer form. Otherwise contact the owner through the registrar's privacy relay or hire a buyer broker. Pay through the marketplace or escrow, then receive the domain by push or by transfer with its authorization code.",
+    },
+    {
+      q: "How much does it cost to buy a taken domain?",
+      a: `The owner's price plus any fees you agree to. Escrow.com charges ${ESCROW_T1.ratePct}% (${money(ESCROW_T1.minFee)} minimum) up to ${money(ESCROW_T1.upTo)}. Buyer brokers take a commission on success, most plus a set fee: Atom ${BR.atomBuyer.pct}% plus ${money(BR.atomBuyer.startFee)}, Dynadot ${BR.dynadotBuyer.pct}% plus ${money(BR.dynadotBuyer.fee)}, MediaOptions typically ${BR.mediaOptionsBuyer.pct}% (${money(BR.mediaOptionsBuyer.minCommission)} minimum), Brannans ${BR.brannansBuyer.pct}% plus ${money(BR.brannansBuyer.deposit)}, Saw.com ${BR.sawBuyer.pct}% plus ${money(BR.sawBuyer.consultFee)} (${money(BR.sawBuyer.minCommission)} minimum), Sedo ${BR.sedoBuyer.pct}% plus ${money(BR.sedoBuyer.serviceFee)}. GoDaddy's fee: Not verified.`,
+    },
+    {
+      q: "What if the taken domain isn't in use?",
+      a: `Visit it first: a parked page may show a price or an offer form; if not, contact the owner or a broker. If the expiry date is close, backorder it: catch.club charges ${CATCH_PCT}% plus registration only when it catches the name. An expired .com can take up to about 80 days to be released, and the owner can renew for most of that time.`,
+    },
+  ],
   sources: toLinks(ALTERNATIVES_SOURCES_LIST()),
   related: [
     "how-to-find-out-who-owns-a-domain",
