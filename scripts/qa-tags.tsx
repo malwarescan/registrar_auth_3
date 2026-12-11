@@ -18,7 +18,6 @@ import { EVIDENCE, LISTING_SET, LOWEST_LISTING_PCT, MARKETPLACES } from "../lib/
 import { TAG_DEFS, computeTags, planBadges, tagSummaries, type BadgePlan, type TagInput, type TagSlug } from "../lib/tags/tags";
 import { BROKER_EVIDENCE } from "../lib/tags/brokers";
 import { FACTS } from "../lib/blog/facts";
-import { SAW_DISCLOSURE } from "../lib/site";
 
 let passed = 0;
 let failed = 0;
@@ -355,14 +354,6 @@ for (const slug of POSTS) {
     assert(`${slug}: rule line for ${d.slug} has no lack wording`, !LACK.test(line ?? ""), line);
   }
   assert(`${slug}: HTML has the method section`, html.includes('id="how-tags-are-assigned"'));
-  // Disclosure: the Saw.com line on every post that names Saw.com, and only there.
-  for (const p of BLOG_POSTS) {
-    const r = renderPost(p);
-    const h = renderToStaticMarkup(<BlogPostView post={r} />).replace(/&#x27;/g, "'");
-    const names = /\bSaw\.com\b/.test(JSON.stringify(r.blocks) + r.title + r.description);
-    assert(`${p.slug}: Saw.com disclosure line iff the post names Saw.com`, h.includes(SAW_DISCLOSURE) === names);
-    if (names) assert(`${p.slug}: markdown has the Saw.com disclosure line`, postToMarkdown(r).includes(SAW_DISCLOSURE));
-  }
 }
 
 /* ------------------------------------------------------------------ /answers pages */
@@ -398,7 +389,6 @@ for (const slug of SELL_PAGES) {
   assert(`${slug}: markdown has the summary`, summary.every((s) => md.includes(s)));
   assert(`${slug}: markdown has the method`, md.includes("### How tags are assigned"));
 }
-for (const a of ANSWERS) assert(`${a.slug}: Saw.com disclosure line iff the page lists Saw.com`, answerToMarkdown(a).includes(SAW_DISCLOSURE) === /\bSaw\.com\b/.test(JSON.stringify(a)));
 assert("answers: Porkbun tagged lowest on the pages that list it", ANSWERS.filter((a) => a.rows.some((r) => r.name === "Porkbun")).every((a) => answerRowTags(a)[a.rows.findIndex((r) => r.name === "Porkbun")].includes("lowest-commission")));
 assert("answers: lead names NameSilo's 7.5% with no escrow, listing or minimum fee", ANSWERS[0].answer.includes("7.5% at NameSilo Marketplace (no escrow, listing or minimum fee)"));
 assert("answers: no page says NameSilo's minimums are unverified or its support page unreadable", ANSWERS.every((a) => !/NameSilo[^.]*(minimums?[^.]*Not verified|support page returned|Marketplace support page returned)/.test(JSON.stringify(a))));

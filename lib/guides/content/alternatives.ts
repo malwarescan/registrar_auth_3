@@ -1,7 +1,6 @@
 import type { Guide } from "../guides";
 import { DROPCATCH_PRICE, NS_PRICE as P, SRC, fmtDate, toLinks, type Source } from "../facts";
 import { FACTS as BLOG_FACTS } from "@/lib/blog/facts";
-import { SAW_DISCLOSURE } from "@/lib/site";
 
 /** [label](url) for inline prose. */
 const a = (label: string, s: Source) => `[${label}](${s.url})`;
@@ -33,7 +32,7 @@ export const ALTERNATIVES_GUIDE: Guide = {
     `The catch is choosing the wrong path. Pay a broker or seller before you have set a walk-away price and you can overpay for a name you could have replaced. Wait on a backorder and you may wait for nothing: under ICANN rules an expired .com, .net or .org can take up to about 80 days to be released, and the owner can renew for most of that time (${a("ICANN registrant FAQ", SRC.icannRenewalFaq)}). This guide compares each path—buying, backordering, switching extensions, modifying the name—what it costs, where it fails, and when to use it.`,
   ],
   disclosure:
-    "NameMog is run by NameSilo. NameSilo sells domain registrations and runs the NameSilo Marketplace and the catch.club backorder service described on this page. NameSilo's rows follow the same rule as everyone else's: a cell shows a value only when an official page supports it, with the date we checked it, and otherwise says \"Not verified\"." + " " + SAW_DISCLOSURE,
+    "NameMog is run by NameSilo. NameSilo sells domain registrations and runs the NameSilo Marketplace and the catch.club backorder service described on this page. NameSilo's rows follow the same rule as everyone else's: a cell shows a value only when an official page supports it, with the date we checked it, and otherwise says \"Not verified\".",
   datePublished: "2026-11-04",
   dateModified: "2026-12-11",
   shortVersion: {
