@@ -3,7 +3,7 @@ import { FACTS, cite, fmtDate, pct, usd } from "../facts";
 import { atomPremiumPct, escrowMinBreakEven, escrowNetSellerPays, netPayout, priceToMatch } from "../sell";
 import type { BlogPost } from "../types";
 import { LOWEST_LISTING_PCT, MARKETPLACES } from "@/lib/tags/marketplace";
-import { computeTags, tagSummaries, type TagInput } from "@/lib/tags/tags";
+import { computeTags, planBadges, tagSummaries, type TagInput } from "@/lib/tags/tags";
 import { tagMethodBlocks } from "../tag-method";
 
 const S = FACTS.sell;
@@ -24,7 +24,7 @@ export const whereToSellPost: BlogPost = {
   // namesilo.com's Marketplace support page is the primary source for the 7.5% base rate every comparison here starts from.
   linkOwner: true,
   approval: { by: "site owner (in chat: \"work autonomously\" / \"publish all of them now\")", date: "2026-12-03" },
-  critic: { date: "2026-12-11", passes: 8, result: "clean on pass 7 (pass 1: 18 findings fixed; pass 2: 10; pass 3: 1; pass 4: 1; 9 Dec Porkbun/Saw.com/Namecheap edit, pass 6: 5 findings fixed, pass 7 clean); 11 Dec row-tags edit (TAGS-SPEC): answer-first lead, computed tags and their rules, pass 8 clean (scripts/qa-tags.tsx)" },
+  critic: { date: "2026-12-11", passes: 8, result: "clean on pass 7 (pass 1: 18 findings fixed; pass 2: 10; pass 3: 1; pass 4: 1; 9 Dec Porkbun/Saw.com/Namecheap edit, pass 6: 5 findings fixed, pass 7 clean); 11 Dec row-tags edit (TAGS-SPEC): answer-first lead, computed tags and their rules, pass 8 clean (scripts/qa-tags.tsx); 11 Dec NameSilo support page read in Safari: no-minimum and no-listing-fee tags, lead and minimum sentences updated, badge placement per TAGS-SPEC rules 8-12, gated by scripts/qa-tags.tsx" },
   evidence: {
     trigger:
       "\"how to sell a domain name\" had 745 impressions at position 27.5 with 0 clicks on namesilo.com (GSC, 90 days); the marketplace fee pages that decide what a seller keeps are spread over six sites, and NameSilo's own pages give two different commission figures (7.5%, and \"between 3.0-7.5%\").",
@@ -44,7 +44,7 @@ export const whereToSellPost: BlogPost = {
       "lib/blog/sell.ts",
       "citations/tld_hubs/analysis/namemog-blog-2026-12-03/manifest.jsonl",
       "citations/tld_hubs/analysis/namemog-compare-2026-12-08/manifest.json (Porkbun, Namecheap and Saw.com captures)",
-      "citations/tld_hubs/analysis/namemog-tags-2026-12-11/manifest.jsonl (row-tag statements: NameSilo, Atom, Dynadot, Porkbun)",
+      "citations/tld_hubs/analysis/namemog-tags-2026-12-11/manifest.jsonl (row-tag statements: NameSilo, Atom, Dynadot, Porkbun; NameSilo's Marketplace support page read in the owner's Safari on 11 December 2026)",
       "lib/tags/marketplace.ts (row-tag inputs and rules)",
     ],
   },
@@ -72,7 +72,7 @@ export const whereToSellPost: BlogPost = {
       { cells: ["Dynadot Pay Link (buyer already found)", pct(payLink), ...keepWithMin(payLink)] },
       { cells: ["Escrow.com, seller pays the whole fee, buyer pays by wire or ACH (buyer already found)", `${pct(t1.ratePct)} (min ${usd(t1.minFee)}) / ${pct(t2.ratePct)} (min ${usd(t2.minFee)})`, ...sizes.map((p) => usd(escrowNetSellerPays(p)))] },
       { cells: ["Porkbun marketplace (fixed price; minimum Not verified)", pct(S.porkbunMarketplacePct.value), ...keepWithMin(S.porkbunMarketplacePct.value)], tag: M.porkbun },
-      { cells: ["NameSilo Marketplace", pct(base), ...keepWithMin(base)], tag: M.namesilo },
+      { cells: ["NameSilo Marketplace", pct(base), ...keep(base)], tag: M.namesilo },
       { cells: ["Atom Standard", pct(S.atomStandardPct.value), ...keep(S.atomStandardPct.value)], tag: M.atomStandard },
       { cells: ["Saw.com self brokerage", `${pct(S.sawMarketplacePct.value)} (min ${usd(S.sawMarketplacePct.minCommission)})`, ...sizes.map((p) => usd(netPayout(p, S.sawMarketplacePct.value, S.sawMarketplacePct.minCommission)))], tag: M.sawSelf },
       { cells: ["Dynadot user listing or auction", pct(S.dynadotListingPct.value), ...keepWithMin(S.dynadotListingPct.value)], tag: M.dynadot },
@@ -91,6 +91,9 @@ export const whereToSellPost: BlogPost = {
     // Listing rows are compared against the lowest listing rate on the selling pages (Porkbun's today).
     const taggedRows = computeTags(keepTagged.map((r) => r.tag!), LOWEST_LISTING_PCT);
     const keepTags = keepRows.map((r) => (r.tag ? taggedRows[keepTagged.indexOf(r)] : []));
+    // Badge cells: no listing fee on the route's name, commission tags on the commission, no minimum fee on the smallest sale
+    // (the cell a minimum would change; "up to" marks the cells where a minimum may apply).
+    const keepPlan = planBadges(keepTags, { "no-listing-fee": 0, "lowest-commission": 1, "no-escrow-fee": 1, "no-minimum": 2 }, keepRows.map((r) => r.tag?.pct));
 
     return {
       sources: [
@@ -105,7 +108,7 @@ export const whereToSellPost: BlogPost = {
       blocks: [
         {
           type: "p",
-          text: `Without a buyer yet, list where the commission is lowest: ${cite("Porkbun", "porkbunMarketplaceTerms")} takes ${pct(floor)} on marketplace sales, the ${cite("NameSilo Marketplace", "nsBrokerBlog")} ${pct(base)} with no separate escrow fee ("NameSilo Marketplace charges sellers ${pct(base)} with no escrow fees"), an ${cite("Atom Standard", "atomListings")} listing ${pct(S.atomStandardPct.value)} with no listing fee, Saw.com self brokerage ${pct(S.sawMarketplacePct.value)} (${usd(S.sawMarketplacePct.minCommission)} minimum), ${cite("Dynadot", "dynadotOpenMarketplace")} ${pct(S.dynadotListingPct.value)} with no listing fee, Namecheap ${pct(S.namecheapBuyNowPct.value)}, ${cite("Sedo", "sedoPriceList")} ${pct(S.sedoStandardPct.value)} with no minimum fee on .com, and Afternic ${pct(lowest)} to ${pct(highest)}. Afternic says it lists names with ${S.afternicPartners.partners}+ distribution partners, but a ${usd(mid)} sale there has to reach ${usd(priceToMatch(mid, floor, lowest))} to ${usd(priceToMatch(mid, floor, highest))} to leave as much as the ${pct(floor)} sale, and no marketplace states a price uplift that can be checked against that break-even. Once you have a buyer, a pay link keeps more than a ${pct(base)} listing wherever no minimum applies (${cite("Dynadot's Pay Link", "dynadotPayLink")} is ${pct(payLink)}, AtomPay ${pct(atomPay)} in ${cite("Atom's seller terms", "atomSellerTerms")}; their minimums are Not verified), and ${cite("Escrow.com", "escrowFees")} paid by the seller (${pct(t1.ratePct)}, ${usd(t1.minFee)} minimum) keeps more than both above ${usd(escrowMinBreakEven(atomPay))}, if the buyer pays by wire or ACH; card or PayPal adds ${pct(card)}.`,
+          text: `Without a buyer yet, list where the commission is lowest: ${cite("Porkbun", "porkbunMarketplaceTerms")} takes ${pct(floor)} on marketplace sales, the ${cite("NameSilo Marketplace", "nsMarketplace")} ${pct(base)}, no escrow fees, no minimums or listing fees ("No minimums or listing fees" on its support page; "NameSilo Marketplace charges sellers ${pct(base)} with no escrow fees" in ${cite("a NameSilo blog post", "nsBrokerBlog")}), an ${cite("Atom Standard", "atomListings")} listing ${pct(S.atomStandardPct.value)} with no listing fee, Saw.com self brokerage ${pct(S.sawMarketplacePct.value)} (${usd(S.sawMarketplacePct.minCommission)} minimum), ${cite("Dynadot", "dynadotOpenMarketplace")} ${pct(S.dynadotListingPct.value)} with no listing fee, Namecheap ${pct(S.namecheapBuyNowPct.value)}, ${cite("Sedo", "sedoPriceList")} ${pct(S.sedoStandardPct.value)} with no minimum fee on .com, and Afternic ${pct(lowest)} to ${pct(highest)}. Afternic says it lists names with ${S.afternicPartners.partners}+ distribution partners, but a ${usd(mid)} sale there has to reach ${usd(priceToMatch(mid, floor, lowest))} to ${usd(priceToMatch(mid, floor, highest))} to leave as much as the ${pct(floor)} sale, and no marketplace states a price uplift that can be checked against that break-even. Once you have a buyer, a pay link keeps more than a ${pct(base)} listing wherever no minimum applies (${cite("Dynadot's Pay Link", "dynadotPayLink")} is ${pct(payLink)}, AtomPay ${pct(atomPay)} in ${cite("Atom's seller terms", "atomSellerTerms")}; their minimums are Not verified), and ${cite("Escrow.com", "escrowFees")} paid by the seller (${pct(t1.ratePct)}, ${usd(t1.minFee)} minimum) keeps more than both above ${usd(escrowMinBreakEven(atomPay))}, if the buyer pays by wire or ACH; card or PayPal adds ${pct(card)}.`,
         },
 
         { type: "h2", id: "answer-by-situation", text: "Answer by situation" },
@@ -122,8 +125,8 @@ export const whereToSellPost: BlogPost = {
             ],
             [
               `The price will be under ${usd(S.atomRetailMinimum.value)}`,
-              `Avoid routes with a fixed minimum: Afternic's ${usd(S.afternicMinCommission.value)} minimum is ${pct(S.afternicBasicNsPct.value)} of a ${usd(S.atomRetailMinimum.value)} sale and more below it, and Atom takes no retail sale under ${usd(S.atomRetailMinimum.value)}, pointing such names to its Wholesale Marketplace or Reverse Auctions (fees Not verified). Cost at NameSilo (${pct(base)}) or Dynadot (${pct(S.dynadotListingPct.value)}): the percentage, with any minimum commission Not verified.`,
-              `Afternic charges a ${usd(S.afternicMinCommission.value)} minimum commission on every sale (${cite("Afternic", "afternicSell")}), and Atom's minimum retail transaction is ${usd(S.atomRetailMinimum.value)} (${cite("Atom", "atomCommission")}). NameSilo's support page was checked on ${fmtDate(FACTS.sources.nsMarketplace.checked)} (${cite("NameSilo Marketplace", "nsMarketplace")}) and could not be read on ${fmtDate(FACTS.sources.sedoCost.checked)}; Dynadot's ${cite("marketplace page", "dynadotMarket")} doesn't mention a minimum.`,
+              `Avoid routes with a fixed minimum: Afternic's ${usd(S.afternicMinCommission.value)} minimum is ${pct(S.afternicBasicNsPct.value)} of a ${usd(S.atomRetailMinimum.value)} sale and more below it, and Atom takes no retail sale under ${usd(S.atomRetailMinimum.value)}, pointing such names to its Wholesale Marketplace or Reverse Auctions (fees Not verified). Cost at NameSilo: ${pct(base)} with no minimum, so ${usd(netPayout(S.atomRetailMinimum.value, base))} kept on a ${usd(S.atomRetailMinimum.value)} sale; Dynadot ${pct(S.dynadotListingPct.value)}.`,
+              `Afternic charges a ${usd(S.afternicMinCommission.value)} minimum commission on every sale (${cite("Afternic", "afternicSell")}), and Atom's minimum retail transaction is ${usd(S.atomRetailMinimum.value)} (${cite("Atom", "atomCommission")}). NameSilo's support page states "No minimums or listing fees" (${cite("NameSilo Marketplace", "nsMarketplace")}, read ${fmtDate(FACTS.sources.nsMarketplace.checked)}).`,
               `The fee shown when you create the listing. Sedo's ${cite("price list", "sedoPriceList")} charges no minimum fee on Category I extensions such as .com and ${S.sedoMinCommission.categoryTwoMin} USD on Category II.`,
             ],
             [
@@ -170,7 +173,7 @@ export const whereToSellPost: BlogPost = {
           type: "list",
           ordered: true,
           items: [
-            `**Work out what you keep at your price (free).** Multiply the price by one minus the commission, then check the minimums: ${cite("Escrow.com's", "escrowFees")} is ${usd(t1.minFee)} up to ${usd(t1.upTo)}, ${cite("Afternic's", "afternicSell")} ${usd(S.afternicMinCommission.value)}; Sedo charges none on .com and ${S.sedoMinCommission.categoryTwoMin} USD on Category II extensions (${cite("Sedo price list", "sedoPriceList")}); AtomPay's, NameSilo's and Dynadot's are Not verified (Atom's minimum retail transaction is ${usd(S.atomRetailMinimum.value)}).`,
+            `**Work out what you keep at your price (free).** Multiply the price by one minus the commission, then check the minimums: ${cite("Escrow.com's", "escrowFees")} is ${usd(t1.minFee)} up to ${usd(t1.upTo)}, ${cite("Afternic's", "afternicSell")} ${usd(S.afternicMinCommission.value)}; Sedo charges none on .com and ${S.sedoMinCommission.categoryTwoMin} USD on Category II extensions (${cite("Sedo price list", "sedoPriceList")}); NameSilo states "No minimums or listing fees" (${cite("NameSilo Marketplace", "nsMarketplace")}); AtomPay's and Dynadot's are Not verified (Atom's minimum retail transaction is ${usd(S.atomRetailMinimum.value)}).`,
             `**If a buyer is waiting, send a pay link or open escrow (${pct(t2.ratePct)} to ${pct(payLink)} plus any minimum).** A pay link at ${pct(atomPay)} or ${pct(payLink)} costs less than ${cite("Escrow.com", "escrowFees")} below ${usd(escrowMinBreakEven(payLink))} where no minimum applies (AtomPay's and Dynadot's minimums are Not verified); above ${usd(escrowMinBreakEven(atomPay))} seller-paid escrow costs less than both, as long as the buyer doesn't pay by card or PayPal.`,
             `**Without a buyer, choose between a low commission and distribution (${pct(floor)} to ${pct(highest)} on a sale).** Porkbun's ${pct(floor)} keeps the most per sale and a ${pct(base)} listing (NameSilo, Atom Standard) is next; Afternic and SedoMLS charge ${pct(lowest)} to ${pct(highest)} for listing at partners. NameSilo's own 2020 selling guide, updated ${fmtDate(S.namesiloOlderRange.updated)}, says "${S.namesiloOlderRange.value}" without saying when ${pct(S.namesiloOlderRange.low)} applies (${cite("NameSilo blog", "nsSellBlog")}), so the tables below use ${pct(base)} for NameSilo.`,
             `**Check the nameserver and exclusivity conditions before listing in two places (free).** Atom Standard listings aren't exclusive, while Afternic's exclusivity terms are Not verified; Afternic's reduced rates need GoDaddy Aftermarket nameservers, which conflicts with Atom's nameserver condition during a Standard listing's removal notice (${cite("Atom seller terms", "atomSellerTerms")}). Afternic names outside Fast Transfer stay in its Standard Network, where you complete the transfer by hand.`,
@@ -182,14 +185,14 @@ export const whereToSellPost: BlogPost = {
         { type: "h2", id: "what-you-keep", text: "What you keep at each sale size" },
         {
           type: "p",
-          text: `The table subtracts each published commission and nothing else: no payout-method fee, bank charge or tax. ${cite("Escrow.com's fee page", "escrowFees")} sets a ${usd(t1.minFee)} minimum that applies at ${usd(small)}, and ${cite("Afternic's", "afternicSell")} ${usd(S.afternicMinCommission.value)} minimum doesn't bind at these prices. AtomPay's, Dynadot's, NameSilo's, Namecheap's and Porkbun's minimums are Not verified, so their ${usd(small)} cells are upper bounds; Sedo has no minimum fee on .com (${cite("Sedo price list", "sedoPriceList")}).`,
+          text: `The table subtracts each published commission and nothing else: no payout-method fee, bank charge or tax. ${cite("Escrow.com's fee page", "escrowFees")} sets a ${usd(t1.minFee)} minimum that applies at ${usd(small)}, and ${cite("Afternic's", "afternicSell")} ${usd(S.afternicMinCommission.value)} minimum doesn't bind at these prices. AtomPay's, Dynadot's, Namecheap's and Porkbun's minimums are Not verified, so their ${usd(small)} cells are upper bounds; NameSilo states no minimum (${cite("NameSilo Marketplace", "nsMarketplace")}) and Sedo has no minimum fee on .com (${cite("Sedo price list", "sedoPriceList")}).`,
         },
         {
           type: "table",
           caption: `Amount the seller keeps after the commission, at ${usd(small)}, ${usd(mid)} and ${usd(large)}. Rates from ${cite("Atom", "atomCommission")}, ${cite("Atom seller terms", "atomSellerTerms")}, ${cite("Dynadot", "dynadotMarket")}, ${cite("Dynadot Pay Link", "dynadotPayLink")}, ${cite("Escrow.com", "escrowFees")}, ${cite("NameSilo", "nsMarketplace")}, ${cite("Sedo", "sedoParked")}, ${cite("SedoMLS", "sedoMls")}, ${cite("Porkbun", "porkbunMarketplaceTerms")}, ${cite("Saw.com", "sawFeeSchedule")}, ${cite("Namecheap", "namecheapMarketCommission")} and ${cite("Afternic", "afternicSell")}.`,
           columns: ["Route", "Commission", usd(small), usd(mid), usd(large)],
           rows: keepRows.map((r) => r.cells),
-          tags: { col: 1, rows: keepTags },
+          tags: { rows: keepTags, plan: keepPlan },
         },
         // One sentence per tag that fires, naming every tagged route (TAGS-SPEC rule 3).
         { type: "p", text: tagSummaries(keepTagged.map((r) => r.tag!), taggedRows).join(" ") },

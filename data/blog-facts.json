@@ -73,8 +73,10 @@
     },
     "nsMarketplace": {
       "url": "https://www.namesilo.com/support/v2/articles/account-options/marketplace",
-      "label": "NameSilo support: Marketplace (7.5% seller commission; page not readable to a plain request on 3 December 2026)",
-      "checked": "2026-11-09"
+      "label": "NameSilo support: Marketplace (7.5% seller commission, no minimums or listing fees)",
+      "checked": "2026-12-11",
+      "quote": "No minimums or listing fees",
+      "note": "Read in the owner's Safari on 2026-12-11 after a plain request met a bot challenge; capture citations/tld_hubs/analysis/namemog-tags-2026-12-11/raw/6f0854e542b9.safari-2026-12-11.txt (sha256 6f667207...)"
     },
     "nsBrokerBlog": {
       "url": "https://www.namesilo.com/blog/en/domain-investing/how-to-use-a-domain-broker-to-buy-a-taken-domain-anonymously",
@@ -1495,8 +1497,8 @@
       "source": "atomSellerTerms"
     },
     "namesiloMinimums": {
-      "value": "Not verified",
-      "note": "The support page (checked 2026-11-09, label: no minimums, no listing fees) returned HTTP 403 on 2026-12-03 and has no capture in this folder",
+      "value": "No minimums or listing fees",
+      "note": "Verbatim on the support page, read in the owner's Safari on 2026-12-11 (plain requests met a bot challenge on 2026-12-03 and 2026-12-11); capture citations/tld_hubs/analysis/namemog-tags-2026-12-11/raw/6f0854e542b9.safari-2026-12-11.txt",
       "source": "nsMarketplace"
     },
     "dynadotMinimum": {

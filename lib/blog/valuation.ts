@@ -46,7 +46,7 @@ export const feeBreakEven = (fee: number, pct: number) => round2(fee / (pct / 10
 /** Commission routes used for the net-payout example, with the facts they come from. */
 export function payoutRoutes() {
   return [
-    { pct: S.namesiloCommissionPct.value, label: "NameSilo Marketplace", id: "nsMarketplace" as const },
+    { pct: S.namesiloCommissionPct.value, label: "NameSilo Marketplace", id: "nsBrokerBlog" as const },
     { pct: S.atomStandardPct.value, label: "Atom Standard", id: "atomCommission" as const },
     { pct: S.dynadotListingPct.value, label: "Dynadot listing", id: "dynadotMarket" as const },
     { pct: S.sedoStandardPct.value, label: "Sedo standard", id: "sedoMls" as const },

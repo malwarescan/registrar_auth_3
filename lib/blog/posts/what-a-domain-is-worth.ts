@@ -70,7 +70,7 @@ export const whatADomainIsWorthPost: BlogPost = {
     const dnj = (label: string) => cite(label, "dnjArchive");
 
     return {
-      sources: ["dnjArchive", "dnjLatest", "dnjYtd", "dnjVerification", "sedoAppraisal", "godaddyGoValue", "nsAppraisalTools", "nsComparableSales", "nsAppraisalScam", "nsMarketplace", "atomCommission", "dynadotMarket", "dynadotPayLink", "sedoMls", "afternicSell"],
+      sources: ["dnjArchive", "dnjLatest", "dnjYtd", "dnjVerification", "sedoAppraisal", "godaddyGoValue", "nsAppraisalTools", "nsComparableSales", "nsAppraisalScam", "nsBrokerBlog", "atomCommission", "dynadotMarket", "dynadotPayLink", "sedoMls", "afternicSell"],
       blocks: [
         {
           type: "p",
@@ -104,7 +104,7 @@ export const whatADomainIsWorthPost: BlogPost = {
             [
               "You are selling and have an offer",
               `Use the seller rule in step 6: counter below the lower quartile, accept inside the middle half. If your group is thin or wide (incl. the wide-list .com groups), see step 5. Cost of a sale: ${pct(lo)} to ${pct(hi)} commission on a marketplace listing (a pay link to a buyer you found is lower, ${pct(S.dynadotPayLinkPct.value)} at Dynadot), so a ${usd(com.median)} sale leaves ${usd(netPayout(com.median, hi))} to ${usd(netPayout(com.median, lo))} before minimum commissions, escrow and payout fees.`,
-              `The all-.com middle half, for orientation only (use the name's word-type group), was ${range(com)} (${dnj("DNJournal")}). Commissions: ${cite("Afternic", "afternicSell")} Basic ${pct(S.afternicBasicNsPct.value)} with GoDaddy Aftermarket nameservers and ${pct(S.afternicBasicPct.value)} without (Boost ${pct(S.afternicBoostNsPct.value)} or ${pct(S.afternicBoostPct.value)}), ${cite("Sedo", "sedoMls")} ${pct(S.sedoStandardPct.value)} (${pct(S.sedoMlsPct.value)} for SedoMLS Platinum and Premium), ${cite("Dynadot", "dynadotMarket")} ${pct(S.dynadotListingPct.value)}, ${cite("Atom", "atomCommission")} Standard ${pct(S.atomStandardPct.value)} and NameSilo Marketplace ${pct(S.namesiloCommissionPct.value)} (${cite("NameSilo's marketplace support page", "nsMarketplace")}). Dynadot's Pay Link is ${pct(S.dynadotPayLinkPct.value)} (${cite("Dynadot Pay Link", "dynadotPayLink")}).`,
+              `The all-.com middle half, for orientation only (use the name's word-type group), was ${range(com)} (${dnj("DNJournal")}). Commissions: ${cite("Afternic", "afternicSell")} Basic ${pct(S.afternicBasicNsPct.value)} with GoDaddy Aftermarket nameservers and ${pct(S.afternicBasicPct.value)} without (Boost ${pct(S.afternicBoostNsPct.value)} or ${pct(S.afternicBoostPct.value)}), ${cite("Sedo", "sedoMls")} ${pct(S.sedoStandardPct.value)} (${pct(S.sedoMlsPct.value)} for SedoMLS Platinum and Premium), ${cite("Dynadot", "dynadotMarket")} ${pct(S.dynadotListingPct.value)}, ${cite("Atom", "atomCommission")} Standard ${pct(S.atomStandardPct.value)} and NameSilo Marketplace ${pct(S.namesiloCommissionPct.value)} (${cite("NameSilo's blog", "nsBrokerBlog")}). Dynadot's Pay Link is ${pct(S.dynadotPayLinkPct.value)} (${cite("Dynadot Pay Link", "dynadotPayLink")}).`,
               "Which venue the sale closes through and which listing level applies; the commission comes out of the price.",
             ],
             [

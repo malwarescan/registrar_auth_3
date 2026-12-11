@@ -50,4 +50,6 @@ table td {
 
 /* Rule-based row tags (lib/tags): small inline badges after the measured value; they wrap with the cell text. */
 .tag { display: inline-block; margin-top: .125rem; padding: 0 .4rem; border: 1px solid var(--outline-variant); border-radius: 999px; background: var(--surface-container-low); color: var(--on-surface); font-size: .7rem; font-weight: 600; line-height: 1.35rem; white-space: nowrap; }
-.tag[data-tag="lowest-commission"] { border-color: #1f7a4d; color: #145c39; background: #e8f5ee; }
+/* Rule 11: positive tags (perks) and warning tags (measurements against a row) never look alike. */
+.tag[data-tone="positive"] { border-color: #1f7a4d; color: #145c39; background: #e8f5ee; }
+.tag[data-tone="warning"] { border-style: dashed; border-color: #a33a1f; color: #8a2c14; background: #fdf0ea; }

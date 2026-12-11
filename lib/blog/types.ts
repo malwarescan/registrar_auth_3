@@ -1,4 +1,4 @@
-import type { TagSlug } from "@/lib/tags/tags";
+import type { BadgePlan, TagSlug } from "@/lib/tags/tags";
 
 /**
  * Blog posts (BLOG-HARNESS.md, adapted to the decision layout the owner set on 3 December 2026).
@@ -17,8 +17,11 @@ export type BlogBlock =
       caption: string;
       columns: string[];
       rows: string[][];
-      /** Rule-based row tags (lib/tags): badges go in column `col`, right after the measured value; one slug list per row. */
-      tags?: { col: number; rows: TagSlug[][] };
+      /**
+       * Rule-based row tags (lib/tags): every tag each row earns (`rows`, also on the row's data-tags) and where the badges go
+       * (`plan`, from planBadges: at most one per cell, right after the value it is about).
+       */
+      tags?: { rows: TagSlug[][]; plan: BadgePlan };
     }
   | { type: "faq"; items: Array<{ question: string; answer: string }> };
 

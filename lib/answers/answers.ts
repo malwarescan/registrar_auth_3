@@ -7,7 +7,7 @@
  */
 import { N, NOT_VERIFIED, SRC, T, ANSWERS_CHECKED, TAGS_CHECKED, fmt, fmtDate, type NumKey, type SrcId } from "./facts";
 import { LOWEST_LISTING_PCT, MARKETPLACES as MP, combined } from "@/lib/tags/marketplace";
-import { computeTags, tagSummaries, type TagInput, type TagSlug } from "@/lib/tags/tags";
+import { computeTags, planBadges, tagSummaries, type BadgePlan, type TagCols, type TagInput, type TagSlug } from "@/lib/tags/tags";
 import { BLOG_POSTS, blogPostPath } from "@/lib/blog/posts";
 import { ALTERNATIVES_GUIDE } from "@/lib/guides/content/alternatives";
 import { HISTORY_SLUG, GUIDES } from "@/lib/guides/guides";
@@ -58,8 +58,8 @@ export type Answer = {
   /** Columns between the row name and the Checked/Source columns. */
   columns: string[];
   rows: EvidenceRow[];
-  /** Index into `cells` of the commission cell that carries the row tags (pages with marketplace rows only). */
-  tagCol?: number;
+  /** Pages with marketplace rows only: the cell each tag's badge goes in (index into `cells`; -1 = the row name). */
+  tagCols?: TagCols;
   /** "If A → B" routing and limits, shown under the table. */
   notes: string[];
   steps?: { heading: string; items: string[] };
@@ -110,7 +110,7 @@ const ROW = {
   }),
   namesiloSell: (): EvidenceRow => ({
     name: "NameSilo Marketplace",
-    cells: [`${fmt("nsCommission")}, no separate escrow fees; minimums ${NOT_VERIFIED} (support page returned HTTP 403)`, T.nsPayout.value, T.nsBuyerFee.value],
+    cells: [`${fmt("nsCommission")}, no separate escrow fees, no minimums or listing fees`, T.nsPayout.value, T.nsBuyerFee.value],
     sources: ["nsBrokerBlog", "nsSellBlog", "nsMarketplace"],
   }),
   namecheapSell: (): EvidenceRow => ({
@@ -174,7 +174,7 @@ export const ANSWERS: Answer[] = [
     pillar: "sell",
     promptIds: [183],
     uses: ["porkbunMarketplace", "nsCommission", "atomStandard", "sawSelf", "dynadotListing", "sedoStandard", "afternicBasicNs", "afternicBoost"],
-    answer: `List it on a marketplace that charges only on a sale. Seller commissions as of ${DATE}: ${fmt("porkbunMarketplace")} at Porkbun, ${fmt("nsCommission")} at NameSilo Marketplace (no escrow fee) and Atom Standard (no listing fee), ${fmt("sawSelf")} at Saw.com, ${fmt("dynadotListing")} at Dynadot (no listing fee) and Namecheap, ${fmt("sedoStandard")} at Sedo (no minimum fee on .com) and ${fmt("afternicBasicNs")} to ${fmt("afternicBoost")} at Afternic.`,
+    answer: `List it where you pay only when it sells. Seller commissions as of ${DATE}: ${fmt("porkbunMarketplace")} at Porkbun, ${fmt("nsCommission")} at NameSilo Marketplace (no escrow, listing or minimum fee) and Atom Standard (no listing fee), ${fmt("sawSelf")} at Saw.com, ${fmt("dynadotListing")} at Dynadot (no listing fee) and Namecheap, ${fmt("sedoStandard")} at Sedo (no minimum fee on .com) and ${fmt("afternicBasicNs")} to ${fmt("afternicBoost")} at Afternic.`,
     tableHeading: "Marketplace fees, from each marketplace's own pages",
     tableCaption: `Seller commission, payout and buyer fee per marketplace, checked ${DATE}. "Not verified" means no official page we could fetch states the value.`,
     columns: SELL_COLUMNS,
@@ -245,8 +245,8 @@ export const ANSWERS: Answer[] = [
       },
       {
         name: "NameSilo Marketplace",
-        cells: [`${fmt("nsCommission")}, no separate escrow fees`, NOT_VERIFIED, NOT_VERIFIED],
-        sources: ["nsBrokerBlog"],
+        cells: [`${fmt("nsCommission")}, no separate escrow fees, no minimums or listing fees`, NOT_VERIFIED, NOT_VERIFIED],
+        sources: ["nsBrokerBlog", "nsMarketplace"],
       },
       {
         name: "Porkbun",
@@ -364,7 +364,7 @@ export const ANSWERS: Answer[] = [
     pillar: "sell",
     promptIds: [198],
     uses: ["nsCommission", "atomStandard", "porkbunMarketplace", "afternicPartners", "sedoPartners"],
-    answer: `On fees, the NameSilo Marketplace is near the lowest stated listing rate: sellers pay ${fmt("nsCommission")} with no separate escrow fees, checked ${DATE}, the same as Atom's Standard listing at ${fmt("atomStandard")} and above Porkbun's ${fmt("porkbunMarketplace")}. Its reach is Not verified: no NameSilo page we could read states partner distribution, while Afternic states ${fmt("afternicPartners")}+ partners and Sedo ${fmt("sedoPartners")}+.`,
+    answer: `On fees, the NameSilo Marketplace is near the lowest stated listing rate: sellers pay ${fmt("nsCommission")} with no separate escrow fees and no minimums or listing fees, checked ${DATE}, the same rate as Atom's Standard listing at ${fmt("atomStandard")} and above Porkbun's ${fmt("porkbunMarketplace")}. For partner reach, Afternic states ${fmt("afternicPartners")}+ partners and Sedo ${fmt("sedoPartners")}+.`,
     tableHeading: "NameSilo Marketplace against four other marketplaces",
     tableCaption: `Seller commission, payout methods and stated partner reach, checked ${DATE}. NameSilo runs NameMog; its row follows the same rule as the others.`,
     columns: ["Seller commission", "Payout", "Partner reach", "Buyer fee"],
@@ -386,7 +386,7 @@ export const ANSWERS: Answer[] = [
       },
       {
         name: "NameSilo Marketplace",
-        cells: [`${fmt("nsCommission")}, no separate escrow fees`, T.nsPayout.value, T.nsReach.value, T.nsBuyerFee.value],
+        cells: [`${fmt("nsCommission")}, no separate escrow fees, no minimums or listing fees`, T.nsPayout.value, T.nsReach.value, T.nsBuyerFee.value],
         sources: ["nsBrokerBlog", "nsSellBlog", "nsMarketplace"],
       },
       {
@@ -397,13 +397,13 @@ export const ANSWERS: Answer[] = [
     ],
     notes: [
       `Who it suits: sellers whose names are already registered at NameSilo and who want the lowest stated rate (${fmt("nsCommission")}) with payouts by PayPal, account funds or wire.`,
-      `Who it doesn't suit: sellers who need stated reach beyond one marketplace, or a stated payout time. NameSilo's partner distribution, payout timing, buyer fees and minimums are ${NOT_VERIFIED}, and its Marketplace support page returned a bot challenge (HTTP 403) on ${DATE}. Afternic states ${fmt("afternicPartners")}+ partners; Sedo states ${fmt("sedoPartners")}+.`,
+      `Who it doesn't suit: sellers who need stated reach beyond one marketplace, or a stated payout time. NameSilo's partner distribution, payout timing and buyer fees are ${NOT_VERIFIED}. Afternic states ${fmt("afternicPartners")}+ partners; Sedo states ${fmt("sedoPartners")}+.`,
       `NameSilo's older selling guide gives a commission range ${T.nsOlderRange.value}; no NameSilo page we could read says when the lower rate applies, so only ${fmt("nsCommission")} is used here.`,
     ],
     faqs: [
       {
         q: "What does the NameSilo Marketplace charge sellers?",
-        a: `NameSilo's own blog states that sellers pay ${fmt("nsCommission")} with no separate escrow fees. Minimums and buyer fees are ${NOT_VERIFIED}: NameSilo's Marketplace support page returned a bot challenge on ${DATE}, so no value from it is used here.`,
+        a: `NameSilo's own blog states that sellers pay ${fmt("nsCommission")} with no separate escrow fees, and its Marketplace support page states "No minimums or listing fees". Buyer fees are ${NOT_VERIFIED}.`,
       },
       {
         q: "How do NameSilo Marketplace sellers get paid?",
@@ -531,8 +531,8 @@ export const ANSWERS: Answer[] = [
       { name: "GoDaddy Auctions", cells: [NOT_VERIFIED, T.godaddyAuctions.value, `${NOT_VERIFIED} (page returned HTTP 403)`], sources: ["godaddyAuctions"] },
       {
         name: "NameSilo Marketplace",
-        cells: [T.nsBuyerFee.value, `${fmt("nsCommission")}`, "Also runs expired-domain auctions; partner reach Not verified"],
-        sources: ["nsBrokerBlog", "nsExpiredAuctions", "nsSellBlog"],
+        cells: [T.nsBuyerFee.value, `${fmt("nsCommission")}, no minimums or listing fees`, "Also runs expired-domain auctions; partner reach Not verified"],
+        sources: ["nsBrokerBlog", "nsExpiredAuctions", "nsSellBlog", "nsMarketplace"],
       },
       {
         name: "Sedo",
@@ -635,8 +635,8 @@ export const ANSWERS: Answer[] = [
 const ROW_TAGS: Record<string, TagInput> = {
   Afternic: MP.afternicBasicNs,
   "Afternic (a GoDaddy brand)": MP.afternicBasicNs,
-  Atom: combined("Atom", ["atomStandard", "atomPlus"], { "no-listing-fee": "Standard and Plus listings" }),
-  "Atom (Squadhelp LLC dba Atom)": combined("Atom", ["atomStandard", "atomPlus"], { "no-listing-fee": "Standard and Plus listings" }),
+  Atom: combined("Atom", ["atomStandard", "atomPlus"]),
+  "Atom (Squadhelp LLC dba Atom)": combined("Atom", ["atomStandard", "atomPlus"]),
   Dynadot: MP.dynadot,
   "Namecheap Market": MP.namecheap,
   "NameSilo Marketplace": MP.namesilo,
@@ -644,18 +644,23 @@ const ROW_TAGS: Record<string, TagInput> = {
   "Saw.com": MP.sawSelf,
   Sedo: MP.sedo,
 };
-/** Pages with marketplace rows, and the cell index of their seller-commission column. */
-const TAGGED_PAGES: Record<string, number> = {
-  "where-can-i-sell-my-domain-name": 0,
-  "which-marketplace-has-the-lowest-commission-for-selling-domains": 0,
-  "sedo-vs-dynadot-vs-afternic": 0,
-  "is-the-namesilo-marketplace-any-good": 0,
-  "which-marketplaces-sell-domain-names": 1,
+/**
+ * Pages with marketplace rows, and the cell each tag's badge goes in: no listing fee on the marketplace's name, lowest
+ * commission and no minimum fee on the seller-commission cell (where every minimum is stated), no escrow fee on the buyer-fee
+ * cell where the table has one (else the commission cell).
+ */
+const cols = (commission: number, buyerFee = commission): TagCols => ({ "lowest-commission": commission, "no-escrow-fee": buyerFee, "no-listing-fee": -1, "no-minimum": commission });
+const TAGGED_PAGES: Record<string, TagCols> = {
+  "where-can-i-sell-my-domain-name": cols(0, 2),
+  "which-marketplace-has-the-lowest-commission-for-selling-domains": cols(0),
+  "sedo-vs-dynadot-vs-afternic": cols(0),
+  "is-the-namesilo-marketplace-any-good": cols(0, 3),
+  "which-marketplaces-sell-domain-names": cols(1, 0),
 };
 const srcForUrl = (url: string) => (Object.keys(SRC) as SrcId[]).find((k) => SRC[k].url === url);
 for (const a of ANSWERS) {
   if (!(a.slug in TAGGED_PAGES)) continue;
-  a.tagCol = TAGGED_PAGES[a.slug];
+  a.tagCols = TAGGED_PAGES[a.slug];
   a.dateModified = TAGS_CHECKED;
   a.rows = a.rows.map((r) => {
     const tag = ROW_TAGS[r.name];
@@ -667,12 +672,16 @@ for (const a of ANSWERS) {
 
 /** Computed tags per row. Lowest commission compares against the lowest listing rate across the selling pages (LISTING_SET). */
 export function answerRowTags(a: Answer): TagSlug[][] {
-  if (a.tagCol === undefined) return a.rows.map(() => []);
+  if (a.tagCols === undefined) return a.rows.map(() => []);
   return computeTags(a.rows.map((r) => r.tag ?? { who: r.name }), LOWEST_LISTING_PCT);
 }
 
+/** Where the badges go (one per cell; a tag on more than half the rows is stated once under the table instead). */
+export const answerBadges = (a: Answer): BadgePlan | undefined =>
+  a.tagCols === undefined ? undefined : planBadges(answerRowTags(a), a.tagCols, a.rows.map((r) => r.tag?.pct));
+
 /** One sentence per tag that fires on the page's table. */
-export const answerTagSummaries = (a: Answer) => (a.tagCol === undefined ? [] : tagSummaries(a.rows.map((r) => r.tag ?? { who: r.name }), answerRowTags(a)));
+export const answerTagSummaries = (a: Answer) => (a.tagCols === undefined ? [] : tagSummaries(a.rows.map((r) => r.tag ?? { who: r.name }), answerRowTags(a)));
 
 /** Prompt-study questions not built, with the reason (shown nowhere; kept for the parent report and the gates). */
 export const SKIPPED: { id: number; prompt: string; reason: string }[] = [

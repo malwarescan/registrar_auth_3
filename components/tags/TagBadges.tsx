@@ -1,6 +1,6 @@
 import { tagDef, type TagSlug } from "@/lib/tags/tags";
 
-/** Rule-based row tags, rendered right after the measured value: <span class="tag" data-tag="lowest-commission">. */
+/** Rule-based tag badge(s), rendered right after the value they are about: <span class="tag" data-tag="no-listing-fee" data-tone="positive">. */
 export function TagBadges({ tags }: { tags: TagSlug[] | undefined }) {
   if (!tags?.length) return null;
   return (
@@ -8,7 +8,7 @@ export function TagBadges({ tags }: { tags: TagSlug[] | undefined }) {
       {tags.map((t) => (
         <span key={t}>
           {" "}
-          <span className="tag" data-tag={t}>
+          <span className="tag" data-tag={t} data-tone={tagDef(t).tone}>
             {tagDef(t).label}
           </span>
         </span>

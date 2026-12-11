@@ -2,7 +2,7 @@ import { buyerCost, cheaperThanSawBelow, minimumCeiling, sawBelowMediaOptionsMin
 import { FACTS, cite, fmtDate, pct, usd } from "../facts";
 import type { BlogPost } from "../types";
 import { EVIDENCE } from "@/lib/tags/marketplace";
-import { computeTags, lowestPct, tagSummaries, type TagInput } from "@/lib/tags/tags";
+import { computeTags, lowestPct, planBadges, tagSummaries, type TagInput } from "@/lib/tags/tags";
 import { tagMethodBlocks } from "../tag-method";
 
 const K = FACTS.brokers;
@@ -77,16 +77,18 @@ export const domainBrokerFeesPost: BlogPost = {
 
     // Seller-side rows; `tag` is the row-tag input (commission compared within this table, statements from each broker's page).
     const sellerRows: Array<{ cells: string[]; tag: TagInput }> = [
-      { cells: ["Dynadot inbound (leads on a Dynadot listing)", `${pct(K.dynadotSeller.pct)}, ${usd(K.dynadotSeller.minCommission)} minimum`, "Not verified", ...at(sellerCost.dynadot)], tag: { who: "Dynadot inbound brokerage", pct: K.dynadotSeller.pct } },
-      { cells: ["Saw.com premium brokerage", `${pct(K.sawSeller.pct)}, ${usd(K.sawSeller.minCommission)} minimum`, "Not verified", ...at(sellerCost.saw)], tag: { who: "Saw.com premium brokerage", pct: K.sawSeller.pct } },
+      { cells: ["Dynadot inbound (leads on a Dynadot listing)", `${pct(K.dynadotSeller.pct)}, ${usd(K.dynadotSeller.minCommission)} minimum`, "Not verified", ...at(sellerCost.dynadot)], tag: { who: "Dynadot inbound brokerage", pct: K.dynadotSeller.pct, checked: FACTS.sources.dynadotSellBroker.checked } },
+      { cells: ["Saw.com premium brokerage", `${pct(K.sawSeller.pct)}, ${usd(K.sawSeller.minCommission)} minimum`, "Not verified", ...at(sellerCost.saw)], tag: { who: "Saw.com premium brokerage", pct: K.sawSeller.pct, checked: FACTS.sources.sawFeeSchedule.checked } },
       {
         cells: ["Sedo brokerage", `${pct(K.sedoSeller.pct)}; no minimum on .com`, `Yes, ${K.sedoSeller.exclusiveMonths} months or more`, ...at(sellerCost.sedo)],
-        tag: { who: "Sedo brokerage", pct: K.sedoSeller.pct, evidence: { "no-minimum": EVIDENCE.sedoNoMinimum }, scope: { "no-minimum": ".com and other Category I extensions" } },
+        tag: { who: "Sedo brokerage", pct: K.sedoSeller.pct, checked: FACTS.sources.sedoBrokerTerms.checked, evidence: { "no-minimum": EVIDENCE.sedoNoMinimum }, scope: { "no-minimum": ".com and other Category I extensions" } },
       },
-      { cells: ["Atom Plus listing (includes brokerage)", pct(FACTS.sell.atomPlusPct.value), "No", ...at(sellerCost.atomPlus)], tag: { who: "Atom Plus", pct: FACTS.sell.atomPlusPct.value, evidence: { "no-listing-fee": EVIDENCE.atomPlusNoListing } } },
-      { cells: ["MediaOptions", `${pct(K.mediaOptionsSeller.pct)}, ${usd(K.mediaOptionsSeller.minCommission)} minimum`, "Yes", ...at(sellerCost.mediaOptions)], tag: { who: "MediaOptions", pct: K.mediaOptionsSeller.pct } },
+      { cells: ["Atom Plus listing (includes brokerage)", pct(FACTS.sell.atomPlusPct.value), "No", ...at(sellerCost.atomPlus)], tag: { who: "Atom Plus", pct: FACTS.sell.atomPlusPct.value, checked: FACTS.sources.atomPlusBrokerage.checked, evidence: { "no-listing-fee": EVIDENCE.atomPlusNoListing } } },
+      { cells: ["MediaOptions", `${pct(K.mediaOptionsSeller.pct)}, ${usd(K.mediaOptionsSeller.minCommission)} minimum`, "Yes", ...at(sellerCost.mediaOptions)], tag: { who: "MediaOptions", pct: K.mediaOptionsSeller.pct, checked: FACTS.sources.mediaOptionsSell.checked } },
     ];
     const sellerTags = computeTags(sellerRows.map((r) => r.tag));
+    // Badge cells: no listing fee on the broker's name; commission tags on the commission cell, where each minimum is stated.
+    const sellerPlan = planBadges(sellerTags, { "no-listing-fee": 0, "lowest-commission": 1, "no-escrow-fee": 1, "no-minimum": 1 }, sellerRows.map((r) => r.tag.pct));
 
     return {
       sources: [
@@ -197,7 +199,7 @@ export const domainBrokerFeesPost: BlogPost = {
           caption: `Seller-side commission at each sale price. Brannans publishes no seller commission (Not verified). Rates from ${cite("Dynadot", "dynadotSellBroker")}, ${cite("Saw.com", "sawFeeSchedule")}, ${cite("Sedo", "sedoBrokerTerms")}, ${cite("Atom", "atomPlusBrokerage")} and ${cite("MediaOptions", "mediaOptionsSell")}.`,
           columns: ["Broker", "Commission", "Exclusive?", usd(small), usd(mid), usd(large)],
           rows: sellerRows.map((r) => r.cells),
-          tags: { col: 1, rows: sellerTags },
+          tags: { rows: sellerTags, plan: sellerPlan },
         },
         // One sentence per tag that fires (TAGS-SPEC rule 3).
         { type: "p", text: tagSummaries(sellerRows.map((r) => r.tag), sellerTags).join(" ") },
