@@ -18,7 +18,7 @@ export const OWNER_GUIDE: Guide = {
     "This guide shows how to trace domain ownership using RDAP, DNS, and historical records—and how registrars actually protect (or expose) your own ownership data.",
   ],
   disclosure:
-    "NameMog is run by NameSilo, a domain registrar. NameSilo provides free WHOIS privacy through PrivacyGuardian.org, and namemog.com, the worked example on this page, is registered at NameSilo with that privacy turned on. NameSilo's row in the registrar table follows the same rule as the others: a value only where an official page supports it, otherwise \"Not verified\".",
+    "NameMog is run by NameSilo, a domain registrar. NameSilo provides free WHOIS privacy through PrivacyGuardian.org, and namemog.com, the worked example on this page, is registered at NameSilo with that privacy turned on. NameSilo's row in the registrar table follows the same rule as the others: a value only where an official page supports it.",
   datePublished: "2026-11-12",
   dateModified: "2026-11-30",
   shortVersion: {
@@ -148,7 +148,7 @@ export const OWNER_GUIDE: Guide = {
   registrarTable: {
     heading: "How do registrars protect your own ownership data?",
     intro:
-      "The same rules apply in reverse when you own a domain. This table uses the same six checks for each registrar, including NameSilo. ✓ means an official page states it; \"Not verified\" means we could not confirm it from an official page, not that the feature is missing.",
+      "The same rules apply in reverse when you own a domain. This table uses the same six checks for each registrar, including NameSilo. ✓ means an official page states it.",
     caption: "Rows in alphabetical order. Each cell comes from the official page listed under the table, with the date we checked it.",
     placement: "afterExample",
     columns: [

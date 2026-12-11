@@ -32,7 +32,7 @@ export const ALTERNATIVES_GUIDE: Guide = {
     `The catch is choosing the wrong path. Pay a broker or seller before you have set a walk-away price and you can overpay for a name you could have replaced. Wait on a backorder and you may wait for nothing: under ICANN rules an expired .com, .net or .org can take up to about 80 days to be released, and the owner can renew for most of that time (${a("ICANN registrant FAQ", SRC.icannRenewalFaq)}). This guide compares each path—buying, backordering, switching extensions, modifying the name—what it costs, where it fails, and when to use it.`,
   ],
   disclosure:
-    "NameMog is run by NameSilo. NameSilo sells domain registrations and runs the NameSilo Marketplace and the catch.club backorder service described on this page. NameSilo's rows follow the same rule as everyone else's: a cell shows a value only when an official page supports it, with the date we checked it, and otherwise says \"Not verified\".",
+    "NameMog is run by NameSilo. NameSilo sells domain registrations and runs the NameSilo Marketplace and the catch.club backorder service described on this page. NameSilo's rows follow the same rule as everyone else's: a cell shows a value only when an official page supports it, with the date we checked it.",
   datePublished: "2026-11-04",
   dateModified: "2026-12-11",
   shortVersion: {
@@ -48,7 +48,7 @@ export const ALTERNATIVES_GUIDE: Guide = {
       ],
       [
         "Backorder it",
-        `Pay only if the catch succeeds: catch.club charges a ${P.catchClubFee.value}; DropCatch's price is ${DROPCATCH_PRICE.value.toLowerCase()}. Release can take up to about 80 days after expiry.`,
+        `Pay only if the catch succeeds: catch.club charges a ${P.catchClubFee.value}. Release can take up to about 80 days after expiry.`,
         "The owner renews, the registrar sells the name before deletion, or another service catches it first.",
         "Buyers who can wait and already have an available fallback name.",
       ],
@@ -227,7 +227,7 @@ export const ALTERNATIVES_GUIDE: Guide = {
   registrarTable: {
     heading: "Where can you buy, backorder and protect the name you end up with?",
     intro:
-      "Whatever path you choose, the name ends up at a registrar. This checklist uses the same four capabilities for each registrar, including NameSilo. ✓ means an official page states it; \"Not verified\" means we could not confirm it from an official page, not that the feature is missing.",
+      "Whatever path you choose, the name ends up at a registrar. This checklist uses the same four capabilities for each registrar, including NameSilo. ✓ means an official page states it.",
     caption: "Rows in alphabetical order. Each cell comes from the official page listed under the table, with the date we checked it.",
     placement: "afterOptions",
     columns: [

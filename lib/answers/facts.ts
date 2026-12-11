@@ -233,7 +233,7 @@ export const T = {
     quote: "Domain sale proceeds are deposited into your \"Sales Balance\" by default.",
   },
   dynadotBuyerFee: nv("dynadotMarket", "no buyer fee stated"),
-  nsPayout: { value: "PayPal, Account Funds or Wire Transfer; timing Not verified", src: "nsSellBlog", quote: "Secure payouts via either PayPal, Account Funds, or Wire Transfer." },
+  nsPayout: { value: "PayPal, Account Funds or Wire Transfer", src: "nsSellBlog", quote: "Secure payouts via either PayPal, Account Funds, or Wire Transfer." },
   nsBuyerFee: nv("nsBrokerBlog", "the blog states no escrow fees; no other buyer fee is stated"),
   nsReach: nv("nsSellBlog", "no NameSilo page we could read states partner distribution for Marketplace listings"),
   nsNoEscrowFee: { value: "Sellers pay 7.5% with no separate escrow fees", src: "nsBrokerBlog", quote: "On NameSilo Marketplace, sellers pay 7.5% commission with no separate escrow fees." },

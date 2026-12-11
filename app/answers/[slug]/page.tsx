@@ -1,3 +1,4 @@
+import { blankCell } from "@/lib/blank-cell";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -113,7 +114,7 @@ export default async function AnswerPage({ params }: PageProps) {
                     </th>
                     {r.cells.map((c, i) => (
                       <td key={i} className="break-words py-2 pr-3">
-                        {c}
+                        {blankCell(c)}
                         <TagBadges tags={cellBadge(badges, ri, i)} />
                       </td>
                     ))}
@@ -170,7 +171,7 @@ export default async function AnswerPage({ params }: PageProps) {
         <section className="space-y-2">
           <h2 className={h2}>How this was checked</h2>
           <p className="text-sm leading-relaxed">
-            {CHECKED_TEXT} Pages that returned a bot challenge or an error support no value and are marked Not verified. NameSilo&apos;s rows
+            {CHECKED_TEXT} Pages that returned a bot challenge or an error support no value. NameSilo&apos;s rows
             follow the same rule.
           </p>
           {tagMethod.length > 0 && (

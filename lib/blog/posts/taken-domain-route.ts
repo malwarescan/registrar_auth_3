@@ -56,13 +56,13 @@ export const takenDomainRoutePost: BlogPost = {
           rows: [
             [
               "Status shows redemptionPeriod or pendingDelete",
-              `Place backorders at drop-catching services; the owner can no longer sell it to you by transfer. Cost: at catch.club (NameSilo's service) a ${N.catchClubFee.value} on success if you are the only backorder; with several, a private auction of typically ${N.catchClubAuction.days} days where the highest bidder pays the bid plus registration plus 20%, from a prefunded account. Dynadot's and DropCatch's prices are ${B.dropcatchPrice.value}; Dynadot requires a ${usd(B.dynadotSpendingRequirement.value)} account balance or a ${usd(B.dynadotSpendingRequirement.value)}+ order in the last ${B.dynadotSpendingRequirement.days} days to place one.`,
+              `Place backorders at drop-catching services; the owner can no longer sell it to you by transfer. Cost: at catch.club (NameSilo's service) a ${N.catchClubFee.value} on success if you are the only backorder; with several, a private auction of typically ${N.catchClubAuction.days} days where the highest bidder pays the bid plus registration plus 20%, from a prefunded account. Dynadot requires a ${usd(B.dynadotSpendingRequirement.value)} account balance or a ${usd(B.dynadotSpendingRequirement.value)}+ order in the last ${B.dynadotSpendingRequirement.days} days to place one.`,
               `During the ${I.redemptionDays.value}-day redemption grace period registries are prohibited from transferring the domain; after ${I.pendingDeleteDays.value} days of pendingDelete it is released first come, first served (${cite("ICANN ERRP", "icannErrp")}, ${cite("ICANN renewal FAQ", "icannRenewalFaq")}).`,
               "The owner can still restore it during redemption, so a backorder can fail at no charge.",
             ],
             [
               "Expiry date has passed, status shows autoRenewPeriod",
-              "Watch the registrar's expired-domain auction and place a backorder as a second line. Cost at NameSilo: the winning bid plus a 1-year renewal; at other registrars, Not verified.",
+              "Watch the registrar's expired-domain auction and place a backorder as a second line. Cost at NameSilo: the winning bid plus a 1-year renewal.",
               `Registrars may offer a ${I.autoRenewGraceDays.value}-day grace period and may auction the name during it (${cite("ICANN ERRP", "icannErrp")}). At NameSilo, expired-domain auctions run from day ${N.expiredAuctionStartDay.value} to day ${N.expiredAuctionEndDay.value} after expiry and the highest bidder pays the bid plus a 1-year renewal (${cite("NameSilo auction FAQ", "nsExpiredAuctions")}).`,
               `Which registrar holds it (ICANN Lookup). At NameSilo the owner can renew until day ${N.expiredRenewBeforeDay.value}, which cancels the auction.`,
             ],
@@ -74,7 +74,7 @@ export const takenDomainRoutePost: BlogPost = {
             ],
             [
               "Held, not listed: a live site or a parked page",
-              `Use the parked page's offer form, the WHOIS privacy forwarding address, or a broker. Cost: the negotiated price; sending an offer is free. NameSilo's blog lists ${N.brokerFees.value} (${cite("NameSilo blog", "nsBrokerBlog")}); saw.com's own pricing is Not verified.`,
+              `Use the parked page's offer form, the WHOIS privacy forwarding address, or a broker. Cost: the negotiated price; sending an offer is free. NameSilo's blog lists ${N.brokerFees.value} (${cite("NameSilo blog", "nsBrokerBlog")}).`,
               `NameSilo's support page lists its Marketplace, parked pages with a "Submit Offer" link, and contacting the registrant as the options, and asks people not to contact NameSilo support to facilitate the purchase (${cite("NameSilo support", "nsHowToBuy")}). Separately, NameSilo's blog points to "Try to Buy", a broker service run through its partner Saw.com (${cite("NameSilo blog", "nsBlogTaken")}).`,
               "Your walk-away price, set before the first message.",
             ],
@@ -136,7 +136,7 @@ export const takenDomainRoutePost: BlogPost = {
             ["Listed: Escrow.com", `${usd(example)} plus a ${usd(escrowFee(example), true)} standard fee, plus ${pct(E.cardOrPaypalExtraPct.value)} by card or PayPal and any wire fees`, "After the transfer and your acceptance", `${E.typicalBusinessDays.value} business days for most transactions; the transfer itself can take up to six weeks`],
             ["Listed: NameSilo Marketplace buy-now", `${usd(example)}; the seller pays the ${pct(N.marketplaceSellerCommissionPct.value)} commission`, "Immediately for most buy-now sales", "Not verified"],
             ["Unlisted: broker (Saw.com)", `The negotiated price plus ${N.brokerFees.value}, as listed on NameSilo's blog`, "When the owner agrees and the transfer completes", "Not verified"],
-            ["UDRP complaint (WIPO, 1 panelist)", `${usd(U.wipoSingle1to5.value)} plus legal fees (${U.lawyerFees.value})`, `After the decision and a ${U.implementationWaitBusinessDays.value}-business-day wait`, `Normally within ${U.wipoTypicalMonths.value} months if there are no procedural issues, plus ${U.implementationWaitBusinessDays.value} business days before the decision is carried out`],
+            ["UDRP complaint (WIPO, 1 panelist)", `${usd(U.wipoSingle1to5.value)} plus legal fees`, `After the decision and a ${U.implementationWaitBusinessDays.value}-business-day wait`, `Normally within ${U.wipoTypicalMonths.value} months if there are no procedural issues, plus ${U.implementationWaitBusinessDays.value} business days before the decision is carried out`],
             ["Alternative name (.com at NameSilo, as an example)", usd(N.comRegister.value), "At checkout", "At checkout"],
           ],
         },

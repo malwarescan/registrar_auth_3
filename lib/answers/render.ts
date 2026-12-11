@@ -1,3 +1,4 @@
+import { blankCell } from "../blank-cell";
 import { mentionsIn } from "@/lib/entities";
 import { getSiteUrl, ORG_ID, WEBSITE_ID, OG_IMAGE } from "@/lib/site";
 import { ANSWERS, ANSWERS_DISCLOSURE, ANSWERS_PATH, PILLARS, answerBadges, answerPath, answerRowTags, answerSources, answerTagSummaries, answersForPillar, getAnswer, pillar, type Answer } from "./answers";
@@ -155,7 +156,7 @@ export function answerToMarkdown(a: Answer): string {
       `| ${cols.map(() => "---").join(" | ")} |`,
       ...a.rows.map(
         (r, i) =>
-          `| ${[r.name + tagsAsText(cellBadge(answerBadges(a), i, -1)), ...r.cells.map((c, j) => c + tagsAsText(cellBadge(answerBadges(a), i, j))), fmtDate(rowChecked(r.sources)), r.sources.map((s) => `[${SRC[s].label}](${SRC[s].url})`).join("; ")].map(cell).join(" | ")} |`,
+          `| ${[r.name + tagsAsText(cellBadge(answerBadges(a), i, -1)), ...r.cells.map((c, j) => blankCell(c) + tagsAsText(cellBadge(answerBadges(a), i, j))), fmtDate(rowChecked(r.sources)), r.sources.map((s) => `[${SRC[s].label}](${SRC[s].url})`).join("; ")].map(cell).join(" | ")} |`,
       ),
     ].join("\n"),
     ...(answerTagSummaries(a).length ? [answerTagSummaries(a).join(" ")] : []),
@@ -165,7 +166,7 @@ export function answerToMarkdown(a: Answer): string {
   parts.push("## Frequently asked questions", ...a.faqs.map((f) => `### ${f.q}\n\n${f.a}`));
   parts.push(
     "## How this was checked",
-    `${CHECKED_TEXT} Pages that returned a bot challenge or an error support no value and are marked Not verified.`,
+    `${CHECKED_TEXT} Pages that returned a bot challenge or an error support no value.`,
     ...(answerTagMethod(a).length
       ? [
           `### How tags are assigned\n\nEach tag is the output of a rule over the sourced values, and the same rule runs on every row; a row gets a tag only from a value its own page states. ${TAG_PLACEMENT_NOTE}\n\n${answerTagMethod(a)

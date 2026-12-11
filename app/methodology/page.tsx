@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PageShell } from "@/components/layout/PageShell";
 import { SIGNAL_MODEL, OVERALL_SCORE_NOTE } from "@/lib/guides/signal-model";
+import { BLANK_CELL_NOTE } from "@/lib/blank-cell";
 import { getSiteUrl, jsonLdString, ogBase, ORG_ID, SITE_NAME, WEBSITE_ID } from "@/lib/site";
 
 const TITLE = "How the Domain Scores Are Calculated";
@@ -32,7 +33,7 @@ export default function MethodologyPage() {
     isPartOf: { "@id": WEBSITE_ID() },
     author: { "@id": ORG_ID() },
     publisher: { "@id": ORG_ID() },
-    dateModified: "2026-11-05",
+    dateModified: "2026-12-12",
     inLanguage: "en",
   };
   return (
@@ -91,6 +92,14 @@ export default function MethodologyPage() {
             </li>
             <li>Trademark conflicts in your category: search your national trademark register.</li>
           </ul>
+        </section>
+
+        <section className="space-y-2" id="comparison-tables">
+          <h2 className="text-xl font-bold">Comparison tables</h2>
+          <p>
+            Fees, terms and capabilities in the guide, answer and blog tables come from each company&apos;s own pages,
+            with the date we checked them. {BLANK_CELL_NOTE}
+          </p>
         </section>
       </article>
     </PageShell>

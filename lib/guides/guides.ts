@@ -902,7 +902,7 @@ export const GUIDES: Guide[] = [
         ["Past content", "Same or neighbouring topic, or parked only", "An unrelated but legitimate business", "Pharma, casino, adult, scraped or auto-generated pages, or a sudden switch of language"],
         ["Backlinks", "Mostly from sites in your field, natural anchors", "Many links from one network, or sitewide footer links", "Most anchors unrelated to the site's past topic, or obvious link farms"],
         ["Moz Spam Score", "1–30% (Moz calls this low)", "31–60%", "61% or higher"],
-        ["Safe Browsing / Spamhaus", "Not listed", "Listed in the past, now clear", "Listed now; make delisting a condition of sale"],
+        ["Safe Browsing / Spamhaus", "Absent from both lists", "Listed in the past, now clear", "Listed now; make delisting a condition of sale"],
         ["Manual actions", "None", "Resolved in the past", "An active manual action"],
         ["Trademark", "No live mark in your class", "A live mark in another class", "A live mark in your class"],
       ],
@@ -943,7 +943,7 @@ export const GUIDES: Guide[] = [
           ],
           [
             "Spamhaus Domain Blocklist",
-            "Not listed (the DNS lookup returned no record; the test domain did).",
+            "Absent from the list (the DNS lookup returned nothing; the test domain returned a result).",
             "Clean.",
           ],
           [

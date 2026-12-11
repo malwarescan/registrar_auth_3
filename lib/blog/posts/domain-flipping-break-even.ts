@@ -80,7 +80,7 @@ export const domainFlippingPost: BlogPost = {
               `.com names you expect to sell around ${usd(mid)}`,
               `Sell at least ${breakEvenPct(com, mid, sedo)}% a year through a ${pct(sedo)} route (1 sale covers ${namesCoveredPerSale(com, mid, sedo)} names' renewals). Cost: ${usd(com)} a name a year against ${usd(netPayout(mid, sedo))} net a sale.`,
               `Sedo's standard commission is ${pct(sedo)} (${cite("Sedo FAQ", "sedoMls")}); Afternic basic is ${pct(aftNs)} with GoDaddy Aftermarket nameservers (${cite("Afternic", "afternicSell")}).`,
-              `Whether your listing type uses ${pct(sedo)}: Sedo charges ${pct(S.sedoMlsPct.value)} on sales through SedoMLS Platinum and Premium (${cite("Sedo FAQ", "sedoMls")}), which at ${usd(mid)} nets ${usd(netPayout(mid, S.sedoMlsPct.value))} and raises the break-even to ${breakEvenPct(com, mid, S.sedoMlsPct.value)}%. Sedo's minimum commission is Not verified.`,
+              `Whether your listing type uses ${pct(sedo)}: Sedo charges ${pct(S.sedoMlsPct.value)} on sales through SedoMLS Platinum and Premium (${cite("Sedo FAQ", "sedoMls")}), which at ${usd(mid)} nets ${usd(netPayout(mid, S.sedoMlsPct.value))} and raises the break-even to ${breakEvenPct(com, mid, S.sedoMlsPct.value)}%.`,
             ],
             [
               `.com names you expect to sell around ${usd(high)}`,

@@ -57,9 +57,9 @@ export const domainBrokerFeesPost: BlogPost = {
 
     const buyerRows: Array<{ name: string; upfront: string; commission: string; f: (p: number) => number }> = [
       { name: `Dynadot (${cite("help page", "dynadotBuyBroker")})`, upfront: `${usd(K.dynadotBuyer.fee)}, non-refundable`, commission: `${pct(K.dynadotBuyer.pct)}, ${usd(K.dynadotBuyer.minCommission)} minimum`, f: buyerCost.dynadot },
-      { name: `Atom (${cite("broker page", "atomBroker")})`, upfront: `${usd(K.atomBuyer.startFee)} to start; refund Not verified`, commission: pct(K.atomBuyer.pct), f: buyerCost.atom },
-      { name: `Saw.com (${cite("fee schedule", "sawFeeSchedule")})`, upfront: `${usd(K.sawBuyer.consultFee)} consultative fee; refund Not verified`, commission: `${pct(K.sawBuyer.pct)}, ${usd(K.sawBuyer.minCommission)} minimum`, f: buyerCost.saw },
-      { name: `Brannans (${cite("buy page", "brannansBuy")})`, upfront: `${usd(K.brannansBuyer.deposit)} deposit; refund Not verified`, commission: pct(K.brannansBuyer.pct), f: buyerCost.brannans },
+      { name: `Atom (${cite("broker page", "atomBroker")})`, upfront: `${usd(K.atomBuyer.startFee)} to start`, commission: pct(K.atomBuyer.pct), f: buyerCost.atom },
+      { name: `Saw.com (${cite("fee schedule", "sawFeeSchedule")})`, upfront: `${usd(K.sawBuyer.consultFee)} consultative fee`, commission: `${pct(K.sawBuyer.pct)}, ${usd(K.sawBuyer.minCommission)} minimum`, f: buyerCost.saw },
+      { name: `Brannans (${cite("buy page", "brannansBuy")})`, upfront: `${usd(K.brannansBuyer.deposit)} deposit`, commission: pct(K.brannansBuyer.pct), f: buyerCost.brannans },
       { name: `Sedo (${cite("broker page", "sedoBrokerPage")})`, upfront: `${usd(K.sedoBuyer.serviceFee)}, non-refundable`, commission: pct(K.sedoBuyer.pct), f: buyerCost.sedo },
       { name: `MediaOptions (${cite("acquisitions page", "mediaOptionsBuy")})`, upfront: "None", commission: `typically ${pct(K.mediaOptionsBuyer.pct)}, ${usd(K.mediaOptionsBuyer.minCommission)} minimum`, f: buyerCost.mediaOptions },
     ];
@@ -105,7 +105,7 @@ export const domainBrokerFeesPost: BlogPost = {
         { type: "h2", id: "answer-by-situation", text: "Answer by situation" },
         {
           type: "table",
-          caption: "Pick the first row that matches. Every fee is from the broker's own page, listed under Sources with the date it was checked; \"Not verified\" means no official page we could read states it.",
+          caption: "Pick the first row that matches. Every fee is from the broker's own page, listed under Sources with the date it was checked.",
           columns: ["Your situation", "What to do", "Why (sourced)", "Check first"],
           rows: [
             [
@@ -118,7 +118,7 @@ export const domainBrokerFeesPost: BlogPost = {
               `The name is not listed and your budget is under ${usd(sawMinCeiling)}`,
               `Use a broker whose minimum doesn't bind at your price. Cost on ${usd(small)}: ${costsAt(small)}.`,
               `Saw.com charges ${pct(K.sawBuyer.pct)} plus a ${usd(K.sawBuyer.consultFee)} consultative fee, or ${usd(K.sawBuyer.minCommission)} plus that fee if higher (${cite("Saw.com fee schedule", "sawFeeSchedule")}); MediaOptions' minimum is typically ${usd(K.mediaOptionsBuyer.minCommission)} (${cite("MediaOptions", "mediaOptionsBuy")}); Dynadot's is ${usd(K.dynadotBuyer.minCommission)} (${cite("Dynadot", "dynadotBuyBroker")}).`,
-              `What you lose if no deal closes: Dynadot's ${usd(K.dynadotBuyer.fee)} and Sedo's ${usd(K.sedoBuyer.serviceFee)} are non-refundable; Atom's ${usd(K.atomBuyer.startFee)}, Brannans' ${usd(K.brannansBuyer.deposit)} and Saw.com's ${usd(K.sawBuyer.consultFee)} are Not verified either way.`,
+              `What you lose if no deal closes: Dynadot's ${usd(K.dynadotBuyer.fee)} and Sedo's ${usd(K.sedoBuyer.serviceFee)} are non-refundable.`,
             ],
             [
               `The name is not listed and your budget is ${usd(mid)} to ${usd(large)}`,
@@ -136,7 +136,7 @@ export const domainBrokerFeesPost: BlogPost = {
               "You are selling and want a broker to find the buyer",
               `Compare the commission and the exclusivity term. Cost on ${usd(mid)}: Saw.com, Sedo, Atom Plus and MediaOptions ${usd(sellerCost.saw(mid))} (${pct(K.sawSeller.pct)}); Dynadot's ${pct(K.dynadotSeller.pct)} service (${usd(sellerCost.dynadot(mid))}) only handles leads on a name listed on its marketplace, and its outbound brokerage is ${pct(K.dynadotSeller.outboundPct)} for names typically worth ${usd(K.dynadotSeller.outboundTypicalValue)} or more.`,
               `Sedo's seller brokerage needs an exclusive agreement for at least ${K.sedoSeller.exclusiveMonths} months (${cite("Sedo terms", "sedoBrokerTerms")}); MediaOptions requires an exclusive agreement with a ${usd(K.mediaOptionsSeller.minCommission)} minimum (${cite("MediaOptions", "mediaOptionsSell")}); Dynadot's inbound brokerage is ${pct(K.dynadotSeller.pct)} with a ${usd(K.dynadotSeller.minCommission)} minimum (${cite("Dynadot", "dynadotSellBroker")}).`,
-              `Whether your name qualifies: Sedo asks for at least ${K.sedoSellerQualification.visitors.toLocaleString("en-US")} unique visitors a month or ${usd(K.sedoSellerQualification.parkingPerMonth)} a month in parking revenue. Whether Saw.com's seller brokerage is exclusive is Not verified; Atom Plus is not exclusive.`,
+              `Whether your name qualifies: Sedo asks for at least ${K.sedoSellerQualification.visitors.toLocaleString("en-US")} unique visitors a month or ${usd(K.sedoSellerQualification.parkingPerMonth)} a month in parking revenue. Atom Plus is not exclusive.`,
             ],
           ],
         },

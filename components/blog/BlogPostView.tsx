@@ -104,7 +104,7 @@ function Block({ block, report }: { block: BlogBlock; report: Report }): ReactNo
                         <TagBadges tags={cellBadge(block.tags?.plan, rowIndex, 0)} />
                       </th>
                     ) : (
-                      <td key={index} className={`py-2 pr-3 ${value.startsWith("Not verified") ? muted : ""}`}>
+                      <td key={index} className="py-2 pr-3">
                         <Inline text={value} />
                         <TagBadges tags={cellBadge(block.tags?.plan, rowIndex, index)} />
                       </td>

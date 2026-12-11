@@ -114,7 +114,7 @@ export const whereToSellPost: BlogPost = {
         { type: "h2", id: "answer-by-situation", text: "Answer by situation" },
         {
           type: "table",
-          caption: "Pick the first row that matches. Every rate is from the marketplace's own page, listed under Sources with the date it was checked; \"Not verified\" means no official page we could read states it.",
+          caption: "Pick the first row that matches. Every rate is from the marketplace's own page, listed under Sources with the date it was checked.",
           columns: ["Your situation", "What to do", "Why (sourced)", "Check first"],
           rows: [
             [
@@ -125,7 +125,7 @@ export const whereToSellPost: BlogPost = {
             ],
             [
               `The price will be under ${usd(S.atomRetailMinimum.value)}`,
-              `Avoid routes with a fixed minimum: Afternic's ${usd(S.afternicMinCommission.value)} minimum is ${pct(S.afternicBasicNsPct.value)} of a ${usd(S.atomRetailMinimum.value)} sale and more below it, and Atom takes no retail sale under ${usd(S.atomRetailMinimum.value)}, pointing such names to its Wholesale Marketplace or Reverse Auctions (fees Not verified). Cost at NameSilo: ${pct(base)} with no minimum, so ${usd(netPayout(S.atomRetailMinimum.value, base))} kept on a ${usd(S.atomRetailMinimum.value)} sale; Dynadot ${pct(S.dynadotListingPct.value)}.`,
+              `Avoid routes with a fixed minimum: Afternic's ${usd(S.afternicMinCommission.value)} minimum is ${pct(S.afternicBasicNsPct.value)} of a ${usd(S.atomRetailMinimum.value)} sale and more below it, and Atom takes no retail sale under ${usd(S.atomRetailMinimum.value)}, pointing such names to its Wholesale Marketplace or Reverse Auctions. Cost at NameSilo: ${pct(base)} with no minimum, so ${usd(netPayout(S.atomRetailMinimum.value, base))} kept on a ${usd(S.atomRetailMinimum.value)} sale; Dynadot ${pct(S.dynadotListingPct.value)}.`,
               `Afternic charges a ${usd(S.afternicMinCommission.value)} minimum commission on every sale (${cite("Afternic", "afternicSell")}), and Atom's minimum retail transaction is ${usd(S.atomRetailMinimum.value)} (${cite("Atom", "atomCommission")}). NameSilo's support page states "No minimums or listing fees" (${cite("NameSilo Marketplace", "nsMarketplace")}, read ${fmtDate(FACTS.sources.nsMarketplace.checked)}).`,
               `The fee shown when you create the listing. Sedo's ${cite("price list", "sedoPriceList")} charges no minimum fee on Category I extensions such as .com and ${S.sedoMinCommission.categoryTwoMin} USD on Category II.`,
             ],
@@ -133,7 +133,7 @@ export const whereToSellPost: BlogPost = {
               "No buyer yet; you will set a price and wait",
               `List on a low-commission marketplace. Cost: ${pct(S.porkbunMarketplacePct.value)} at Porkbun (fixed-price listings); ${pct(base)} at the NameSilo Marketplace or as an Atom Standard listing; ${pct(S.sawMarketplacePct.value)} with Saw.com self brokerage (${usd(S.sawMarketplacePct.minCommission)} minimum; payment-plan sales ${pct(S.sawPaymentPlan.pct)} plus the transfer cost, with a minimum the page gives as both ${usd(S.sawPaymentPlan.min)} and ${usd(S.sawPaymentPlan.footnoteMin)}); ${pct(S.dynadotListingPct.value)} at Dynadot and on Namecheap Market Buy Now.`,
               `NameSilo states a ${pct(base)} seller commission (${cite("NameSilo Marketplace", "nsMarketplace")}), as does ${cite("its blog guide to domain marketplaces", "nsMarketplacesBlog")}, and a NameSilo blog post adds that there is no separate escrow fee (${cite("NameSilo blog", "nsBrokerBlog")}). Atom Standard listings are ${pct(S.atomStandardPct.value)}, need no approval and are not exclusive (${cite("Atom listings", "atomListings")}). Dynadot charges ${pct(S.dynadotListingPct.value)} on user listings and auctions (${cite("Dynadot", "dynadotMarket")}). Porkbun takes ${pct(S.porkbunMarketplacePct.value)} on marketplace sales and ${pct(S.porkbunAuctionPct.value)} on user auctions (${cite("Porkbun marketplace agreement", "porkbunMarketplaceTerms")}, ${cite("auction agreement", "porkbunAuctionTerms")}); Saw.com's self brokerage ${pct(S.sawMarketplacePct.value)} or ${usd(S.sawMarketplacePct.minCommission)}, whichever is higher (${cite("Saw.com fee schedule", "sawFeeSchedule")}); Namecheap ${pct(S.namecheapBuyNowPct.value)} on Market Buy Now sales (${cite("Namecheap", "namecheapMarketCommission")}).`,
-              "How buyers will find it. Atom says its inventory is syndicated to registrars and domain platforms without saying which listing levels that covers, and that Standard listings get limited visibility in its Premium Marketplace; whether NameSilo Marketplace listings appear at other registrars is Not verified.",
+              "How buyers will find it. Atom says its inventory is syndicated to registrars and domain platforms without saying which listing levels that covers, and that Standard listings get limited visibility in its Premium Marketplace.",
             ],
             [
               "You want the name shown in registrars' domain search results",
@@ -149,8 +149,8 @@ export const whereToSellPost: BlogPost = {
             ],
             [
               "Your name was listed on Dan.com",
-              `Ask Afternic in writing which plan and rate apply to a former Dan.com listing. Cost: Not verified; Afternic's own rates are ${pct(lowest)} to ${pct(highest)}.`,
-              `On ${fmtDate(FACTS.sources.danCom.checked)} dan.com answered with an HTTP 301 redirect to afternic.com (${cite("dan.com", "danCom")}); no Dan.com fee or payout page could be reached, and whether former Dan.com listings now appear in Afternic is Not verified.`,
+              `Ask Afternic in writing which plan and rate apply to a former Dan.com listing. Cost: Afternic's own rates are ${pct(lowest)} to ${pct(highest)}.`,
+              `On ${fmtDate(FACTS.sources.danCom.checked)} dan.com answered with an HTTP 301 redirect to afternic.com (${cite("dan.com", "danCom")}); no Dan.com fee or payout page could be reached.`,
               "Where the listing now appears and under which commission plan.",
             ],
           ],

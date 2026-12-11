@@ -10,30 +10,30 @@
   {
    "slug": "domain-broker-fees-buyer-and-seller",
    "path": "/reports/domain-broker-fees-buyer-and-seller.pdf",
-   "pages": 6,
-   "bytes": 292459,
-   "sha256": "4416c674f0070a5d3c1aaef70876c91e73739829549d443874b2fcd494ada7ec"
+   "pages": 5,
+   "bytes": 285469,
+   "sha256": "b2dfb08405f9c5a8daebb1df1e8c091a0592a6558d9da9a8b8a06bdda6998602"
   },
   {
    "slug": "who-owns-this-domain-what-a-lookup-shows",
    "path": "/reports/who-owns-this-domain-what-a-lookup-shows.pdf",
-   "pages": 9,
-   "bytes": 317931,
-   "sha256": "cbc0d231aa19e62c0c3491d52f1aaf5581cd7a4c60c1225d5b45663fc75be153"
+   "pages": 8,
+   "bytes": 315665,
+   "sha256": "edd2bb232ef8c824f51e52df1d01e7afbc8784950991e90beb19ea04ea49b9af"
   },
   {
    "slug": "what-a-domain-is-worth-2026-reported-sales",
    "path": "/reports/what-a-domain-is-worth-2026-reported-sales.pdf",
    "pages": 10,
-   "bytes": 324426,
-   "sha256": "f7cab32f94c5fc51f540f0b14c8d6d9756d8193b094f3ce1d46a3e1564d82ae4"
+   "bytes": 324475,
+   "sha256": "040089548deab2e97ff0b726ea880d30b70dc8e85e16bcda06e91ecc2e887022"
   },
   {
    "slug": "domain-flipping-sell-through-break-even",
    "path": "/reports/domain-flipping-sell-through-break-even.pdf",
    "pages": 6,
-   "bytes": 256576,
-   "sha256": "7c67aa246378bcc977173feb10b27a293f694ef595a5deaa03a60045469ab62c"
+   "bytes": 256305,
+   "sha256": "4dc5659600217ef9e9700452cdc9481c07ffec0961fd500bccafe0fe5bfc8af3"
   },
   {
    "slug": "who-hosts-a-website-vs-who-registered-its-domain",
@@ -46,36 +46,36 @@
    "slug": "premium-domain-price-renewal-10-year-cost",
    "path": "/reports/premium-domain-price-renewal-10-year-cost.pdf",
    "pages": 7,
-   "bytes": 284614,
-   "sha256": "11a0610fab044b2f5399cee5f25b6f8931c0500478af5be9c09275c1b1245842"
+   "bytes": 284094,
+   "sha256": "a126686adbf381d0eadda7b1778ad17fa988dc5bf1fef12d356085e49f696600"
   },
   {
    "slug": "parked-domain-meaning-for-sale-parking-revenue",
    "path": "/reports/parked-domain-meaning-for-sale-parking-revenue.pdf",
    "pages": 7,
-   "bytes": 285236,
-   "sha256": "7c59471b9ee0e94e35b97fb5dcad7e7470f86f07556ad253537ff13f725c51b3"
+   "bytes": 282772,
+   "sha256": "33dc36a948abe939e7cdd2805cf0f128515476a8b3f0ec825c71f905d95b3451"
   },
   {
    "slug": "buy-listed-domain-buy-now-lease-to-own-or-broker",
    "path": "/reports/buy-listed-domain-buy-now-lease-to-own-or-broker.pdf",
    "pages": 9,
-   "bytes": 368331,
-   "sha256": "1c7379d6a637f03c08b7af2d5576298bac960d4dc6bf04a5a0c79d29102ed791"
+   "bytes": 366206,
+   "sha256": "571b116750591f301ac9f5fac469b7abb101b47733e754c6b2d6f23240553900"
   },
   {
    "slug": "domain-taken-which-route-to-take",
    "path": "/reports/domain-taken-which-route-to-take.pdf",
    "pages": 7,
-   "bytes": 276385,
-   "sha256": "b51316888735bd017302207573eed91c808114a54e56b1c68e931190aaef9cec"
+   "bytes": 275294,
+   "sha256": "f9d3bd4725231113bcde7ff10016a2e7a170c9a476d123ba72b84807a53a36e9"
   },
   {
    "slug": "paying-for-a-domain-through-escrow",
    "path": "/reports/paying-for-a-domain-through-escrow.pdf",
    "pages": 7,
-   "bytes": 269604,
-   "sha256": "82afe5679c8fe541ad0c2d8077781b02041fb46e8c5334842169b158b80e3088"
+   "bytes": 269255,
+   "sha256": "12c7254205eb09b2564541aea654ad78ec2e530c7126382a4eb93967243ace32"
   },
   {
    "slug": "udrp-or-buy-the-domain",
@@ -88,15 +88,15 @@
    "slug": "where-to-sell-a-domain-commissions-and-payouts",
    "path": "/reports/where-to-sell-a-domain-commissions-and-payouts.pdf",
    "pages": 11,
-   "bytes": 469876,
-   "sha256": "d76c6f06b7388b1aa8f7f4d0ca239d17cc59b40bca7cfbf690f89aea4e84a51f"
+   "bytes": 468935,
+   "sha256": "73dfbb4c571bf6762c5afd92ea03d367dc7c9b36520a074a973f68d8e336220c"
   },
   {
    "slug": "reach-a-domain-owner-when-whois-is-redacted",
    "path": "/reports/reach-a-domain-owner-when-whois-is-redacted.pdf",
    "pages": 5,
-   "bytes": 219981,
-   "sha256": "69ac2cfb1ac1fd13862caf5a5e87340d6aba48c2439e3df8e231c7285a6835ed"
+   "bytes": 218417,
+   "sha256": "931750b7c757ab848e771be22b19f51c7a5ab7baafafb3f3dcf99138b17011b0"
   }
  ]
 }
