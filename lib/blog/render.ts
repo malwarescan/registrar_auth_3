@@ -4,7 +4,7 @@ import { fmtDate } from "./facts";
 import { BLOG_PATH } from "./posts";
 import { reportFor } from "./report-manifest";
 import { reportPath } from "./report-path";
-import { tagsAsText } from "@/lib/tags/tags";
+import { cellBadge, tagsAsText } from "@/lib/tags/tags";
 import type { BlogBlock, RenderedPost } from "./types";
 
 export type InlinePart = { kind: "text" | "bold"; text: string } | { kind: "link"; text: string; href: string };
@@ -87,7 +87,7 @@ export function blockToMarkdown(block: BlogBlock, site: string): string {
         `| ${block.columns.map(cell).join(" | ")} |`,
         `|${block.columns.map(() => "---").join("|")}|`,
         ...block.rows.map(
-          (row, r) => `| ${row.map((value, c) => cell(inlineMarkdown(value, site) + (block.tags?.col === c ? tagsAsText(block.tags.rows[r]) : ""))).join(" | ")} |`
+          (row, r) => `| ${row.map((value, c) => cell(inlineMarkdown(value, site) + tagsAsText(cellBadge(block.tags?.plan, r, c)))).join(" | ")} |`
         ),
       ].join("\n");
     case "faq":

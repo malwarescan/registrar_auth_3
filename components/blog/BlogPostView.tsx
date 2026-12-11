@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { TagBadges, tagRowAttrs } from "@/components/tags/TagBadges";
+import { cellBadge } from "@/lib/tags/tags";
 import { CopyPageButton } from "@/components/ui/CopyPageButton";
 import { fmtDate } from "@/lib/blog/facts";
 import { BYLINE, CLOSING_DISCLOSURE, SOURCES_HEADING, parseInline, tableOfContents } from "@/lib/blog/render";
@@ -100,12 +101,12 @@ function Block({ block, report }: { block: BlogBlock; report: Report }): ReactNo
                     index === 0 ? (
                       <th key={index} scope="row" className="py-2 pr-3 text-left font-medium">
                         <Inline text={value} />
-                        {block.tags?.col === 0 ? <TagBadges tags={tags} /> : null}
+                        <TagBadges tags={cellBadge(block.tags?.plan, rowIndex, 0)} />
                       </th>
                     ) : (
                       <td key={index} className={`py-2 pr-3 ${value.startsWith("Not verified") ? muted : ""}`}>
                         <Inline text={value} />
-                        {block.tags?.col === index ? <TagBadges tags={tags} /> : null}
+                        <TagBadges tags={cellBadge(block.tags?.plan, rowIndex, index)} />
                       </td>
                     )
                   )}

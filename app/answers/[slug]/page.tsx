@@ -4,7 +4,8 @@ import { notFound } from "next/navigation";
 import { PageShell } from "@/components/layout/PageShell";
 import { CopyPageButton } from "@/components/ui/CopyPageButton";
 import { TagBadges, tagRowAttrs } from "@/components/tags/TagBadges";
-import { ANSWERS, ANSWERS_DISCLOSURE, ANSWERS_PATH, answerPath, answerRowTags, answerSources, answerTagSummaries, getAnswer, pillar } from "@/lib/answers/answers";
+import { TAG_PLACEMENT_NOTE, cellBadge, tagDef } from "@/lib/tags/tags";
+import { ANSWERS, ANSWERS_DISCLOSURE, ANSWERS_PATH, answerBadges, answerPath, answerRowTags, answerSources, answerTagSummaries, getAnswer, pillar } from "@/lib/answers/answers";
 import { SRC, fmtDate } from "@/lib/answers/facts";
 import { CHECKED_TEXT, answerJsonLd, answerTagMethod, relatedAnswers, rowChecked } from "@/lib/answers/render";
 import { getSiteUrl, jsonLdString, ogBase, SITE_NAME } from "@/lib/site";
@@ -42,6 +43,7 @@ export default async function AnswerPage({ params }: PageProps) {
   const up = pillar(a.pillar);
   const related = relatedAnswers(a);
   const rowTags = answerRowTags(a);
+  const badges = answerBadges(a);
   const tagSummary = answerTagSummaries(a);
   const tagMethod = answerTagMethod(a);
   const fullComparison = (
@@ -97,11 +99,14 @@ export default async function AnswerPage({ params }: PageProps) {
               <tbody>
                 {a.rows.map((r, ri) => (
                   <tr key={r.name} className="border-b border-[var(--outline-variant)] align-top" {...tagRowAttrs(rowTags[ri])}>
-                    <th scope="row" className="py-2 pr-3 text-left font-medium">{r.name}</th>
+                    <th scope="row" className="py-2 pr-3 text-left font-medium">
+                      {r.name}
+                      <TagBadges tags={cellBadge(badges, ri, -1)} />
+                    </th>
                     {r.cells.map((c, i) => (
                       <td key={i} className="break-words py-2 pr-3">
                         {c}
-                        {i === a.tagCol ? <TagBadges tags={rowTags[ri]} /> : null}
+                        <TagBadges tags={cellBadge(badges, ri, i)} />
                       </td>
                     ))}
                     <td className="whitespace-nowrap py-2 pr-3">
@@ -165,12 +170,12 @@ export default async function AnswerPage({ params }: PageProps) {
               <h3 className="font-semibold">How tags are assigned</h3>
               <p className="text-sm leading-relaxed">
                 Each tag is the output of a rule over the sourced values, and the same rule runs on every row; a row gets a tag only from a value
-                its own page states.
+                its own page states. {TAG_PLACEMENT_NOTE}
               </p>
               <ul className="list-disc space-y-1 pl-6 text-sm">
                 {tagMethod.map((t) => (
                   <li key={t.slug}>
-                    <span className="tag" data-tag={t.slug}>{t.label}</span>: {t.rule} Data:{" "}
+                    <span className="tag" data-tag={t.slug} data-tone={tagDef(t.slug).tone}>{t.label}</span>: {t.rule} Data:{" "}
                     {t.data.map((s, i) => (
                       <span key={s}>
                         {i > 0 && "; "}

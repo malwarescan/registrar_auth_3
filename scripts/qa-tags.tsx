@@ -8,14 +8,14 @@ import { homedir } from "node:os";
 import { join } from "node:path";
 import { renderToStaticMarkup } from "react-dom/server";
 import { BlogPostView } from "../components/blog/BlogPostView";
-import { ANSWERS, LISTING_RATES, answerRowTags, answerTagSummaries, type Answer } from "../lib/answers/answers";
+import { ANSWERS, LISTING_RATES, answerBadges, answerRowTags, answerTagSummaries, type Answer } from "../lib/answers/answers";
 import { N, SRC } from "../lib/answers/facts";
 import { answerTagMethod, answerToMarkdown } from "../lib/answers/render";
 import { BLOG_POSTS, renderPost } from "../lib/blog/posts";
 import { postToMarkdown } from "../lib/blog/render";
 import type { BlogBlock, RenderedPost } from "../lib/blog/types";
 import { EVIDENCE, LISTING_SET, LOWEST_LISTING_PCT, MARKETPLACES } from "../lib/tags/marketplace";
-import { TAG_DEFS, computeTags, tagSummaries, type TagInput, type TagSlug } from "../lib/tags/tags";
+import { TAG_DEFS, computeTags, planBadges, tagSummaries, type BadgePlan, type TagInput, type TagSlug } from "../lib/tags/tags";
 
 let passed = 0;
 let failed = 0;
@@ -54,10 +54,55 @@ const ev = { url: "https://example.com/", quote: "q", checked: "2026-12-11" };
   const s = tagSummaries(rows, t);
   assert("summary: one sentence per tag that fires", s.length === 4, s.join(" | "));
   assert("summary: lowest names every tied row with its rate", s[0] === "Lowest commission: A (7%) and C (7%).", s[0]);
-  assert("summary: scope printed once", s[3] === "No minimum fee: E, on .com.", s[3]);
+  assert("summary: scope printed once, with the rate and the check date", s[3] === "No minimum fee: E (10%), on .com; checked 11 December 2026.", s[3]);
+  assert("summary: statement sentences carry each row's rate (rule 8)", s[1] === "No escrow fee: B (7.5%); checked 11 December 2026.", s[1]);
+  assert("summary: lowest sentence carries the commission's check date", tagSummaries([{ who: "P", pct: 7, checked: "2026-12-08" }], [["lowest-commission"]])[0] === "Lowest commission: P (7%); checked 8 December 2026.");
+  assert("summary: dates in one month are compacted", tagSummaries([{ who: "X", pct: 9, evidence: { "no-minimum": { ...ev, checked: "2026-12-08" } } }, { who: "Y", pct: 7.5, evidence: { "no-minimum": ev } }], [["no-minimum"], ["no-minimum"]])[0].endsWith("; checked 8 and 11 December 2026."));
+  // Badge placement (rules 9 and 10).
+  const cols = { "lowest-commission": 1, "no-escrow-fee": 1, "no-listing-fee": 0, "no-minimum": 1 } as const;
+  const p1 = planBadges([["no-escrow-fee", "no-listing-fee", "no-minimum"], [], [], []], cols, [7.5, 8, 9, 10]);
+  assert("plan: at most one badge per cell; the second tag for a cell is sentence-only", eq(p1.badges[0], { 1: "no-escrow-fee", 0: "no-listing-fee" }), JSON.stringify(p1.badges[0]));
+  const p2 = planBadges([["no-listing-fee"], ["no-listing-fee"], ["no-listing-fee"], [], []], cols);
+  assert("plan: a tag on more than half the rows is not badged (3 of 5)", p2.sentenceOnly.includes("no-listing-fee") && p2.badges.every((b) => Object.keys(b).length === 0));
+  const p3 = planBadges([["no-listing-fee"], ["no-listing-fee"], [], []], cols);
+  assert("plan: a tag on exactly half the rows is still badged (2 of 4)", !p3.sentenceOnly.includes("no-listing-fee") && p3.badges[0][0] === "no-listing-fee");
+  const p4 = planBadges([["lowest-commission"], [], []], cols, [5, 10, 15]);
+  assert("plan: a lone lowest on row 1 of a commission-sorted table is not badged (rule 10)", p4.sentenceOnly.includes("lowest-commission"));
+  const p5 = planBadges([["lowest-commission"], ["lowest-commission"], [], [], []], cols, [5, 5, 15, 15, 20]);
+  assert("plan: tied lowest rows keep their badges", !p5.sentenceOnly.includes("lowest-commission") && p5.badges[1][1] === "lowest-commission");
+  const p6 = planBadges([[], ["lowest-commission"], []], cols, [undefined, 5, 15]);
+  assert("plan: lowest below other rows keeps its badge", p6.badges[1][1] === "lowest-commission");
+  const p7 = planBadges([["lowest-commission"], [], []], cols, [5, 15, 10]);
+  assert("plan: lowest on row 1 of an unsorted table keeps its badge", p7.badges[0][1] === "lowest-commission");
   assert("summary: no sentence for a tag that does not fire", tagSummaries([{ who: "X", pct: 9 }], [[]]).length === 0);
   assert("summary: no lack wording", !s.some((x) => LACK.test(x)));
+  // Rule 11: every tag has a tone, and the stylesheet styles positive and warning tones differently.
+  assert("tone: every tag has a tone", TAG_DEFS.every((d) => d.tone === "positive" || d.tone === "warning"));
+  const css = readFileSync("app/globals.css", "utf8");
+  const rule = (tone: string) => css.match(new RegExp(`\\.tag\\[data-tone="${tone}"\\]\\s*\\{([^}]*)\\}`))?.[1] ?? "";
+  assert("tone: positive and warning styles both exist and differ", rule("positive").length > 0 && rule("warning").length > 0 && rule("positive") !== rule("warning"));
 }
+
+/** Checks shared by every tagged table: one badge per cell, sentence-only tags unbadged, badges only for tags the row earned. */
+function checkPlan(name: string, tags: TagSlug[][], plan: BadgePlan) {
+  plan.badges.forEach((cells, r) => {
+    for (const t of Object.values(cells)) assert(`${name}: badge ${t} on row ${r} is a tag the row earned`, tags[r].includes(t));
+    assert(`${name}: row ${r} has no tag twice`, new Set(Object.values(cells)).size === Object.values(cells).length);
+  });
+  for (const d of TAG_DEFS) {
+    const fire = tags.filter((t) => t.includes(d.slug)).length;
+    const badged = plan.badges.filter((c) => Object.values(c).includes(d.slug)).length;
+    if (fire > tags.length / 2) assert(`${name}: ${d.slug} fires on ${fire}/${tags.length} rows, so it is a sentence, not a badge`, badged === 0 && plan.sentenceOnly.includes(d.slug));
+    if (fire) console.log(`  fire rate ${name} ${d.slug}: ${fire}/${tags.length}${badged ? `, badged ${badged}` : ", sentence only"}`);
+  }
+}
+const NS_TAGS: TagSlug[] = ["no-escrow-fee", "no-listing-fee", "no-minimum"];
+/** Rule 8: every name in a summary sentence carries its rate, and the sentence its check date. */
+const sentenceHasNumbers = (sentence: string) => {
+  const names = sentence.replace(/^[^:]+: /, "").replace(/; checked .*$/, "").replace(/, on [^()]*$/, "");
+  const parts = names.split(/, (?![^()]*\))| and (?![^()]*\))/);
+  return parts.every((x) => /\(\s*[^)]*\d+(\.\d+)?%/.test(x) || /^on /.test(x)) && /; checked \d{1,2}( and \d{1,2})? [A-Z][a-z]+ 2026\.$|; checked .+ 2026\.$/.test(sentence);
+};
 
 /* ------------------------------------------------------------------ data store */
 {
@@ -88,14 +133,14 @@ const ev = { url: "https://example.com/", quote: "q", checked: "2026-12-11" };
     assert(`evidence ${k}: https`, e.url.startsWith("https://"));
     assert(`evidence ${k}: quote`, e.quote.length > 15);
     assert(`evidence ${k}: read within 30 days`, ageDays(e.checked) <= 30 && ageDays(e.checked) >= -1, e.checked);
-    assert(`evidence ${k}: never the bot-challenged NameSilo Marketplace support page`, !e.url.includes("/support/v2/articles/account-options/marketplace"));
     assert(`evidence ${k}: the answers store has the page`, Object.values(SRC).some((s) => s.url === e.url && s.status === 200));
   }
   // The captures (outside the repo) hold each quote; checked when the citations workspace is present.
   const base = join(homedir(), "gsc_joelnrlc/citations/tld_hubs/analysis");
   const caps: Array<{ dir: string; url: string; file: string; http: number }> = [];
   const t1 = join(base, "namemog-tags-2026-12-11/manifest.jsonl");
-  if (existsSync(t1)) for (const l of readFileSync(t1, "utf8").trim().split("\n")) { const r = JSON.parse(l); caps.push({ dir: join(base, "namemog-tags-2026-12-11"), url: r.final_url, file: r.file, http: r.http }); }
+  const methods: Record<string, string> = {};
+  if (existsSync(t1)) for (const l of readFileSync(t1, "utf8").trim().split("\n")) { const r = JSON.parse(l); caps.push({ dir: join(base, "namemog-tags-2026-12-11"), url: r.final_url, file: r.file, http: r.http }); methods[r.file] = r.method; }
   const t2 = join(base, "namemog-compare-2026-12-08/manifest.json");
   if (existsSync(t2)) for (const r of JSON.parse(readFileSync(t2, "utf8"))) caps.push({ dir: join(base, "namemog-compare-2026-12-08"), url: r.url, file: `raw/${r.file}`, http: Number(r.http) });
   if (caps.length) {
@@ -104,6 +149,12 @@ const ev = { url: "https://example.com/", quote: "q", checked: "2026-12-11" };
       const norm = e.quote.replace(/\s+/g, " ");
       const hit = caps.filter((c) => c.url === e.url && c.http === 200 && existsSync(join(c.dir, c.file))).some((c) => text(join(c.dir, c.file)).includes(norm));
       assert(`evidence ${k}: quote found in a 200 capture of its page`, hit, e.url);
+      // NameSilo's Marketplace support page met a bot challenge on the plain GET: only the owner's Safari capture verifies it.
+      if (e.url.includes("/support/v2/articles/account-options/marketplace")) {
+        const safari = caps.filter((c) => c.url === e.url && c.http === 200 && /Safari/.test(methods[c.file] ?? "") && existsSync(join(c.dir, c.file)));
+        assert(`evidence ${k}: NameSilo support-page quote is in the owner's Safari capture`, safari.some((c) => text(join(c.dir, c.file)).includes(norm)));
+        assert(`evidence ${k}: never from the bot-challenged plain GET`, !caps.some((c) => c.url === e.url && c.http !== 200 && text(join(c.dir, c.file)).includes(norm)));
+      }
     }
   } else console.warn("WARN: citations captures not found; quote-in-capture gates skipped");
 }
@@ -119,10 +170,12 @@ for (const slug of POSTS) {
   const md = postToMarkdown(post);
   for (const { table, i } of tables) {
     const t = table as Extract<BlogBlock, { type: "table" }>;
-    assert(`${slug}: one tag list per row`, t.tags!.rows.length === t.rows.length);
+    assert(`${slug}: one tag list per row`, t.tags!.rows.length === t.rows.length && t.tags!.plan.badges.length === t.rows.length);
+    checkPlan(slug, t.tags!.rows, t.tags!.plan);
+    const COMM = t.columns.indexOf("Commission");
     const pctOf = (cell: string) => Number(cell.match(/^(\d+(?:\.\d+)?)%/)?.[1] ?? NaN);
     // Independent recomputation of lowest-commission from the commission cells.
-    const listing = t.rows.map((r, j) => ({ r, j, p: pctOf(r[t.tags!.col]) })).filter((x) => !/buyer already found/.test(x.r[0]) && !Number.isNaN(x.p) && !/ to \$/.test(x.r[t.tags!.col]));
+    const listing = t.rows.map((r, j) => ({ r, j, p: pctOf(r[COMM]) })).filter((x) => !/buyer already found/.test(x.r[0]) && !Number.isNaN(x.p) && !/ to \$/.test(x.r[COMM]));
     const floor = slug.startsWith("where-to-sell") ? LOWEST_LISTING_PCT : Math.min(...listing.map((x) => x.p));
     for (const { r, j, p } of listing) {
       const has = t.tags!.rows[j].includes("lowest-commission");
@@ -133,9 +186,10 @@ for (const slug of POSTS) {
     // Statement tags only on rows whose marketplace has a sourced statement.
     t.rows.forEach((r, j) => {
       const tags = t.tags!.rows[j];
-      if (/NameSilo/.test(r[0])) assert(`${slug}: NameSilo row tags = no-escrow-fee only`, eq(tags, ["no-escrow-fee"]), tags.join(","));
-      if (tags.includes("no-listing-fee")) assert(`${slug}: no-listing-fee only on Atom Standard/Plus or Dynadot rows ("${r[0]}")`, /^Atom (Standard|Plus)|^Dynadot user listing/.test(r[0]));
-      if (tags.includes("no-minimum")) assert(`${slug}: no-minimum only on Sedo rows ("${r[0]}")`, /Sedo/.test(r[0]));
+      if (/NameSilo/.test(r[0])) assert(`${slug}: NameSilo row tags = no escrow fee, no listing fee, no minimum fee`, eq(tags, NS_TAGS), tags.join(","));
+      if (tags.includes("no-listing-fee")) assert(`${slug}: no-listing-fee only on NameSilo, Atom Standard/Plus or Dynadot rows ("${r[0]}")`, /^NameSilo Marketplace$|^Atom (Standard|Plus)|^Dynadot user listing/.test(r[0]));
+      if (tags.includes("no-minimum")) assert(`${slug}: no-minimum only on NameSilo or Sedo rows ("${r[0]}")`, /Sedo|^NameSilo Marketplace$/.test(r[0]));
+      if (/Porkbun/.test(r[0]) && slug.startsWith("where-to-sell")) assert(`${slug}: Porkbun keeps lowest commission`, eq(tags, ["lowest-commission"]));
       if (tags.includes("no-escrow-fee")) assert(`${slug}: no-escrow-fee only on NameSilo ("${r[0]}")`, /NameSilo/.test(r[0]));
       if (/Afternic|Porkbun|Namecheap|Saw\.com|MediaOptions/.test(r[0])) assert(`${slug}: "${r[0]}" carries no statement tag`, tags.every((x) => x === "lowest-commission"));
     });
@@ -148,15 +202,18 @@ for (const slug of POSTS) {
         assert(`${slug}: summary has "${d.summary}" iff it fires`, next.text.includes(`${d.summary}:`) === fires);
       }
       assert(`${slug}: summary names the lowest with its rate`, /Lowest commission: [^.]+ \(\d+(\.\d+)?%\)/.test(next.text), next.text);
+      for (const sentence of next.text.split(/(?<=2026\.) /)) assert(`${slug}: summary sentence carries rates and check date: "${sentence.slice(0, 60)}"`, sentenceHasNumbers(sentence), sentence);
       assert(`${slug}: summary has no lack wording`, !LACK.test(next.text), next.text);
     }
-    // Badges in the HTML and in the Markdown twin.
-    t.rows.forEach((r, j) => {
-      for (const tag of t.tags!.rows[j]) assert(`${slug}: badge ${tag} rendered`, html.includes(`data-tag="${tag}"`));
-    });
+    // Badges in the HTML and in the Markdown twin: exactly the planned ones, at most one per cell.
+    const badgeCount = t.tags!.plan.badges.reduce((n, c) => n + Object.keys(c).length, 0);
+    assert(`${slug}: HTML badge count = planned badges`, (html.match(/class="tag" data-tag="/g) ?? []).length === badgeCount, `${(html.match(/class="tag" data-tag="/g) ?? []).length} vs ${badgeCount}`);
+    const cellsHtml = html.match(/<t[dh][^>]*>[\s\S]*?<\/t[dh]>/g) ?? [];
+    assert(`${slug}: no cell holds two badges`, cellsHtml.every((c) => (c.match(/class="tag"/g) ?? []).length <= 1));
+    for (const slugTag of new Set(t.tags!.plan.badges.flatMap((c) => Object.values(c)))) assert(`${slug}: badge ${slugTag} rendered with a tone`, new RegExp(`data-tag="${slugTag}" data-tone="(positive|warning)"`).test(html));
     const rowsWithTags = t.tags!.rows.filter((x) => x.length).length;
     assert(`${slug}: one data-tags row attribute per tagged row`, (html.match(/data-tags="/g) ?? []).length === rowsWithTags);
-    assert(`${slug}: markdown carries the badges`, md.includes("· lowest commission"));
+    for (const slugTag of new Set(t.tags!.plan.badges.flatMap((c) => Object.values(c)))) assert(`${slug}: markdown carries the ${slugTag} badge`, md.includes(`· ${TAG_DEFS.find((d) => d.slug === slugTag)!.label}`));
   }
   // "How tags are assigned": one line per fired tag, each with a source link, no lack wording.
   const at = post.blocks.findIndex((b) => b.type === "h2" && b.id === "how-tags-are-assigned");
@@ -174,8 +231,9 @@ for (const slug of POSTS) {
 {
   const post = renderPost(BLOG_POSTS.find((p) => p.slug === POSTS[0])!);
   const lead = post.blocks[0];
-  assert("where-to-sell: answer-first lead names NameSilo with 7.5% and no escrow fee", lead.type === "p" && /NameSilo Marketplace\]\([^)]+\) 7\.5% with no separate escrow fee/.test(lead.text));
-  assert("where-to-sell: lead quotes NameSilo's source", lead.type === "p" && lead.text.includes('"NameSilo Marketplace charges sellers 7.5% with no escrow fees"'));
+  assert("where-to-sell: answer-first lead states NameSilo's 7.5%, no escrow fees, no minimums or listing fees", lead.type === "p" && /NameSilo Marketplace\]\(https:\/\/www\.namesilo\.com\/support\/v2\/articles\/account-options\/marketplace\) 7\.5%, no escrow fees, no minimums or listing fees/.test(lead.text));
+  assert("where-to-sell: lead quotes both NameSilo sources", lead.type === "p" && lead.text.includes('"No minimums or listing fees" on its support page') && lead.text.includes('"NameSilo Marketplace charges sellers 7.5% with no escrow fees" in [a NameSilo blog post](https://www.namesilo.com/blog/en/domain-investing/how-to-use-a-domain-broker-to-buy-a-taken-domain-anonymously)'));
+  assert("where-to-sell: lead has no lack wording", lead.type === "p" && !/doesn['’]t offer|lacks?\b|not available|loses/i.test(lead.text));
   assert("where-to-sell: lead names Porkbun's 7% first", lead.type === "p" && /lowest: \[Porkbun\]\([^)]+\) takes 7%/.test(lead.text));
 }
 
@@ -183,13 +241,15 @@ for (const slug of POSTS) {
 const SELL_PAGES = ["where-can-i-sell-my-domain-name", "which-marketplace-has-the-lowest-commission-for-selling-domains", "sedo-vs-dynadot-vs-afternic", "is-the-namesilo-marketplace-any-good", "which-marketplaces-sell-domain-names"];
 for (const slug of SELL_PAGES) {
   const a = ANSWERS.find((x) => x.slug === slug) as Answer;
-  assert(`${slug}: tag column set`, a.tagCol !== undefined);
+  assert(`${slug}: tag columns set`, a.tagCols !== undefined);
   const tags = answerRowTags(a);
+  checkPlan(slug, tags, answerBadges(a)!);
   const lowestKeys = LISTING_RATES.filter((r) => N[r.key].n === LOWEST_LISTING_PCT).map((r) => r.name.split(" (")[0]);
   a.rows.forEach((r, i) => {
     const isLowest = lowestKeys.some((n) => r.name.startsWith(n));
     assert(`${slug}/${r.name}: lowest-commission by rule`, tags[i].includes("lowest-commission") === isLowest);
-    if (/NameSilo/.test(r.name)) assert(`${slug}/${r.name}: NameSilo tags = no-escrow-fee only`, eq(tags[i], ["no-escrow-fee"]), tags[i].join(","));
+    if (/NameSilo/.test(r.name)) assert(`${slug}/${r.name}: NameSilo tags = no escrow fee, no listing fee, no minimum fee`, eq(tags[i], NS_TAGS), tags[i].join(","));
+    if (/NameSilo/.test(r.name)) assert(`${slug}/${r.name}: NameSilo cell states no minimums or listing fees`, r.cells.some((c) => c.includes("no minimums or listing fees")));
     if (/^Atom/.test(r.name)) assert(`${slug}/${r.name}: Atom = no-listing-fee`, eq(tags[i], ["no-listing-fee"]));
     if (r.name === "Dynadot") assert(`${slug}/${r.name}: Dynadot = no-listing-fee`, eq(tags[i], ["no-listing-fee"]));
     if (r.name === "Sedo") assert(`${slug}/${r.name}: Sedo = no-minimum`, eq(tags[i], ["no-minimum"]));
@@ -202,6 +262,7 @@ for (const slug of SELL_PAGES) {
   const summary = answerTagSummaries(a);
   for (const d of TAG_DEFS) assert(`${slug}: summary has "${d.summary}" iff it fires`, summary.some((s) => s.startsWith(`${d.summary}:`)) === tags.some((x) => x.includes(d.slug)));
   assert(`${slug}: summary has no lack wording`, !summary.some((s) => LACK.test(s)));
+  for (const sentence of summary) assert(`${slug}: summary sentence carries rates and check date: "${sentence.slice(0, 60)}"`, sentenceHasNumbers(sentence), sentence);
   const method = answerTagMethod(a);
   assert(`${slug}: method lines for every fired tag`, [...new Set(tags.flat())].every((t) => method.some((m) => m.slug === t)));
   assert(`${slug}: method has no lack wording`, !method.some((m) => LACK.test(m.rule)));
@@ -210,7 +271,8 @@ for (const slug of SELL_PAGES) {
   assert(`${slug}: markdown has the method`, md.includes("### How tags are assigned"));
 }
 assert("answers: Porkbun tagged lowest on the pages that list it", ANSWERS.filter((a) => a.rows.some((r) => r.name === "Porkbun")).every((a) => answerRowTags(a)[a.rows.findIndex((r) => r.name === "Porkbun")].includes("lowest-commission")));
-assert("answers: lead names NameSilo's 7.5% with no escrow fee", ANSWERS[0].answer.includes("7.5% at NameSilo Marketplace (no escrow fee)"));
+assert("answers: lead names NameSilo's 7.5% with no escrow, listing or minimum fee", ANSWERS[0].answer.includes("7.5% at NameSilo Marketplace (no escrow, listing or minimum fee)"));
+assert("answers: no page says NameSilo's minimums are unverified or its support page unreadable", ANSWERS.every((a) => !/NameSilo[^.]*(minimums?[^.]*Not verified|support page returned|Marketplace support page returned)/.test(JSON.stringify(a))));
 
 /* ------------------------------------------------------------------ built HTML (after npm run build) */
 const ROOT = ".next/server/app";
@@ -224,7 +286,8 @@ if (existsSync(join(ROOT, "answers.html"))) {
   for (const slug of POSTS) {
     const f = join(ROOT, "blog", `${slug}.html`);
     const html = existsSync(f) ? readFileSync(f, "utf8") : "";
-    assert(`built ${slug}: tag badges and row attributes`, html.includes('data-tag="lowest-commission"') && html.includes('data-tags="'));
+    assert(`built ${slug}: tag badges with tones and row attributes`, /class="tag" data-tag="[a-z-]+" data-tone="positive"/.test(html) && html.includes('data-tags="'));
+    if (slug.startsWith("where-to-sell")) assert(`built ${slug}: NameSilo row carries all three statement tags`, html.includes('data-tags="no-escrow-fee no-listing-fee no-minimum"'));
   }
 } else console.warn("WARN: no build output; built-HTML gates skipped (run after npm run build)");
 

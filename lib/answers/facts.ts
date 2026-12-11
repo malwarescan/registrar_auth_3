@@ -55,7 +55,8 @@ export const SRC = {
     "NameSilo blog: How to use a domain broker to buy a taken domain anonymously (Marketplace 7.5%, no escrow fees)",
   ),
   nsSellBlog: s("https://www.namesilo.com/blog/en/domain-names/how-to-sell-a-domain-name", "NameSilo blog: How to sell a domain name (payouts by PayPal, Account Funds or Wire Transfer)"),
-  nsMarketplace: s("https://www.namesilo.com/support/v2/articles/account-options/marketplace", "NameSilo support: Marketplace (HTTP 403 bot challenge on the check date)", 403),
+  // Read in the owner's Safari on 11 December 2026 (a plain request met a bot challenge): citations/tld_hubs/analysis/namemog-tags-2026-12-11/manifest.jsonl.
+  nsMarketplace: s("https://www.namesilo.com/support/v2/articles/account-options/marketplace", "NameSilo support: Marketplace (7.5% commission, no minimums or listing fees)", 200, TAGS_CHECKED),
   nsHowToBuy: s("https://www.namesilo.com/support/v2/articles/about/how-to-buy-domains-registered", "NameSilo support: How to buy domains registered with NameSilo"),
   nsExpiredAuctions: s("https://www.namesilo.com/support/v2/articles/account-options/expired-domain-auction-frequently-asked-questions", "NameSilo support: Expired domain auction FAQ"),
   nsBlogBackorders: s("https://www.namesilo.com/blog/en/domain-backorder/how-multiple-backorders-are-resolved", "NameSilo blog: How multiple backorders are resolved (catch.club 20% plus registration)"),
@@ -228,7 +229,7 @@ export const T = {
   },
   dynadotBuyerFee: nv("dynadotMarket", "no buyer fee stated"),
   nsPayout: { value: "PayPal, Account Funds or Wire Transfer; timing Not verified", src: "nsSellBlog", quote: "Secure payouts via either PayPal, Account Funds, or Wire Transfer." },
-  nsBuyerFee: nv("nsBrokerBlog", "no buyer fee stated; the support page returned HTTP 403"),
+  nsBuyerFee: nv("nsBrokerBlog", "the blog states no escrow fees; no other buyer fee is stated"),
   nsReach: nv("nsSellBlog", "no NameSilo page we could read states partner distribution for Marketplace listings"),
   nsNoEscrowFee: { value: "Sellers pay 7.5% with no separate escrow fees", src: "nsBrokerBlog", quote: "On NameSilo Marketplace, sellers pay 7.5% commission with no separate escrow fees." },
   nsHowToBuy: {
