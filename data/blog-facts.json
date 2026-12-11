@@ -809,6 +809,150 @@
       "label": "Namecheap: Commission on Namecheap Market Buy Now sales",
       "checked": "2026-12-08",
       "quote": "Namecheap charges a flat commission of 10% for each Namecheap Market Buy Now transaction."
+    },
+    "pbSedoBroker": {
+      "url": "https://sedo.com/us/services/broker-service/",
+      "label": "Sedo: Domain broker service (buyer and seller brokerage fees, anonymity)",
+      "checked": "2026-12-11",
+      "quote": "$99: One-time, non-refundable fee upon acceptance of your request ... You remain anonymous throughout negotiations. ... No upfront fees"
+    },
+    "pbSedoPrice": {
+      "url": "https://sedo.com/us/what-we-offer/price-list/",
+      "label": "Sedo: Price list (minimum fees by extension category, transfer service)",
+      "checked": "2026-12-11",
+      "quote": "Our Transfer Services are included at no charge. ... Top Level Domains (TLD) - Category I No minimum fee ... If the buyer requests Sedo to not publish the sale of the domain name and its price, Sedo will charge an additional fee of 2.5% of the gross selling price ... Sedo does not charge its fee of 15% of the gross selling price (note the minimum fee) until your domain has been successfully sold"
+    },
+    "pbSedoTerms": {
+      "url": "https://sedo.com/us/about-us/policies/domain-brokerage-services-terms-and-conditions/",
+      "label": "Sedo: Domain brokerage services terms and conditions (exclusive agreement, six months)",
+      "checked": "2026-12-11",
+      "quote": "you will be presented with Exclusive Brokerage Agreement for a minimum period of six (6) months"
+    },
+    "pbAtomBroker": {
+      "url": "https://www.atom.com/domain-broker",
+      "label": "Atom: Domain broker service (start fee, commission, timeline, escrow)",
+      "checked": "2026-12-11",
+      "quote": "A one-time $64 fee to get started — that covers research and broker time. If we land the domain, we charge 10% on top. ... Most deals take two to eight weeks. ... You can stay anonymous through the whole deal ... Negotiation, escrow, payment, and transfer — all handled in one place."
+    },
+    "pbAtomListings": {
+      "url": "https://www.atom.com/help/article/what-are-standard-plus-and-premium-listings",
+      "label": "Atom help: Standard, Plus and Premium listings (Plus includes brokerage)",
+      "checked": "2026-12-11",
+      "quote": "No listing fees & a flat 15% commission when one of your Plus domains sell ... Access to our brokerage service, with sales assistance from our expert team ... No Exclusivity: List your domains on any platforms outside our marketplace ... This listing level offers everything you get with Standard"
+    },
+    "pbDynadotBuy": {
+      "url": "https://www.dynadot.com/help/question/buy-domain-broker-service",
+      "label": "Dynadot help: Buy domain broker service (fee, commission, anonymity)",
+      "checked": "2026-12-11",
+      "quote": "The $19.99 brokerage fee is non-refundable ... Dynadot's commission fee is 10% of a successful sale (with a $50 minimum regardless of the final sale price). ... Your identity will remain anonymous unless you specify otherwise."
+    },
+    "pbDynadotSell": {
+      "url": "https://www.dynadot.com/help/question/sell-domain-broker-service",
+      "label": "Dynadot help: Sell domain broker service (inbound 10%, outbound 15%)",
+      "checked": "2026-12-11",
+      "quote": "Our commission rate for inbound seller brokerage is 10%, with a minimum fee of $50, regardless of the final sale price. ... Our commission rate for outbound seller brokerage is 15%. ... typically valued at $200,000 or more"
+    },
+    "pbMoBuy": {
+      "url": "https://mediaoptions.com/domain-aquisitions/",
+      "label": "MediaOptions: Domain acquisitions (buyer fee, minimum, timeline, anonymity, escrow)",
+      "checked": "2026-12-11",
+      "quote": "Our fee for a successful sale is typically 10% of the final acquisition price, with a minimum of $2,500. ... Zero risk, no upfront costs, and only pay for success! ... Acquiring the desired domain name within 2-8 weeks is possible. ... Your identity will remain anonymous and private throughout the negotiation process and the transaction's closing. ... we will initiate an Escrow transaction using a trusted partner, such as"
+    },
+    "pbMoSell": {
+      "url": "https://mediaoptions.com/domain-broker/",
+      "label": "MediaOptions: Domain broker (seller commission, minimum, exclusivity)",
+      "checked": "2026-12-11",
+      "quote": "Our commission is 15% of the final sale price, with a $1,000 minimum. In addition, we require an exclusive brokerage agreement for all digital assets we represent, with no exceptions. ... That means you pay nothing unless we are successful. ... We generally process transactions under $5,000 through PayPal"
+    },
+    "pbBrannansBuy": {
+      "url": "https://www.brannans.com/buy-a-domain/",
+      "label": "Brannans: Buy a domain (deposit, commission, timeline, Escrow.com)",
+      "checked": "2026-12-11",
+      "quote": "$69.99 per domain + 15% commission. ... Your identity stays confidential from start to finish. ... The process typically takes two to six weeks from first contact to closing. ... close through Escrow.com"
+    },
+    "pbBrannansSell": {
+      "url": "https://www.brannans.com/sell-a-domain/",
+      "label": "Brannans: Sell a domain (outbound seller brokerage, no fee to submit for review)",
+      "checked": "2026-12-11",
+      "quote": "negotiate the sale on your behalf ... Submit your domain for review. If it meets our criteria, a broker will contact you with a valuation range and a recommended approach. No fees, no obligation."
+    },
+    "pbVpnBroker": {
+      "url": "https://www.vpn.com/domain-broker/",
+      "label": "VPN.com: Premium domain broker (commission, minimum, term, escrow)",
+      "checked": "2026-12-11",
+      "quote": "Commission of 15%–35% of the transaction price (minimum $5,000), varying with deal size — premium transactions are typically 15% — due at closing through Escrow.com. No upfront cost. ... Minimum 6 months (12 months ideal); you may end the engagement at any time on 60 days' notice. VPN.com is your sole broker for the domain names you listed above, with a 180-day tail on parties we introduce. ... Sell your premium domain with expert broker representation."
+    },
+    "pbVpnStealth": {
+      "url": "https://www.vpn.com/domain-broker/confidential-domain-acquisition/",
+      "label": "VPN.com: Confidential domain acquisition (anonymity, timeline, 6-month agreement term, Escrow.com)",
+      "checked": "2026-12-11",
+      "quote": "A stealth domain broker buys a domain on your behalf without telling the owner who the buyer is. ... Deals typically close within 30–90 days from intake. ... Escrow.com only ... Our brokerage agreement has a minimum term of 6 months, with 60 days’ notice to end it after that."
+    },
+    "pbDiscreetFees": {
+      "url": "https://www.discreetbroker.com/domain-broker-fees/",
+      "label": "DiscreetBroker: Domain broker fees (12.5% commission, no retainer)",
+      "checked": "2026-12-11",
+      "quote": "Ours is 12.5% of the sale price, due only when a sale completes. ... There is no retainer and no fee to enquire, discuss a name or start the work."
+    },
+    "pbDiscreetBuy": {
+      "url": "https://www.discreetbroker.com/buy-a-domain/",
+      "label": "DiscreetBroker: Acquire a domain name anonymously (buyers)",
+      "checked": "2026-12-11",
+      "quote": "The owner deals with us, and your identity is not disclosed without your authorisation. ... Commission is 12.5%, agreed before we start. Escrow.com charges its own fee on the transaction."
+    },
+    "pbDiscreetSell": {
+      "url": "https://www.discreetbroker.com/sell-a-domain/",
+      "label": "DiscreetBroker: Sell a domain (sellers)",
+      "checked": "2026-12-11",
+      "quote": "12.5% commission on the sale price, agreed before we begin. No sale, no commission. ... We will discuss terms in the engagement. ... There is no fee to send an enquiry, none to discuss a name, and none unless a sale completes."
+    },
+    "pbGritBuy": {
+      "url": "https://www.gritbrokerage.com/buying-domains",
+      "label": "Grit Brokerage: Domain acquisitions (stealth acquisition service)",
+      "checked": "2026-12-11",
+      "quote": "Our firm offers a stealth acquisition service where we reach out to a domain owner on your behalf ... All sales go through a safe and secure 3rd party escrow company."
+    },
+    "pbGritSell": {
+      "url": "https://www.gritbrokerage.com/selling-domains",
+      "label": "Grit Brokerage: Sell your domains (outbound seller brokerage)",
+      "checked": "2026-12-11",
+      "quote": "We have full time researchers that identify all potential buyers for a domain."
+    },
+    "pbHilco": {
+      "url": "https://www.hilcodigital.com/domains/",
+      "label": "Hilco Digital Assets: Domain names (sale and acquisition advisory)",
+      "checked": "2026-12-11",
+      "quote": "HDA invests in and advises on the sale and acquisition of category and exact-match .com domain names."
+    },
+    "pbSnagged": {
+      "url": "https://www.snagged.com/",
+      "label": "Snagged: Buy and sell premium domain names (process)",
+      "checked": "2026-12-11",
+      "quote": "helps entrepreneurs, startups and businesses buy and sell premium domain names. ... Your identity remains confidential during negotiations. ... We'll also align on an exclusivity period to represent the asset. ... Funds are released to the seller through Escrow only after you confirm ownership of the domain."
+    },
+    "pbNameNinja": {
+      "url": "https://nameninja.com/",
+      "label": "Name Ninja: Domain name buyer brokers (stealth acquisition)",
+      "checked": "2026-12-11",
+      "quote": "Our carefully-honed stealth acquisition services ... Our primary service is domain name acquisition (as domain buyer brokers)"
+    },
+    "pbLumisFaq": {
+      "url": "https://lumis.com/faq/",
+      "label": "Lumis: FAQ (buyer broker, timeline)",
+      "checked": "2026-12-11",
+      "quote": "Lumis is a domain buyer broker. ... Some transactions can reach a deal in 1-2 weeks."
+    },
+    "pbLumisAbout": {
+      "url": "https://lumis.com/about-us/",
+      "label": "Lumis: About us (no retainer)",
+      "checked": "2026-12-11",
+      "quote": "There's only a fee after your domain is secured. With no retainer, we depend on the success of the deal."
+    },
+    "pbDomainAgents": {
+      "url": "https://www.domainagents.com/",
+      "label": "DomainAgents: Home (brokered deals for buyers and sellers, seller commission)",
+      "checked": "2026-12-11",
+      "quote": "Our brokers simplify the process by helping buyers and sellers stay focused on the negotiation. ... 0% commission for sellers"
     }
   },
   "escrow": {
@@ -4002,6 +4146,48 @@
     "postPublished": {
       "value": "2026-12-09",
       "note": "Date the broker-fees post was approved and published (site owner, in chat: \"approve everything\")"
+    }
+  },
+  "premiumBrokers": {
+    "_note": "Inputs for the premium-domain-brokers post (lib/blog/premium-brokers.ts). Every page was read with a plain curl GET on 2026-12-11 (citations/tld_hubs/analysis/namemog-brokers-2026-12-11/manifest.jsonl, sha256 per page; quote-check.json). Fees already in brokers (Sedo, Atom, Dynadot, MediaOptions, Brannans) were re-read on 2026-12-11 with the same values. A page that refused the request supports no value: its cell is blank.",
+    "vpn": {
+      "value": "15% to 35% of the transaction price, typically 15% on premium deals, $5,000 minimum, no upfront cost, Escrow.com only; 30 to 90 days; minimum 6-month term, 60 days' notice, 180-day tail",
+      "pctLow": 15,
+      "pctHigh": 35,
+      "typicalPct": 15,
+      "minFee": 5000,
+      "daysMin": 30,
+      "daysMax": 90,
+      "termMonths": 6,
+      "noticeDays": 60,
+      "tailDays": 180,
+      "source": "pbVpnBroker"
+    },
+    "discreet": {
+      "value": "12.5% commission on a completed sale, buyer or seller side; no retainer; Escrow.com",
+      "pct": 12.5,
+      "source": "pbDiscreetFees"
+    },
+    "lumis": {
+      "value": "Buyer broker only; fee only after the domain is secured, no retainer; some deals in 1 to 2 weeks",
+      "weeksMin": 1,
+      "weeksMax": 2,
+      "source": "pbLumisFaq"
+    },
+    "domainAgents": {
+      "value": "0% commission for sellers",
+      "sellerPct": 0,
+      "source": "pbDomainAgents"
+    },
+    "moPaypalUnder": {
+      "value": "MediaOptions generally processes transactions under $5,000 through PayPal",
+      "amount": 5000,
+      "source": "pbMoSell"
+    },
+    "blocked": {
+      "value": "Blank",
+      "note": "saw.com/fee-schedule, saw.com/buy-domain, saw.com/terms-of-service, godaddy.com/domains/domain-broker, godaddy.com/domain-broker and acquire.domainagents.com/acquire-brand-domain returned HTTP 403 to a plain GET on 2026-12-11 and were not retried or bypassed; westmore.com pages returned a script shell with no page text. Saw.com's fees come from its fee schedule as read on 2026-12-08 (brokers.sawBuyer, brokers.sawSeller, sell.sawMarketplacePct).",
+      "http": 403
     }
   }
 }

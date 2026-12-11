@@ -1,6 +1,6 @@
 import { mentionsIn } from "@/lib/entities";
 import { getSiteUrl, ORG_ID, WEBSITE_ID, OG_IMAGE } from "@/lib/site";
-import { ANSWERS, ANSWERS_DISCLOSURE, ANSWERS_PATH, PILLARS, answerBadges, answerPath, answerRowTags, answerSources, answerTagSummaries, answersForPillar, getAnswer, pillar, type Answer } from "./answers";
+import { ANSWERS, ANSWERS_PATH, answerDisclosure, PILLARS, answerBadges, answerPath, answerRowTags, answerSources, answerTagSummaries, answersForPillar, getAnswer, pillar, type Answer } from "./answers";
 import { SRC, fmtDate, type SrcId } from "./facts";
 import { LOWEST_LISTING_PCT } from "@/lib/tags/marketplace";
 import { TAG_DEFS, TAG_PLACEMENT_NOTE, cellBadge, tagsAsText, type TagSlug } from "@/lib/tags/tags";
@@ -18,19 +18,19 @@ export function answerTagMethod(a: Answer): { slug: TagSlug; label: string; rule
   const fromRows = (slug: Exclude<TagSlug, "lowest-commission">) => [
     ...new Set(a.rows.flatMap((r, i) => (tags[i].includes(slug) && r.tag?.evidence?.[slug] ? (Object.keys(SRC) as SrcId[]).filter((k) => SRC[k].url === r.tag!.evidence![slug]!.url) : []))),
   ];
-  const data: Record<TagSlug, SrcId[]> = {
+  const data: Partial<Record<TagSlug, SrcId[]>> = {
     "lowest-commission": ["porkbunMarketplaceTerms"],
     "no-escrow-fee": fromRows("no-escrow-fee"),
     "no-listing-fee": fromRows("no-listing-fee"),
     "no-minimum": fromRows("no-minimum"),
   };
-  const rules: Record<TagSlug, string> = {
+  const rules: Partial<Record<TagSlug, string>> = {
     "lowest-commission": `the seller listing commission equals the lowest listing commission stated by the marketplaces on our selling pages (Porkbun, NameSilo Marketplace, Atom, Saw.com, Dynadot, Namecheap, Sedo and Afternic), currently ${LOWEST_LISTING_PCT}%; every marketplace at that rate is tagged, including when the table shows only some of them.`,
     "no-escrow-fee": "the marketplace's own page states there is no escrow or transaction fee on marketplace sales.",
     "no-listing-fee": "the marketplace's own page states there is no fee to list (Atom: Standard and Plus listings).",
     "no-minimum": "the marketplace's own page states there is no minimum commission or fee (Sedo: .com and other Category I extensions).",
   };
-  return TAG_DEFS.filter((d) => used.has(d.slug) || d.slug === "lowest-commission").map((d) => ({ slug: d.slug, label: d.label, rule: rules[d.slug], data: data[d.slug] }));
+  return TAG_DEFS.filter((d) => used.has(d.slug) || d.slug === "lowest-commission").map((d) => ({ slug: d.slug, label: d.label, rule: rules[d.slug] ?? d.rule, data: data[d.slug] ?? [] }));
 }
 
 const plain = (t: string) => t.replace(/\[([^\]]+)\]\([^)\s]+\)/g, "$1");
@@ -146,7 +146,8 @@ export function answerToMarkdown(a: Answer): string {
     `Source: ${site}${answerPath(a.slug)} · Updated ${fmtDate(a.dateModified)}`,
     a.answer,
     `Full comparison: [${up.title}](${site}${up.href})`,
-    `> **Disclosure:** ${ANSWERS_DISCLOSURE}`,
+    ...(a.seeAlso ? [`Broker comparison: [${a.seeAlso.label}](${site}${a.seeAlso.href})`] : []),
+    `> **Disclosure:** ${answerDisclosure(a)}`,
     `## ${a.tableHeading}`,
     `*${a.tableCaption}*`,
     [

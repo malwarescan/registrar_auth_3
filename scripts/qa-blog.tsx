@@ -14,6 +14,7 @@ import { flippingComputed } from "../lib/blog/flipping";
 import priceSnapshot from "../data/namesilo-prices.json";
 import { buyingComputed } from "../lib/blog/buying";
 import { brokersComputed } from "../lib/blog/brokers";
+import { premiumBrokersComputed } from "../lib/blog/premium-brokers";
 import { datasetCsv, valuationComputed } from "../lib/blog/valuation";
 import { CLOSING_DISCLOSURE, SOURCES_HEADING, inlineLinks, linkedUrls, plainText, postJsonLd, postToMarkdown } from "../lib/blog/render";
 import { isOwnerHomepage, isOwnerUrl, source } from "../lib/blog/facts";
@@ -213,6 +214,8 @@ assert("flipping .com floor = registry fee + ICANN fee", Math.round((facts.flipp
 buyingComputed().forEach((n) => allowed.add(n));
 // Broker post: totals at each example price, minimum ceilings and the prices where the cheaper broker changes.
 brokersComputed().forEach((n) => allowed.add(n));
+// Premium-brokers post: buyer and seller costs at each example price, recomputed from the facts.
+premiumBrokersComputed().forEach((n) => allowed.add(n));
 // Valuation post: commission nets, appraisal-fee shares and ratios, recomputed from the facts.
 valuationComputed().forEach((n) => allowed.add(n));
 assert("snapshot date = nsPriceSnapshot source date", priceSnapshot.checked === facts.sources.nsPriceSnapshot.checked);

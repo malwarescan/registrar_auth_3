@@ -16,6 +16,9 @@ import { postToMarkdown } from "../lib/blog/render";
 import type { BlogBlock, RenderedPost } from "../lib/blog/types";
 import { EVIDENCE, LISTING_SET, LOWEST_LISTING_PCT, MARKETPLACES } from "../lib/tags/marketplace";
 import { TAG_DEFS, computeTags, planBadges, tagSummaries, type BadgePlan, type TagInput, type TagSlug } from "../lib/tags/tags";
+import { BROKER_EVIDENCE } from "../lib/tags/brokers";
+import { FACTS } from "../lib/blog/facts";
+import { SAW_DISCLOSURE } from "../lib/site";
 
 let passed = 0;
 let failed = 0;
@@ -237,6 +240,131 @@ for (const slug of POSTS) {
   assert("where-to-sell: lead names Porkbun's 7% first", lead.type === "p" && /lowest: \[Porkbun\]\([^)]+\) takes 7%/.test(lead.text));
 }
 
+/* ------------------------------------------------------------------ premium-domain-brokers post (broker tags, 11 December 2026) */
+{
+  const slug = "premium-domain-brokers-compared";
+  const raw = BLOG_POSTS.find((p) => p.slug === slug)!;
+  const post = renderPost(raw);
+  const rawBlocks = raw.build().blocks;
+  const html = renderToStaticMarkup(<BlogPostView post={post} />);
+  const md = postToMarkdown(post);
+  const tables = tagged(post);
+  assert(`${slug}: four tagged tables (buyer, seller, marketplace vs broker, sides and escrow)`, tables.length === 4, String(tables.length));
+  const NEW_TAGS: TagSlug[] = ["no-retainer", "confidential-acquisition", "published-fees", "buyer-side", "seller-side"];
+  for (const t of NEW_TAGS) assert(`vocabulary: ${t} defined with a rule and a tone`, TAG_DEFS.some((d) => d.slug === t && d.rule.length > 20 && (d.tone === "positive" || d.tone === "warning")));
+
+  // Captures of today's plain GETs (and the 8 December saw.com fee-schedule capture): every statement's quote is in a 200 capture of its URL.
+  const base = join(homedir(), "gsc_joelnrlc/citations/tld_hubs/analysis");
+  const capDir = join(base, "namemog-brokers-2026-12-11");
+  const caps: Array<{ dir: string; url: string; file: string; http: number }> = [];
+  if (existsSync(join(capDir, "manifest.jsonl")))
+    for (const l of readFileSync(join(capDir, "manifest.jsonl"), "utf8").trim().split("\n")) {
+      const r = JSON.parse(l);
+      caps.push({ dir: capDir, url: r.url, file: r.file.replace(/\.html$/, ".txt"), http: r.http });
+    }
+  const c08 = join(base, "namemog-compare-2026-12-08/manifest.json");
+  if (existsSync(c08)) for (const r of JSON.parse(readFileSync(c08, "utf8"))) caps.push({ dir: join(base, "namemog-compare-2026-12-08"), url: r.url, file: `raw/${r.file}`, http: Number(r.http) });
+  const flat = (t: string) => t.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, "").replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/&#x27;|&#39;|&rsquo;|[’‘]/g, "'").replace(/ /g, " ").replace(/\s+/g, " ");
+  const norm = (t: string) => t.replace(/[’‘]/g, "'").replace(/\s+/g, " ").trim();
+  for (const [k, e] of Object.entries(BROKER_EVIDENCE)) {
+    const src = Object.values(FACTS.sources as Record<string, { url: string; quote?: string; checked: string }>).filter((x) => x.url === e.url);
+    assert(`broker evidence ${k}: quote is part of its source's recorded quote`, src.some((x) => norm(x.quote ?? "").includes(norm(e.quote))), e.quote);
+    assert(`broker evidence ${k}: check date is its source's`, src.some((x) => x.checked === e.checked));
+    if (caps.length) {
+      const hit = caps.filter((c) => c.url === e.url && c.http === 200 && existsSync(join(c.dir, c.file))).some((c) => flat(readFileSync(join(c.dir, c.file), "utf8")).includes(norm(e.quote)));
+      assert(`broker evidence ${k}: quote found in a 200 plain-GET capture of its page`, hit, e.url);
+    }
+  }
+  if (!caps.length) console.warn("WARN: broker captures not found; quote-in-capture gates skipped");
+  // Pages that refused the request on 11 December 2026 support no value (and no tag).
+  const refused = caps.filter((c) => c.dir === capDir && c.http !== 200).map((c) => c.url);
+  // A statement may come from an earlier 200 capture of the same page (saw.com/fee-schedule, 8 December), never from today's refused fetch.
+  for (const u of refused) assert(`refused page ${u} backs no statement dated ${"2026-12-11"}`, !Object.values(BROKER_EVIDENCE).some((e) => e.url === u && e.checked === "2026-12-11"));
+
+  const rowName = (cell: string) => cell.replace(/\s*\(.*$/, "");
+  const firstPct = (cell: string) => Number(cell.match(/(\d+(?:\.\d+)?)%/)?.[1] ?? NaN);
+  tables.forEach(({ table, i }, n) => {
+    const t = table as Extract<BlogBlock, { type: "table" }>;
+    const name = `${slug} table ${n + 1}`;
+    assert(`${name}: one tag list per row`, t.tags!.rows.length === t.rows.length && t.tags!.plan.badges.length === t.rows.length);
+    checkPlan(name, t.tags!.rows, t.tags!.plan);
+    // TAGS-SPEC rule 4: blank cells, never "Not verified" or lack wording, in the new tables.
+    for (const r of t.rows) for (const c of r.slice(1)) assert(`${name}: no lack wording in "${rowName(r[0])}"`, !/not verified|doesn['’]t|does not|lacks?\b|not available|unknown/i.test(c), c);
+    // Blank rows carry no tag.
+    t.rows.forEach((r, j) => {
+      if (r.slice(1).every((c) => c === "")) assert(`${name}: blank row "${r[0]}" has no tag`, t.tags!.rows[j].length === 0);
+    });
+    // Independent lowest-commission recomputation from the commission column.
+    const col = t.columns.findIndex((c) => /fee$|^Commission$|^Seller commission$/.test(c) && c !== "Retainer or upfront fee" && c !== "Listing or upfront fee");
+    if (col > 0) {
+      const rated = t.rows.map((r, j) => ({ r, j, p: firstPct(r[col]) })).filter((x) => !Number.isNaN(x.p));
+      const floor = t.columns.includes("Route type") ? LOWEST_LISTING_PCT : Math.min(...rated.map((x) => x.p));
+      for (const { r, j, p } of rated) assert(`${name}: lowest-commission by rule on "${rowName(r[0])}"`, t.tags!.rows[j].includes("lowest-commission") === (p === floor), `${p}% vs ${floor}%`);
+      t.rows.forEach((r, j) => {
+        if (Number.isNaN(firstPct(r[col]))) assert(`${name}: a row without a commission is never lowest ("${rowName(r[0])}")`, !t.tags!.rows[j].includes("lowest-commission"));
+      });
+    }
+    // Saw.com rows: only the fee-schedule tags (no confidentiality, retainer or escrow claim from a page that refused the request).
+    t.rows.forEach((r, j) => {
+      if (/^Saw\.com/.test(r[0])) assert(`${name}: Saw.com row "${rowName(r[0])}" tags come from its fee schedule only`, t.tags!.rows[j].every((x) => ["lowest-commission", "published-fees", "buyer-side", "seller-side", "no-minimum", "no-listing-fee", "no-escrow-fee"].includes(x) && !(x === "no-minimum" && !/self/.test(r[0]))), t.tags!.rows[j].join(","));
+      if (/^(GoDaddy|Westmore)/.test(r[0])) assert(`${name}: ${rowName(r[0])} row is blank and untagged`, r.slice(1).every((c) => c === "") && t.tags!.rows[j].length === 0);
+    });
+    // Summary paragraphs right after the table: one sentence per fired tag, with numbers (rule 8) and the check date (rule 12).
+    const after: string[] = [];
+    for (let k = i + 1; post.blocks[k]?.type === "p"; k++) after.push((post.blocks[k] as Extract<BlogBlock, { type: "p" }>).text);
+    const summary = after.join(" ");
+    for (const d of TAG_DEFS) {
+      const fires = t.tags!.rows.some((x) => x.includes(d.slug));
+      assert(`${name}: summary has "${d.summary}" iff it fires`, summary.includes(`${d.summary}:`) === fires);
+    }
+    for (const sentence of summary.split(/(?<=2026\.) /).filter((x) => /^[A-Z][^:]+: /.test(x) && TAG_DEFS.some((d) => x.startsWith(`${d.summary}:`))))
+      assert(`${name}: summary sentence ends with its check date: "${sentence.slice(0, 50)}"`, /; checked .+ 2026\.$/.test(sentence), sentence);
+    assert(`${name}: summary has no lack wording`, !LACK.test(summary), summary);
+    // Rows with a commission carry it in the sentences that name them (rule 8).
+    const named = /\b(Atom|Dynadot|MediaOptions|DiscreetBroker|Sedo|VPN\.com|Porkbun) \((?:typically |Plus listings )?\d/;
+    if (/Lowest commission:/.test(summary)) assert(`${name}: lowest-commission sentence names the rate`, named.test(summary.slice(summary.indexOf("Lowest commission:"))));
+    // Badges in HTML and Markdown.
+    for (const tag of new Set(t.tags!.plan.badges.flatMap((c) => Object.values(c)))) {
+      assert(`${name}: badge ${tag} rendered with a tone`, new RegExp(`data-tag="${tag}" data-tone="(positive|warning)"`).test(html));
+      assert(`${name}: markdown carries the ${tag} badge`, md.includes(`· ${TAG_DEFS.find((d) => d.slug === tag)!.label}`));
+    }
+  });
+  const totalBadges = tables.reduce((n, { table }) => n + (table as Extract<BlogBlock, { type: "table" }>).tags!.plan.badges.reduce((m, c) => m + Object.keys(c).length, 0), 0);
+  assert(`${slug}: HTML badge count = planned badges`, (html.match(/class="tag" data-tag="/g) ?? []).length === totalBadges);
+  assert(`${slug}: no cell holds two badges`, (html.match(/<t[dh][^>]*>[\s\S]*?<\/t[dh]>/g) ?? []).every((c) => (c.match(/class="tag"/g) ?? []).length <= 1));
+  const taggedRows = tables.reduce((n, { table }) => n + (table as Extract<BlogBlock, { type: "table" }>).tags!.rows.filter((x) => x.length).length, 0);
+  assert(`${slug}: one data-tags attribute per tagged row`, (html.match(/data-tags="/g) ?? []).length === taggedRows);
+  // Expected tag holders (from the verified statements), so a data change that moves a tag is seen in review.
+  const buyer = (tables[0].table as Extract<BlogBlock, { type: "table" }>);
+  const holders = (tag: TagSlug, tb: Extract<BlogBlock, { type: "table" }>) => tb.rows.flatMap((r, j) => (tb.tags!.rows[j].includes(tag) ? [rowName(r[0])] : []));
+  assert(`${slug}: buyer lowest commission = Atom, Dynadot, MediaOptions`, eq(holders("lowest-commission", buyer), ["Atom", "Dynadot", "MediaOptions"]), holders("lowest-commission", buyer).join(","));
+  assert(`${slug}: buyer no retainer = DiscreetBroker, Lumis, MediaOptions, VPN.com`, eq(holders("no-retainer", buyer), ["DiscreetBroker", "Lumis", "MediaOptions", "VPN.com"]));
+  assert(`${slug}: buyer no minimum = Sedo`, eq(holders("no-minimum", buyer), ["Sedo"]));
+  const seller = (tables[1].table as Extract<BlogBlock, { type: "table" }>);
+  assert(`${slug}: seller lowest commission = Dynadot`, eq(holders("lowest-commission", seller), ["Dynadot"]));
+  const mktT = (tables[2].table as Extract<BlogBlock, { type: "table" }>);
+  assert(`${slug}: marketplace lowest commission = Porkbun (the selling pages' floor)`, eq(holders("lowest-commission", mktT), ["Porkbun marketplace"]));
+  // "How tags are assigned": one line per fired tag, each naming its data with a link in the source text.
+  const at = rawBlocks.findIndex((b) => b.type === "h2" && b.id === "how-tags-are-assigned");
+  const list = rawBlocks.slice(at).find((b) => b.type === "list") as Extract<BlogBlock, { type: "list" }> | undefined;
+  const fired = new Set(tables.flatMap(({ table }) => (table as Extract<BlogBlock, { type: "table" }>).tags!.rows.flat()));
+  for (const d of TAG_DEFS.filter((x) => fired.has(x.slug))) {
+    const line = list?.items.find((x) => x.includes(`**${d.label}**`));
+    assert(`${slug}: rule line for ${d.slug}`, Boolean(line));
+    assert(`${slug}: rule line for ${d.slug} links its data`, /\]\(https:\/\//.test(line ?? ""));
+    assert(`${slug}: rule line for ${d.slug} has no lack wording`, !LACK.test(line ?? ""), line);
+  }
+  assert(`${slug}: HTML has the method section`, html.includes('id="how-tags-are-assigned"'));
+  // Disclosure: the Saw.com line on every post that names Saw.com, and only there.
+  for (const p of BLOG_POSTS) {
+    const r = renderPost(p);
+    const h = renderToStaticMarkup(<BlogPostView post={r} />).replace(/&#x27;/g, "'");
+    const names = /\bSaw\.com\b/.test(JSON.stringify(r.blocks) + r.title + r.description);
+    assert(`${p.slug}: Saw.com disclosure line iff the post names Saw.com`, h.includes(SAW_DISCLOSURE) === names);
+    if (names) assert(`${p.slug}: markdown has the Saw.com disclosure line`, postToMarkdown(r).includes(SAW_DISCLOSURE));
+  }
+}
+
 /* ------------------------------------------------------------------ /answers pages */
 const SELL_PAGES = ["where-can-i-sell-my-domain-name", "which-marketplace-has-the-lowest-commission-for-selling-domains", "sedo-vs-dynadot-vs-afternic", "is-the-namesilo-marketplace-any-good", "which-marketplaces-sell-domain-names"];
 for (const slug of SELL_PAGES) {
@@ -270,6 +398,7 @@ for (const slug of SELL_PAGES) {
   assert(`${slug}: markdown has the summary`, summary.every((s) => md.includes(s)));
   assert(`${slug}: markdown has the method`, md.includes("### How tags are assigned"));
 }
+for (const a of ANSWERS) assert(`${a.slug}: Saw.com disclosure line iff the page lists Saw.com`, answerToMarkdown(a).includes(SAW_DISCLOSURE) === /\bSaw\.com\b/.test(JSON.stringify(a)));
 assert("answers: Porkbun tagged lowest on the pages that list it", ANSWERS.filter((a) => a.rows.some((r) => r.name === "Porkbun")).every((a) => answerRowTags(a)[a.rows.findIndex((r) => r.name === "Porkbun")].includes("lowest-commission")));
 assert("answers: lead names NameSilo's 7.5% with no escrow, listing or minimum fee", ANSWERS[0].answer.includes("7.5% at NameSilo Marketplace (no escrow, listing or minimum fee)"));
 assert("answers: no page says NameSilo's minimums are unverified or its support page unreadable", ANSWERS.every((a) => !/NameSilo[^.]*(minimums?[^.]*Not verified|support page returned|Marketplace support page returned)/.test(JSON.stringify(a))));
@@ -288,6 +417,12 @@ if (existsSync(join(ROOT, "answers.html"))) {
     const html = existsSync(f) ? readFileSync(f, "utf8") : "";
     assert(`built ${slug}: tag badges with tones and row attributes`, /class="tag" data-tag="[a-z-]+" data-tone="positive"/.test(html) && html.includes('data-tags="'));
     if (slug.startsWith("where-to-sell")) assert(`built ${slug}: NameSilo row carries all three statement tags`, html.includes('data-tags="no-escrow-fee no-listing-fee no-minimum"'));
+  }
+  {
+    const f = join(ROOT, "blog", "premium-domain-brokers-compared.html");
+    const html = existsSync(f) ? readFileSync(f, "utf8") : "";
+    assert("built premium-domain-brokers-compared: tag badges with tones and row attributes", /class="tag" data-tag="(lowest-commission|no-retainer|published-fees)" data-tone="positive"/.test(html) && html.includes('data-tags="'));
+    assert("built premium-domain-brokers-compared: method block", html.includes('id="how-tags-are-assigned"'));
   }
 } else console.warn("WARN: no build output; built-HTML gates skipped (run after npm run build)");
 

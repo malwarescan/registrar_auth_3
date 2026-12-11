@@ -42,6 +42,17 @@ export const ENTITIES: Entity[] = [
   { name: "catch.club", url: "https://catch.club/", match: /\bcatch\.club\b/i },
   { name: "DNJournal", url: "https://www.dnjournal.com/", match: /\bDNJournal\b/ },
   { name: "Bodis", url: "https://www.bodis.com/", match: /\bBodis\b/ },
+  { name: "MediaOptions", url: "https://mediaoptions.com/", match: /\bMediaOptions\b/ },
+  { name: "Brannans", url: "https://www.brannans.com/", match: /\bBrannans\b/ },
+  { name: "Grit Brokerage", url: "https://www.gritbrokerage.com/", match: /\bGrit Brokerage\b/ },
+  { name: "Hilco Digital Assets", url: "https://www.hilcodigital.com/", match: /\bHilco Digital Assets\b/ },
+  { name: "VPN.com", url: "https://www.vpn.com/", match: /\bVPN\.com\b/ },
+  { name: "Westmore", url: "https://westmore.com/", match: /\bWestmore\b/ },
+  { name: "DiscreetBroker", url: "https://www.discreetbroker.com/", match: /\bDiscreetBroker\b/ },
+  { name: "Snagged", url: "https://www.snagged.com/", match: /\bSnagged\b/ },
+  { name: "Lumis", url: "https://lumis.com/", match: /\bLumis\b/ },
+  { name: "Name Ninja", url: "https://nameninja.com/", match: /\bName Ninja\b/ },
+  { name: "DomainAgents", url: "https://www.domainagents.com/", match: /\bDomainAgents\b/ },
 ];
 
 /** schema.org Organization objects for every entity named in the text. */

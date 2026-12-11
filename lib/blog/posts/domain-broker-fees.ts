@@ -20,7 +20,7 @@ export const domainBrokerFeesPost: BlogPost = {
   datePublished: "2026-12-09",
   status: "approved",
   approval: { by: "site owner (in chat: \"approve everything\")", date: "2026-12-09" },
-  critic: { date: "2026-12-11", passes: 3, result: "clean on pass 2 (pass 1: 14 findings fixed; pass 2: 6 low wording fixes applied, owner-link request declined per the link quota); 11 Dec row-tags edit (TAGS-SPEC) on the seller table, pass 3 clean (scripts/qa-tags.tsx)" },
+  critic: { date: "2026-12-11", passes: 3, result: "clean on pass 2 (pass 1: 14 findings fixed; pass 2: 6 low wording fixes applied, owner-link request declined per the link quota); 11 Dec row-tags edit (TAGS-SPEC) on the seller table, pass 3 clean (scripts/qa-tags.tsx); 11 Dec answer-first lead, confidential-acquisition FAQ and link to the broker comparison, pass 4 clean" },
   // saw.com's fee schedule is the primary source for Saw.com's buyer and seller brokerage terms.
   linkOwner: true,
   evidence: {
@@ -99,7 +99,7 @@ export const domainBrokerFeesPost: BlogPost = {
       blocks: [
         {
           type: "p",
-          text: `On a ${usd(mid)} purchase a buyer-side broker adds ${usd(buyerCost.dynadot(mid))} at ${cite("Dynadot", "dynadotBuyBroker")}, ${usd(buyerCost.atom(mid))} at ${cite("Atom", "atomBroker")}, ${usd(buyerCost.saw(mid))} at ${cite("Saw.com", "sawFeeSchedule")}, ${usd(buyerCost.brannans(mid))} at ${cite("Brannans", "brannansBuy")}, ${usd(buyerCost.sedo(mid))} at ${cite("Sedo", "sedoBrokerPage")} and ${usd(buyerCost.mediaOptions(mid))} at ${cite("MediaOptions", "mediaOptionsBuy")}, counting each broker's upfront fee and commission as its own page states them. The order changes with the price: minimum commissions make Saw.com (${usd(K.sawBuyer.minCommission)}) and MediaOptions (${usd(K.mediaOptionsBuyer.minCommission)}) cost more on small deals, so Sedo costs less than Saw.com below ${usd(sedoBelow)}, while GoDaddy's and DomainAgents' fees are Not verified because their pages refused our request.`,
+          text: `A buyer-side domain broker adds ${pct(K.dynadotBuyer.pct)} to ${pct(K.sedoBuyer.pct)} of the agreed price plus an upfront fee of up to ${usd(K.sedoBuyer.serviceFee)} at the six brokers whose fee pages we could read, so a ${usd(mid)} purchase costs ${usd(buyerCost.dynadot(mid))} more at ${cite("Dynadot", "dynadotBuyBroker")}, ${usd(buyerCost.atom(mid))} at ${cite("Atom", "atomBroker")}, ${usd(buyerCost.saw(mid))} at ${cite("Saw.com", "sawFeeSchedule")}, ${usd(buyerCost.brannans(mid))} at ${cite("Brannans", "brannansBuy")}, ${usd(buyerCost.sedo(mid))} at ${cite("Sedo", "sedoBrokerPage")} and ${usd(buyerCost.mediaOptions(mid))} at ${cite("MediaOptions", "mediaOptionsBuy")}. A seller-side broker takes ${pct(K.dynadotSeller.pct)} to ${pct(K.sawSeller.pct)} of the sale (${usd(sellerCost.dynadot(mid))} to ${usd(sellerCost.saw(mid))} on ${usd(mid)}), and minimums change the order on small deals: Sedo costs less than Saw.com below ${usd(sedoBelow)}. For sixteen brokers side by side, with confidentiality, retainers, exclusivity and escrow, see [Premium domain brokers compared](/blog/premium-domain-brokers-compared).`,
         },
 
         { type: "h2", id: "answer-by-situation", text: "Answer by situation" },
@@ -236,6 +236,10 @@ export const domainBrokerFeesPost: BlogPost = {
             {
               question: "Does the buyer or the seller pay the broker?",
               answer: `Each side pays its own broker. A buyer-side broker's fee is added to the price, as at ${cite("Sedo", "sedoBrokerPage")} (${pct(K.sedoBuyer.pct)} plus ${usd(K.sedoBuyer.serviceFee)}); a seller-side commission comes out of the sale, ${pct(K.sedoSeller.pct)} at Sedo with an exclusive agreement of at least ${K.sedoSeller.exclusiveMonths} months.`,
+            },
+            {
+              question: "Can a broker buy a domain without revealing who I am?",
+              answer: `Yes. Sedo, Atom, Dynadot, Brannans and MediaOptions all say the buyer stays anonymous during the deal (${cite("Sedo", "sedoBrokerPage")}, ${cite("MediaOptions", "mediaOptionsBuy")}). Sedo publishes the sale price afterwards unless ${pct(K.sedoPublicityWaiver.pct)} more is paid; [Premium domain brokers compared](/blog/premium-domain-brokers-compared) lists every broker that states confidential outreach.`,
             },
             {
               question: "Do I get the upfront fee back if the owner won't sell?",

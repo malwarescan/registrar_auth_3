@@ -5,7 +5,7 @@ import { PageShell } from "@/components/layout/PageShell";
 import { CopyPageButton } from "@/components/ui/CopyPageButton";
 import { TagBadges, tagRowAttrs } from "@/components/tags/TagBadges";
 import { TAG_PLACEMENT_NOTE, cellBadge, tagDef } from "@/lib/tags/tags";
-import { ANSWERS, ANSWERS_DISCLOSURE, ANSWERS_PATH, answerBadges, answerPath, answerRowTags, answerSources, answerTagSummaries, getAnswer, pillar } from "@/lib/answers/answers";
+import { ANSWERS, ANSWERS_PATH, answerDisclosure, answerBadges, answerPath, answerRowTags, answerSources, answerTagSummaries, getAnswer, pillar } from "@/lib/answers/answers";
 import { SRC, fmtDate } from "@/lib/answers/facts";
 import { CHECKED_TEXT, answerJsonLd, answerTagMethod, relatedAnswers, rowChecked } from "@/lib/answers/render";
 import { getSiteUrl, jsonLdString, ogBase, SITE_NAME } from "@/lib/site";
@@ -75,10 +75,18 @@ export default async function AnswerPage({ params }: PageProps) {
             <a href={`${answerPath(a.slug)}.md`} className={link}>View as Markdown</a>
           </div>
           {fullComparison}
+          {a.seeAlso && (
+            <p className="text-sm">
+              Broker comparison:{" "}
+              <Link href={a.seeAlso.href} className={link}>
+                {a.seeAlso.label}
+              </Link>
+            </p>
+          )}
         </header>
 
         <aside aria-label="Ownership disclosure" className={`${card} bg-[var(--surface-container-low)] text-sm`}>
-          <strong>Disclosure:</strong> {ANSWERS_DISCLOSURE}
+          <strong>Disclosure:</strong> {answerDisclosure(a)}
         </aside>
 
         <section className="space-y-3" aria-labelledby="evidence">

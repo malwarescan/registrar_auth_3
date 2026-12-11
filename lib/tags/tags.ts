@@ -6,7 +6,16 @@
  * every row at the minimum.
  */
 
-export type TagSlug = "lowest-commission" | "no-escrow-fee" | "no-listing-fee" | "no-minimum";
+export type TagSlug =
+  | "lowest-commission"
+  | "no-escrow-fee"
+  | "no-listing-fee"
+  | "no-minimum"
+  | "no-retainer"
+  | "confidential-acquisition"
+  | "published-fees"
+  | "buyer-side"
+  | "seller-side";
 
 /** A verified statement: the page, its exact words and the date it was read. */
 export type TagEvidence = { url: string; quote: string; checked: string };
@@ -28,7 +37,22 @@ export const TAG_DEFS: TagDef[] = [
   { slug: "no-escrow-fee", label: "no escrow fee", summary: "No escrow fee", rule: "the marketplace's own page states there is no escrow or transaction fee on marketplace sales", tone: "positive" },
   { slug: "no-listing-fee", label: "no listing fee", summary: "No listing fee", rule: "the marketplace's own page states there is no fee to list", tone: "positive" },
   { slug: "no-minimum", label: "no minimum fee", summary: "No minimum fee", rule: "the marketplace's own page states there is no minimum commission or fee", tone: "positive" },
+  // Broker tags (premium-domain-brokers post, 11 December 2026).
+  { slug: "no-retainer", label: "no retainer", summary: "No retainer or upfront fee", rule: "the broker's own page states there is no retainer or upfront fee: it is paid only when a deal completes", tone: "positive" },
+  {
+    slug: "confidential-acquisition",
+    label: "confidential acquisition",
+    summary: "Confidential acquisition",
+    rule: "the broker's own page states that it approaches the owner without revealing the buyer's identity",
+    tone: "positive",
+  },
+  { slug: "published-fees", label: "published fees", summary: "Published fees", rule: "the broker's own page states its commission as a number", tone: "positive" },
+  { slug: "buyer-side", label: "buyer-side", summary: "Buyer-side brokerage", rule: "the broker's own page states that it acquires domains for buyers", tone: "positive" },
+  { slug: "seller-side", label: "seller-side", summary: "Seller-side brokerage", rule: "the broker's own page states that it sells domains for their owners", tone: "positive" },
 ];
+
+/** Tags that come from a sourced statement (every tag except the computed lowest-commission). */
+export const STATEMENT_TAGS = TAG_DEFS.map((d) => d.slug).filter((s): s is Exclude<TagSlug, "lowest-commission"> => s !== "lowest-commission");
 
 export const tagDef = (slug: TagSlug) => TAG_DEFS.find((t) => t.slug === slug)!;
 
@@ -61,7 +85,7 @@ export function computeTags(rows: TagInput[], floor = lowestPct(rows)): TagSlug[
   return rows.map((r) => {
     const out: TagSlug[] = [];
     if (r.pct !== undefined && r.pct === floor) out.push("lowest-commission");
-    for (const slug of ["no-escrow-fee", "no-listing-fee", "no-minimum"] as const) if (r.evidence?.[slug]) out.push(slug);
+    for (const slug of STATEMENT_TAGS) if (r.evidence?.[slug]) out.push(slug);
     return out;
   });
 }
@@ -108,7 +132,7 @@ export function tagSummaries(rows: TagInput[], tags: TagSlug[][]): string[] {
 }
 
 /** Column index per tag (-1 = the row-name cell). Each tag sits in the cell holding the value it is about. */
-export type TagCols = Record<TagSlug, number>;
+export type TagCols = Partial<Record<TagSlug, number>>;
 
 /** Which badge goes in which cell: `badges[row][col]`; `sentenceOnly` = tags stated once under the table instead. */
 export type BadgePlan = { badges: Array<Record<number, TagSlug>>; sentenceOnly: TagSlug[] };
@@ -133,7 +157,7 @@ export function planBadges(tags: TagSlug[][], cols: TagCols, pcts: Array<number 
     for (const d of TAG_DEFS) {
       if (!t.includes(d.slug) || sentenceOnly.includes(d.slug)) continue;
       const c = cols[d.slug];
-      if (cells[c] === undefined) cells[c] = d.slug;
+      if (c !== undefined && cells[c] === undefined) cells[c] = d.slug;
     }
     return cells;
   });

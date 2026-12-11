@@ -11,12 +11,16 @@ import { computeTags, planBadges, tagSummaries, type BadgePlan, type TagCols, ty
 import { BLOG_POSTS, blogPostPath } from "@/lib/blog/posts";
 import { ALTERNATIVES_GUIDE } from "@/lib/guides/content/alternatives";
 import { HISTORY_SLUG, GUIDES } from "@/lib/guides/guides";
+import { NAMES_SAW, SAW_DISCLOSURE } from "@/lib/site";
 
 export const ANSWERS_PATH = "/answers";
 export const answerPath = (slug: string) => `${ANSWERS_PATH}/${slug}`;
 
 export const ANSWERS_DISCLOSURE =
   "NameMog is run by NameSilo. NameSilo runs the NameSilo Marketplace, its expired-domain auctions and the catch.club backorder service that appear on these pages. They follow the same rule as every other marketplace here: a cell shows a value only when an official page states it, with the date we checked, and otherwise says \"Not verified\".";
+
+/** The page's disclosure: ANSWERS_DISCLOSURE, plus the Saw.com line on pages that list Saw.com. */
+export const answerDisclosure = (a: Answer) => (NAMES_SAW.test(JSON.stringify(a)) ? `${ANSWERS_DISCLOSURE} ${SAW_DISCLOSURE}` : ANSWERS_DISCLOSURE);
 
 export type PillarId = "sell" | "buy" | "expired";
 export type Pillar = { id: PillarId; heading: string; href: string; title: string };
@@ -65,6 +69,8 @@ export type Answer = {
   steps?: { heading: string; items: string[] };
   faqs: AnswerFaq[];
   related: string[];
+  /** Optional link to a deeper comparison on the site (rendered under "Full comparison"). */
+  seeAlso?: { href: string; label: string };
   datePublished: string;
   dateModified: string;
 };
@@ -125,7 +131,7 @@ const ROW = {
   }),
   sawSell: (): EvidenceRow => ({
     name: "Saw.com",
-    cells: [`${fmt("sawSelf")} self brokerage, or ${fmt("sawSelfMin")} if higher`, NOT_VERIFIED, NOT_VERIFIED],
+    cells: [`${fmt("sawSelf")} self brokerage, or ${fmt("sawSelfMin")} if higher; ${fmt("sawPremium")} premium brokerage, or ${fmt("sawPremiumMin")} if higher`, NOT_VERIFIED, NOT_VERIFIED],
     sources: ["sawFeeSchedule"],
   }),
   sedoSell: (): EvidenceRow => ({
@@ -255,7 +261,7 @@ export const ANSWERS: Answer[] = [
       },
       {
         name: "Saw.com",
-        cells: [`${fmt("sawSelf")} self brokerage, or ${fmt("sawSelfMin")} if higher`, NOT_VERIFIED, NOT_VERIFIED],
+        cells: [`${fmt("sawSelf")} self brokerage, or ${fmt("sawSelfMin")} if higher`, `${fmt("sawPremium")} premium brokerage, or ${fmt("sawPremiumMin")} if higher`, NOT_VERIFIED],
         sources: ["sawFeeSchedule"],
       },
       {
@@ -454,6 +460,11 @@ export const ANSWERS: Answer[] = [
         name: "NameSilo Marketplace listing",
         cells: [T.nsBuyerFee.value, T.nsNoEscrowFee.value],
         sources: ["nsBrokerBlog", "nsHowToBuy"],
+      },
+      {
+        name: "Saw.com buyer-side brokerage",
+        cells: [`${fmt("sawBuyer")} of the price plus a ${fmt("sawBuyerFee")} consultative fee, or ${fmt("sawBuyerMin")} plus that fee if higher`, "Buyer"],
+        sources: ["sawFeeSchedule"],
       },
       {
         name: "Sedo buyer-side brokerage",
@@ -668,6 +679,14 @@ for (const a of ANSWERS) {
     const extra = Object.values(tag.evidence ?? {}).map((e) => srcForUrl(e!.url)!);
     return { ...r, tag, sources: [...new Set([...r.sources, ...extra])] };
   });
+}
+
+/* ------------------------------------------------------------------ broker comparison link (11 December 2026) */
+const brokersPost = BLOG_POSTS.find((p) => p.slug === "premium-domain-brokers-compared")!;
+for (const slug of ["where-can-i-sell-my-domain-name", "which-marketplace-has-the-lowest-commission-for-selling-domains", "how-do-i-buy-a-domain-that-is-already-registered"]) {
+  const a = ANSWERS.find((x) => x.slug === slug)!;
+  a.seeAlso = { href: blogPostPath(brokersPost.slug), label: brokersPost.title };
+  a.dateModified = brokersPost.datePublished;
 }
 
 /** Computed tags per row. Lowest commission compares against the lowest listing rate across the selling pages (LISTING_SET). */

@@ -4,7 +4,7 @@ import { TagBadges, tagRowAttrs } from "@/components/tags/TagBadges";
 import { cellBadge } from "@/lib/tags/tags";
 import { CopyPageButton } from "@/components/ui/CopyPageButton";
 import { fmtDate } from "@/lib/blog/facts";
-import { BYLINE, CLOSING_DISCLOSURE, SOURCES_HEADING, parseInline, tableOfContents } from "@/lib/blog/render";
+import { BYLINE, SOURCES_HEADING, closingDisclosure, parseInline, tableOfContents } from "@/lib/blog/render";
 import { reportFor, reportLinkText } from "@/lib/blog/report-manifest";
 import { reportPath } from "@/lib/blog/report-path";
 import type { BlogBlock, RenderedPost } from "@/lib/blog/types";
@@ -220,7 +220,7 @@ export function BlogPostView({ post }: { post: RenderedPost }) {
       </section>
 
       <blockquote aria-label="Ownership disclosure" className={`${card} bg-[var(--surface-container-low)] text-sm`}>
-        <strong>Disclosure:</strong> {CLOSING_DISCLOSURE}
+        <strong>Disclosure:</strong> {closingDisclosure(post)}
       </blockquote>
     </article>
   );
