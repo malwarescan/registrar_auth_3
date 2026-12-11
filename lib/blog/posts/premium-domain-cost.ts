@@ -11,9 +11,8 @@ const round2 = (n: number) => Math.round(n * 100) / 100;
 
 export const premiumDomainCostPost: BlogPost = {
   slug: "premium-domain-price-renewal-10-year-cost",
-  title: "A 'premium' domain: who set the price, what it renews at, and the 10-year cost against a standard name",
-  description:
-    "Registry premium or aftermarket premium: how to tell which one a price is, the ICANN contract rule that decides whether a premium renews at the premium price, what Radix, Identity Digital and Google Registry publish, and a computed 10-year cost for the same price under each model.",
+  title: "Premium domain cost: price bands, what a premium renews at, and the 10-year cost against a standard name",
+  description: `How much a premium domain costs: price bands from ${FACTS.valuation.n.toLocaleString("en-US")} reported aftermarket sales and Radix's registry premium tiers, the ICANN rule that decides whether a premium renews at the premium price, and a computed 10-year cost for the same price under each model.`,
   archetype: "explainer_guide",
   primaryChannel: "seo_aeo",
   datePublished: "2026-12-04",
@@ -57,6 +56,26 @@ export const premiumDomainCostPost: BlogPost = {
         {
           type: "p",
           text: `Which kind of premium you are looking at decides that gap. A registry premium is an unregistered name the registry has put in a higher price tier; an aftermarket premium is a registered name its current holder is selling. The ${cite(".com registry agreement", "icannComRa")} caps the registry's price for every new and renewal .com year, so a .com priced in the thousands is a seller's price, not a registry tier.`,
+        },
+
+        { type: "h2", id: "price-bands", text: "Premium domain price bands by who sets the price" },
+        {
+          type: "table",
+          caption: `Premium domain prices from ${cite("DNJournal's 2026 reported sales", "dnjArchive")} (one-time prices, sales periods ${fmtDate(V.periodFrom)} to ${fmtDate(V.periodTo)}) and ${cite("Radix's H1 2026 premiums report", "radixReport")} (yearly prices). NameSilo's standard .com price is from ${cite("its API", "nsPriceSnapshot")} on ${fmtDate(FACTS.sources.nsPriceSnapshot.checked)}.`,
+          columns: ["Who sets the price", "Middle half of prices", "Median", "Sales or registrations counted"],
+          rows: [
+            ["Aftermarket seller, all reported sales (one-time)", `${usd(V.all.p25)} to ${usd(V.all.p75)}`, usd(V.all.median), `${V.n.toLocaleString("en-US")} sales; ${V.all.share10kPlus}% at ${usd(10000)} or more`],
+            ...(["com", "org", "net", "io", "co", "ai"] as const).map((ext) => {
+              const x = V.byExtension[ext];
+              return [`Aftermarket seller, .${ext} (one-time)`, `${usd(x.p25)} to ${usd(x.p75)}`, usd(x.median), `${x.n.toLocaleString("en-US")} sales; ${x.share10kPlus}% at ${usd(10000)} or more`];
+            }),
+            [`Registry premium, Radix (per year)`, `${usd(p1.perYear)}, ${usd(p2.perYear)} or ${usd(p3.perYear)} a year`, "Not published", `${radixListed} of ${P.radixPricePoints.newPremiumRegistrations.toLocaleString("en-US")} new premium registrations (${p1.registrations}, ${p2.registrations} and ${p3.registrations})`],
+            ["Standard .com, no premium (per year)", `${usd(com)} a year`, usd(com), `${usd(round2(years * com), true)} over ${years} years`],
+          ],
+        },
+        {
+          type: "p",
+          text: `An aftermarket price is paid once and the name then renews at the standard price; a registry premium price can repeat every year. DNJournal lists only higher-value reported sales (its smallest counted sale is ${usd(V.min)}), so the bands describe reported sales, not every premium listing.`,
         },
 
         { type: "h2", id: "answer-by-situation", text: "Answer by situation" },
@@ -127,7 +146,7 @@ export const premiumDomainCostPost: BlogPost = {
         { type: "h2", id: "ten-year-cost", text: "What 10 years cost under each pricing model" },
         {
           type: "p",
-          text: `The same ${usd(price)} price, held ${years} years: the first year plus ${renewals} renewals. Renewals are NameSilo's standard prices from ${cite("its API", "nsPriceSnapshot")} on ${asOf}: ${usd(com)} for .com and ${usd(tech)} for .tech. The aftermarket rows assume the name arrives with its current year paid and you renew it ${renewals} times; the standard column is a .com registered at ${usd(com)} and renewed at ${usd(com)}.`,
+          text: `The same ${usd(price)} price, held ${years} years: the first year plus ${renewals} renewals. Renewals are NameSilo's standard prices from ${cite("its API", "nsPriceSnapshot")} on ${asOf}: ${usd(com)} for .com and ${usd(tech)} for .tech. The aftermarket rows assume the name arrives with its current year paid and you renew it ${renewals} times; the standard column is a .com registered at ${usd(com)} and renewed at ${usd(com)}. A standard name with no premium costs ${usd(round2(years * com), true)} to register for ${years} years at that price, the baseline every premium row is measured against.`,
         },
         {
           type: "table",
