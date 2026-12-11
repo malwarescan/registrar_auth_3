@@ -5,7 +5,9 @@
  * sentence may only use the numbers its `uses` list names (plus `derived` values computed here from them).
  * Rows are alphabetical. NameSilo (the operator) gets the same rule as everyone else, Not-verified cells included.
  */
-import { N, NOT_VERIFIED, SRC, T, ANSWERS_CHECKED, fmt, fmtDate, type NumKey, type SrcId } from "./facts";
+import { N, NOT_VERIFIED, SRC, T, ANSWERS_CHECKED, TAGS_CHECKED, fmt, fmtDate, type NumKey, type SrcId } from "./facts";
+import { LOWEST_LISTING_PCT, MARKETPLACES as MP, combined } from "@/lib/tags/marketplace";
+import { computeTags, tagSummaries, type TagInput, type TagSlug } from "@/lib/tags/tags";
 import { BLOG_POSTS, blogPostPath } from "@/lib/blog/posts";
 import { ALTERNATIVES_GUIDE } from "@/lib/guides/content/alternatives";
 import { HISTORY_SLUG, GUIDES } from "@/lib/guides/guides";
@@ -30,7 +32,8 @@ export const PILLARS: Pillar[] = [
 ];
 export const pillar = (id: PillarId) => PILLARS.find((p) => p.id === id)!;
 
-export type EvidenceRow = { name: string; cells: string[]; sources: SrcId[] };
+/** `tag`: the row's tag input (lib/tags), set by applyRowTags below; its evidence pages are added to `sources`. */
+export type EvidenceRow = { name: string; cells: string[]; sources: SrcId[]; tag?: TagInput };
 export type AnswerFaq = { q: string; a: string };
 
 export type Answer = {
@@ -55,6 +58,8 @@ export type Answer = {
   /** Columns between the row name and the Checked/Source columns. */
   columns: string[];
   rows: EvidenceRow[];
+  /** Index into `cells` of the commission cell that carries the row tags (pages with marketplace rows only). */
+  tagCol?: number;
   /** "If A → B" routing and limits, shown under the table. */
   notes: string[];
   steps?: { heading: string; items: string[] };
@@ -137,7 +142,7 @@ const ROW = {
 const SELL_COLUMNS = ["Seller commission", "Payout", "Buyer fee"];
 
 /** Lowest stated listing commission per marketplace (buyer-found and parked rates excluded). */
-const LISTING_RATES: { name: string; key: NumKey }[] = [
+export const LISTING_RATES: { name: string; key: NumKey }[] = [
   { name: "Afternic", key: "afternicBasicNs" },
   { name: "Atom (Standard listings)", key: "atomStandard" },
   { name: "Dynadot", key: "dynadotListing" },
@@ -168,8 +173,8 @@ export const ANSWERS: Answer[] = [
       "Seller commissions, payouts and buyer fees at Afternic, Atom, Dynadot, NameSilo Marketplace and Sedo, from each marketplace's own pages, with the date we checked them.",
     pillar: "sell",
     promptIds: [183],
-    uses: ["porkbunMarketplace", "nsCommission", "atomStandard", "sawSelf", "dynadotListing", "sedoStandard", "afternicBasicNs", "afternicBoost", "afternicPartners"],
-    answer: `List it on a marketplace that charges only when the name sells. As of ${DATE}, official pages state ${fmt("porkbunMarketplace")} at Porkbun, ${fmt("nsCommission")} at NameSilo Marketplace and Atom's Standard listing, ${fmt("sawSelf")} with Saw.com self brokerage, ${fmt("dynadotListing")} at Dynadot and Namecheap, ${fmt("sedoStandard")} at Sedo and ${fmt("afternicBasicNs")} to ${fmt("afternicBoost")} at Afternic, which lists names on ${fmt("afternicPartners")}+ partner sites.`,
+    uses: ["porkbunMarketplace", "nsCommission", "atomStandard", "sawSelf", "dynadotListing", "sedoStandard", "afternicBasicNs", "afternicBoost"],
+    answer: `List it on a marketplace that charges only on a sale. Seller commissions as of ${DATE}: ${fmt("porkbunMarketplace")} at Porkbun, ${fmt("nsCommission")} at NameSilo Marketplace (no escrow fee) and Atom Standard (no listing fee), ${fmt("sawSelf")} at Saw.com, ${fmt("dynadotListing")} at Dynadot (no listing fee) and Namecheap, ${fmt("sedoStandard")} at Sedo (no minimum fee on .com) and ${fmt("afternicBasicNs")} to ${fmt("afternicBoost")} at Afternic.`,
     tableHeading: "Marketplace fees, from each marketplace's own pages",
     tableCaption: `Seller commission, payout and buyer fee per marketplace, checked ${DATE}. "Not verified" means no official page we could fetch states the value.`,
     columns: SELL_COLUMNS,
@@ -623,6 +628,51 @@ export const ANSWERS: Answer[] = [
     dateModified: ANSWERS_CHECKED,
   },
 ];
+
+/* ------------------------------------------------------------------ row tags (TAGS-SPEC, 11 December 2026) */
+
+/** Tag input per marketplace row name. The Atom rows cover several listing levels: lowest rate, and the Standard and Plus statements. */
+const ROW_TAGS: Record<string, TagInput> = {
+  Afternic: MP.afternicBasicNs,
+  "Afternic (a GoDaddy brand)": MP.afternicBasicNs,
+  Atom: combined("Atom", ["atomStandard", "atomPlus"], { "no-listing-fee": "Standard and Plus listings" }),
+  "Atom (Squadhelp LLC dba Atom)": combined("Atom", ["atomStandard", "atomPlus"], { "no-listing-fee": "Standard and Plus listings" }),
+  Dynadot: MP.dynadot,
+  "Namecheap Market": MP.namecheap,
+  "NameSilo Marketplace": MP.namesilo,
+  Porkbun: MP.porkbun,
+  "Saw.com": MP.sawSelf,
+  Sedo: MP.sedo,
+};
+/** Pages with marketplace rows, and the cell index of their seller-commission column. */
+const TAGGED_PAGES: Record<string, number> = {
+  "where-can-i-sell-my-domain-name": 0,
+  "which-marketplace-has-the-lowest-commission-for-selling-domains": 0,
+  "sedo-vs-dynadot-vs-afternic": 0,
+  "is-the-namesilo-marketplace-any-good": 0,
+  "which-marketplaces-sell-domain-names": 1,
+};
+const srcForUrl = (url: string) => (Object.keys(SRC) as SrcId[]).find((k) => SRC[k].url === url);
+for (const a of ANSWERS) {
+  if (!(a.slug in TAGGED_PAGES)) continue;
+  a.tagCol = TAGGED_PAGES[a.slug];
+  a.dateModified = TAGS_CHECKED;
+  a.rows = a.rows.map((r) => {
+    const tag = ROW_TAGS[r.name];
+    if (!tag) return r;
+    const extra = Object.values(tag.evidence ?? {}).map((e) => srcForUrl(e!.url)!);
+    return { ...r, tag, sources: [...new Set([...r.sources, ...extra])] };
+  });
+}
+
+/** Computed tags per row. Lowest commission compares against the lowest listing rate across the selling pages (LISTING_SET). */
+export function answerRowTags(a: Answer): TagSlug[][] {
+  if (a.tagCol === undefined) return a.rows.map(() => []);
+  return computeTags(a.rows.map((r) => r.tag ?? { who: r.name }), LOWEST_LISTING_PCT);
+}
+
+/** One sentence per tag that fires on the page's table. */
+export const answerTagSummaries = (a: Answer) => (a.tagCol === undefined ? [] : tagSummaries(a.rows.map((r) => r.tag ?? { who: r.name }), answerRowTags(a)));
 
 /** Prompt-study questions not built, with the reason (shown nowhere; kept for the parent report and the gates). */
 export const SKIPPED: { id: number; prompt: string; reason: string }[] = [

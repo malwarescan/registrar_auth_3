@@ -3,9 +3,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageShell } from "@/components/layout/PageShell";
 import { CopyPageButton } from "@/components/ui/CopyPageButton";
-import { ANSWERS, ANSWERS_DISCLOSURE, ANSWERS_PATH, answerPath, answerSources, getAnswer, pillar } from "@/lib/answers/answers";
+import { TagBadges, tagRowAttrs } from "@/components/tags/TagBadges";
+import { ANSWERS, ANSWERS_DISCLOSURE, ANSWERS_PATH, answerPath, answerRowTags, answerSources, answerTagSummaries, getAnswer, pillar } from "@/lib/answers/answers";
 import { SRC, fmtDate } from "@/lib/answers/facts";
-import { answerJsonLd, relatedAnswers, rowChecked } from "@/lib/answers/render";
+import { CHECKED_TEXT, answerJsonLd, answerTagMethod, relatedAnswers, rowChecked } from "@/lib/answers/render";
 import { getSiteUrl, jsonLdString, ogBase, SITE_NAME } from "@/lib/site";
 
 type PageProps = { params: Promise<{ slug: string }> };
@@ -40,6 +41,9 @@ export default async function AnswerPage({ params }: PageProps) {
   if (!a) notFound();
   const up = pillar(a.pillar);
   const related = relatedAnswers(a);
+  const rowTags = answerRowTags(a);
+  const tagSummary = answerTagSummaries(a);
+  const tagMethod = answerTagMethod(a);
   const fullComparison = (
     <p className="text-sm">
       Full comparison:{" "}
@@ -91,11 +95,14 @@ export default async function AnswerPage({ params }: PageProps) {
                 </tr>
               </thead>
               <tbody>
-                {a.rows.map((r) => (
-                  <tr key={r.name} className="border-b border-[var(--outline-variant)] align-top">
+                {a.rows.map((r, ri) => (
+                  <tr key={r.name} className="border-b border-[var(--outline-variant)] align-top" {...tagRowAttrs(rowTags[ri])}>
                     <th scope="row" className="py-2 pr-3 text-left font-medium">{r.name}</th>
                     {r.cells.map((c, i) => (
-                      <td key={i} className="break-words py-2 pr-3">{c}</td>
+                      <td key={i} className="break-words py-2 pr-3">
+                        {c}
+                        {i === a.tagCol ? <TagBadges tags={rowTags[ri]} /> : null}
+                      </td>
                     ))}
                     <td className="whitespace-nowrap py-2 pr-3">
                       <time dateTime={rowChecked(r.sources)}>{rowChecked(r.sources)}</time>
@@ -116,6 +123,9 @@ export default async function AnswerPage({ params }: PageProps) {
               </tbody>
             </table>
           </div>
+          {tagSummary.length > 0 && (
+            <p className="leading-relaxed" data-tag-summary>{tagSummary.join(" ")}</p>
+          )}
           {a.notes.map((n) => (
             <p key={n} className="leading-relaxed">{n}</p>
           ))}
@@ -147,9 +157,32 @@ export default async function AnswerPage({ params }: PageProps) {
         <section className="space-y-2">
           <h2 className={h2}>How this was checked</h2>
           <p className="text-sm leading-relaxed">
-            Each value comes from the marketplace&apos;s own page, fetched with a plain request on {fmtDate(a.dateModified)}. Pages that
-            returned a bot challenge or an error support no value and are marked Not verified. NameSilo&apos;s rows follow the same rule.
+            {CHECKED_TEXT} Pages that returned a bot challenge or an error support no value and are marked Not verified. NameSilo&apos;s rows
+            follow the same rule.
           </p>
+          {tagMethod.length > 0 && (
+            <div className="space-y-2" id="how-tags-are-assigned">
+              <h3 className="font-semibold">How tags are assigned</h3>
+              <p className="text-sm leading-relaxed">
+                Each tag is the output of a rule over the sourced values, and the same rule runs on every row; a row gets a tag only from a value
+                its own page states.
+              </p>
+              <ul className="list-disc space-y-1 pl-6 text-sm">
+                {tagMethod.map((t) => (
+                  <li key={t.slug}>
+                    <span className="tag" data-tag={t.slug}>{t.label}</span>: {t.rule} Data:{" "}
+                    {t.data.map((s, i) => (
+                      <span key={s}>
+                        {i > 0 && "; "}
+                        <a href={SRC[s].url} rel="noopener" className="underline">{SRC[s].label}</a>
+                      </span>
+                    ))}
+                    .
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
           <ul className={`list-disc space-y-1 pl-6 text-sm ${muted}`}>
             {answerSources(a).map((s) => (
               <li key={s}>

@@ -47,3 +47,7 @@ table td {
 .citation-guide header .citation-answer:first-of-type { padding: 1.2rem; background: #2c2532; color: #faf2f6; border-radius: 4px; }
 .citation-guide header .citation-answer:first-of-type a { color: #f8cce8; }
 .citation-guide section + section { padding-top: 1.25rem; border-top: 1px solid var(--outline-variant); }
+
+/* Rule-based row tags (lib/tags): small inline badges after the measured value; they wrap with the cell text. */
+.tag { display: inline-block; margin-top: .125rem; padding: 0 .4rem; border: 1px solid var(--outline-variant); border-radius: 999px; background: var(--surface-container-low); color: var(--on-surface); font-size: .7rem; font-weight: 600; line-height: 1.35rem; white-space: nowrap; }
+.tag[data-tag="lowest-commission"] { border-color: #1f7a4d; color: #145c39; background: #e8f5ee; }

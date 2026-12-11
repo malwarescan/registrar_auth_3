@@ -2,6 +2,9 @@ import { escrowFee } from "../escrow";
 import { FACTS, cite, fmtDate, pct, usd } from "../facts";
 import { atomPremiumPct, escrowMinBreakEven, escrowNetSellerPays, netPayout, priceToMatch } from "../sell";
 import type { BlogPost } from "../types";
+import { LOWEST_LISTING_PCT, MARKETPLACES } from "@/lib/tags/marketplace";
+import { computeTags, tagSummaries, type TagInput } from "@/lib/tags/tags";
+import { tagMethodBlocks } from "../tag-method";
 
 const S = FACTS.sell;
 const E = FACTS.escrow;
@@ -21,7 +24,7 @@ export const whereToSellPost: BlogPost = {
   // namesilo.com's Marketplace support page is the primary source for the 7.5% base rate every comparison here starts from.
   linkOwner: true,
   approval: { by: "site owner (in chat: \"work autonomously\" / \"publish all of them now\")", date: "2026-12-03" },
-  critic: { date: "2026-12-09", passes: 7, result: "clean on pass 7 (pass 1: 18 findings fixed; pass 2: 10; pass 3: 1; pass 4: 1; 9 Dec Porkbun/Saw.com/Namecheap edit, pass 6: 5 findings fixed, pass 7 clean)" },
+  critic: { date: "2026-12-11", passes: 8, result: "clean on pass 7 (pass 1: 18 findings fixed; pass 2: 10; pass 3: 1; pass 4: 1; 9 Dec Porkbun/Saw.com/Namecheap edit, pass 6: 5 findings fixed, pass 7 clean); 11 Dec row-tags edit (TAGS-SPEC): answer-first lead, computed tags and their rules, pass 8 clean (scripts/qa-tags.tsx)" },
   evidence: {
     trigger:
       "\"how to sell a domain name\" had 745 impressions at position 27.5 with 0 clicks on namesilo.com (GSC, 90 days); the marketplace fee pages that decide what a seller keeps are spread over six sites, and NameSilo's own pages give two different commission figures (7.5%, and \"between 3.0-7.5%\").",
@@ -41,6 +44,8 @@ export const whereToSellPost: BlogPost = {
       "lib/blog/sell.ts",
       "citations/tld_hubs/analysis/namemog-blog-2026-12-03/manifest.jsonl",
       "citations/tld_hubs/analysis/namemog-compare-2026-12-08/manifest.json (Porkbun, Namecheap and Saw.com captures)",
+      "citations/tld_hubs/analysis/namemog-tags-2026-12-11/manifest.jsonl (row-tag statements: NameSilo, Atom, Dynadot, Porkbun)",
+      "lib/tags/marketplace.ts (row-tag inputs and rules)",
     ],
   },
   build: () => {
@@ -60,6 +65,32 @@ export const whereToSellPost: BlogPost = {
     const highest = Math.max(...matchRates);
     const fastTlds = ft.value.split(";")[0];
     const card = E.cardOrPaypalExtraPct.value;
+    const M = MARKETPLACES;
+    // The "what you keep" rows. `tag` is the route's row-tag input; buyer-found routes (pay links, escrow) have no listing commission to compare.
+    const keepRows: Array<{ cells: string[]; tag?: TagInput }> = [
+      { cells: ["AtomPay (buyer already found; Atom's seller terms)", pct(atomPay), ...keepWithMin(atomPay)] },
+      { cells: ["Dynadot Pay Link (buyer already found)", pct(payLink), ...keepWithMin(payLink)] },
+      { cells: ["Escrow.com, seller pays the whole fee, buyer pays by wire or ACH (buyer already found)", `${pct(t1.ratePct)} (min ${usd(t1.minFee)}) / ${pct(t2.ratePct)} (min ${usd(t2.minFee)})`, ...sizes.map((p) => usd(escrowNetSellerPays(p)))] },
+      { cells: ["Porkbun marketplace (fixed price; minimum Not verified)", pct(S.porkbunMarketplacePct.value), ...keepWithMin(S.porkbunMarketplacePct.value)], tag: M.porkbun },
+      { cells: ["NameSilo Marketplace", pct(base), ...keepWithMin(base)], tag: M.namesilo },
+      { cells: ["Atom Standard", pct(S.atomStandardPct.value), ...keep(S.atomStandardPct.value)], tag: M.atomStandard },
+      { cells: ["Saw.com self brokerage", `${pct(S.sawMarketplacePct.value)} (min ${usd(S.sawMarketplacePct.minCommission)})`, ...sizes.map((p) => usd(netPayout(p, S.sawMarketplacePct.value, S.sawMarketplacePct.minCommission)))], tag: M.sawSelf },
+      { cells: ["Dynadot user listing or auction", pct(S.dynadotListingPct.value), ...keepWithMin(S.dynadotListingPct.value)], tag: M.dynadot },
+      { cells: ["Namecheap Market Buy Now (minimum Not verified)", pct(S.namecheapBuyNowPct.value), ...keepWithMin(S.namecheapBuyNowPct.value)], tag: M.namecheap },
+      { cells: ["Sedo Buy Now, parked with Sedo (no minimum on .com)", pct(S.sedoParkedBuyNowPct.value), ...keep(S.sedoParkedBuyNowPct.value)], tag: M.sedoParked },
+      { cells: ["Sedo marketplace (no minimum on .com)", pct(S.sedoStandardPct.value), ...keep(S.sedoStandardPct.value)], tag: M.sedo },
+      { cells: ["Afternic Basic, GoDaddy Aftermarket nameservers", pct(S.afternicBasicNsPct.value), ...keep(S.afternicBasicNsPct.value)], tag: M.afternicBasicNs },
+      { cells: ["Atom Plus", pct(S.atomPlusPct.value), ...keep(S.atomPlusPct.value)], tag: M.atomPlus },
+      { cells: ["SedoMLS", pct(S.sedoMlsPct.value), ...keep(S.sedoMlsPct.value)], tag: M.sedoMls },
+      { cells: ["Afternic Boost, GoDaddy Aftermarket nameservers", pct(S.afternicBoostNsPct.value), ...keep(S.afternicBoostNsPct.value)], tag: M.afternicBoostNs },
+      { cells: ["Afternic Basic", pct(S.afternicBasicPct.value), ...keep(S.afternicBasicPct.value)], tag: M.afternicBasic },
+      { cells: ["Afternic Boost", pct(S.afternicBoostPct.value), ...keep(S.afternicBoostPct.value)], tag: M.afternicBoost },
+      { cells: ["Atom Premium", `${pct(p1.pct)} to ${usd(p1.upTo!)}, ${pct(p2.pct)} to ${usd(p2.upTo!)}, ${pct(p3.pct)} to ${usd(p3.upTo!)}`, ...premiumKeep] },
+    ];
+    const keepTagged = keepRows.filter((r) => r.tag);
+    // Listing rows are compared against the lowest listing rate on the selling pages (Porkbun's today).
+    const taggedRows = computeTags(keepTagged.map((r) => r.tag!), LOWEST_LISTING_PCT);
+    const keepTags = keepRows.map((r) => (r.tag ? taggedRows[keepTagged.indexOf(r)] : []));
 
     return {
       sources: [
@@ -68,13 +99,13 @@ export const whereToSellPost: BlogPost = {
         "sedoSell", "sedoCost", "sedoMls", "sedoMlsPremium", "sedoParked", "sedoBrokerTransfer", "sedoBuyerCost", "sedoTransferSteps", "sedoPayouts",
         "atomSell", "atomSellerTerms", "atomCommission", "atomListings",
         "dynadotMarket", "dynadotPayLink", "dynadotPayout",
-        "porkbunMarketplaceTerms", "porkbunAuctionTerms", "sedoPriceList", "sawFeeSchedule", "namecheapMarketCommission",
+        "porkbunMarketplaceTerms", "porkbunAuctionTerms", "sedoPriceList", "sawFeeSchedule", "namecheapMarketCommission", "dynadotOpenMarketplace",
         "escrowFees", "escrowWhoPays", "icannBoardTransfer", "gnsoTprReport",
       ],
       blocks: [
         {
           type: "p",
-          text: `Once you have a buyer, a pay link keeps more than a ${pct(base)} listing wherever no minimum applies (${cite("Dynadot's Pay Link", "dynadotPayLink")} is ${pct(payLink)}, AtomPay ${pct(atomPay)} in ${cite("Atom's seller terms", "atomSellerTerms")}; their minimums are Not verified), and ${cite("Escrow.com", "escrowFees")} paid by the seller (${pct(t1.ratePct)}, ${usd(t1.minFee)} minimum) keeps more than both above ${usd(escrowMinBreakEven(atomPay))}, if the buyer pays by wire or ACH; card or PayPal adds ${pct(card)}. Without a buyer, ${cite("Porkbun's", "porkbunMarketplaceTerms")} ${pct(floor)} marketplace commission leaves ${usd(netPayout(mid, floor))} of a ${usd(mid)} sale and a ${pct(base)} listing at the NameSilo Marketplace or as an Atom Standard listing ${usd(netPayout(mid, base))}, while Afternic, which says it lists names with ${S.afternicPartners.partners}+ distribution partners, charges ${pct(lowest)} to ${pct(highest)}, so the same name has to sell there for ${usd(priceToMatch(mid, floor, lowest))} to ${usd(priceToMatch(mid, floor, highest))} to leave as much as the ${pct(floor)} sale. The marketplaces publish claims about faster or higher sales, but none states a price uplift that can be checked against that break-even.`,
+          text: `Without a buyer yet, list where the commission is lowest: ${cite("Porkbun", "porkbunMarketplaceTerms")} takes ${pct(floor)} on marketplace sales, the ${cite("NameSilo Marketplace", "nsBrokerBlog")} ${pct(base)} with no separate escrow fee ("NameSilo Marketplace charges sellers ${pct(base)} with no escrow fees"), an ${cite("Atom Standard", "atomListings")} listing ${pct(S.atomStandardPct.value)} with no listing fee, Saw.com self brokerage ${pct(S.sawMarketplacePct.value)} (${usd(S.sawMarketplacePct.minCommission)} minimum), ${cite("Dynadot", "dynadotOpenMarketplace")} ${pct(S.dynadotListingPct.value)} with no listing fee, Namecheap ${pct(S.namecheapBuyNowPct.value)}, ${cite("Sedo", "sedoPriceList")} ${pct(S.sedoStandardPct.value)} with no minimum fee on .com, and Afternic ${pct(lowest)} to ${pct(highest)}. Afternic says it lists names with ${S.afternicPartners.partners}+ distribution partners, but a ${usd(mid)} sale there has to reach ${usd(priceToMatch(mid, floor, lowest))} to ${usd(priceToMatch(mid, floor, highest))} to leave as much as the ${pct(floor)} sale, and no marketplace states a price uplift that can be checked against that break-even. Once you have a buyer, a pay link keeps more than a ${pct(base)} listing wherever no minimum applies (${cite("Dynadot's Pay Link", "dynadotPayLink")} is ${pct(payLink)}, AtomPay ${pct(atomPay)} in ${cite("Atom's seller terms", "atomSellerTerms")}; their minimums are Not verified), and ${cite("Escrow.com", "escrowFees")} paid by the seller (${pct(t1.ratePct)}, ${usd(t1.minFee)} minimum) keeps more than both above ${usd(escrowMinBreakEven(atomPay))}, if the buyer pays by wire or ACH; card or PayPal adds ${pct(card)}.`,
         },
 
         { type: "h2", id: "answer-by-situation", text: "Answer by situation" },
@@ -157,27 +188,11 @@ export const whereToSellPost: BlogPost = {
           type: "table",
           caption: `Amount the seller keeps after the commission, at ${usd(small)}, ${usd(mid)} and ${usd(large)}. Rates from ${cite("Atom", "atomCommission")}, ${cite("Atom seller terms", "atomSellerTerms")}, ${cite("Dynadot", "dynadotMarket")}, ${cite("Dynadot Pay Link", "dynadotPayLink")}, ${cite("Escrow.com", "escrowFees")}, ${cite("NameSilo", "nsMarketplace")}, ${cite("Sedo", "sedoParked")}, ${cite("SedoMLS", "sedoMls")}, ${cite("Porkbun", "porkbunMarketplaceTerms")}, ${cite("Saw.com", "sawFeeSchedule")}, ${cite("Namecheap", "namecheapMarketCommission")} and ${cite("Afternic", "afternicSell")}.`,
           columns: ["Route", "Commission", usd(small), usd(mid), usd(large)],
-          rows: [
-            ["AtomPay (buyer already found; Atom's seller terms)", pct(atomPay), ...keepWithMin(atomPay)],
-            ["Dynadot Pay Link (buyer already found)", pct(payLink), ...keepWithMin(payLink)],
-            ["Escrow.com, seller pays the whole fee, buyer pays by wire or ACH (buyer already found)", `${pct(t1.ratePct)} (min ${usd(t1.minFee)}) / ${pct(t2.ratePct)} (min ${usd(t2.minFee)})`, ...sizes.map((p) => usd(escrowNetSellerPays(p)))],
-            ["Porkbun marketplace (fixed price; minimum Not verified)", pct(S.porkbunMarketplacePct.value), ...keepWithMin(S.porkbunMarketplacePct.value)],
-            ["NameSilo Marketplace", pct(base), ...keepWithMin(base)],
-            ["Atom Standard", pct(S.atomStandardPct.value), ...keep(S.atomStandardPct.value)],
-            ["Saw.com self brokerage", `${pct(S.sawMarketplacePct.value)} (min ${usd(S.sawMarketplacePct.minCommission)})`, ...sizes.map((p) => usd(netPayout(p, S.sawMarketplacePct.value, S.sawMarketplacePct.minCommission)))],
-            ["Dynadot user listing or auction", pct(S.dynadotListingPct.value), ...keepWithMin(S.dynadotListingPct.value)],
-            ["Namecheap Market Buy Now (minimum Not verified)", pct(S.namecheapBuyNowPct.value), ...keepWithMin(S.namecheapBuyNowPct.value)],
-            ["Sedo Buy Now, parked with Sedo (no minimum on .com)", pct(S.sedoParkedBuyNowPct.value), ...keep(S.sedoParkedBuyNowPct.value)],
-            ["Sedo marketplace (no minimum on .com)", pct(S.sedoStandardPct.value), ...keep(S.sedoStandardPct.value)],
-            ["Afternic Basic, GoDaddy Aftermarket nameservers", pct(S.afternicBasicNsPct.value), ...keep(S.afternicBasicNsPct.value)],
-            ["Atom Plus", pct(S.atomPlusPct.value), ...keep(S.atomPlusPct.value)],
-            ["SedoMLS", pct(S.sedoMlsPct.value), ...keep(S.sedoMlsPct.value)],
-            ["Afternic Boost, GoDaddy Aftermarket nameservers", pct(S.afternicBoostNsPct.value), ...keep(S.afternicBoostNsPct.value)],
-            ["Afternic Basic", pct(S.afternicBasicPct.value), ...keep(S.afternicBasicPct.value)],
-            ["Afternic Boost", pct(S.afternicBoostPct.value), ...keep(S.afternicBoostPct.value)],
-            ["Atom Premium", `${pct(p1.pct)} to ${usd(p1.upTo!)}, ${pct(p2.pct)} to ${usd(p2.upTo!)}, ${pct(p3.pct)} to ${usd(p3.upTo!)}`, ...premiumKeep],
-          ],
+          rows: keepRows.map((r) => r.cells),
+          tags: { col: 1, rows: keepTags },
         },
+        // One sentence per tag that fires, naming every tagged route (TAGS-SPEC rule 3).
+        { type: "p", text: tagSummaries(keepTagged.map((r) => r.tag!), taggedRows).join(" ") },
         {
           type: "p",
           text: `A route that charges more than ${pct(floor)} leaves you the same amount only if it sells the name for more. The marketplaces make claims we could not check: ${cite("Afternic", "afternicSell")} that Boost "can contribute to a ${pct(S.afternicReachClaims.boostPct)} increase in sales performance" and that Fast Transfer names get the highest average sale price, ${cite("Sedo", "sedoSell")} that SedoMLS brings three-times faster sales. None gives a price uplift you can set against this break-even table.`,
@@ -188,6 +203,8 @@ export const whereToSellPost: BlogPost = {
           columns: ["Commission", `Matches ${usd(small)} at ${pct(floor)}`, `Matches ${usd(mid)} at ${pct(floor)}`, `Matches ${usd(large)} at ${pct(floor)}`],
           rows: matchRates.map((rate) => [pct(rate), ...sizes.map((p) => usd(priceToMatch(p, floor, rate), true))]),
         },
+
+        ...tagMethodBlocks("marketplace"),
 
         { type: "h2", id: "what-would-change-this-answer", text: "What would change this answer" },
         {

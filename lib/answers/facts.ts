@@ -21,7 +21,10 @@ export type AnswerSource = {
   status: number;
 };
 
-const s = (url: string, label: string, status = 200): AnswerSource => ({ url, label, checked: ANSWERS_CHECKED, status });
+const s = (url: string, label: string, status = 200, checked = ANSWERS_CHECKED): AnswerSource => ({ url, label, checked, status });
+
+/** Pages re-read with a plain GET on 11 December 2026 for the row tags (citations/tld_hubs/analysis/namemog-tags-2026-12-11/manifest.jsonl). */
+export const TAGS_CHECKED = "2026-12-11";
 
 export const SRC = {
   afternicSell: s("https://www.afternic.com/sell-domains", "Afternic: Sell your domains (commission rates, $15 minimum)"),
@@ -41,8 +44,10 @@ export const SRC = {
   atomSellerTerms: s("https://www.atom.com/help/article/domain-marketplace-terms-conditions-sellers", "Atom: Domain Marketplace terms and conditions for sellers (Squadhelp LLC dba Atom)"),
   atomCommission: s("https://www.atom.com/help/article/atom-com-marketplace-commission-structure", "Atom: Marketplace commission structure ($100 retail minimum)"),
   atomBuyerTerms: s("https://www.atom.com/help/article/domain-marketplace-terms-conditions-buyers", "Atom: Domain Marketplace terms and conditions for buyers"),
+  atomListings: s("https://www.atom.com/help/article/what-are-standard-plus-and-premium-listings", "Atom help: Standard, Plus and Premium listings (no listing fees on Standard and Plus)", 200, TAGS_CHECKED),
   squadhelp: s("https://www.squadhelp.com/", "squadhelp.com (HTTP 403 bot challenge on the check date)", 403),
   dynadotMarket: s("https://www.dynadot.com/market", "Dynadot: Domain marketplace (10% on user listings and auctions, 5% Pay Link)"),
+  dynadotOpenMarketplace: s("https://www.dynadot.com/help/question/open-marketplace", "Dynadot help: Open marketplace (10% commission, no listing fee)", 200, TAGS_CHECKED),
   dynadotPayout: s("https://www.dynadot.com/help/question/request-payout", "Dynadot help: How do I withdraw my Dynadot account balance?"),
   dynadotExpiredHelp: s("https://www.dynadot.com/help/question/what-is-expired-auction", "Dynadot help: Expired domain auctions, how bidding works"),
   nsBrokerBlog: s(

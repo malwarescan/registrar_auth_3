@@ -1,3 +1,5 @@
+import type { TagSlug } from "@/lib/tags/tags";
+
 /**
  * Blog posts (BLOG-HARNESS.md, adapted to the decision layout the owner set on 3 December 2026).
  * Every post walks the reader through one decision: lead rule, "Answer by situation" table, inputs,
@@ -10,7 +12,14 @@ export type BlogBlock =
   | { type: "p"; text: string }
   | { type: "h2"; text: string; id: string }
   | { type: "list"; ordered?: boolean; items: string[] }
-  | { type: "table"; caption: string; columns: string[]; rows: string[][] }
+  | {
+      type: "table";
+      caption: string;
+      columns: string[];
+      rows: string[][];
+      /** Rule-based row tags (lib/tags): badges go in column `col`, right after the measured value; one slug list per row. */
+      tags?: { col: number; rows: TagSlug[][] };
+    }
   | { type: "faq"; items: Array<{ question: string; answer: string }> };
 
 /** A number the post states that is not in the facts file: where it came from, and when. */

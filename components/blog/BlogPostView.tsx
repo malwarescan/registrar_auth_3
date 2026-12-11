@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { TagBadges, tagRowAttrs } from "@/components/tags/TagBadges";
 import { CopyPageButton } from "@/components/ui/CopyPageButton";
 import { fmtDate } from "@/lib/blog/facts";
 import { BYLINE, CLOSING_DISCLOSURE, SOURCES_HEADING, parseInline, tableOfContents } from "@/lib/blog/render";
@@ -91,21 +92,26 @@ function Block({ block, report }: { block: BlogBlock; report: Report }): ReactNo
               </tr>
             </thead>
             <tbody>
-              {block.rows.map((row) => (
-                <tr key={row.join("|")} className="border-b border-[var(--outline-variant)] align-top">
+              {block.rows.map((row, rowIndex) => {
+                const tags = block.tags?.rows[rowIndex];
+                return (
+                <tr key={row.join("|")} className="border-b border-[var(--outline-variant)] align-top" {...tagRowAttrs(tags)}>
                   {row.map((value, index) =>
                     index === 0 ? (
                       <th key={index} scope="row" className="py-2 pr-3 text-left font-medium">
                         <Inline text={value} />
+                        {block.tags?.col === 0 ? <TagBadges tags={tags} /> : null}
                       </th>
                     ) : (
                       <td key={index} className={`py-2 pr-3 ${value.startsWith("Not verified") ? muted : ""}`}>
                         <Inline text={value} />
+                        {block.tags?.col === index ? <TagBadges tags={tags} /> : null}
                       </td>
                     )
                   )}
                 </tr>
-              ))}
+                );
+              })}
             </tbody>
           </table>
         </div>

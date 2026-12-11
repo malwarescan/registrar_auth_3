@@ -1,6 +1,9 @@
 import { buyerCost, cheaperThanSawBelow, minimumCeiling, sawBelowMediaOptionsMinimum, sellerCost } from "../brokers";
 import { FACTS, cite, fmtDate, pct, usd } from "../facts";
 import type { BlogPost } from "../types";
+import { EVIDENCE } from "@/lib/tags/marketplace";
+import { computeTags, lowestPct, tagSummaries, type TagInput } from "@/lib/tags/tags";
+import { tagMethodBlocks } from "../tag-method";
 
 const K = FACTS.brokers;
 const E = FACTS.escrow;
@@ -17,7 +20,7 @@ export const domainBrokerFeesPost: BlogPost = {
   datePublished: "2026-12-09",
   status: "approved",
   approval: { by: "site owner (in chat: \"approve everything\")", date: "2026-12-09" },
-  critic: { date: "2026-12-09", passes: 2, result: "clean on pass 2 (pass 1: 14 findings fixed; pass 2: 6 low wording fixes applied, owner-link request declined per the link quota)" },
+  critic: { date: "2026-12-11", passes: 3, result: "clean on pass 2 (pass 1: 14 findings fixed; pass 2: 6 low wording fixes applied, owner-link request declined per the link quota); 11 Dec row-tags edit (TAGS-SPEC) on the seller table, pass 3 clean (scripts/qa-tags.tsx)" },
   // saw.com's fee schedule is the primary source for Saw.com's buyer and seller brokerage terms.
   linkOwner: true,
   evidence: {
@@ -38,6 +41,7 @@ export const domainBrokerFeesPost: BlogPost = {
       "lib/blog/brokers.ts",
       "citations/tld_hubs/analysis/namemog-compare-2026-12-08/manifest.json",
       "citations/tld_hubs/analysis/namemog-compare-2026-12-08/quote-check.json",
+      "lib/tags/marketplace.ts (row-tag inputs and rules)",
     ],
   },
   build: () => {
@@ -70,6 +74,19 @@ export const domainBrokerFeesPost: BlogPost = {
         .sort((a, b) => a.f(p) - b.f(p))
         .map((r) => `${r.name.split(" (")[0]} ${usd(r.f(p))}`)
         .join(", ");
+
+    // Seller-side rows; `tag` is the row-tag input (commission compared within this table, statements from each broker's page).
+    const sellerRows: Array<{ cells: string[]; tag: TagInput }> = [
+      { cells: ["Dynadot inbound (leads on a Dynadot listing)", `${pct(K.dynadotSeller.pct)}, ${usd(K.dynadotSeller.minCommission)} minimum`, "Not verified", ...at(sellerCost.dynadot)], tag: { who: "Dynadot inbound brokerage", pct: K.dynadotSeller.pct } },
+      { cells: ["Saw.com premium brokerage", `${pct(K.sawSeller.pct)}, ${usd(K.sawSeller.minCommission)} minimum`, "Not verified", ...at(sellerCost.saw)], tag: { who: "Saw.com premium brokerage", pct: K.sawSeller.pct } },
+      {
+        cells: ["Sedo brokerage", `${pct(K.sedoSeller.pct)}; no minimum on .com`, `Yes, ${K.sedoSeller.exclusiveMonths} months or more`, ...at(sellerCost.sedo)],
+        tag: { who: "Sedo brokerage", pct: K.sedoSeller.pct, evidence: { "no-minimum": EVIDENCE.sedoNoMinimum }, scope: { "no-minimum": ".com and other Category I extensions" } },
+      },
+      { cells: ["Atom Plus listing (includes brokerage)", pct(FACTS.sell.atomPlusPct.value), "No", ...at(sellerCost.atomPlus)], tag: { who: "Atom Plus", pct: FACTS.sell.atomPlusPct.value, evidence: { "no-listing-fee": EVIDENCE.atomPlusNoListing } } },
+      { cells: ["MediaOptions", `${pct(K.mediaOptionsSeller.pct)}, ${usd(K.mediaOptionsSeller.minCommission)} minimum`, "Yes", ...at(sellerCost.mediaOptions)], tag: { who: "MediaOptions", pct: K.mediaOptionsSeller.pct } },
+    ];
+    const sellerTags = computeTags(sellerRows.map((r) => r.tag));
 
     return {
       sources: [
@@ -179,18 +196,17 @@ export const domainBrokerFeesPost: BlogPost = {
           type: "table",
           caption: `Seller-side commission at each sale price. Brannans publishes no seller commission (Not verified). Rates from ${cite("Dynadot", "dynadotSellBroker")}, ${cite("Saw.com", "sawFeeSchedule")}, ${cite("Sedo", "sedoBrokerTerms")}, ${cite("Atom", "atomPlusBrokerage")} and ${cite("MediaOptions", "mediaOptionsSell")}.`,
           columns: ["Broker", "Commission", "Exclusive?", usd(small), usd(mid), usd(large)],
-          rows: [
-            ["Dynadot inbound (leads on a Dynadot listing)", `${pct(K.dynadotSeller.pct)}, ${usd(K.dynadotSeller.minCommission)} minimum`, "Not verified", ...at(sellerCost.dynadot)],
-            ["Saw.com premium brokerage", `${pct(K.sawSeller.pct)}, ${usd(K.sawSeller.minCommission)} minimum`, "Not verified", ...at(sellerCost.saw)],
-            ["Sedo brokerage", `${pct(K.sedoSeller.pct)}; no minimum on .com`, `Yes, ${K.sedoSeller.exclusiveMonths} months or more`, ...at(sellerCost.sedo)],
-            ["Atom Plus listing (includes brokerage)", pct(FACTS.sell.atomPlusPct.value), "No", ...at(sellerCost.atomPlus)],
-            ["MediaOptions", `${pct(K.mediaOptionsSeller.pct)}, ${usd(K.mediaOptionsSeller.minCommission)} minimum`, "Yes", ...at(sellerCost.mediaOptions)],
-          ],
+          rows: sellerRows.map((r) => r.cells),
+          tags: { col: 1, rows: sellerTags },
         },
+        // One sentence per tag that fires (TAGS-SPEC rule 3).
+        { type: "p", text: tagSummaries(sellerRows.map((r) => r.tag), sellerTags).join(" ") },
         {
           type: "p",
           text: `Dynadot's ${pct(K.dynadotSeller.outboundPct)} outbound brokerage is for names typically worth ${usd(K.dynadotSeller.outboundTypicalValue)} or more (${cite("Dynadot", "dynadotSellBroker")}). MediaOptions says it sells, on average, ${K.mediaOptionsSeller.sellThroughClaimPct}% of the names it takes, its own figure, which we could not check (${cite("MediaOptions", "mediaOptionsSell")}). Sedo's minimum fee for its Category II extensions is ${K.sedoMinimumFee.categoryTwoMin} USD (${cite("Sedo price list", "sedoPriceList")}).`,
         },
+
+        ...tagMethodBlocks("broker", { pct: lowestPct(sellerRows.map((r) => r.tag)), label: "Dynadot's seller brokerage page", id: "dynadotSellBroker" }),
 
         { type: "h2", id: "what-would-change-this-answer", text: "What would change this answer" },
         {
