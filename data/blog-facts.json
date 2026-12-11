@@ -286,6 +286,12 @@
       "label": "Dynadot: Domain marketplace (10% fee on user listings and auctions, 5% Pay Link)",
       "checked": "2026-12-03"
     },
+    "dynadotOpenMarketplace": {
+      "url": "https://www.dynadot.com/help/question/open-marketplace",
+      "label": "Dynadot help: Open marketplace (10% commission, no listing fee)",
+      "checked": "2026-12-11",
+      "quote": "Commission is 10% of the sale price; there's no listing fee."
+    },
     "dynadotPayLink": {
       "url": "https://www.dynadot.com/help/question/dynadot-pay-link",
       "label": "Dynadot help: How do I create a Dynadot Pay Link? (5% commission)",

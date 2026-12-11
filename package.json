@@ -17,7 +17,9 @@
     "qa:blog-built": "npx tsx scripts/qa-blog-built.ts",
     "build:pdfs": "npx tsx scripts/build-pdfs.ts",
     "qa:reports": "npx tsx scripts/qa-reports.tsx",
-    "qa:answers": "npx tsx scripts/qa-answers.tsx"
+    "qa:answers": "npx tsx scripts/qa-answers.tsx",
+    "qa:tags": "npx tsx scripts/qa-tags.tsx",
+    "test": "npm run -s qa:blog && npm run -s qa:answers && npm run -s qa:tags && npm run -s qa:namesilo-prices && npm run -s qa:reports"
   },
   "dependencies": {
     "@ducanh2912/next-pwa": "^10.2.9",

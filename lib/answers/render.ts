@@ -1,7 +1,31 @@
 import { mentionsIn } from "@/lib/entities";
 import { getSiteUrl, ORG_ID, WEBSITE_ID, OG_IMAGE } from "@/lib/site";
-import { ANSWERS, ANSWERS_DISCLOSURE, ANSWERS_PATH, PILLARS, answerPath, answerSources, answersForPillar, getAnswer, pillar, type Answer } from "./answers";
-import { SRC, fmtDate } from "./facts";
+import { ANSWERS, ANSWERS_DISCLOSURE, ANSWERS_PATH, PILLARS, answerPath, answerRowTags, answerSources, answerTagSummaries, answersForPillar, getAnswer, pillar, type Answer } from "./answers";
+import { SRC, fmtDate, type SrcId } from "./facts";
+import { LOWEST_LISTING_PCT } from "@/lib/tags/marketplace";
+import { TAG_DEFS, tagsAsText, type TagSlug } from "@/lib/tags/tags";
+
+/** "How this was checked" opening line (HTML and Markdown). */
+export const CHECKED_TEXT = "Each value comes from the marketplace's own page, fetched with a plain request on the date shown beside each source.";
+
+/** "How tags are assigned": one line per tag that the page's table uses (name, rule, data used). */
+export function answerTagMethod(a: Answer): { slug: TagSlug; label: string; rule: string; data: SrcId[] }[] {
+  if (a.tagCol === undefined) return [];
+  const used = new Set(answerRowTags(a).flat());
+  const data: Record<TagSlug, SrcId[]> = {
+    "lowest-commission": ["porkbunMarketplaceTerms"],
+    "no-escrow-fee": ["nsBrokerBlog"],
+    "no-listing-fee": ["atomListings", "dynadotOpenMarketplace"],
+    "no-minimum": ["sedoPriceList"],
+  };
+  const rules: Record<TagSlug, string> = {
+    "lowest-commission": `the seller listing commission equals the lowest listing commission stated by the marketplaces on our selling pages (Porkbun, NameSilo Marketplace, Atom, Saw.com, Dynadot, Namecheap, Sedo and Afternic), currently ${LOWEST_LISTING_PCT}%; every marketplace at that rate is tagged, including when the table shows only some of them.`,
+    "no-escrow-fee": "the marketplace's own page states there is no escrow or transaction fee on marketplace sales.",
+    "no-listing-fee": "the marketplace's own page states there is no fee to list (Atom: Standard and Plus listings).",
+    "no-minimum": "the marketplace's own page states there is no minimum commission or fee (Sedo: .com and other Category I extensions).",
+  };
+  return TAG_DEFS.filter((d) => used.has(d.slug) || d.slug === "lowest-commission").map((d) => ({ slug: d.slug, label: d.label, rule: rules[d.slug], data: data[d.slug] }));
+}
 
 const plain = (t: string) => t.replace(/\[([^\]]+)\]\([^)\s]+\)/g, "$1");
 
@@ -123,17 +147,25 @@ export function answerToMarkdown(a: Answer): string {
       `| ${cols.join(" | ")} |`,
       `| ${cols.map(() => "---").join(" | ")} |`,
       ...a.rows.map(
-        (r) =>
-          `| ${[r.name, ...r.cells, fmtDate(rowChecked(r.sources)), r.sources.map((s) => `[${SRC[s].label}](${SRC[s].url})`).join("; ")].map(cell).join(" | ")} |`,
+        (r, i) =>
+          `| ${[r.name, ...r.cells.map((c, j) => c + (j === a.tagCol ? tagsAsText(answerRowTags(a)[i]) : "")), fmtDate(rowChecked(r.sources)), r.sources.map((s) => `[${SRC[s].label}](${SRC[s].url})`).join("; ")].map(cell).join(" | ")} |`,
       ),
     ].join("\n"),
+    ...(answerTagSummaries(a).length ? [answerTagSummaries(a).join(" ")] : []),
     ...a.notes,
   ];
   if (a.steps) parts.push(`## ${a.steps.heading}`, a.steps.items.map((s, i) => `${i + 1}. ${s}`).join("\n"));
   parts.push("## Frequently asked questions", ...a.faqs.map((f) => `### ${f.q}\n\n${f.a}`));
   parts.push(
     "## How this was checked",
-    `Each value comes from the marketplace's own page, fetched with a plain request on ${fmtDate(a.dateModified)}. Pages that returned a bot challenge or an error support no value and are marked Not verified.`,
+    `${CHECKED_TEXT} Pages that returned a bot challenge or an error support no value and are marked Not verified.`,
+    ...(answerTagMethod(a).length
+      ? [
+          `### How tags are assigned\n\nEach tag is the output of a rule over the sourced values, and the same rule runs on every row; a row gets a tag only from a value its own page states.\n\n${answerTagMethod(a)
+            .map((t) => `- **${t.label}**: ${t.rule} Data: ${t.data.map((s) => `[${SRC[s].label}](${SRC[s].url})`).join("; ")}.`)
+            .join("\n")}`,
+        ]
+      : []),
     `## Sources\n\n${answerSources(a)
       .map((s) => `- [${SRC[s].label}](${SRC[s].url}), checked ${fmtDate(SRC[s].checked)}`)
       .join("\n")}`,
