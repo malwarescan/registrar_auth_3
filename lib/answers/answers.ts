@@ -11,16 +11,12 @@ import { computeTags, planBadges, tagSummaries, type BadgePlan, type TagCols, ty
 import { BLOG_POSTS, blogPostPath } from "@/lib/blog/posts";
 import { ALTERNATIVES_GUIDE } from "@/lib/guides/content/alternatives";
 import { HISTORY_SLUG, GUIDES } from "@/lib/guides/guides";
-import { NAMES_SAW, SAW_DISCLOSURE } from "@/lib/site";
 
 export const ANSWERS_PATH = "/answers";
 export const answerPath = (slug: string) => `${ANSWERS_PATH}/${slug}`;
 
 export const ANSWERS_DISCLOSURE =
   "NameMog is run by NameSilo. NameSilo runs the NameSilo Marketplace, its expired-domain auctions and the catch.club backorder service that appear on these pages. They follow the same rule as every other marketplace here: a cell shows a value only when an official page states it, with the date we checked, and otherwise says \"Not verified\".";
-
-/** The page's disclosure: ANSWERS_DISCLOSURE, plus the Saw.com line on pages that list Saw.com. */
-export const answerDisclosure = (a: Answer) => (NAMES_SAW.test(JSON.stringify(a)) ? `${ANSWERS_DISCLOSURE} ${SAW_DISCLOSURE}` : ANSWERS_DISCLOSURE);
 
 export type PillarId = "sell" | "buy" | "expired";
 export type Pillar = { id: PillarId; heading: string; href: string; title: string };

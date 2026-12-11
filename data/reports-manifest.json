@@ -4,15 +4,15 @@
    "slug": "premium-domain-brokers-compared",
    "path": "/reports/premium-domain-brokers-compared.pdf",
    "pages": 10,
-   "bytes": 506191,
-   "sha256": "7cbad163effaf97c45056844a62ad2be3877480d9cfc3aee43678742d63c8794"
+   "bytes": 505369,
+   "sha256": "48ff4a8ed7578b3cb2bd5a321522b45c19a76e12fdae0a60f867a17ffa308f68"
   },
   {
    "slug": "domain-broker-fees-buyer-and-seller",
    "path": "/reports/domain-broker-fees-buyer-and-seller.pdf",
    "pages": 6,
-   "bytes": 293344,
-   "sha256": "17d8f46aa6e1f996910953a81688c3da50dcd143f96a54a24036c7b80afd74ef"
+   "bytes": 292459,
+   "sha256": "4416c674f0070a5d3c1aaef70876c91e73739829549d443874b2fcd494ada7ec"
   },
   {
    "slug": "who-owns-this-domain-what-a-lookup-shows",
@@ -60,15 +60,15 @@
    "slug": "buy-listed-domain-buy-now-lease-to-own-or-broker",
    "path": "/reports/buy-listed-domain-buy-now-lease-to-own-or-broker.pdf",
    "pages": 9,
-   "bytes": 369217,
-   "sha256": "f3e8134df016f53ffd548413b62d7993eacd1e0fb1f9c0e759f7c192a4058b1e"
+   "bytes": 368331,
+   "sha256": "1c7379d6a637f03c08b7af2d5576298bac960d4dc6bf04a5a0c79d29102ed791"
   },
   {
    "slug": "domain-taken-which-route-to-take",
    "path": "/reports/domain-taken-which-route-to-take.pdf",
    "pages": 7,
-   "bytes": 277277,
-   "sha256": "d182b0273e85a3edf7b8243755c7b85e0c4ec1157f95b86f6f8a50346265b2d4"
+   "bytes": 276385,
+   "sha256": "b51316888735bd017302207573eed91c808114a54e56b1c68e931190aaef9cec"
   },
   {
    "slug": "paying-for-a-domain-through-escrow",
@@ -88,8 +88,8 @@
    "slug": "where-to-sell-a-domain-commissions-and-payouts",
    "path": "/reports/where-to-sell-a-domain-commissions-and-payouts.pdf",
    "pages": 11,
-   "bytes": 470700,
-   "sha256": "2c087f0172792f1c8d5f2b0d334fa6f23ded34740a268292a48d3c2ada6c3d47"
+   "bytes": 469876,
+   "sha256": "d76c6f06b7388b1aa8f7f4d0ca239d17cc59b40bca7cfbf690f89aea4e84a51f"
   },
   {
    "slug": "reach-a-domain-owner-when-whois-is-redacted",
