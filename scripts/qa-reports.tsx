@@ -107,8 +107,9 @@ for (const raw of approved) {
     else assert(`${post.slug}: unlinked owner source has no URL ${s.id}`, !flat.includes(squash(s.url)));
   }
   if (post.dataset) for (const ext of ["json", "csv"]) assert(`${post.slug}: dataset ${ext} URL`, flat.includes(`${site}/data/${post.slug}.${ext}`));
-  const notVerified = JSON.stringify(post.blocks).match(/Not verified/g)?.length ?? 0;
-  if (notVerified) assert(`${post.slug}: "Not verified" kept`, (text.match(/Not\s+verified/g)?.length ?? 0) >= 1);
+  // No lack disclaimer in the PDF: a missing fact is a blank cell, explained once in the disclosure.
+  const lack = text.match(/.{0,60}\b(not\s+verified|not\s+stated|not\s+published|no\s+record|not\s+checked)\b.{0,30}/i);
+  assert(`${post.slug}: no lack phrase in PDF text`, !lack, lack?.[0]);
   assert(`${post.slug}: no hub-meta in PDF text`, !hubMeta.test(text), text.match(hubMeta)?.[0]);
   // "best", "#1", "winner" or ratings appear in the PDF only where the article itself uses the word.
   for (const w of new Set((text.match(new RegExp(banned.source, "gi")) ?? []).map((x) => x.toLowerCase())))

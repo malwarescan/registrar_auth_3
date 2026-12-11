@@ -118,7 +118,9 @@ for (const a of ANSWERS) {
   const nsRows = a.rows.filter((r) => /NameSilo/.test(r.name));
   const ns = nsRows.length > 0;
   if (ns) assert(`${id}: a NameSilo row keeps a Not-verified cell`, nsRows.some((r) => r.cells.some((c) => c.includes(NOT_VERIFIED))));
-  if (/NameSilo/.test(a.answer) || ns) assert(`${id}: page names a NameSilo limitation`, /NameSilo[^.]*Not verified|Not verified[^.]*NameSilo|NameSilo's [^.]* is Not verified|NameSilo's [^.]* are Not verified/.test(text));
+  // Prose never disclaims what a company (NameSilo included) lacks; a missing fact is a blank cell (qa-blank-cells).
+  const prose = [a.question, a.metaTitle, a.metaDescription, a.answer, a.tableHeading, a.tableCaption, ...a.notes, ...(a.steps?.items ?? []), ...a.faqs.flatMap((f) => [f.q, f.a])].join(" ");
+  assert(`${id}: no lack phrase in the answer, notes, meta or FAQs`, !/not verified|not stated|not published|no record|not checked/i.test(prose), prose.match(/.{0,60}(not verified|not stated|not published|no record|not checked)/i)?.[0]);
   assert(`${id}: no first-person sales copy`, !/that's us|we're biased|NameSilo is #1|choose NameSilo|sign up/i.test(text));
   assert(`${id}: other marketplaces on the page`, a.rows.filter((r) => !/NameSilo|catch\.club/.test(r.name)).length >= 2);
 

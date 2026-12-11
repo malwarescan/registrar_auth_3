@@ -34,7 +34,7 @@ export const plainText = (text: string) =>
 export const BYLINE = `${SITE_NAME} research`;
 
 /** Closing disclosure, shown at the end of every post after the sources. */
-export const CLOSING_DISCLOSURE = `${OPERATOR_DISCLOSURE} ${OPERATOR.name} sells domain registrations and runs the NameSilo Marketplace mentioned in some posts. Every fee, period and capability here, NameSilo's included, comes from the official page listed under Sources with the date it was checked; anything we could not confirm on an official page says "Not verified".`;
+export const CLOSING_DISCLOSURE = `${OPERATOR_DISCLOSURE} ${OPERATOR.name} sells domain registrations and runs the NameSilo Marketplace mentioned in some posts. Every fee, period and capability here, NameSilo's included, comes from the official page listed under Sources with the date it was checked; a blank table cell means no source we could read states it.`;
 
 /** Heading of the compact list at the bottom of every post (anchor id "sources"). */
 export const SOURCES_HEADING = "Sources & methodology";

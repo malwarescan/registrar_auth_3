@@ -72,7 +72,7 @@ export const SRC = {
   ncTotp: { url: "https://www.namecheap.com/support/knowledgebase/article.aspx/9253/45/how-can-i-enabledisable-twofactor-authentication/", label: "Namecheap KB: two-factor authentication (authenticator app is one option; tld.reviews capture)", checked: "2026-09-10" },
 
   // Backorder evidence (urlsnatcher research)
-  dropcatch: { url: "https://www.dropcatch.com/hiw/overview", label: "DropCatch: How it works (charged only on success; current price not verified on an official page)", checked: "2026-11-30" },
+  dropcatch: { url: "https://www.dropcatch.com/hiw/overview", label: "DropCatch: How it works (charged only on success)", checked: "2026-11-30" },
 } satisfies Record<string, Source>;
 
 /* ------------------------------------------------------------- price facts */
@@ -161,7 +161,7 @@ export const REGISTRARS: Record<RegistrarKey, RegistrarFacts> = {
     disclosureWorkflow: nv(),
     twoFactor: { value: "Authenticator app ✓", source: SRC.ncTotp },
     whoFor: "Owners who want free Domain Privacy on a .com, their own nameservers and authenticator-app 2FA.",
-    whoNotFor: "Anyone who needs the rest of this table confirmed today; Namecheap's marketplace and security pages returned a bot challenge when we checked (30 November 2026), so those cells stay \"Not verified\".",
+    whoNotFor: "Buyers comparing marketplace and post-login security terms: Namecheap's pages on those returned a bot challenge to our request on 30 November 2026, so this table can't compare them.",
   },
   namesilo: {
     name: "NameSilo",
@@ -191,7 +191,7 @@ export const REGISTRARS: Record<RegistrarKey, RegistrarFacts> = {
     disclosureWorkflow: nv(),
     twoFactor: { value: "Authenticator app or WebAuthn security key; SMS not mentioned", source: SRC.pb2fa },
     whoFor: "Buyers who want free WHOIS privacy, any nameservers, security-key 2FA, and a marketplace with auctions.",
-    whoNotFor: "Anyone who needs a documented extra check on domain changes after login; we found none in the Porkbun pages we checked (\"Not verified\").",
+    whoNotFor: "Buyers who choose a registrar by its post-login change checks: this table shows those only where a page we could read states them.",
   },
 };
 

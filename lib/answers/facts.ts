@@ -2,7 +2,7 @@
  * Dated, sourced facts for the /answers pages (SPEC: citations/tld_hubs/analysis/answer-hubs-2026-12-09/SPEC.md).
  *
  * Rule: no number, fee or capability enters an answer page unless it is here with an official source that was
- * fetched on the check date, and the exact words on that page (`quote`). Unknown = "Not verified", never a ✗.
+ * fetched on the check date, and the exact words on that page (`quote`). Unknown = the NOT_VERIFIED sentinel (printed as a blank cell), never a ✗.
  * Every page was fetched with a plain curl GET on 9 December 2026 (local time, UTC+8); raw HTML, HTTP status and
  * sha256 per page: citations/tld_hubs/analysis/answer-hubs-2026-12-09/namemog-captures/manifest.jsonl.
  * A page that answered with a bot challenge or an error (HTTP 403/404) is recorded with its status and supports
@@ -221,7 +221,11 @@ export const T = {
     quote: "Top Level Domains (TLD) - Category I No minimum fee",
   },
   atomPayout: nv("atomSellerTerms", "payout methods not stated in the seller terms"),
-  atomBuyerFee: nv("atomBuyerTerms", "no buyer fee stated; a same-day cancellation costs 5%"),
+  atomBuyerFee: {
+    value: "A same-day refund of an outright purchase costs 5%",
+    src: "atomBuyerTerms",
+    quote: "A same-day refund may be possible for an outright purchase if the transfer has not started (5% fee).",
+  },
   atomIsSquadhelp: {
     value: "Squadhelp LLC does business as Atom",
     src: "atomSellerTerms",

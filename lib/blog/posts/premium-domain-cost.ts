@@ -27,7 +27,7 @@ export const premiumDomainCostPost: BlogPost = {
     ],
     rejectedAlternatives: [
       { option: "Answer 'are premium domains worth it' with a verdict", why: "Worth depends on the buyer's plans, which no official page can source; the post gives the cost rule and the 10-year arithmetic instead." },
-      { option: "Quote premium renewal prices per registry", why: "Radix, Identity Digital and Google Registry give premium prices to registrars on rate cards or through EPP, not on a public page; the renewal rule of each stays Not verified." },
+      { option: "Quote premium renewal prices per registry", why: "Radix, Identity Digital and Google Registry give premium prices to registrars on rate cards or through EPP, not on a public page." },
       { option: "Use another registrar's renewal prices for the standard-name comparison", why: "The repo holds a dated NameSilo price snapshot; mixing registrars would change two inputs at once." },
     ],
     artifacts: ["data/blog-facts.json", "data/namesilo-prices.json", "citations/tld_hubs/analysis/namemog-blog-2026-12-04/manifest.jsonl"],
@@ -122,7 +122,7 @@ export const premiumDomainCostPost: BlogPost = {
           type: "list",
           items: [
             `**Registered or not.** Look the name up in ${cite("ICANN Lookup", "icannLookup")}. No registration record means any premium price is the registry's; a registrar, creation date and expiry date mean someone holds it and the price is theirs.`,
-            "**Who quoted the price.** A registrar's premium price for an available name comes from a registry tier, plus any registrar markup (Not verified); a marketplace listing, a parked page with a price or a broker shows the holder's asking price.",
+            "**Who quoted the price.** A registrar's premium price for an available name comes from a registry tier, plus any registrar markup; a marketplace listing, a parked page with a price or a broker shows the holder's asking price.",
             "**This name's renewal price.** Not the extension's advertised renewal: the amount your registrar will charge for this specific name next year.",
             `**How long you'll keep it.** A one-time price and a recurring price diverge every year; the tables below use ${years} years.`,
             `**Fees on an aftermarket purchase.** Who pays the escrow fee (buyer, seller or 50/50 at ${cite("Escrow.com", "escrowWhoPays")}), and whether the marketplace checkout already covers it.`,
@@ -136,7 +136,7 @@ export const premiumDomainCostPost: BlogPost = {
           items: [
             `**Look the name up (free, a minute).** ${cite("ICANN Lookup", "icannLookup")} tells you whether the name is registered. Unregistered plus a premium price means a registry premium; registered plus a price means an aftermarket listing.`,
             `**For a registry premium, read the renewal line before paying (free, at checkout).** ${cite(`Section ${R.section} of ICANN's base registry agreement`, "icannBaseRa")} makes uniform renewal pricing the default and allows a higher renewal only with your express agreement after clear and conspicuous disclosure; the stated purpose is "${R.quotes.purpose}".`,
-            `**For an aftermarket name, price the purchase (asking price plus fees).** ${cite("Escrow.com's", "escrowFees")} fee on ${usd(price)} is ${usd(fee)} (${pct(first.ratePct)}, ${usd(first.minFee, true)} minimum); a marketplace checkout's buyer-side fee varies by marketplace, and Sedo's is Not verified.`,
+            `**For an aftermarket name, price the purchase (asking price plus fees).** ${cite("Escrow.com's", "escrowFees")} fee on ${usd(price)} is ${usd(fee)} (${pct(first.ratePct)}, ${usd(first.minFee, true)} minimum); a marketplace checkout's buyer-side fee varies by marketplace.`,
             `**Confirm this name's renewal price (free, before paying).** Ask the registrar or seller in writing. Under the ${cite("base registry agreement", "icannBaseRa")} a registry may also raise uniform renewal prices with at least ${P.baseRaRenewalNoticeDays.value} days' notice to registrars, or ${P.baseRaRenewalNoticeDays.shortNoticeDays} days in limited cases (section ${P.baseRaRenewalNoticeDays.section}).`,
             `**Add up ${years} years (a minute).** First-year price, plus fees, plus ${renewals} renewals at the renewal price you confirmed. Use the tables below for a ${usd(price)} name.`,
             `**Renew ahead of a noticed increase if your registrar offers it (periods of 1 to ${P.baseRaRenewAtCurrentPrice.maxYears} years).** ${cite(`Section ${P.baseRaRenewAtCurrentPrice.section}`, "icannBaseRa")} requires registries to offer registrars renewals at the current price, before a noticed increase, for 1 to ${P.baseRaRenewAtCurrentPrice.maxYears} years at the registrar's discretion; whether you get that option is your registrar's choice.`,
@@ -180,10 +180,10 @@ export const premiumDomainCostPost: BlogPost = {
         {
           type: "list",
           items: [
-            `**A country-code extension.** Section ${R.section} is in the ${cite("base agreement", "icannBaseRa")} for generic extensions; .io, .co and other country codes renew under their registry's own terms, which are Not verified here.`,
+            `**A country-code extension.** Section ${R.section} is in the ${cite("base agreement", "icannBaseRa")} for generic extensions; .io, .co and other country codes renew under their registry's own terms; check the registry's.`,
             `**A registry changes a tier.** ${cite("Radix", "radixPolicies")} says a Pricing Tier's price "may be updated from time to time at Radix's discretion subject to the terms established in the registry-registrar agreement", which isn't on any Radix page we could read.`,
             `**Renewal price increases.** Under the ${cite("base registry agreement", "icannBaseRa")}, a registry can raise uniform renewal prices after at least ${P.baseRaRenewalNoticeDays.value} days' notice to registrars, or ${P.baseRaRenewalNoticeDays.shortNoticeDays} days in the limited cases section ${P.baseRaRenewalNoticeDays.section} sets out; NameSilo's prices above are from ${asOf}.`,
-            "**Registrar markup on premium names.** The tables use the registry's premium price as the price you pay; what a registrar adds on top of a registry premium is Not verified.",
+            "**Registrar markup on premium names.** The tables use the registry's premium price as the price you pay; a registrar may add a markup on top.",
             `**Paying by card or PayPal.** ${cite("Escrow.com", "escrowFees")} adds ${pct(E.cardOrPaypalExtraPct.value)} for card or PayPal in its $0 to ${usd(E.cardOrPaypalMaxAmount.value)} tier (${usd(round2((price * E.cardOrPaypalExtraPct.value) / 100), true)} on ${usd(price)}); the tables assume a wire or another method without that fee, and a US buyer: Escrow.com adds ${usd(E.intlWireBuyerFee.value, true)} when a buyer outside the US pays by international wire, whoever pays the escrow fee.`,
             `**Who pays the escrow fee.** ${cite("Escrow.com", "escrowWhoPays")} lets the buyer pay 100%, the seller pay 100%, or a 50/50 split, which moves the aftermarket rows by up to ${usd(fee)} on ${usd(price)}.`,
           ],
@@ -195,7 +195,7 @@ export const premiumDomainCostPost: BlogPost = {
           items: [
             {
               question: "How much does a premium domain cost?",
-              answer: `Sellers set a one-time price: the middle half of ${V.n.toLocaleString("en-US")} aftermarket sales DNJournal reported in 2026 went for ${usd(V.all.p25)} to ${usd(V.all.p75)}, with a .com median of ${usd(V.byExtension.com.median)}; DNJournal lists only the higher-value reported sales. Registries set tiers: Radix counts ${radixListed} of its H1 2026 premiums at ${usd(p1.perYear)}, ${usd(p2.perYear)} or ${usd(p3.perYear)} a year. Identity Digital's and Google Registry's prices are Not verified.`,
+              answer: `Sellers set a one-time price: the middle half of ${V.n.toLocaleString("en-US")} aftermarket sales DNJournal reported in 2026 went for ${usd(V.all.p25)} to ${usd(V.all.p75)}, with a .com median of ${usd(V.byExtension.com.median)}; DNJournal lists only the higher-value reported sales. Registries set tiers: Radix counts ${radixListed} of its H1 2026 premiums at ${usd(p1.perYear)}, ${usd(p2.perYear)} or ${usd(p3.perYear)} a year.`,
             },
             {
               question: "Is a premium domain a one-time fee?",
@@ -203,7 +203,7 @@ export const premiumDomainCostPost: BlogPost = {
             },
             {
               question: "Why do premium domains renew at a higher price?",
-              answer: `Because the registry put the name in a price tier and you accepted that tier's renewal price when you registered it. Section ${R.section} of ICANN's base registry agreement allows a higher renewal only with your express agreement at registration. Radix says each tier may carry its own renewal price; Identity Digital's and Google Registry's premium renewal rules are Not verified.`,
+              answer: `Because the registry put the name in a price tier and you accepted that tier's renewal price when you registered it. Section ${R.section} of ICANN's base registry agreement allows a higher renewal only with your express agreement at registration. Radix says each tier may carry its own renewal price.`,
             },
             {
               question: "What does a premium domain cost over 10 years?",

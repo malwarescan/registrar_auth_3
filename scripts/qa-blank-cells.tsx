@@ -6,6 +6,10 @@
  * Checks every table the site renders: blog posts (HTML blocks, .md twins, PDF report tables), answers (.md twins),
  * guides (.md twins), and, when a production build exists, every <td> in the prerendered HTML and every
  * markdown table in the prerendered route bodies. Verbatim quotes (<q>, <blockquote>) are left out of the check.
+ *
+ * Prose too: no page, FAQ, meta description, JSON-LD block, .md twin or PDF text says a company's fee or term is
+ * "Not verified", "Not stated", "Not published", "No record" or "Not checked". Allowed: verbatim quotes and the one
+ * methodology line (BLANK_CELL_NOTE).
  */
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
@@ -55,6 +59,43 @@ export function htmlCells(html: string): string[] {
   );
 }
 
+/** Lack phrases that must not appear in body prose either. */
+export const PROSE_LACK = /\b(not verified|not stated|not published|no record|not checked|unverified)\b/i;
+
+/** A "quote" that is only the lack phrase itself is our wording, not a source's, so it is still checked. */
+const BARE_PHRASE = new RegExp(`^\\s*${PROSE_LACK.source}\\s*[.)]?\\s*$`, "i");
+
+/** Visible text plus meta content and JSON-LD of an HTML page; app scripts, styles and verbatim quotes removed. */
+export function htmlProse(html: string): string {
+  const meta = [...html.matchAll(/<meta\b[^>]*content="([^"]*)"/gi)].map((m) => m[1]).join(" \n ");
+  const ld = [...html.matchAll(/<script[^>]*application\/ld\+json[^>]*>([\s\S]*?)<\/script>/gi)].map((m) => m[1]).join(" \n ");
+  const body = html
+    .replace(/<script\b[\s\S]*?<\/script>/gi, " ")
+    .replace(/<style\b[\s\S]*?<\/style>/gi, " ")
+    .replace(/<(q|blockquote)\b[^>]*>([\s\S]*?)<\/\1>/gi, (all, _t, inner) => (BARE_PHRASE.test(inner) ? all : " "))
+    .replace(/<[^>]+>/g, " ");
+  return [body, meta, ld].join(" \n ").replace(/&amp;/g, "&").replace(/&#x27;|&#39;/g, "'").replace(/&quot;/g, '"');
+}
+
+/** Markdown or plain text with quoted passages ("…", > blocks) removed. */
+export function textProse(text: string): string {
+  return text
+    .split("\n")
+    .filter((l) => !l.trim().startsWith(">"))
+    .join("\n")
+    .replace(/[“"]([^”"\n]*)[”"]/g, (all, inner) => (BARE_PHRASE.test(inner) ? all : " "));
+}
+
+/** Every string inside a value (the PDF report model), one per line. */
+const strings = (v: unknown): string[] =>
+  typeof v === "string" ? [v] : Array.isArray(v) ? v.flatMap(strings) : v && typeof v === "object" ? Object.values(v).flatMap(strings) : [];
+
+const checkProse = (where: string, text: string) => {
+  const t = text.split(BLANK_CELL_NOTE).join(" ");
+  const hits = [...t.matchAll(new RegExp(`.{0,80}${PROSE_LACK.source}.{0,40}`, "gi"))].map((m) => m[0].replace(/\s+/g, " "));
+  assert(`${where}: no lack phrase in prose`, hits.length === 0, hits.join(" || "));
+};
+
 const check = (where: string, cells: string[]) => {
   const bad = cells.filter((c) => CELL_FILLER_ANYWHERE.test(c));
   assert(`${where}: no filler in table cells`, bad.length === 0, bad.slice(0, 3).join(" | "));
@@ -65,6 +106,11 @@ for (const f of ["Not verified", "Not verified (HTTP 403)", "not listed", "Not s
   assert(`blankCell blanks "${f}"`, blankCell(f) === "");
 for (const v of ["7.5%", "✓", "None", "$19.99 consultative fee"]) assert(`blankCell keeps "${v}"`, blankCell(v) === v);
 assert("the test sees filler", markdownCells("| a | b |\n| --- | --- |\n| X | Not verified |").some((c) => CELL_FILLER_ANYWHERE.test(c)));
+assert("a quoted bare lack phrase is still caught", PROSE_LACK.test(textProse('those cells stay "Not verified".')));
+assert("the prose test sees a lack phrase", PROSE_LACK.test(htmlProse("<p>Sedo's minimum is Not verified.</p>")));
+assert("the prose test sees FAQ JSON-LD", PROSE_LACK.test(htmlProse('<script type="application/ld+json">{"text":"fees not stated"}</script>')));
+assert("the prose test sees meta descriptions", PROSE_LACK.test(htmlProse('<meta name="description" content="terms Not verified"/>')));
+assert("prose quotes are left out", !PROSE_LACK.test(htmlProse("<p>It says <q>not published yet</q>.</p>")) && !PROSE_LACK.test(textProse('It says "not published yet".')));
 assert("quotes are left out", htmlCells('<td><q>not verified by us</q> 5%</td>').every((c) => !CELL_FILLER_ANYWHERE.test(c)));
 
 /* Methodology states the meaning of a blank cell, once. */
@@ -78,12 +124,22 @@ for (const raw of BLOG_POSTS) {
   const tables = post.blocks.filter((b) => b.type === "table");
   check(`blog ${post.slug} (HTML)`, tables.flatMap((t) => t.rows.flatMap((r) => r.slice(1))));
   check(`blog ${post.slug} (.md)`, markdownCells(postToMarkdown(post)));
-  if (raw.status === "approved") check(`blog ${post.slug} (PDF)`, buildReportModel(post.slug).tables.flatMap((t) => t.rows.flatMap((r) => r.slice(1))));
+  if (raw.status === "approved") {
+    check(`blog ${post.slug} (PDF)`, buildReportModel(post.slug).tables.flatMap((t) => t.rows.flatMap((r) => r.slice(1))));
+    checkProse(`blog ${post.slug} (.md)`, textProse(postToMarkdown(post)));
+    checkProse(`blog ${post.slug} (PDF)`, textProse(strings(buildReportModel(post.slug)).join("\n")));
+  }
 }
 
 /* Answers and guides: the .md twins share the page's cell rendering. */
-for (const a of ANSWERS) check(`answers ${a.slug} (.md)`, markdownCells(answerToMarkdown(a)));
-for (const g of GUIDES.filter(hasMarkdown)) check(`guides ${g.slug} (.md)`, markdownCells(guideToMarkdown(g)));
+for (const a of ANSWERS) {
+  check(`answers ${a.slug} (.md)`, markdownCells(answerToMarkdown(a)));
+  checkProse(`answers ${a.slug} (.md)`, textProse(answerToMarkdown(a)));
+}
+for (const g of GUIDES.filter(hasMarkdown)) {
+  check(`guides ${g.slug} (.md)`, markdownCells(guideToMarkdown(g)));
+  checkProse(`guides ${g.slug} (.md)`, textProse(guideToMarkdown(g)));
+}
 
 /* Production build, when present: every prerendered page and route body. */
 const ROOT = join(".next", "server", "app");
@@ -101,6 +157,7 @@ if (existsSync(ROOT)) {
   for (const f of files) {
     const text = readFileSync(f, "utf8");
     check(f, f.endsWith(".html") ? htmlCells(text) : markdownCells(text));
+    checkProse(f, f.endsWith(".html") ? htmlProse(text) : textProse(text));
   }
 } else console.warn("WARN: no .next build; built-HTML cell gates skipped");
 

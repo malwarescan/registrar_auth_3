@@ -28,7 +28,7 @@ export const takenDomainRoutePost: BlogPost = {
     numbers: [{ label: "Example asking price used in the cost table", value: "$2,000", source: "Illustrative input; the fee is computed from data/blog-facts.json escrow tiers", date: "2026-12-03" }],
     rejectedAlternatives: [
       { option: "Rank the routes from cheapest to dearest", why: "The cheapest route (a backorder) is only open when the status shows expiry or redemption, so a ranking would send readers to a route that cannot work for a held domain." },
-      { option: "Quote broker and DropCatch fees", why: "Neither fee is on an official page we could read on 3 December 2026; they stay Not verified." },
+      { option: "Quote broker and DropCatch fees", why: "Neither fee is on an official page we could read on 3 December 2026." },
     ],
     artifacts: ["data/blog-facts.json", "citations/tld_hubs/analysis/namemog-blog-2026-12-03/manifest.jsonl"],
   },
@@ -113,7 +113,7 @@ export const takenDomainRoutePost: BlogPost = {
             `**Look the domain up (free, a minute).** Search it in ${cite("ICANN Lookup", "icannLookup")} and note the registrar, the expiry date, the creation date and every status code.`,
             `**Read the status (free).** clientTransferProhibited is the normal registrar lock and says nothing about a sale. redemptionPeriod means the registrar has asked the registry to delete the domain; clientHold means it doesn't resolve, which ${cite("ICANN", "icannEpp")} says is usually enacted during legal disputes, non-payment or when the domain is subject to deletion.`,
             `**If it is in redemption or pendingDelete, backorder it (pay only on success).** Release comes after up to ${I.redemptionDays.value} days of redemption and ${I.pendingDeleteDays.value} days of pendingDelete. catch.club charges a sole backorder holder a ${N.catchClubFee.value} if it catches the name; with several backorders it runs a private auction (${cite("NameSilo blog", "nsBlogBackorders")}).`,
-            `**If it has just expired, find the registrar's auction (bid plus renewal).** At NameSilo the auction opens on day ${N.expiredAuctionStartDay.value}, the owner can renew until day ${N.expiredRenewBeforeDay.value}, and bidding ends on day ${N.expiredAuctionEndDay.value} (${cite("NameSilo auction FAQ", "nsExpiredAuctions")}); other registrars' auction timing is Not verified.`,
+            `**If it has just expired, find the registrar's auction (bid plus renewal).** At NameSilo the auction opens on day ${N.expiredAuctionStartDay.value}, the owner can renew until day ${N.expiredRenewBeforeDay.value}, and bidding ends on day ${N.expiredAuctionEndDay.value} (${cite("NameSilo auction FAQ", "nsExpiredAuctions")}); other registrars set their own auction timing.`,
             `**If it is listed, buy it (asking price plus any fee you agreed to pay).** Use the marketplace checkout, or Escrow.com for a private deal: ${pct(first.ratePct)} with a ${usd(first.minFee, true)} minimum on deals up to ${usd(first.upTo)} (plus ${pct(E.cardOrPaypalExtraPct.value)} by card or PayPal), and ${E.typicalBusinessDays.value} business days for most transactions (${cite("Escrow.com", "escrowFees")}).`,
             `**If it is held but unlisted, make contact (free, or a broker's fee).** Use the offer form on a parked page or the privacy forwarding address; at NameSilo, WHOIS privacy shows a PrivacyGuardian.org address that forwards to the owner (${cite("NameSilo WHOIS privacy", "nsWhoisPrivacy")}).`,
             `**If a trademark is being abused, consider UDRP (${usd(U.wipoSingle1to5.value)} plus legal advice).** While a UDRP case the registrar knows about is pending, the registrar must deny any transfer to another registrar (${cite("Transfer Policy", "icannTransferPolicy")} section ${I.mustDenyPendingUdrp.section}).`,
@@ -128,7 +128,7 @@ export const takenDomainRoutePost: BlogPost = {
         },
         {
           type: "table",
-          caption: `Cost and wait by route, from ${cite("NameSilo's backorder post", "nsBlogBackorders")}, ${cite("auction FAQ", "nsExpiredAuctions")} and ${cite("Marketplace page", "nsMarketplace")}, ${cite("broker post", "nsBrokerBlog")} and ${cite("pricing page", "nsPricing")}, ${cite("Escrow.com's fees", "escrowFees")}, ${cite("escrow duration FAQ", "escrowDuration")} and ${cite("transfer-time FAQ", "escrowTransferTime")}, ${cite("WIPO's fees", "wipoFees")} and ${cite("guide", "wipoGuide")}, the ${cite("UDRP", "icannUdrp")}, and ICANN's ${cite("ERRP page", "icannErrp")} and ${cite("renewal FAQ", "icannRenewalFaq")}. The escrow example uses a ${usd(example)} asking price; "Not verified" means no official page states it.`,
+          caption: `Cost and wait by route, from ${cite("NameSilo's backorder post", "nsBlogBackorders")}, ${cite("auction FAQ", "nsExpiredAuctions")} and ${cite("Marketplace page", "nsMarketplace")}, ${cite("broker post", "nsBrokerBlog")} and ${cite("pricing page", "nsPricing")}, ${cite("Escrow.com's fees", "escrowFees")}, ${cite("escrow duration FAQ", "escrowDuration")} and ${cite("transfer-time FAQ", "escrowTransferTime")}, ${cite("WIPO's fees", "wipoFees")} and ${cite("guide", "wipoGuide")}, the ${cite("UDRP", "icannUdrp")}, and ICANN's ${cite("ERRP page", "icannErrp")} and ${cite("renewal FAQ", "icannRenewalFaq")}. The escrow example uses a ${usd(example)} asking price; a blank cell means no source we could read states it.`,
           columns: ["Route", "What you pay", "Earliest you hold it", "How long it takes"],
           rows: [
             ["Backorder (catch.club, sole backorder)", `${N.catchClubFee.value}, only on success`, "When the registry releases the name", `Up to ${longest} days after expiry`],
@@ -145,7 +145,7 @@ export const takenDomainRoutePost: BlogPost = {
         {
           type: "list",
           items: [
-            "**A country-code extension.** The status and lifecycle rules above are ICANN's for generic extensions; extensions such as .io or .co follow their registry's rules, which are Not verified here.",
+            "**A country-code extension.** The status and lifecycle rules above are ICANN's for generic extensions; extensions such as .io or .co follow their registry's rules; check the registry's.",
             `**The owner renews.** Any renewal before deletion ends the backorder route; at NameSilo a renewal before day ${N.expiredRenewBeforeDay.value} cancels the expired auction (${cite("NameSilo auction FAQ", "nsExpiredAuctions")}).`,
             `**A new listing or a price drop.** A held domain can be listed at any time, which moves it from the outreach row to the listed row.`,
             `**A UDRP case already pending.** The registrar must refuse a transfer to another registrar until it ends (${cite("Transfer Policy", "icannTransferPolicy")} section ${I.mustDenyPendingUdrp.section}), so a purchase can't close by registrar transfer in the meantime.`,

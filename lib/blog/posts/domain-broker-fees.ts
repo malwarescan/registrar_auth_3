@@ -33,7 +33,7 @@ export const domainBrokerFeesPost: BlogPost = {
     ],
     rejectedAlternatives: [
       { option: "Rank the brokers", why: "No buyer-side broker publishes an acquisition success rate or the discount it negotiates, so the fee is the only comparable number; the post shows the fee at each price and where the order changes." },
-      { option: "Fill GoDaddy's and DomainAgents' fees from a third-party page", why: "Both official pages returned HTTP 403 to a plain request on 8 December 2026; their fees stay Not verified." },
+      { option: "Fill GoDaddy's and DomainAgents' fees from a third-party page", why: "Both official pages returned HTTP 403 to a plain request on 8 December 2026; the tables carry only fees an official page we could read states." },
       { option: "Include Grit Brokerage and Lumis in the fee tables", why: "Neither publishes an amount; Lumis says only that it charges after the domain is secured." },
     ],
     artifacts: [
@@ -169,7 +169,7 @@ export const domainBrokerFeesPost: BlogPost = {
         { type: "h2", id: "buyer-cost", text: "What a buyer pays on top of the price" },
         {
           type: "table",
-          caption: `Upfront fee plus commission at each agreed price, ordered by the ${usd(mid)} column. Closing costs differ: Sedo includes its Domain Transfer Service free, Atom handles escrow (cost Not verified), Brannans adds Escrow.com fees, and Saw.com's schedule excludes bank, processing and other transaction fees. GoDaddy's and DomainAgents' broker pages returned HTTP ${K.blocked.http} on ${blocked}, so their fees are Not verified.`,
+          caption: `Upfront fee plus commission at each agreed price, ordered by the ${usd(mid)} column. Closing costs differ: Sedo includes its Domain Transfer Service free, Atom handles escrow, Brannans adds Escrow.com fees, and Saw.com's schedule excludes bank, processing and other transaction fees. GoDaddy's and DomainAgents' broker pages returned HTTP ${K.blocked.http} to our plain request on ${blocked}, so their rows carry no figures.`,
           columns: ["Broker", "Upfront", "Commission", usd(small), usd(mid), usd(large)],
           rows: [
             ...buyerRows.map((r) => [r.name, r.upfront, r.commission, ...at(r.f)]),
@@ -196,7 +196,7 @@ export const domainBrokerFeesPost: BlogPost = {
         { type: "h2", id: "seller-cost", text: "What a seller pays out of the sale" },
         {
           type: "table",
-          caption: `Seller-side commission at each sale price. Brannans publishes no seller commission (Not verified). Rates from ${cite("Dynadot", "dynadotSellBroker")}, ${cite("Saw.com", "sawFeeSchedule")}, ${cite("Sedo", "sedoBrokerTerms")}, ${cite("Atom", "atomPlusBrokerage")} and ${cite("MediaOptions", "mediaOptionsSell")}.`,
+          caption: `Seller-side commission at each sale price. Rates from ${cite("Dynadot", "dynadotSellBroker")}, ${cite("Saw.com", "sawFeeSchedule")}, ${cite("Sedo", "sedoBrokerTerms")}, ${cite("Atom", "atomPlusBrokerage")} and ${cite("MediaOptions", "mediaOptionsSell")}.`,
           columns: ["Broker", "Commission", "Exclusive?", usd(small), usd(mid), usd(large)],
           rows: sellerRows.map((r) => r.cells),
           tags: { rows: sellerTags, plan: sellerPlan },
@@ -214,10 +214,10 @@ export const domainBrokerFeesPost: BlogPost = {
         {
           type: "list",
           items: [
-            `**GoDaddy's or DomainAgents' page loads.** Both are common buyer-side routes; their rows stay Not verified until an official page can be read.`,
+            `**GoDaddy's or DomainAgents' page loads.** Both are common buyer-side routes; their rows fill in once an official page can be read.`,
             `**A broker credits its upfront fee.** If Brannans' ${usd(K.brannansBuyer.deposit)} deposit or Atom's ${usd(K.atomBuyer.startFee)} counts toward the commission, their totals drop by that amount; neither page says so.`,
             `**Saw.com changes its minimum.** The ${usd(K.sawBuyer.minCommission)} minimum on its ${cite("fee schedule", "sawFeeSchedule")} decides the Sedo and Brannans crossover prices above.`,
-            `**The transfer rules change.** ICANN's Board adopted transfer-policy recommendations on ${fmtDate(I.boardAdoptedTransferRecs.value)} (${cite("ICANN Board", "icannBoardTransfer")}); the effective date is ${I.newPolicyEffectiveDate.value}.`,
+            `**The transfer rules change.** ICANN's Board adopted transfer-policy recommendations on ${fmtDate(I.boardAdoptedTransferRecs.value)} (${cite("ICANN Board", "icannBoardTransfer")}); no effective date is set yet.`,
           ],
         },
 

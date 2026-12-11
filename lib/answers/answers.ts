@@ -16,7 +16,7 @@ export const ANSWERS_PATH = "/answers";
 export const answerPath = (slug: string) => `${ANSWERS_PATH}/${slug}`;
 
 export const ANSWERS_DISCLOSURE =
-  "NameMog is run by NameSilo. NameSilo runs the NameSilo Marketplace, its expired-domain auctions and the catch.club backorder service that appear on these pages. They follow the same rule as every other marketplace here: a cell shows a value only when an official page states it, with the date we checked, and otherwise says \"Not verified\".";
+  "NameMog is run by NameSilo. NameSilo runs the NameSilo Marketplace, its expired-domain auctions and the catch.club backorder service that appear on these pages. They follow the same rule as every other marketplace here: a cell shows a value only when an official page states it, with the date we checked; a blank cell means no source we could read states it.";
 
 export type PillarId = "sell" | "buy" | "expired";
 export type Pillar = { id: PillarId; heading: string; href: string; title: string };
@@ -182,7 +182,7 @@ export const ANSWERS: Answer[] = [
     columns: SELL_COLUMNS,
     rows: [ROW.afternicSell(), ROW.atomSell(), ROW.danSell(), ROW.dynadotSell(), ROW.flippaSell(), ROW.godaddyAuctionsSell(), ROW.namecheapSell(), ROW.namesiloSell(), ROW.porkbunSell(), ROW.sawSell(), ROW.sedoSell()],
     notes: [
-      `If the lowest rate matters most, Porkbun states ${fmt("porkbunMarketplace")}, and NameSilo Marketplace and Atom's Standard listing ${fmt("nsCommission")}. If partner reach matters more, Afternic states ${fmt("afternicPartners")}+ distribution partners and Sedo ${fmt("sedoPartners")}+; NameSilo's partner distribution is ${NOT_VERIFIED}.`,
+      `If the lowest rate matters most, Porkbun states ${fmt("porkbunMarketplace")}, and NameSilo Marketplace and Atom's Standard listing ${fmt("nsCommission")}. If partner reach matters more, Afternic states ${fmt("afternicPartners")}+ distribution partners and Sedo ${fmt("sedoPartners")}+.`,
       `If you already have a buyer, a payment link costs less than a listing: Dynadot's Pay Link is ${fmt("dynadotPayLink")}, and Atom's seller terms put AtomPay at ${fmt("atomPay")}. Escrow.com charges ${fmt("escrowT1Pct")} (minimum ${fmt("escrowT1Min")}) up to ${fmt("escrowT1Max")}, split as the two parties agree.`,
     ],
     faqs: [
@@ -273,7 +273,7 @@ export const ANSWERS: Answer[] = [
     notes: [
       `The rate is not the whole cost on a small sale. Afternic charges at least ${fmt("afternicMin")} per sale, and Sedo's price list sets no minimum fee on Category I extensions such as .com and ${fmt("sedoCat2Min")} on Category II. Atom does not take retail sales below ${fmt("atomRetailMin")}.`,
       `For premium names the rates rise: Atom's Premium listings cost ${fmt("atomPremiumLow")} to ${fmt("atomPremiumHigh")} depending on the sale price, and Sedo charges ${fmt("sedoMls")} when a name sells through the SedoMLS partner network. Afternic charges its standard rate in both networks.`,
-      `A lower rate with less reach can earn less than a higher rate that sells the name. NameSilo's partner distribution is ${NOT_VERIFIED}; Afternic states ${fmt("afternicPartners")}+ partners and Sedo ${fmt("sedoPartners")}+.`,
+      `A lower rate with less reach can earn less than a higher rate that sells the name. Afternic states ${fmt("afternicPartners")}+ partners and Sedo ${fmt("sedoPartners")}+.`,
     ],
     faqs: [
       {
@@ -282,7 +282,7 @@ export const ANSWERS: Answer[] = [
       },
       {
         q: "Is a 7.5% commission always cheaper than 15%?",
-        a: `Per sale, yes, but only if the name sells. A marketplace that shows the name to more buyers can sell it sooner or for more. NameSilo's distribution is ${NOT_VERIFIED}, while Afternic states ${fmt("afternicPartners")}+ partner sites, so weigh reach against the rate.`,
+        a: `Per sale, yes, but only if the name sells. A marketplace that shows the name to more buyers can sell it sooner or for more. Afternic states ${fmt("afternicPartners")}+ partner sites and Sedo ${fmt("sedoPartners")}+, so weigh reach against the rate.`,
       },
       {
         q: "What does it cost to sell to a buyer I found myself?",
@@ -336,7 +336,7 @@ export const ANSWERS: Answer[] = [
       },
     ],
     notes: [
-      `If you want the most kept per sale, Dynadot's ${fmt("dynadotListing")} is the lowest of the three. If you want the widest distribution, Afternic states ${fmt("afternicPartners")}+ partners and Sedo ${fmt("sedoPartners")}+; Dynadot's partner reach is ${NOT_VERIFIED}.`,
+      `If you want the most kept per sale, Dynadot's ${fmt("dynadotListing")} is the lowest of the three. If you want the widest distribution, Afternic states ${fmt("afternicPartners")}+ partners and Sedo ${fmt("sedoPartners")}+.`,
       `If your domain can point to GoDaddy Aftermarket nameservers, Afternic Basic drops to ${fmt("afternicBasicNs")}, the same as Sedo's standard rate. If the name sells through SedoMLS, Sedo charges ${fmt("sedoMls")} instead.`,
     ],
     faqs: [
@@ -346,7 +346,7 @@ export const ANSWERS: Answer[] = [
       },
       {
         q: "How does Dynadot pay sellers?",
-        a: `Dynadot puts sale proceeds in the account's Sales Balance, and the seller requests a payout from the account. Dynadot says PayPal may add a fee that is deducted from the payout. Its payout timing is ${NOT_VERIFIED} on the pages we checked.`,
+        a: `Dynadot puts sale proceeds in the account's Sales Balance, and the seller requests a payout from the account. Dynadot says PayPal may add a fee that is deducted from the payout.`,
       },
       {
         q: "What happened to Dan.com?",
@@ -399,17 +399,17 @@ export const ANSWERS: Answer[] = [
     ],
     notes: [
       `Who it suits: sellers whose names are already registered at NameSilo and who want the lowest stated rate (${fmt("nsCommission")}) with payouts by PayPal, account funds or wire.`,
-      `Who it doesn't suit: sellers who need stated reach beyond one marketplace, or a stated payout time. NameSilo's partner distribution, payout timing and buyer fees are ${NOT_VERIFIED}. Afternic states ${fmt("afternicPartners")}+ partners; Sedo states ${fmt("sedoPartners")}+.`,
+      `Who it doesn't suit: sellers who need stated reach beyond one marketplace, or a stated payout time. Afternic states ${fmt("afternicPartners")}+ partners; Sedo states ${fmt("sedoPartners")}+.`,
       `NameSilo's older selling guide gives a commission range ${T.nsOlderRange.value}; no NameSilo page we could read says when the lower rate applies, so only ${fmt("nsCommission")} is used here.`,
     ],
     faqs: [
       {
         q: "What does the NameSilo Marketplace charge sellers?",
-        a: `NameSilo's own blog states that sellers pay ${fmt("nsCommission")} with no separate escrow fees, and its Marketplace support page states "No minimums or listing fees". Buyer fees are ${NOT_VERIFIED}.`,
+        a: `NameSilo's own blog states that sellers pay ${fmt("nsCommission")} with no separate escrow fees, and its Marketplace support page states "No minimums or listing fees", so listing a name costs nothing until it sells.`,
       },
       {
         q: "How do NameSilo Marketplace sellers get paid?",
-        a: `NameSilo's selling guide lists three payout methods: PayPal, account funds or wire transfer. How long a payout takes is ${NOT_VERIFIED}. Sedo, for comparison, says it sends sale money once it has confirmed the change of ownership.`,
+        a: `NameSilo's selling guide lists three payout methods: PayPal, account funds or wire transfer. Sedo, for comparison, says it sends sale money once it has confirmed the change of ownership.`,
       },
       {
         q: "Is NameMog independent of NameSilo?",
@@ -441,7 +441,7 @@ export const ANSWERS: Answer[] = [
       },
       {
         name: "Atom listing",
-        cells: [`${NOT_VERIFIED} (no buyer fee stated); a same-day cancellation of an outright purchase costs ${fmt("atomCancelFee")}`, "Seller: commission taken from the sale price"],
+        cells: [`A same-day cancellation of an outright purchase costs ${fmt("atomCancelFee")}`, "Seller: commission taken from the sale price"],
         sources: ["atomBuyerTerms", "atomSellerTerms"],
       },
       {
@@ -514,7 +514,7 @@ export const ANSWERS: Answer[] = [
     pillar: "buy",
     promptIds: [182, 192, 200],
     uses: ["nsCommission", "afternicBoost"],
-    answer: `Afternic (a GoDaddy brand that dan.com now redirects to), Atom, Dynadot, NameSilo Marketplace and Sedo publish their fees on official pages; listing commissions run from ${fmt("nsCommission")} to ${fmt("afternicBoost")}. Checked ${DATE}, only Sedo states what a buyer pays on its standard marketplace: the agreed price and nothing more. GoDaddy Auctions and Flippa are Not verified.`,
+    answer: `Afternic (a GoDaddy brand that dan.com now redirects to), Atom, Dynadot, NameSilo Marketplace and Sedo publish their fees on official pages; listing commissions run from ${fmt("nsCommission")} to ${fmt("afternicBoost")}. Checked ${DATE}, only Sedo states what a buyer pays on its standard marketplace: the agreed price and nothing more.`,
     tableHeading: "Domain marketplaces: buyer fee and seller commission",
     tableCaption: `Checked ${DATE}. Alphabetical.`,
     columns: ["Buyer fee", "Seller commission", "Note"],
@@ -558,11 +558,11 @@ export const ANSWERS: Answer[] = [
       },
       {
         q: "Where can I flip domains?",
-        a: `Buy where expired or listed names are sold and resell on a marketplace with reach. Your margin is the resale price minus the purchase price, the commission (${fmt("nsCommission")} to ${fmt("afternicBoost")} here) and every renewal year. Sell-through rates are not published on these pages.`,
+        a: `Buy where expired or listed names are sold and resell on a marketplace with reach. Your margin is the resale price minus the purchase price, the commission (${fmt("nsCommission")} to ${fmt("afternicBoost")} here) and every renewal year. These pages give no sell-through rates.`,
       },
       {
         q: "Do buyers pay a fee on domain marketplaces?",
-        a: `Sedo says buyers on its standard marketplace pay only the agreed price, plus a ${fmt("sedoExpressPct")} express fee over ${fmt("sedoExpressOver")} USD/EUR/GBP by card, PayPal or Alipay. Afternic, Atom, Dynadot and NameSilo state no buyer fee on the pages we checked, so theirs are ${NOT_VERIFIED}.`,
+        a: `Sedo says buyers on its standard marketplace pay only the agreed price, plus a ${fmt("sedoExpressPct")} express fee over ${fmt("sedoExpressOver")} USD/EUR/GBP by card, PayPal or Alipay. The table shows a buyer fee only where a page we could read states one.`,
       },
     ],
     related: ["how-do-i-buy-a-domain-that-is-already-registered", "where-can-i-buy-expired-or-aged-domains", "where-can-i-sell-my-domain-name"],
@@ -578,7 +578,7 @@ export const ANSWERS: Answer[] = [
     pillar: "expired",
     promptIds: [185, 188, 189],
     uses: ["nsExpiredStart", "nsExpiredEnd", "dynadotExpiredPayHours", "catchClubPct"],
-    answer: `Registrars auction expired domains before deletion, and backorder services catch them when they drop. Checked ${DATE}: NameSilo runs expired auctions from day ${fmt("nsExpiredStart")} to day ${fmt("nsExpiredEnd")} after expiry, Dynadot's winner pays the bid plus renewal within ${fmt("dynadotExpiredPayHours")} hours, and catch.club charges ${fmt("catchClubPct")} plus registration on a caught backorder. GoDaddy Auctions is Not verified.`,
+    answer: `Registrars auction expired domains before deletion, and backorder services catch them when they drop. Checked ${DATE}: NameSilo runs expired auctions from day ${fmt("nsExpiredStart")} to day ${fmt("nsExpiredEnd")} after expiry, Dynadot's winner pays the bid plus renewal within ${fmt("dynadotExpiredPayHours")} hours, and catch.club charges ${fmt("catchClubPct")} plus registration on a caught backorder.`,
     tableHeading: "Expired-domain auctions and backorders",
     tableCaption: `How each route works and what it costs, checked ${DATE}. Alphabetical.`,
     columns: ["How it works", "Cost", "Can the old owner still renew?"],
@@ -619,7 +619,7 @@ export const ANSWERS: Answer[] = [
     faqs: [
       {
         q: "Is GoDaddy Auctions the place to buy expired domains?",
-        a: `We could not check it: auctions.godaddy.com returned a bot challenge (HTTP 403) on ${DATE}, so its fees and rules are ${NOT_VERIFIED} here. NameSilo and Dynadot publish their expired-auction rules, and catch.club publishes its ${fmt("catchClubPct")} backorder commission.`,
+        a: `auctions.godaddy.com returned a bot challenge (HTTP 403) to our plain request on ${DATE}, so the table carries none of its fees or rules. NameSilo and Dynadot publish their expired-auction rules, and catch.club publishes its ${fmt("catchClubPct")} backorder commission.`,
       },
       {
         q: "What are the alternatives to GoDaddy Auctions?",
