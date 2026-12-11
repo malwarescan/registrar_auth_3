@@ -1,3 +1,4 @@
+import { blankCell } from "@/lib/blank-cell";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -90,7 +91,7 @@ function SimpleTable({ columns, rows, caption }: { columns: string[]; rows: stri
                 i === 0 ? (
                   <th key={i} scope="row" className="py-2 pr-3 text-left font-medium">{c}</th>
                 ) : (
-                  <td key={i} className="py-2 pr-3">{c}</td>
+                  <td key={i} className="py-2 pr-3">{blankCell(c)}</td>
                 )
               )}
             </tr>
@@ -125,7 +126,7 @@ function Micro({ table }: { table: MicroTable }) {
                   {note && <span className={`block text-xs font-normal ${muted}`}>{note}</span>}
                 </th>
                 {cells.map((c, i) => (
-                  <td key={i} className="py-2 pr-3">{c}</td>
+                  <td key={i} className="py-2 pr-3">{blankCell(c)}</td>
                 ))}
               </tr>
             );
@@ -164,7 +165,7 @@ function RegistrarTable({ guide }: { guide: Guide }) {
                   i === 0 ? (
                     <th key={i} scope="row" className="py-2 pr-3 text-left font-medium">{c}</th>
                   ) : (
-                    <td key={i} className="py-2 pr-3">{c}</td>
+                    <td key={i} className="py-2 pr-3">{blankCell(c)}</td>
                   )
                 )}
               </tr>
@@ -387,7 +388,7 @@ export default async function GuidePage({ params }: PageProps) {
                         i === 0 ? (
                           <th key={i} scope="row" className="py-2 pr-3 text-left font-medium">{cell}</th>
                         ) : (
-                          <td key={i} className="py-2 pr-3">{cell}</td>
+                          <td key={i} className="py-2 pr-3">{blankCell(cell)}</td>
                         )
                       )}
                     </tr>
@@ -419,7 +420,7 @@ export default async function GuidePage({ params }: PageProps) {
                         i === 0 ? (
                           <th key={i} scope="row" className="py-2 pr-3 text-left font-medium">{cell}</th>
                         ) : (
-                          <td key={i} className="py-2 pr-3">{cell}</td>
+                          <td key={i} className="py-2 pr-3">{blankCell(cell)}</td>
                         )
                       )}
                     </tr>

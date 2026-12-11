@@ -65,7 +65,7 @@ export const reachDomainOwnerPost: BlogPost = {
           rows: [
             [
               "You only want to buy the domain",
-              `Skip disclosure: write through the relay, use a listing's offer button, or hire a broker. Cost: the negotiated price plus any broker fee; NameSilo's blog lists ${N.brokerFees.value}, Not verified on saw.com's own pages, which could not be read.`,
+              `Skip disclosure: write through the relay, use a listing's offer button, or hire a broker. Cost: the negotiated price plus any broker fee; NameSilo's blog lists ${N.brokerFees.value}.`,
               `A purchase needs the owner's agreement, not their identity. For domains registered at NameSilo, for example, its support page names a marketplace listing, a parked page's "Submit Offer" link and contacting the registrant as the routes (${cite("NameSilo support", "nsHowToBuy")}); broker fees from ${cite("NameSilo's blog", "nsBrokerBlog")}. RDRS lists "domain investor" as a request category, but the registrar balances the requestor's interest against the owner's where applicable law requires it, and RDRS doesn't guarantee access (${cite("RDRS FAQ", "icannRdrsFaq")}).`,
               "Whether the name is already listed for sale; search the marketplaces before writing.",
             ],
@@ -77,8 +77,8 @@ export const reachDomainOwnerPost: BlogPost = {
             ],
             [
               "The record names a privacy or proxy service",
-              "Write to the service's forwarding address; for the customer's identity, ask the service or, for a privacy service, file a disclosure request. Cost: no fee stated for writing; each service's own disclosure terms are Not verified.",
-              `For an affiliated or accredited privacy or proxy service, the registrar must publish the service's full registration data (section ${D.privacyProxySection.section}); for other services this is Not verified. Under a privacy service the customer's redacted data is subject to disclosure requests; behind a proxy service the provider is the registrant of record, and ICANN says to contact the provider (${cite("RDRS FAQ", "icannRdrsFaq")}). NameSilo's privacy shows PrivacyGuardian.org's details and a forwarding address (${cite("NameSilo", "nsWhoisPrivacy")}); whether it counts as a privacy or a proxy service under ICANN's definitions is Not verified.`,
+              "Write to the service's forwarding address; for the customer's identity, ask the service or, for a privacy service, file a disclosure request. Cost: no fee stated for writing.",
+              `For an affiliated or accredited privacy or proxy service, the registrar must publish the service's full registration data (section ${D.privacyProxySection.section}). Under a privacy service the customer's redacted data is subject to disclosure requests; behind a proxy service the provider is the registrant of record, and ICANN says to contact the provider (${cite("RDRS FAQ", "icannRdrsFaq")}). NameSilo's privacy shows PrivacyGuardian.org's details and a forwarding address (${cite("NameSilo", "nsWhoisPrivacy")}).`,
               "The registrant name field. A proxy service puts its own name there, unredacted; under a privacy service the registrant is the customer, whose name may be shown redacted. If the field doesn't settle it, ask the service which it is.",
             ],
             [
@@ -91,7 +91,7 @@ export const reachDomainOwnerPost: BlogPost = {
               "The registrar takes part in ICANN's RDRS",
               "File through RDRS. Cost: an ICANN account; RDRS doesn't guarantee disclosure.",
               `ICANN's FAQ calls RDRS a proof of concept that routes requests to participating registrars in one standard format; participation is voluntary, disclosure happens outside RDRS and the registrar decides (${cite("ICANN RDRS", "icannRdrs")}, ${cite("RDRS FAQ", "icannRdrsFaq")}).`,
-              `The registrar's own disclosure page. If it requires its own form, as NameSilo's does, use that: whether the section ${D.ackBusinessDays.section} deadlines run on an RDRS request to such a registrar is Not verified. RDRS says at the start whether the registrar participates; country-code domains aren't supported.`,
+              `The registrar's own disclosure page. If it requires its own form, as NameSilo's does, use that. RDRS says at the start whether the registrar participates; country-code domains aren't supported.`,
             ],
             [
               "The domain uses your trademark in bad faith",
@@ -103,7 +103,7 @@ export const reachDomainOwnerPost: BlogPost = {
               "An emergency: a threat to life, serious injury, critical infrastructure or child exploitation",
               `Contact the registrar directly; don't rely on RDRS's Expedited option. Cost: none stated. Only an Authenticated Requestor can file an Urgent Request, which must be acknowledged within ${D.urgentHours.value} hours and answered within ${D.urgentHours.responseHours}, absent exceptional circumstances.`,
               `Section ${D.urgentHours.section} of the ${policy()} sets the urgent timeline, with an extension for exceptional circumstances capped at ${D.urgentHours.maxHours} hours from receipt; ICANN's ${cite("RDRS FAQ", "icannRdrsFaq")} says to contact the registrar directly in these situations.`,
-              `Whether you are an Authenticated Requestor: law enforcement or a trusted or competent authority, authenticated under ICANN policy. Whether that authentication is in operation is Not verified; ICANN's ${cite("RDRS page", "icannRdrs")} describes a law enforcement authentication proof of concept with community work from July 2026.`,
+              `Whether you are an Authenticated Requestor: law enforcement or a trusted or competent authority, authenticated under ICANN policy. ICANN's ${cite("RDRS page", "icannRdrs")} describes a law enforcement authentication proof of concept with community work from July 2026.`,
             ],
           ],
         },

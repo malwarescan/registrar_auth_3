@@ -109,7 +109,7 @@ export const whatADomainIsWorthPost: BlogPost = {
             ],
             [
               "An automated appraisal gives you a figure",
-              `Treat it as one reference beside the group's quartiles, not as a price. Cost: GoDaddy's price Not verified (its appraisal page returned HTTP 403).`,
+              `Treat it as one reference beside the group's quartiles, not as a price. Cost of the cross-check: nothing, since the quartiles above are free to read.`,
               `GoDaddy says its appraisal "cannot guarantee what a particular buyer will pay" (${cite("GoDaddy", "godaddyGoValue")}).`,
               "Whether the figure is inside the group's middle half.",
             ],

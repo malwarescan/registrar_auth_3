@@ -14,6 +14,7 @@ import { whatADomainIsWorthPost } from "./posts/what-a-domain-is-worth";
 import { domainBrokerFeesPost } from "./posts/domain-broker-fees";
 import { premiumDomainBrokersPost } from "./posts/premium-domain-brokers";
 import type { BlogBlock, BlogPost, RenderedPost } from "./types";
+import { blankCell } from "../blank-cell";
 
 export const BLOG_PATH = "/blog";
 
@@ -64,7 +65,9 @@ export function renderPost(post: BlogPost): RenderedPost {
   const body = build();
   const linkOwner = Boolean(post.linkOwner);
   const sources = body.sources.map(source).map((s) => ({ ...s, linked: linkOwner || s.kind !== "owner" }));
-  const blocks = linkOwner ? body.blocks : body.blocks.map((block) => mapBlockText(block, unlinkOwner));
+  const linked = linkOwner ? body.blocks : body.blocks.map((block) => mapBlockText(block, unlinkOwner));
+  // TAGS-SPEC rule 4: an unsourced value prints as a blank cell (every output reads these blocks).
+  const blocks = linked.map((block) => (block.type === "table" ? { ...block, rows: block.rows.map((row) => row.map((c, i) => (i === 0 ? c : blankCell(c)))) } : block));
   // dateModified follows the newest source check, never build time, and never precedes publication.
   const dateModified = [...sources.map((s) => s.checked), post.datePublished].sort().at(-1)!;
   return { ...meta, linkOwner, blocks, sources, dateModified, path: blogPostPath(post.slug) };

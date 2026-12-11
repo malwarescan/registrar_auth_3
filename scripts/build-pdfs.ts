@@ -135,7 +135,7 @@ function blockHtml(b: BlogBlock): string {
 function tableHtml(t: ReportModel["tables"][number], n: number): string {
   const head = t.columns.map((c) => `<th scope="col">${esc(c)}</th>`).join("");
   const rows = t.rows
-    .map((r) => `<tr>${r.map((c, i) => (i === 0 ? `<th scope="row">${inline(c)}</th>` : `<td${c.startsWith("Not verified") ? ' class="nv"' : ""}>${inline(c)}</td>`)).join("")}</tr>`)
+    .map((r) => `<tr>${r.map((c, i) => (i === 0 ? `<th scope="row">${inline(c)}</th>` : `<td>${inline(c)}</td>`)).join("")}</tr>`)
     .join("");
   return `<section class="tbl">
   <h3>Table ${n}: ${esc(t.heading)}</h3>

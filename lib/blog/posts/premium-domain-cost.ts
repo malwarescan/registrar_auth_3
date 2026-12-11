@@ -112,7 +112,7 @@ export const premiumDomainCostPost: BlogPost = {
               "A premium name in an Identity Digital or Google Registry extension (such as .app or .dev)",
               `Read the renewal price at checkout; no public page we could read from either registry states what a premium name renews at. Cost: the premium price the registry gives registrars (Google Registry by rate card, Identity Digital through EPP), which no public page we could read lists; NameSilo's standard .app renewal was ${usd(P.nsRenew.app)} and .dev ${usd(P.nsRenew.dev)}.`,
               `Google Registry defines premium names as ones that "carry an annual registration fee that is greater than the standard domain registration fee" (${cite(".app", "googleAppPricing")}, ${cite(".dev", "googleDevPricing")}). Identity Digital shows registrars a premium name's price through an EPP domain check (${cite("help center", "idPriceCategories")}), and its EPP spec carries a separate renewal charge per name (${cite("charge extension", "idEppCharge")}).`,
-              "The renewal amount next to the registration amount at checkout. Premium renewal pricing for both registries is Not verified.",
+              "The renewal amount next to the registration amount at checkout.",
             ],
           ],
         },

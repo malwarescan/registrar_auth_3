@@ -62,7 +62,7 @@ export const parkedDomainPost: BlogPost = {
           rows: [
             [
               "The parked page shows a price or a Buy Now button",
-              `Buy through that listing's checkout, or through escrow for a private deal. Cost: the asking price plus any buyer-side marketplace fee (Sedo's is Not verified); Escrow.com charges ${pct(first.ratePct)} with a ${usd(first.minFee, true)} minimum on deals up to ${usd(first.upTo)}, split as agreed.`,
+              `Buy through that listing's checkout, or through escrow for a private deal. Cost: the asking price plus any buyer-side marketplace fee; Escrow.com charges ${pct(first.ratePct)} with a ${usd(first.minFee, true)} minimum on deals up to ${usd(first.upTo)}, split as agreed.`,
               `On Sedo, a Buy Now sale of a domain parked with Sedo carries a ${pct(S.sedoParkedBuyNowPct.value)} seller commission, against ${pct(S.sedoStandardPct.value)} for a SedoMLS Platinum or Premium listing sold outside the partner network, per Sedo's FAQ heading (${cite("Sedo FAQ", "sedoParked")}, ${cite("Sedo commission FAQ", "sedoMls")}). Escrow fees from ${cite("Escrow.com", "escrowFees")}.`,
               "That the checkout is on the marketplace's own site, not a link to an unknown payment page.",
             ],
@@ -74,13 +74,13 @@ export const parkedDomainPost: BlogPost = {
             ],
             [
               "The page shows only ads or related links, with no sale notice",
-              "Treat it as held but unlisted: contact the owner through the registrar's relay or a broker, as in [the taken-domain route post](/blog/domain-taken-which-route-to-take). Cost: free to send a message; a broker's fee is Not verified here.",
+              "Treat it as held but unlisted: contact the owner through the registrar's relay or a broker, as in [the taken-domain route post](/blog/domain-taken-which-route-to-take). Cost: free to send a message.",
               `Palo Alto Networks' Parked category covers "${K.paloAltoParked.value}" (${cite("URL categories", "paloAltoCategories")}): ad pages and for-sale pages fall in the same category, so ads alone don't show an intent to sell.`,
               "Whether the same name is listed on a marketplace under another page.",
             ],
             [
               "ICANN Lookup shows a redemptionPeriod or pendingDelete status",
-              `Place backorders at drop-catch services. Cost: NameSilo runs catch.club, and its blog states a ${N.catchClubFee.value} on a catch, without saying what the 20% is taken from on an uncontested catch (Not verified); with several backorders, a private auction of typically ${N.catchClubAuction.days} days where the highest bidder pays the bid plus registration plus 20% within a deadline of typically ${N.catchClubPaymentHours.value} hours after the auction closes, or forfeits the domain; placing the backorder requires prefunding the potential fee plus registration. DropCatch's and Dynadot's backorder prices are Not verified; Dynadot requires a ${usd(B.dynadotSpendingRequirement.value)} account balance or a ${usd(B.dynadotSpendingRequirement.value)}+ order in the last ${B.dynadotSpendingRequirement.days} days to place one.`,
+              `Place backorders at drop-catch services. Cost: NameSilo runs catch.club, and its blog states a ${N.catchClubFee.value} on a catch; with several backorders, a private auction of typically ${N.catchClubAuction.days} days where the highest bidder pays the bid plus registration plus 20% within a deadline of typically ${N.catchClubPaymentHours.value} hours after the auction closes, or forfeits the domain; placing the backorder requires prefunding the potential fee plus registration. Dynadot requires a ${usd(B.dynadotSpendingRequirement.value)} account balance or a ${usd(B.dynadotSpendingRequirement.value)}+ order in the last ${B.dynadotSpendingRequirement.days} days to place one.`,
               `During the ${I.redemptionDays.value}-day redemption grace period registries can't transfer the name (${cite("ICANN ERRP", "icannErrp")}); after ${I.pendingDeleteDays.value} days of pendingDelete it is released (${cite("ICANN renewal FAQ", "icannRenewalFaq")}). Backorder terms from ${cite("NameSilo's blog", "nsBlogBackorders")}, ${cite("DropCatch", "dropcatch")} and ${cite("Dynadot", "ddBackorder")}.`,
               "That the owner hasn't renewed and the registrar hasn't sold it at its own expired-name auction; either ends the backorder route.",
             ],
@@ -92,7 +92,7 @@ export const parkedDomainPost: BlogPost = {
             ],
             [
               "You own the domain and want parking income",
-              `Compare the revenue share in each program's terms before parking. Cost: no parking fees at NameSilo or Sedo. NameSilo takes no share of ad revenue, which runs through your own AdSense account; AdSense policy bars ads on non-content pages, so a page with only ads may earn nothing there. Sedo's share and Bodis' terms are Not verified.`,
+              `Compare the revenue share in each program's terms before parking. Cost: no parking fees at NameSilo or Sedo. NameSilo takes no share of ad revenue, which runs through your own AdSense account; AdSense policy bars ads on non-content pages, so a page with only ads may earn nothing there.`,
               `NameSilo: "${K.nsFree.value}" and AdSense is the only supported ad network (${cite("NameSilo parking", "nsParking")}). Sedo: "${K.sedoFree.value}" (${cite("Sedo FAQ", "sedoParkingAdvantages")}); its ${cite("parking terms", "sedoParkingTerms")} returned HTTP 503. ${cite("bodis.com", "bodis")} didn't load when checked on ${checked}.`,
               `AdSense's placement rule: Google ads may not be on "any non-content-based page" (${cite("AdSense Program policies", "adsensePolicies")}).`,
             ],
@@ -135,7 +135,7 @@ export const parkedDomainPost: BlogPost = {
           columns: ["Program", "Fee to park", "Owner's share", `Owner receives per ${usd(spend)} of advertiser spend`],
           rows: [
             ["NameSilo (your AdSense account), advertiser buys through Google Ads", "None", `${pct(K.nsKeepPct.value)} of what AdSense pays; publishers keep about ${pct(share.googleAdsBuyersPct)}`, `About ${usd(adsensePublisherShare(spend, share.googleAdsBuyersPct))}`],
-            ["NameSilo (your AdSense account), other buying platforms", "None", `${pct(K.nsKeepPct.value)} of what AdSense pays; publishers receive ${pct(share.value)} after the platform's fee`, `${pct(share.value)} of what is left after that platform's fee, which is Not verified`],
+            ["NameSilo (your AdSense account), other buying platforms", "None", `${pct(K.nsKeepPct.value)} of what AdSense pays; publishers receive ${pct(share.value)} after the platform's fee`, `${pct(share.value)} of what is left after that platform's fee`],
             ["Sedo", "None", "Not verified (terms page returned HTTP 503)", "Not verified"],
             ["Bodis", "Not verified", "Not verified (site didn't load)", "Not verified"],
           ],

@@ -29,7 +29,7 @@ export default function AnswersIndexPage() {
           <h1 className="text-2xl font-bold md:text-3xl">Domain marketplace answers</h1>
           <p className="text-[var(--on-surface-variant)]">
             Each page answers one question in its first sentence, then shows the evidence: one row per marketplace, every value from
-            that marketplace&apos;s own page with the date we checked it, and &quot;Not verified&quot; where no official page states it.
+            that marketplace&apos;s own page with the date we checked it.
           </p>
           <p className="text-sm text-[var(--on-surface-variant)]">
             <strong>Disclosure:</strong> {ANSWERS_DISCLOSURE}

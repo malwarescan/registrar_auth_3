@@ -117,12 +117,12 @@ const ROW = {
   }),
   namecheapSell: (): EvidenceRow => ({
     name: "Namecheap Market",
-    cells: [`${fmt("namecheapBuyNow")} on Buy Now sales; minimum ${NOT_VERIFIED}`, NOT_VERIFIED, NOT_VERIFIED],
+    cells: [`${fmt("namecheapBuyNow")} on Buy Now sales`, NOT_VERIFIED, NOT_VERIFIED],
     sources: ["namecheapMarketCommission"],
   }),
   porkbunSell: (): EvidenceRow => ({
     name: "Porkbun",
-    cells: [`${fmt("porkbunMarketplace")} on marketplace sales; minimum ${NOT_VERIFIED}`, NOT_VERIFIED, NOT_VERIFIED],
+    cells: [`${fmt("porkbunMarketplace")} on marketplace sales`, NOT_VERIFIED, NOT_VERIFIED],
     sources: ["porkbunMarketplaceTerms"],
   }),
   sawSell: (): EvidenceRow => ({
@@ -178,7 +178,7 @@ export const ANSWERS: Answer[] = [
     uses: ["porkbunMarketplace", "nsCommission", "atomStandard", "sawSelf", "dynadotListing", "sedoStandard", "afternicBasicNs", "afternicBoost"],
     answer: `List it where you pay only when it sells. Seller commissions as of ${DATE}: ${fmt("porkbunMarketplace")} at Porkbun, ${fmt("nsCommission")} at NameSilo Marketplace (no escrow, listing or minimum fee) and Atom Standard (no listing fee), ${fmt("sawSelf")} at Saw.com, ${fmt("dynadotListing")} at Dynadot (no listing fee) and Namecheap, ${fmt("sedoStandard")} at Sedo (no minimum fee on .com) and ${fmt("afternicBasicNs")} to ${fmt("afternicBoost")} at Afternic.`,
     tableHeading: "Marketplace fees, from each marketplace's own pages",
-    tableCaption: `Seller commission, payout and buyer fee per marketplace, checked ${DATE}. "Not verified" means no official page we could fetch states the value.`,
+    tableCaption: `Seller commission, payout and buyer fee per marketplace, checked ${DATE}.`,
     columns: SELL_COLUMNS,
     rows: [ROW.afternicSell(), ROW.atomSell(), ROW.danSell(), ROW.dynadotSell(), ROW.flippaSell(), ROW.godaddyAuctionsSell(), ROW.namecheapSell(), ROW.namesiloSell(), ROW.porkbunSell(), ROW.sawSell(), ROW.sedoSell()],
     notes: [
@@ -378,7 +378,7 @@ export const ANSWERS: Answer[] = [
       },
       {
         name: "Atom",
-        cells: [`${fmt("atomStandard")} Standard to ${fmt("atomPremiumHigh")} Premium`, T.atomPayout.value, "Listings syndicated to partner registrars and platforms (count not stated)", T.atomBuyerFee.value],
+        cells: [`${fmt("atomStandard")} Standard to ${fmt("atomPremiumHigh")} Premium`, T.atomPayout.value, "Listings syndicated to partner registrars and platforms", T.atomBuyerFee.value],
         sources: ["atomSellerTerms", "atomBuyerTerms"],
       },
       {
@@ -516,7 +516,7 @@ export const ANSWERS: Answer[] = [
     uses: ["nsCommission", "afternicBoost"],
     answer: `Afternic (a GoDaddy brand that dan.com now redirects to), Atom, Dynadot, NameSilo Marketplace and Sedo publish their fees on official pages; listing commissions run from ${fmt("nsCommission")} to ${fmt("afternicBoost")}. Checked ${DATE}, only Sedo states what a buyer pays on its standard marketplace: the agreed price and nothing more. GoDaddy Auctions and Flippa are Not verified.`,
     tableHeading: "Domain marketplaces: buyer fee and seller commission",
-    tableCaption: `Checked ${DATE}. Alphabetical. "Not verified" means no official page we could fetch states the value.`,
+    tableCaption: `Checked ${DATE}. Alphabetical.`,
     columns: ["Buyer fee", "Seller commission", "Note"],
     rows: [
       {
@@ -538,7 +538,7 @@ export const ANSWERS: Answer[] = [
       { name: "GoDaddy Auctions", cells: [NOT_VERIFIED, T.godaddyAuctions.value, `${NOT_VERIFIED} (page returned HTTP 403)`], sources: ["godaddyAuctions"] },
       {
         name: "NameSilo Marketplace",
-        cells: [T.nsBuyerFee.value, `${fmt("nsCommission")}, no minimums or listing fees`, "Also runs expired-domain auctions; partner reach Not verified"],
+        cells: [T.nsBuyerFee.value, `${fmt("nsCommission")}, no minimums or listing fees`, "Also runs expired-domain auctions"],
         sources: ["nsBrokerBlog", "nsExpiredAuctions", "nsSellBlog", "nsMarketplace"],
       },
       {

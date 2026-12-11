@@ -1,3 +1,4 @@
+import { blankCell } from "../blank-cell";
 import type { Guide, GuideSection, GuideTable, MicroTable } from "./guides";
 import { REGISTRARS, REGISTRAR_ORDER, fmtDate, registrarRows } from "./facts";
 import { getSiteUrl } from "@/lib/site";
@@ -11,7 +12,7 @@ const cell = (t: string) => t.replace(/\|/g, "\\|").replace(/\n/g, " ");
 
 function table(columns: string[], rows: string[][], caption?: string): string {
   const out = [`| ${columns.map(cell).join(" | ")} |`, `| ${columns.map(() => "---").join(" | ")} |`];
-  for (const r of rows) out.push(`| ${r.map(cell).join(" | ")} |`);
+  for (const r of rows) out.push(`| ${r.map((c, i) => cell(i === 0 ? c : blankCell(c))).join(" | ")} |`);
   return (caption ? `${caption}\n\n` : "") + out.join("\n");
 }
 
