@@ -2,6 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PageShell } from "@/components/layout/PageShell";
 import { GUIDES } from "@/lib/guides/guides";
+import { BLOG_POSTS, blogPostPath } from "@/lib/blog/posts";
+
+/** The broker comparison is a blog post; the guides index links it under "Comparisons". */
+const BROKERS_POST = BLOG_POSTS.find((p) => p.slug === "premium-domain-brokers-compared")!;
 import { guidesIndexJsonLd } from "@/lib/guides/schema";
 import { getSiteUrl, jsonLdString, ogBase } from "@/lib/site";
 
@@ -53,6 +57,18 @@ export default function GuidesIndexPage() {
             </li>
           ))}
         </ul>
+        <section aria-labelledby="comparisons" className="space-y-2">
+          <h2 id="comparisons" className="text-lg font-semibold text-[var(--on-surface)]">
+            Comparisons
+          </h2>
+          <Link
+            href={blogPostPath(BROKERS_POST.slug)}
+            className="block rounded-[var(--radius-lg)] border border-[var(--outline-variant)] bg-white p-4 transition-colors hover:bg-[var(--surface-container-low)]"
+          >
+            <span className="font-semibold text-[var(--theme-primary)]">{BROKERS_POST.title}</span>
+            <span className="mt-1 block text-sm text-[var(--on-surface-variant)]">{BROKERS_POST.description}</span>
+          </Link>
+        </section>
         <p className="text-sm text-[var(--on-surface-variant)]">
           Ready to try it?{" "}
           <Link href="/" className="font-medium text-[var(--theme-primary)] underline">

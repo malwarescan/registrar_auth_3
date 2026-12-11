@@ -1,6 +1,7 @@
 import type { Guide } from "../guides";
 import { DROPCATCH_PRICE, NS_PRICE as P, SRC, fmtDate, toLinks, type Source } from "../facts";
 import { FACTS as BLOG_FACTS } from "@/lib/blog/facts";
+import { SAW_DISCLOSURE } from "@/lib/site";
 
 /** [label](url) for inline prose. */
 const a = (label: string, s: Source) => `[${label}](${s.url})`;
@@ -32,9 +33,9 @@ export const ALTERNATIVES_GUIDE: Guide = {
     `The catch is choosing the wrong path. Pay a broker or seller before you have set a walk-away price and you can overpay for a name you could have replaced. Wait on a backorder and you may wait for nothing: under ICANN rules an expired .com, .net or .org can take up to about 80 days to be released, and the owner can renew for most of that time (${a("ICANN registrant FAQ", SRC.icannRenewalFaq)}). This guide compares each path—buying, backordering, switching extensions, modifying the name—what it costs, where it fails, and when to use it.`,
   ],
   disclosure:
-    "NameMog is run by NameSilo. NameSilo sells domain registrations and runs the NameSilo Marketplace and the catch.club backorder service described on this page. NameSilo's rows follow the same rule as everyone else's: a cell shows a value only when an official page supports it, with the date we checked it, and otherwise says \"Not verified\".",
+    "NameMog is run by NameSilo. NameSilo sells domain registrations and runs the NameSilo Marketplace and the catch.club backorder service described on this page. NameSilo's rows follow the same rule as everyone else's: a cell shows a value only when an official page supports it, with the date we checked it, and otherwise says \"Not verified\"." + " " + SAW_DISCLOSURE,
   datePublished: "2026-11-04",
-  dateModified: "2026-12-08",
+  dateModified: "2026-12-11",
   shortVersion: {
     heading: "The short version",
     caption: `Costs are shown only where an official page states them; dates are when we checked. NameSilo prices: ${d(P.netRegister.source)}. DropCatch's price: ${DROPCATCH_PRICE.value} (no official page states it).`,
@@ -332,7 +333,10 @@ export const ALTERNATIVES_GUIDE: Guide = {
   },
   nextStep: {
     text: "Enter the taken name or a description of your business to see which variations and other extensions are available, with their NameSilo prices and scores.",
-    links: [{ href: "/", label: "Search available alternatives" }],
+    links: [
+      { href: "/", label: "Search available alternatives" },
+      { href: "/blog/premium-domain-brokers-compared", label: "Compare premium domain brokers: fees, minimums and confidentiality" },
+    ],
   },
   faqs: [
     {

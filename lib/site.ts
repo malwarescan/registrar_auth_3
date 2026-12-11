@@ -18,6 +18,15 @@ export const OPERATOR = {
 };
 export const OPERATOR_DISCLOSURE = `${SITE_NAME} is run by ${OPERATOR.name}.`;
 
+/**
+ * One line added to the disclosure wherever Saw.com is listed (owner instruction, 11 December 2026): Saw.com is a
+ * NameSilo joint venture, so its rows get the same disclosure treatment as NameSilo's.
+ */
+export const SAW_DISCLOSURE =
+  "Saw.com, listed on this page, is a joint venture of Saw (50%) and NameSilo Technologies (40.75%), according to NameSilo Technologies' filings; its rows follow the same sourcing rule.";
+/** Pages that name Saw.com carry SAW_DISCLOSURE. */
+export const NAMES_SAW = /\bSaw\.com\b/;
+
 /** What the site does, in one sentence. */
 export const SITE_DESCRIPTION =
   "Score and compare domain names for brand strength, SEO fit and AI/entity clarity, then check availability and price before you buy.";
