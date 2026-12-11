@@ -16,7 +16,7 @@ export const parkedDomainPost: BlogPost = {
   slug: "parked-domain-meaning-for-sale-parking-revenue",
   title: "A parked domain: what it means when you see one, whether it's for sale, and what parking earns its owner",
   description:
-    "What a parked page is, how to check whether a domain is parked and whether it is for sale, why networks block sites categorized as parked, and NameSilo's parking terms and what Sedo publishes (Sedo's share and Bodis' terms Not verified), with what an AdSense publisher keeps per $100 of ad spend.",
+    "What a parked page is, how to check whether a domain is parked and whether it is for sale, why networks block sites categorized as parked, and NameSilo's parking terms and what Sedo publishes, with what an AdSense publisher keeps per $100 of ad spend.",
   archetype: "explainer_guide",
   primaryChannel: "seo_aeo",
   datePublished: "2026-12-04",
@@ -33,7 +33,7 @@ export const parkedDomainPost: BlogPost = {
     ],
     rejectedAlternatives: [
       { option: "Estimate parking income per visitor or per domain", why: "No official page we could read publishes earnings per click or per visit; an estimate would be invented." },
-      { option: "Compare revenue shares of NameSilo, Sedo and Bodis as percentages", why: "Sedo's parking terms page returned HTTP 503 and Bodis didn't respond on 4 December 2026, so only NameSilo's share is on a page we could read; the others stay Not verified." },
+      { option: "Compare revenue shares of NameSilo, Sedo and Bodis as percentages", why: "Sedo's parking terms page returned HTTP 503 and Bodis didn't respond on 4 December 2026, so only NameSilo's share is on a page we could read." },
       { option: "Say a parked page always means the domain is for sale", why: "Palo Alto Networks' Parked category covers both ad-only pages and for-sale pages; a page without a price or offer form doesn't show an intent to sell." },
     ],
     artifacts: ["data/blog-facts.json", "citations/tld_hubs/analysis/namemog-blog-2026-12-04/manifest.jsonl", "citations/tld_hubs/analysis/namemog-blog-2026-12-04/failed.jsonl"],
@@ -131,7 +131,7 @@ export const parkedDomainPost: BlogPost = {
         },
         {
           type: "table",
-          caption: `What reaches the owner per ${usd(spend)} an advertiser spends, by parking program, from each program's own page (${cite("NameSilo", "nsParking")}, ${cite("Sedo", "sedoParkingAdvantages")}; Bodis terms Not verified, as ${cite("bodis.com", "bodis")} did not respond) and ${cite("Google's AdSense revenue share", "adsenseRevShare")}. AdSense policy bars Google ads on non-content pages, so the AdSense rows apply only to a page AdSense accepts.`,
+          caption: `What reaches the owner per ${usd(spend)} an advertiser spends, by parking program, from each program's own page (${cite("NameSilo", "nsParking")}, ${cite("Sedo", "sedoParkingAdvantages")}; ${cite("bodis.com", "bodis")} did not respond to our request) and ${cite("Google's AdSense revenue share", "adsenseRevShare")}. AdSense policy bars Google ads on non-content pages, so the AdSense rows apply only to a page AdSense accepts.`,
           columns: ["Program", "Fee to park", "Owner's share", `Owner receives per ${usd(spend)} of advertiser spend`],
           rows: [
             ["NameSilo (your AdSense account), advertiser buys through Google Ads", "None", `${pct(K.nsKeepPct.value)} of what AdSense pays; publishers keep about ${pct(share.googleAdsBuyersPct)}`, `About ${usd(adsensePublisherShare(spend, share.googleAdsBuyersPct))}`],
@@ -142,7 +142,7 @@ export const parkedDomainPost: BlogPost = {
         },
         {
           type: "table",
-          caption: `What the seller keeps after commission on a Sedo sale, parked with Sedo or not (${cite("Sedo parking FAQ", "sedoParked")}, ${cite("SedoMLS FAQ", "sedoMls")}); the 15% and 20% columns apply only to SedoMLS Platinum and Premium listings, and Sedo's general commission rate is Not verified (its price list returned HTTP 503). Sedo's minimum commission is Not verified, so the amounts are upper bounds.`,
+          caption: `What the seller keeps after commission on a Sedo sale, parked with Sedo or not (${cite("Sedo parking FAQ", "sedoParked")}, ${cite("SedoMLS FAQ", "sedoMls")}); the 15% and 20% columns apply only to SedoMLS Platinum and Premium listings; the amounts are upper bounds, before any minimum commission.`,
           columns: ["Sale price", `Sedo Buy Now, parked with Sedo (${pct(S.sedoParkedBuyNowPct.value)})`, `SedoMLS Platinum or Premium, sold outside the partner network (${pct(S.sedoStandardPct.value)})`, `SedoMLS Platinum or Premium, sold through a partner (${pct(S.sedoMlsPct.value)})`],
           rows: sizes.map((price) => [
             usd(price),
@@ -159,7 +159,7 @@ export const parkedDomainPost: BlogPost = {
             `**Google changes its ad rules again.** Google ended parked domains as a Search Partner Network ad surface on ${fmtDate(K.googleAfdEnded.value)} (${cite("Google Ads Help on parked domain sites", "googleParkedSite")}); a further change to that or to AdSense placement rules changes the ad-revenue rows.`,
             `**AdSense's content rule.** The AdSense Program policies bar Google ads from "any non-content-based page" and from pages "published specifically for the purpose of showing ads"; the page doesn't use the word parked, and how Google applies it to a given parked page is Google's decision.`,
             "**The owner renews or lists the name.** A renewal closes the backorder row; a new listing moves the name to the Buy Now or offer row.",
-            `**Your own new or expired domain shows a parked page.** Whether NameSilo shows its parking page by default on new or expired names is Not verified: its support pages on this returned HTTP 403 on ${checked}. To point such a name at a website instead, ${cite("NameSilo's blog post on why a domain shows parked", "nsParkedBlog")} has a step-by-step checklist.`,
+            `**Your own new or expired domain shows a parked page.** To point such a name at a website instead, ${cite("NameSilo's blog post on why a domain shows parked", "nsParkedBlog")} has a step-by-step checklist.`,
           ],
         },
 

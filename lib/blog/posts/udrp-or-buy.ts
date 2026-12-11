@@ -22,8 +22,8 @@ export const udrpOrBuyPost: BlogPost = {
       "Trademark owners who find their name registered by someone else have to choose between a UDRP complaint and an offer; the cost of each and the legal test are on separate ICANN and WIPO pages.",
     numbers: [],
     rejectedAlternatives: [
-      { option: "Estimate total UDRP cost including a lawyer", why: "No official page states legal fees; they stay Not verified and the post compares filing fees only." },
-      { option: "Cover every UDRP provider's fees", why: "Only WIPO's schedule was read from an official page on 3 December 2026; other providers' fees are Not verified." },
+      { option: "Estimate total UDRP cost including a lawyer", why: "No official page states legal fees, so the post compares filing fees only." },
+      { option: "Cover every UDRP provider's fees", why: "Only WIPO's schedule was read from an official page on 3 December 2026; the post uses WIPO's fees." },
     ],
     artifacts: ["data/blog-facts.json", "lib/blog/escrow.ts", "citations/tld_hubs/analysis/namemog-blog-2026-12-03/manifest.jsonl"],
   },
@@ -104,7 +104,7 @@ export const udrpOrBuyPost: BlogPost = {
           ordered: true,
           items: [
             `**Record the evidence (free).** Save dated screenshots of the domain and look up its creation date and registrar in ${cite("ICANN Lookup", "icannLookup")}.`,
-            `**Test the three elements honestly (legal fees: ${U.lawyerFees.value}).** Each must be proven; a panel decides on the complaint alone if the holder doesn't respond (${cite("UDRP Rules", "icannUdrpRules")}).`,
+            `**Test the three elements honestly (free; a lawyer's fee if you hire one).** Each must be proven; a panel decides on the complaint alone if the holder doesn't respond (${cite("UDRP Rules", "icannUdrpRules")}).`,
             `**Check whether it can simply be bought (free).** Visit the domain, since a parked page may carry an offer form, and check whether its registrar runs a marketplace.`,
             `**Compare the costs (see the table below).** Buying at or under ${usd(breakSingle, true)} through ${cite("Escrow.com", "escrowFees")} costs no more than ${cite("WIPO's", "wipoFees")} single-panelist fee; at or under ${usd(breakThree, true)}, no more than the three-panelist fee.`,
             `**File with WIPO if the case is strong (${usd(single)} to ${usd(U.wipoThree6to10.value)}).** Pay through WIPO Pay; WIPO only proceeds once the filing fee is received (${cite("WIPO fees", "wipoFees")}).`,
@@ -139,14 +139,14 @@ export const udrpOrBuyPost: BlogPost = {
         {
           type: "list",
           items: [
-            `**Legal fees.** A lawyer's fee (${U.lawyerFees.value}) is added to the filing route only, which raises the break-even prices above.`,
+            `**Legal fees.** A lawyer's fee is added to the filing route only, which raises the break-even prices above.`,
             `**The holder asks for three panelists.** Then all fees are split evenly between the parties (${cite(`paragraph ${U.threePanelSplit.paragraph}`, "icannUdrp")}), so at WIPO for 1 to 5 domains the complainant pays ${usd(three / 2)} instead of ${usd(single)}.`,
             `**Card or PayPal.** ${cite("Escrow.com", "escrowFees")} adds a ${pct(FACTS.escrow.cardOrPaypalExtraPct.value)} payment processing fee, which lowers the break-even prices.`,
             `**International wire.** At ${cite("Escrow.com", "escrowFees")}, a buyer outside the US paying by international wire adds ${usd(FACTS.escrow.intlWireBuyerFee.value, true)}, which lowers each break-even price by about ${usd(FACTS.escrow.intlWireBuyerFee.value)}.`,
             `**More domains or three panelists.** ${cite("WIPO", "wipoFees")} charges ${usd(U.wipoSingle6to10.value)} for 6 to 10 domains with one panelist and ${usd(U.wipoThree6to10.value)} with three; above 10 the fee is set with WIPO.`,
-            "**A country-code extension.** Many ccTLDs use the UDRP, but some use a local variation with their own fees, which WIPO lists separately and which are Not verified here.",
+            "**A country-code extension.** Many ccTLDs use the UDRP, but some use a local variation with their own fees, which WIPO lists separately.",
             `**A court case.** Either side can go to court before or after a UDRP case. If, within the ${U.implementationWaitBusinessDays.value} business days, the holder sends the registrar official documentation of a lawsuit against the complainant in the jurisdiction the complainant accepted, the registrar holds off implementing the decision (${cite(`UDRP paragraph ${U.implementationWaitBusinessDays.paragraph}`, "icannUdrp")}).`,
-            "**Another provider.** WIPO is one of the ICANN-approved providers the policy points to in paragraph 4; other providers' fees are Not verified here.",
+            "**Another provider.** WIPO is one of the ICANN-approved providers the policy points to in paragraph 4; other providers set their own fees.",
           ],
         },
 

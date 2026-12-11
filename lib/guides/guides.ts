@@ -540,7 +540,7 @@ export const GUIDES: Guide[] = [
         {
           name: "Trademark clear",
           check: "No conflicting registered mark in your category.",
-          inApp: "Not checked. Search the trademark database.",
+          inApp: "Outside the app. Search the trademark database.",
         },
         {
           name: "Passes the radio test",
@@ -555,7 +555,7 @@ export const GUIDES: Guide[] = [
         {
           name: "Clean past, if it was used before",
           check: "No spam history, blocklist entry or unrelated brand still attached to the domain.",
-          inApp: "Not checked. Run the used-domain history audit on finalists.",
+          inApp: "Outside the app. Run the used-domain history audit on finalists.",
         },
       ],
     },
@@ -662,7 +662,7 @@ export const GUIDES: Guide[] = [
         {
           name: "Not confusable with the original owner",
           check: "Someone familiar with the taken domain wouldn't think you're the same company.",
-          inApp: "Not checked. Look at the taken site and search the trademark database.",
+          inApp: "Outside the app. Look at the taken site and search the trademark database.",
         },
         {
           name: "Reads naturally",
@@ -769,22 +769,22 @@ export const GUIDES: Guide[] = [
         {
           name: "One consistent name everywhere",
           check: "Same name and spelling on your site, social profiles, directories and press mentions.",
-          inApp: "Not checked.",
+          inApp: "Outside the app.",
         },
         {
           name: "A plain statement of what you are",
           check: "Your home and about pages say what you sell, to whom and where, in plain language.",
-          inApp: "Not checked. Marketing Clarity only measures how much the name itself says.",
+          inApp: "Outside the app. Marketing Clarity only measures how much the name itself says.",
         },
         {
           name: "Third-party mentions",
           check: "Independent reviews, articles, directories and community discussions that describe you accurately.",
-          inApp: "Not checked.",
+          inApp: "Outside the app.",
         },
         {
           name: "Indexable, accurate pages",
           check: "For Google's AI features, a page must be indexed and eligible to show with a snippet. Structured data should match visible text.",
-          inApp: "Not checked.",
+          inApp: "Outside the app.",
         },
       ],
     },
@@ -865,27 +865,27 @@ export const GUIDES: Guide[] = [
         {
           name: "2. Registration record",
           check: "ICANN Lookup shows the creation and expiry dates, the registrar and status codes. A corporate brand-protection registrar or 'transfer prohibited' locks mean the name is being held on purpose.",
-          inApp: "Not checked.",
+          inApp: "Outside the app.",
         },
         {
           name: "3. Backlink profile",
           check: "In a backlink tool, note the referring domains, what the linking sites are about and the anchor text. Links from your field are an asset; casino, pharma or foreign-language anchors are a cleanup job.",
-          inApp: "Not checked.",
+          inApp: "Outside the app.",
         },
         {
           name: "4. Blocklists",
           check: "Look the domain up in Google Safe Browsing site status and on Spamhaus. A listing means browsers or mail filters may already block it.",
-          inApp: "Not checked.",
+          inApp: "Outside the app.",
         },
         {
           name: "5. Manual actions",
           check: "The Manual actions report is only visible to verified owners in Search Console. Ask the seller for a screenshot, or verify the domain the day it transfers.",
-          inApp: "Not checked.",
+          inApp: "Outside the app.",
         },
         {
           name: "6. Trademark",
           check: "Search the trademark register for the name in your class. A past owner that was a real business may still hold the mark after letting the domain go.",
-          inApp: "Not checked.",
+          inApp: "Outside the app.",
         },
       ],
     },

@@ -25,7 +25,7 @@ export const escrowStepByStepPost: BlogPost = {
       "A private domain sale needs a payment route both strangers trust, and the transfer lock that follows a change of owner decides how the domain can move; no namemog page covers either.",
     numbers: PRICES.map((p) => ({ label: "Example asking price in the fee table", value: usd(p), source: "Illustrative input; fees computed from data/blog-facts.json escrow tiers", date: "2026-12-03" })),
     rejectedAlternatives: [
-      { option: "Compare escrow services side by side", why: "Only Escrow.com's fee schedule was readable as an official page on 3 December 2026; Sedo's buyer fees are Not verified, so a comparison table would be mostly blanks." },
+      { option: "Compare escrow services side by side", why: "Only Escrow.com's fee schedule was readable as an official page on 3 December 2026; a comparison table would be mostly blanks." },
       { option: "Describe the revised Transfer Policy as current", why: "The ICANN Board adopted it on 7 June 2026 but gave no effective date; the 2016 policy with its 60-day locks is what registrars apply today." },
     ],
     artifacts: ["data/blog-facts.json", "lib/blog/escrow.ts", "citations/tld_hubs/analysis/namemog-blog-2026-12-03/manifest.jsonl"],
@@ -126,7 +126,7 @@ export const escrowStepByStepPost: BlogPost = {
 
       {
         type: "p",
-        text: `A push sidesteps the registrar-transfer refusal, but not the lock itself: when the buyer then updates the registrant name, organization or email to their own, that is a change of registrant, and the ${I.lockAfterChangeOfRegistrantDays.value}-day lock applies to the buyer. The ${cite("policy", "icannTransferPolicy")} lets a registrar offer an opt-out before the change; whether a given registrar offers it is Not verified here.`,
+        text: `A push sidesteps the registrar-transfer refusal, but not the lock itself: when the buyer then updates the registrant name, organization or email to their own, that is a change of registrant, and the ${I.lockAfterChangeOfRegistrantDays.value}-day lock applies to the buyer. The ${cite("policy", "icannTransferPolicy")} lets a registrar offer an opt-out before the change; ask the buyer's registrar whether it does.`,
       },
 
       { type: "h2", id: "fees-by-price", text: "What escrow costs at each price" },
@@ -148,9 +148,9 @@ export const escrowStepByStepPost: BlogPost = {
       {
         type: "list",
         items: [
-          `**ICANN's revised Transfer Policy.** The ICANN Board adopted ${I.boardAdoptedTransferRecs.recommendations} recommendations on 7 June 2026 (${cite("resolution", "icannBoardTransfer")} ${I.boardAdoptedTransferRecs.resolution}). They set a ${I.newLockHours.value}-hour (${I.newLockHours.days}-day) restriction after registration and after a transfer and remove the ${I.lockAfterChangeOfRegistrantDays.value}-day lock after a change of registrant (${cite("final report", "gnsoTprReport")}). The effective date is ${I.newPolicyEffectiveDate.value}; until then the ${I.lockAfterChangeOfRegistrantDays.value}-day rules above apply.`,
-          `**A country-code extension.** The Transfer Policy is ICANN's for generic extensions; .io, .co and other country codes set their own transfer rules, which are Not verified here.`,
-          `**A different escrow service or marketplace.** Sedo offers buy-now, offer and auction sales with its own transfer service and ${FACTS.sedo.paymentMethods.value} payment methods (${cite("Sedo", "sedoBuy")}); its page is headed "No extra costs", and the fee terms behind that are ${FACTS.sedo.buyerFees.value}.`,
+          `**ICANN's revised Transfer Policy.** The ICANN Board adopted ${I.boardAdoptedTransferRecs.recommendations} recommendations on 7 June 2026 (${cite("resolution", "icannBoardTransfer")} ${I.boardAdoptedTransferRecs.resolution}). They set a ${I.newLockHours.value}-hour (${I.newLockHours.days}-day) restriction after registration and after a transfer and remove the ${I.lockAfterChangeOfRegistrantDays.value}-day lock after a change of registrant (${cite("final report", "gnsoTprReport")}). The resolution sets no effective date yet; until one applies, the ${I.lockAfterChangeOfRegistrantDays.value}-day rules above apply.`,
+          `**A country-code extension.** The Transfer Policy is ICANN's for generic extensions; .io, .co and other country codes set their own transfer rules; check the registry's.`,
+          `**A different escrow service or marketplace.** Sedo offers buy-now, offer and auction sales with its own transfer service and ${FACTS.sedo.paymentMethods.value} payment methods (${cite("Sedo", "sedoBuy")}); its page is headed "No extra costs".`,
           `**Fee changes.** The tiers above are Escrow.com's as checked on the date under Sources; its calculator gives the live figure.`,
         ],
       },

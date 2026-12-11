@@ -1,5 +1,5 @@
 import type { Guide } from "../guides";
-import { DROPCATCH_PRICE, NS_PRICE as P, SRC, fmtDate, toLinks, type Source } from "../facts";
+import { NS_PRICE as P, SRC, fmtDate, toLinks, type Source } from "../facts";
 import { FACTS as BLOG_FACTS } from "@/lib/blog/facts";
 
 /** [label](url) for inline prose. */
@@ -37,7 +37,7 @@ export const ALTERNATIVES_GUIDE: Guide = {
   dateModified: "2026-12-11",
   shortVersion: {
     heading: "The short version",
-    caption: `Costs are shown only where an official page states them; dates are when we checked. NameSilo prices: ${d(P.netRegister.source)}. DropCatch's price: ${DROPCATCH_PRICE.value} (no official page states it).`,
+    caption: `Costs are shown only where an official page states them; dates are when we checked. NameSilo prices: ${d(P.netRegister.source)}.`,
     columns: ["Option", "Typical cost & timeline", "Biggest risk", "Who it's for"],
     rows: [
       [
@@ -93,7 +93,7 @@ export const ALTERNATIVES_GUIDE: Guide = {
       capabilities: [
         { lead: "Instant delivery on buy-now listings.", text: `On the NameSilo Marketplace, buy-now domains are delivered immediately for most sales, auctions accept proxy bids and some sales offer payment plans (${a("NameSilo Marketplace", SRC.nsMarketplace)}, checked ${d(SRC.nsMarketplace)}).` },
         { lead: "The seller pays the commission.", text: `NameSilo charges sellers ${P.marketplaceCommission.value}, with no minimums and no listing fees; the buyer pays the listed price.` },
-        { lead: "A broker hides who is buying.", text: "Useful when the owner's details are redacted or when revealing your company would raise the price. The broker's fee is not published in NameSilo's post, so ask first." },
+        { lead: "A broker hides who is buying.", text: "Useful when the owner's details are redacted or when revealing your company would raise the price. Ask the broker for its fee first." },
         { lead: "Transfer afterwards if you like.", text: `With the seller's authorization code you can move the domain; NameSilo says transfers in complete within ${P.transferDays.value} and add a year to the expiry date (${a("NameSilo transfers", SRC.nsTransfers)}).` },
       ],
       compareHeading: "How does buying compare with backordering?",
@@ -122,7 +122,7 @@ export const ALTERNATIVES_GUIDE: Guide = {
       whoNotFor: "Anyone launching soon, or watching a domain that an active business uses and will almost certainly renew.",
       what: `A backorder asks a catching service to try to register a domain the moment the registry releases it. NameSilo's backorder platform is ${a("catch.club", { url: "https://catch.club/", label: "catch.club", checked: "2026-11-30" })}; the wider mechanics, other services and their prices are on ${a("urlsnatcher's backorder guide", { url: "https://urlsnatcher.com/guides/what-is-a-domain-backorder", label: "urlsnatcher", checked: "2026-11-30" })}.`,
       capabilities: [
-        { lead: "Pay on success.", text: `catch.club charges a ${P.catchClubFee.value}, and nothing if the catch fails, but you must prefund your account (${a("NameSilo blog, 15 January 2026", SRC.nsBlogBackorders)}). DropCatch also charges only on success; its current price is ${DROPCATCH_PRICE.value.toLowerCase()} on an official DropCatch page, so we do not quote it.` },
+        { lead: "Pay on success.", text: `catch.club charges a ${P.catchClubFee.value}, and nothing if the catch fails, but you must prefund your account (${a("NameSilo blog, 15 January 2026", SRC.nsBlogBackorders)}). DropCatch also charges only on success (${a("DropCatch: How it works", SRC.dropcatch)}).` },
         { lead: "Contested names go to auction.", text: "When several catch.club users backorder the same domain and it is caught, they enter a private auction that typically runs three to seven days." },
         { lead: "Slow by design.", text: "An expired gTLD domain passes through a grace period of up to 45 days, a 30-day redemption period and 5 days of pending delete before release." },
         { lead: "Other registrars compete.", text: "Dynadot also takes backorders on pending-delete domains, with a $5 spending requirement (" + a("Dynadot help", SRC.ddBackorder) + `, checked ${d(SRC.ddBackorder)}); if another service catches the name, your backorder fails.` },
@@ -278,7 +278,7 @@ export const ALTERNATIVES_GUIDE: Guide = {
     {
       heading: "Can NameSilo contact the owner of a domain that isn't listed for sale?",
       paragraphs: [
-        `Yes. For domains not listed in its marketplace, NameSilo offers a "Try to Buy" broker service through its partner Saw.com, according to ${a("NameSilo's blog post of 28 January 2026", SRC.nsBlogTaken)}. A broker contacts the owner for you, negotiates the price and handles the transfer. The broker's fee is not published in that post, so ask for it before you start.`,
+        `Yes. For domains not listed in its marketplace, NameSilo offers a "Try to Buy" broker service through its partner Saw.com, according to ${a("NameSilo's blog post of 28 January 2026", SRC.nsBlogTaken)}. A broker contacts the owner for you, negotiates the price and handles the transfer. Ask the broker for its fee before you start.`,
       ],
     },
     {
@@ -348,7 +348,7 @@ export const ALTERNATIVES_GUIDE: Guide = {
     },
     {
       q: "How much does it cost to buy a taken domain?",
-      a: `The owner's price plus any fees you agree to. Escrow.com charges ${ESCROW_T1.ratePct}% (${money(ESCROW_T1.minFee)} minimum) up to ${money(ESCROW_T1.upTo)}. Buyer brokers take a commission on success, most plus a set fee: Atom ${BR.atomBuyer.pct}% plus ${money(BR.atomBuyer.startFee)}, Dynadot ${BR.dynadotBuyer.pct}% plus ${money(BR.dynadotBuyer.fee)}, MediaOptions typically ${BR.mediaOptionsBuyer.pct}% (${money(BR.mediaOptionsBuyer.minCommission)} minimum), Brannans ${BR.brannansBuyer.pct}% plus ${money(BR.brannansBuyer.deposit)}, Saw.com ${BR.sawBuyer.pct}% plus ${money(BR.sawBuyer.consultFee)} (${money(BR.sawBuyer.minCommission)} minimum), Sedo ${BR.sedoBuyer.pct}% plus ${money(BR.sedoBuyer.serviceFee)}. GoDaddy's fee: Not verified.`,
+      a: `The owner's price plus any fees you agree to. Escrow.com charges ${ESCROW_T1.ratePct}% (${money(ESCROW_T1.minFee)} minimum) up to ${money(ESCROW_T1.upTo)}. Buyer brokers take a commission on success, most plus a set fee: Atom ${BR.atomBuyer.pct}% plus ${money(BR.atomBuyer.startFee)}, Dynadot ${BR.dynadotBuyer.pct}% plus ${money(BR.dynadotBuyer.fee)}, MediaOptions typically ${BR.mediaOptionsBuyer.pct}% (${money(BR.mediaOptionsBuyer.minCommission)} minimum), Brannans ${BR.brannansBuyer.pct}% plus ${money(BR.brannansBuyer.deposit)}, Saw.com ${BR.sawBuyer.pct}% plus ${money(BR.sawBuyer.consultFee)} (${money(BR.sawBuyer.minCommission)} minimum), Sedo ${BR.sedoBuyer.pct}% plus ${money(BR.sedoBuyer.serviceFee)}.`,
     },
     {
       q: "What if the taken domain isn't in use?",

@@ -421,7 +421,7 @@
     },
     "bodis": {
       "url": "https://www.bodis.com/",
-      "label": "Bodis (no response to a plain request on 4 December 2026; terms Not verified)",
+      "label": "Bodis (no response to a plain request on 4 December 2026)",
       "checked": "2026-12-04"
     },
     "googleParkedSite": {
@@ -576,12 +576,12 @@
     },
     "sedoBrokerService": {
       "url": "https://sedo.com/us/services/broker-service/",
-      "label": "Sedo: Domain broker service (returned HTTP 503 to a plain request on 4 December 2026; minimums Not verified)",
+      "label": "Sedo: Domain broker service (returned HTTP 503 to a plain request on 4 December 2026)",
       "checked": "2026-12-04"
     },
     "godaddyBroker": {
       "url": "https://www.godaddy.com/domain-broker-service",
-      "label": "GoDaddy: Domain broker service (returned HTTP 403 to a plain request on 4 December 2026; fees Not verified)",
+      "label": "GoDaddy: Domain broker service (returned HTTP 403 to a plain request on 4 December 2026)",
       "checked": "2026-12-04"
     },
     "escrowHoldingFees": {
@@ -1157,7 +1157,7 @@
       "pct": 15,
       "consultation": 19.99,
       "minimum": 500,
-      "note": "As listed on NameSilo's blog; saw.com's own pages returned a bot challenge (HTTP 403) on 3 December 2026, so saw.com's figures are Not verified at the source",
+      "note": "As listed on NameSilo's blog; saw.com's own pages returned a bot challenge (HTTP 403) on 3 December 2026, so these figures are as NameSilo's blog lists them",
       "source": "nsBrokerBlog"
     },
     "marketplaceDelivery": {
@@ -1409,7 +1409,7 @@
       "value": "between 3.0-7.5%",
       "low": 3.0,
       "high": 7.5,
-      "note": "NameSilo's 2020 selling guide (updated 13 November 2026) gives this range; no NameSilo page we could read says when 3.0% applies, so it is Not verified",
+      "note": "NameSilo's 2020 selling guide (updated 13 November 2026) gives this range; no NameSilo page we could read says when 3.0% applies",
       "source": "nsSellBlog",
       "published": "2020-01-30",
       "updated": "2026-11-13"
@@ -4122,7 +4122,7 @@
       "source": "sedoBrokerPage"
     },
     "atomHandlesEscrow": {
-      "value": "Negotiation, escrow, payment and transfer handled by Atom; escrow cost not stated",
+      "value": "Negotiation, escrow, payment and transfer handled by Atom",
       "source": "atomBroker"
     },
     "brannansEscrow": {
