@@ -3,6 +3,7 @@ import { listPosts, renderPost } from "@/lib/blog/posts";
 import { GUIDES } from "@/lib/guides/guides";
 import { ANSWERS, ANSWERS_PATH, answerPath } from "@/lib/answers/answers";
 import { getSiteUrl } from "@/lib/site";
+import { absoluteLanguages } from "@/lib/i18n/metadata";
 
 /** Last real content change to the home, compare, about and methodology pages. Bump when their copy changes. */
 const STATIC_PAGES_UPDATED = "2026-11-05";
@@ -44,5 +45,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...ANSWERS.map((a) => ({ url: `${siteUrl}${answerPath(a.slug)}`, lastModified: a.dateModified, changeFrequency: "monthly" as const, priority: 0.7 })),
   ];
 
-  return [...staticRoutes, ...guideRoutes, ...blogRoutes, ...answerRoutes];
+  // English pages with translations list the full hreflang set (the localized URLs are in /sitemaps/<locale>.xml).
+  return [...staticRoutes, ...guideRoutes, ...blogRoutes, ...answerRoutes].map((entry) => {
+    const path = entry.url.slice(siteUrl.length) || "/";
+    const languages = absoluteLanguages(path === "/" ? "/" : path.replace(/\/$/, ""));
+    return languages ? { ...entry, alternates: { languages } } : entry;
+  });
 }

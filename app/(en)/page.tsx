@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { SearchPageClient } from "@/components/search/SearchPageClient";
 import { RelatedArticles } from "@/components/blog/RelatedArticles";
-import { getSiteUrl, ogBase, SITE_DESCRIPTION, SITE_NAME } from "@/lib/site";
+import { getSiteUrl, jsonLdString, ogBase, SITE_DESCRIPTION, SITE_NAME, WEBSITE_ID } from "@/lib/site";
+import { withLanguageAlternates } from "@/lib/i18n/metadata";
+import { addWorkTranslations } from "@/lib/i18n/jsonld";
 
 const TITLE = `Domain Name Scoring and Comparison | ${SITE_NAME}`;
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withLanguageAlternates("/", {
   alternates: { canonical: `${getSiteUrl()}/` },
   // The root title template doesn't apply to the root segment, so set the full title here.
   title: { absolute: TITLE },
@@ -18,7 +20,26 @@ export const metadata: Metadata = {
     type: "website",
     url: `${getSiteUrl()}/`,
   },
-};
+});
+
+/** The home page as a WebPage node (its language versions link to it with translationOfWork). */
+function homeJsonLd() {
+  const site = getSiteUrl();
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": `${site}/#webpage`,
+        url: `${site}/`,
+        name: TITLE,
+        description: SITE_DESCRIPTION,
+        isPartOf: { "@id": WEBSITE_ID() },
+        inLanguage: "en",
+      },
+    ],
+  };
+}
 
 const link = "font-medium text-[var(--theme-primary)] underline";
 
@@ -109,5 +130,10 @@ function HomeGuides() {
 }
 
 export default function HomePage() {
-  return <SearchPageClient intro={<HomeIntro />} guides={<HomeGuides />} />;
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(addWorkTranslations(homeJsonLd(), "/")) }} />
+      <SearchPageClient intro={<HomeIntro />} guides={<HomeGuides />} />
+    </>
+  );
 }

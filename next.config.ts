@@ -11,8 +11,14 @@ const withPWA = withPWAInit({
   },
 });
 
+const LOCALE_PREFIXES = ["es", "pt-br", "de"] as const;
+
 const nextConfig: NextConfig = {
   turbopack: {},
+  experimental: {
+    // Two root layouts (app/(en) and app/[locale]): unmatched URLs get app/global-not-found.tsx.
+    globalNotFound: true,
+  },
   async rewrites() {
     return {
       // Markdown twin of harness-layout guides (see app/guides-md/[slug]/route.ts).
@@ -20,6 +26,11 @@ const nextConfig: NextConfig = {
         { source: "/guides/:slug.md", destination: "/guides-md/:slug" },
         { source: "/blog/:slug.md", destination: "/blog-md/:slug" },
         { source: "/answers/:slug.md", destination: "/answers-md/:slug" },
+        // Localized Markdown twins (lib/i18n/markdown.ts); only enabled pages answer, everything else 404s.
+        ...LOCALE_PREFIXES.flatMap((locale) => [
+          { source: `/${locale}/blog/:slug.md`, destination: `/i18n-md/${locale}/blog/:slug` },
+          { source: `/${locale}/guides/:slug.md`, destination: `/i18n-md/${locale}/guides/:slug` },
+        ]),
       ],
       afterFiles: [],
       fallback: [],
@@ -27,7 +38,15 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     // Each /reports/<slug>.pdf names its article as canonical (Link header) and is served as application/pdf.
-    return reportHeaders();
+    // Localized pages announce their language (Bing, Seznam and Baidu read Content-Language).
+    const contentLanguage = LOCALE_PREFIXES.flatMap((locale) => {
+      const value = locale === "pt-br" ? "pt-BR" : locale;
+      return [
+        { source: `/${locale}`, headers: [{ key: "Content-Language", value }] },
+        { source: `/${locale}/:path*`, headers: [{ key: "Content-Language", value }] },
+      ];
+    });
+    return [...contentLanguage, ...(await reportHeaders())];
   },
   async redirects() {
     return [

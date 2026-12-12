@@ -18,6 +18,17 @@ export const OPERATOR = {
 };
 export const OPERATOR_DISCLOSURE = `${SITE_NAME} is run by ${OPERATOR.name}.`;
 
+/**
+ * The same ownership line per locale (lib/i18n). Localized pages show exactly this sentence; the footer
+ * messages and the segment catalogs are pinned to it by scripts/qa-i18n.tsx.
+ */
+export const OPERATOR_DISCLOSURE_BY_LOCALE = {
+  en: OPERATOR_DISCLOSURE,
+  es: "NameMog está gestionado por NameSilo.",
+  "pt-br": "O NameMog é administrado pela NameSilo.",
+  de: "NameMog wird von NameSilo betrieben.",
+} as const;
+
 /** What the site does, in one sentence. */
 export const SITE_DESCRIPTION =
   "Score and compare domain names for brand strength, SEO fit and AI/entity clarity, then check availability and price before you buy.";

@@ -13,6 +13,8 @@ import { CopyPageButton } from "@/components/ui/CopyPageButton";
 import { RelatedArticles } from "@/components/blog/RelatedArticles";
 import { AnswersBlock } from "@/components/answers/AnswersBlock";
 import { getSiteUrl, jsonLdString, ogBase, SITE_NAME } from "@/lib/site";
+import { withLanguageAlternates } from "@/lib/i18n/metadata";
+import { addWorkTranslations } from "@/lib/i18n/jsonld";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -29,7 +31,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const guide = getGuide(slug);
   if (!guide) return {};
   const url = `${getSiteUrl()}/guides/${guide.slug}`;
-  return {
+  return withLanguageAlternates(`/guides/${guide.slug}`, {
     title: guide.metaTitle,
     description: guide.metaDescription,
     alternates: {
@@ -45,7 +47,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       publishedTime: guide.datePublished,
       modifiedTime: guide.dateModified,
     },
-  };
+  });
 }
 
 const h2 = "text-xl font-bold text-[var(--on-surface)]";
@@ -212,7 +214,7 @@ export default async function GuidePage({ params }: PageProps) {
     <PageShell headerTitle="Guides" showSearch={false} backHref="/guides">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: jsonLdString(guideJsonLd(guide)) }}
+        dangerouslySetInnerHTML={{ __html: jsonLdString(addWorkTranslations(guideJsonLd(guide), `/guides/${guide.slug}`)) }}
       />
       <article className={`mx-auto max-w-3xl space-y-8 text-[var(--on-surface)]${["alternatives-when-the-domain-name-you-want-is-taken", "how-to-find-out-who-owns-a-domain"].includes(guide.slug) ? " citation-guide" : ""}`}>
         <nav aria-label="Breadcrumb" className={`text-sm ${muted}`}>

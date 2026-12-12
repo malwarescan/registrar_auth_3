@@ -1,7 +1,9 @@
 "use client";
 
 import { useCallback, useMemo, useState, type ReactNode } from "react";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
+import { splitLocale } from "@/lib/i18n/config";
+import { t } from "@/lib/i18n/messages";
 import { PageShell } from "@/components/layout/PageShell";
 import { SignalDashboard } from "@/components/dashboard/SignalDashboard";
 import { SignalControls } from "@/components/dashboard/SignalControls";
@@ -32,8 +34,16 @@ type SearchPageClientProps = {
   guides?: ReactNode;
 };
 
+/** On localized home pages the English-only tool sits in a lang="en" island (display: contents keeps the grid). */
+function En({ english, children }: { english: boolean; children: ReactNode }) {
+  return english ? <>{children}</> : <div lang="en" className="contents">{children}</div>;
+}
+
 export function SearchPageClient({ intro, guides }: SearchPageClientProps = {}) {
   const router = useRouter();
+  // /es, /pt-br, /de home: the page around the tool is translated; the tool itself stays English (English input).
+  const { locale } = splitLocale(usePathname() ?? "/");
+  const english = locale === "en";
   const { shortlist } = useShortlistContext();
   const { recent, addRecent } = useRecentSearches();
 
@@ -138,12 +148,18 @@ export function SearchPageClient({ intro, guides }: SearchPageClientProps = {}) 
   ) : undefined;
 
   return (
-    <PageShell rightSidebar={rightSidebar} fullWidth={!!hasResults}>
+    <PageShell rightSidebar={rightSidebar} fullWidth={!!hasResults} locale={locale}>
       <div className="mx-auto w-full max-w-[var(--container-max)]">
         {isEmpty && intro}
         {isEmpty ? (
           <div className="grid gap-6 xl:grid-cols-[1fr_280px] xl:gap-8">
             <div className="min-w-0 space-y-8">
+              {english ? null : (
+                <p data-i18n-tool-note="" className="text-sm text-[var(--on-surface-variant)]">
+                  {t(locale, "i18n.toolNote")}
+                </p>
+              )}
+              <En english={english}>
               <SearchHeroPanel
                 brief={brief}
                 onBriefChange={setBrief}
@@ -152,8 +168,10 @@ export function SearchPageClient({ intro, guides }: SearchPageClientProps = {}) 
                 onExampleBrief={handleExampleBrief}
               />
               <SearchLaunchpad onExampleBrief={handleExampleBrief} />
+              </En>
               {guides}
             </div>
+            <En english={english}>
             <QuickStartRail
               recent={recent}
               onPathSelect={handlePathSelect}
@@ -166,9 +184,10 @@ export function SearchPageClient({ intro, guides }: SearchPageClientProps = {}) 
               onRecentSelect={handleRecentSelect}
               className="xl:hidden"
             />
+            </En>
           </div>
         ) : (
-          <div className="space-y-6 md:space-y-8">
+          <div className="space-y-6 md:space-y-8" lang={english ? undefined : "en"}>
             <SearchHeroPanel
               brief={brief}
               onBriefChange={setBrief}

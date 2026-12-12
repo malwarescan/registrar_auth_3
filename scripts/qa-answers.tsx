@@ -157,8 +157,8 @@ for (const p of PILLARS) {
   assert(`pillar ${p.id}: Answers block links every answer`, html.includes(">Answers</h2>") && answersForPillar(p.id).every((a) => html.includes(`href="${answerPath(a.slug)}"`)));
   assert(`pillar ${p.id}: Answers block links /answers`, html.includes('href="/answers"'));
 }
-assert("guide template renders the Answers block", readFileSync("app/guides/[slug]/page.tsx", "utf8").includes("<AnswersBlock path={`/guides/${guide.slug}`}"));
-assert("blog template renders the Answers block outside the post", /<BlogPostView post=\{post\} \/>[\s\S]*<AnswersBlock/.test(readFileSync("app/blog/[slug]/page.tsx", "utf8")));
+assert("guide template renders the Answers block", readFileSync("app/(en)/guides/[slug]/page.tsx", "utf8").includes("<AnswersBlock path={`/guides/${guide.slug}`}"));
+assert("blog template renders the Answers block outside the post", /<BlogPostView post=\{post\} \/>[\s\S]*<AnswersBlock/.test(readFileSync("app/(en)/blog/[slug]/page.tsx", "utf8")));
 assert("a non-pillar page gets no Answers block", renderToStaticMarkup(<AnswersBlock path="/guides/how-to-score-a-domain-name-for-branding" />) === "");
 const urls = sitemap().map((e) => e.url);
 assert("sitemap lists /answers", urls.some((u) => u.endsWith("/answers")));
