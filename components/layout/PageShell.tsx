@@ -2,6 +2,8 @@ import { AppHeader } from "./AppHeader";
 import { BottomNav } from "./BottomNav";
 import { SideNav } from "./SideNav";
 import { SiteFooter } from "./SiteFooter";
+import { LanguageBanner } from "./LanguageBanner";
+import type { AnyLocale } from "@/lib/i18n/config";
 
 type PageShellProps = {
   children: React.ReactNode;
@@ -12,6 +14,8 @@ type PageShellProps = {
   backHref?: string;
   hideNav?: boolean;
   fullWidth?: boolean;
+  /** Set on /es, /pt-br and /de pages (lib/i18n): header and footer strings come from lib/i18n/messages. */
+  locale?: AnyLocale;
 };
 
 export function PageShell({
@@ -23,6 +27,7 @@ export function PageShell({
   backHref,
   hideNav,
   fullWidth,
+  locale = "en",
 }: PageShellProps) {
   return (
     <div className="flex min-h-dvh bg-[var(--surface)]">
@@ -33,6 +38,7 @@ export function PageShell({
           showLogo={showLogo}
           showSearch={showSearch}
           backHref={backHref}
+          locale={locale}
         />
         <div className="flex flex-1">
           <main
@@ -48,8 +54,9 @@ export function PageShell({
             </aside>
           )}
         </div>
-        {!hideNav && <SiteFooter />}
+        {!hideNav && <SiteFooter locale={locale} />}
         {!hideNav && <BottomNav />}
+        <LanguageBanner />
       </div>
     </div>
   );

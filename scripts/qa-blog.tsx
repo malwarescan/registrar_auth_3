@@ -418,8 +418,8 @@ assert("llms.txt preview lists every post", BLOG_POSTS.every((p) => buildLlmsTxt
         ].map((s) => `/blog/${s}`).sort()
       )
   );
-  assert("related: guide page renders RelatedArticles", readFileSync("app/guides/[slug]/page.tsx", "utf8").includes("<RelatedArticles path={`/guides/${guide.slug}`}"));
-  const home = readFileSync("app/page.tsx", "utf8");
+  assert("related: guide page renders RelatedArticles", readFileSync("app/(en)/guides/[slug]/page.tsx", "utf8").includes("<RelatedArticles path={`/guides/${guide.slug}`}"));
+  const home = readFileSync("app/(en)/page.tsx", "utf8");
   assert("related: homepage renders RelatedArticles and links /blog", home.includes('<RelatedArticles path="/"') && home.includes('href="/blog"'));
   const footer = renderToStaticMarkup(<SiteFooter />);
   assert("related: footer links /blog", footer.includes('href="/blog"'));

@@ -114,7 +114,7 @@ assert("prose quotes are left out", !PROSE_LACK.test(htmlProse("<p>It says <q>no
 assert("quotes are left out", htmlCells('<td><q>not verified by us</q> 5%</td>').every((c) => !CELL_FILLER_ANYWHERE.test(c)));
 
 /* Methodology states the meaning of a blank cell, once. */
-const method = readFileSync(join("app", "methodology", "page.tsx"), "utf8");
+const method = readFileSync(join("app", "(en)", "methodology", "page.tsx"), "utf8");
 assert("methodology prints the blank-cell note", method.includes("{BLANK_CELL_NOTE}"));
 assert("blank-cell note wording", BLANK_CELL_NOTE === "A blank cell means no source we could read states it.");
 

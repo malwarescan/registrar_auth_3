@@ -6,6 +6,8 @@ import { PageShell } from "@/components/layout/PageShell";
 import { blogPostPath, getPost, listPosts } from "@/lib/blog/posts";
 import { postJsonLd } from "@/lib/blog/render";
 import { getSiteUrl, jsonLdString, ogBase } from "@/lib/site";
+import { withLanguageAlternates } from "@/lib/i18n/metadata";
+import { addWorkTranslations } from "@/lib/i18n/jsonld";
 
 type PageProps = { params: Promise<{ slug: string }> };
 
@@ -20,13 +22,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const post = getPost(slug);
   if (!post) return {};
   const url = `${getSiteUrl()}${blogPostPath(slug)}`;
-  return {
+  return withLanguageAlternates(blogPostPath(slug), {
     title: post.title,
     description: post.description,
     alternates: { canonical: url, types: { "text/markdown": `${url}.md` } },
     openGraph: { ...ogBase(), title: post.title, description: post.description, type: "article", url, publishedTime: post.datePublished, modifiedTime: post.dateModified },
     ...(post.status === "draft" ? { robots: { index: false, follow: false } } : {}),
-  };
+  });
 }
 
 export default async function BlogPostPage({ params }: PageProps) {
@@ -35,7 +37,7 @@ export default async function BlogPostPage({ params }: PageProps) {
   if (!post) notFound();
   return (
     <PageShell headerTitle="Blog" showSearch={false} backHref="/blog">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(postJsonLd(post)) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(addWorkTranslations(postJsonLd(post), blogPostPath(post.slug))) }} />
       <BlogPostView post={post} />
       {/* Outside the post's <article>: links down to the /answers pages that cite this post as their pillar. */}
       <AnswersBlock path={blogPostPath(post.slug)} className="mx-auto mt-8 max-w-3xl space-y-2" />

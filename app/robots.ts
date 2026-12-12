@@ -1,10 +1,11 @@
 import type { MetadataRoute } from "next";
 import { getSiteUrl } from "@/lib/site";
+import { localeSitemapUrls } from "@/lib/i18n/sitemaps";
 
 export default function robots(): MetadataRoute.Robots {
   const siteUrl = getSiteUrl();
   return {
     rules: { userAgent: "*", allow: "/" },
-    sitemap: `${siteUrl}/sitemap.xml`,
+    sitemap: [`${siteUrl}/sitemap.xml`, ...localeSitemapUrls()],
   };
 }
