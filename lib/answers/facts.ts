@@ -5,11 +5,20 @@
  * fetched on the check date, and the exact words on that page (`quote`). Unknown = the NOT_VERIFIED sentinel (printed as a blank cell), never a ✗.
  * Every page was fetched with a plain curl GET on 9 December 2026 (local time, UTC+8); raw HTML, HTTP status and
  * sha256 per page: citations/tld_hubs/analysis/answer-hubs-2026-12-09/namemog-captures/manifest.jsonl.
+ * Re-read on 13 December 2026 with a plain curl GET (default user agent, no retry past a challenge): every quote on a page that
+ * answered 200 still matched, so those sources carry the new date. Manifest: citations/tld_hubs/analysis/namemog-fees-2026-12-13/
+ * manifest.jsonl. namesilo.com and saw.com were not re-requested (they challenge automated requests); their rows keep the date
+ * of the earlier read. ICANN's renewal FAQ answered HTTP 429 and keeps its 9 December read.
  * A page that answered with a bot challenge or an error (HTTP 403/404) is recorded with its status and supports
  * no value. Values were first taken from data/blog-facts.json and re-confirmed against today's capture.
  */
 
-export const ANSWERS_CHECKED = "2026-12-09";
+/** Date of the latest fee re-check (the answer sentences print it). */
+export const ANSWERS_CHECKED = "2026-12-13";
+/** First publication of the /answers pages. */
+export const ANSWERS_PUBLISHED = "2026-12-09";
+/** First read of the pages that were not re-requested on ANSWERS_CHECKED (namesilo.com, saw.com, ICANN's HTTP 429). */
+const FIRST_READ = ANSWERS_PUBLISHED;
 export const NOT_VERIFIED = "Not verified";
 
 export type AnswerSource = {
@@ -39,33 +48,32 @@ export const SRC = {
   sedoSell: s("https://sedo.com/us/sell-domains/", "Sedo: Sell domains (SedoMLS, 650+ partners)"),
   sedoPriceList: s("https://sedo.com/us/what-we-offer/price-list/", "Sedo: Price list (commissions and minimum fees by extension category)"),
   porkbunMarketplaceTerms: s("https://porkbun.com/legal/agreement/marketplace_agreement", "Porkbun: Marketplace agreement (7% seller commission)"),
-  sawFeeSchedule: s("https://saw.com/fee-schedule", "Saw.com: Fee schedule (self, premium and buyer brokerage)"),
+  sawFeeSchedule: s("https://saw.com/fee-schedule", "Saw.com: Fee schedule (self, premium and buyer brokerage)", 200, FIRST_READ),
   namecheapMarketCommission: s("https://www.namecheap.com/support/knowledgebase/article.aspx/499/15/do-you-charge-a-commission-for-sellingbuying-domains-on-the-namecheap-market-buy-now-platform/", "Namecheap: Commission on Namecheap Market Buy Now sales"),
   atomSellerTerms: s("https://www.atom.com/help/article/domain-marketplace-terms-conditions-sellers", "Atom: Domain Marketplace terms and conditions for sellers (Squadhelp LLC dba Atom)"),
   atomCommission: s("https://www.atom.com/help/article/atom-com-marketplace-commission-structure", "Atom: Marketplace commission structure ($100 retail minimum)"),
   atomBuyerTerms: s("https://www.atom.com/help/article/domain-marketplace-terms-conditions-buyers", "Atom: Domain Marketplace terms and conditions for buyers"),
-  atomListings: s("https://www.atom.com/help/article/what-are-standard-plus-and-premium-listings", "Atom help: Standard, Plus and Premium listings (no listing fees on Standard and Plus)", 200, TAGS_CHECKED),
+  atomListings: s("https://www.atom.com/help/article/what-are-standard-plus-and-premium-listings", "Atom help: Standard, Plus and Premium listings (no listing fees on Standard and Plus)"),
   squadhelp: s("https://www.squadhelp.com/", "squadhelp.com (HTTP 403 bot challenge on the check date)", 403),
   dynadotMarket: s("https://www.dynadot.com/market", "Dynadot: Domain marketplace (10% on user listings and auctions, 5% Pay Link)"),
-  dynadotOpenMarketplace: s("https://www.dynadot.com/help/question/open-marketplace", "Dynadot help: Open marketplace (10% commission, no listing fee)", 200, TAGS_CHECKED),
+  dynadotOpenMarketplace: s("https://www.dynadot.com/help/question/open-marketplace", "Dynadot help: Open marketplace (10% commission, no listing fee)"),
   dynadotPayout: s("https://www.dynadot.com/help/question/request-payout", "Dynadot help: How do I withdraw my Dynadot account balance?"),
   dynadotExpiredHelp: s("https://www.dynadot.com/help/question/what-is-expired-auction", "Dynadot help: Expired domain auctions, how bidding works"),
   nsBrokerBlog: s(
     "https://www.namesilo.com/blog/en/domain-investing/how-to-use-a-domain-broker-to-buy-a-taken-domain-anonymously",
-    "NameSilo blog: How to use a domain broker to buy a taken domain anonymously (Marketplace 7.5%, no escrow fees)",
-  ),
-  nsSellBlog: s("https://www.namesilo.com/blog/en/domain-names/how-to-sell-a-domain-name", "NameSilo blog: How to sell a domain name (payouts by PayPal, Account Funds or Wire Transfer)"),
+    "NameSilo blog: How to use a domain broker to buy a taken domain anonymously (Marketplace 7.5%, no escrow fees)", 200, FIRST_READ),
+  nsSellBlog: s("https://www.namesilo.com/blog/en/domain-names/how-to-sell-a-domain-name", "NameSilo blog: How to sell a domain name (payouts by PayPal, Account Funds or Wire Transfer)", 200, FIRST_READ),
   // Read in the owner's Safari on 11 December 2026 (a plain request met a bot challenge): citations/tld_hubs/analysis/namemog-tags-2026-12-11/manifest.jsonl.
   nsMarketplace: s("https://www.namesilo.com/support/v2/articles/account-options/marketplace", "NameSilo support: Marketplace (7.5% commission, no minimums or listing fees)", 200, TAGS_CHECKED),
-  nsHowToBuy: s("https://www.namesilo.com/support/v2/articles/about/how-to-buy-domains-registered", "NameSilo support: How to buy domains registered with NameSilo"),
-  nsExpiredAuctions: s("https://www.namesilo.com/support/v2/articles/account-options/expired-domain-auction-frequently-asked-questions", "NameSilo support: Expired domain auction FAQ"),
-  nsBlogBackorders: s("https://www.namesilo.com/blog/en/domain-backorder/how-multiple-backorders-are-resolved", "NameSilo blog: How multiple backorders are resolved (catch.club 20% plus registration)"),
+  nsHowToBuy: s("https://www.namesilo.com/support/v2/articles/about/how-to-buy-domains-registered", "NameSilo support: How to buy domains registered with NameSilo", 200, FIRST_READ),
+  nsExpiredAuctions: s("https://www.namesilo.com/support/v2/articles/account-options/expired-domain-auction-frequently-asked-questions", "NameSilo support: Expired domain auction FAQ", 200, FIRST_READ),
+  nsBlogBackorders: s("https://www.namesilo.com/blog/en/domain-backorder/how-multiple-backorders-are-resolved", "NameSilo blog: How multiple backorders are resolved (catch.club 20% plus registration)", 200, FIRST_READ),
   escrowFees: s("https://www.escrow.com/fee-calculator", "Escrow.com: Fees and calculator (USD tiers)"),
   escrowWhoPays: s("https://www.escrow.com/support/faqs/who-is-responsible-for-paying-escrow-fees-to-escrowcom", "Escrow.com FAQ: Who is responsible for paying escrow fees?"),
   flippaPricing: s("https://flippa.com/pricing", "Flippa: Pricing (online-business listings; no domain-specific fee stated)"),
   godaddyAuctions: s("https://auctions.godaddy.com/", "GoDaddy Auctions (HTTP 403 bot challenge on the check date)", 403),
   googleSpam: s("https://developers.google.com/search/docs/essentials/spam-policies", "Google Search Central: Spam policies (expired domain abuse)"),
-  icannRenewalFaq: s("https://www.icann.org/resources/pages/domain-name-renewal-expiration-faqs-2018-12-07-en", "ICANN: FAQs for registrants, domain name renewals and expiration"),
+  icannRenewalFaq: s("https://www.icann.org/resources/pages/domain-name-renewal-expiration-faqs-2018-12-07-en", "ICANN: FAQs for registrants, domain name renewals and expiration", 200, FIRST_READ),
   icannLookup: s("https://lookup.icann.org/", "ICANN Lookup (registration data via RDAP)"),
 } as const satisfies Record<string, AnswerSource>;
 
@@ -109,6 +117,12 @@ export const N = {
     unit: "%",
     src: "atomBuyerTerms",
     quote: "Purchases are non-refundable. A same-day refund may be possible for an outright purchase if the transfer has not started (5% fee).",
+  },
+  porkbunPayoutDays: {
+    n: 15,
+    unit: "days",
+    src: "porkbunMarketplaceTerms",
+    quote: "We issue payouts every weekday for all verified commissions on sales that are 15 days old or older.",
   },
   porkbunMarketplace: { n: 7, unit: "%", src: "porkbunMarketplaceTerms", quote: "Porkbun will take a 7% commission on all domain names sold through its marketplace." },
   sawSelf: { n: 9, unit: "%", src: "sawFeeSchedule", quote: "Self Brokerage Services 9% of the purchase price or $75.00 whichever is higher." },
@@ -237,6 +251,12 @@ export const T = {
     quote: "Domain sale proceeds are deposited into your \"Sales Balance\" by default.",
   },
   dynadotBuyerFee: nv("dynadotMarket", "no buyer fee stated"),
+  porkbunPayout: {
+    value: "PayPal, or Porkbun account credit; paid every weekday once a sale is 15 days old",
+    src: "porkbunMarketplaceTerms",
+    quote: "We issue payouts every weekday for all verified commissions on sales that are 15 days old or older.",
+  },
+  nsNoMinimum: { value: "No minimums or listing fees", src: "nsMarketplace", quote: "No minimums or listing fees" },
   nsPayout: { value: "PayPal, Account Funds or Wire Transfer", src: "nsSellBlog", quote: "Secure payouts via either PayPal, Account Funds, or Wire Transfer." },
   nsBuyerFee: nv("nsBrokerBlog", "the blog states no escrow fees; no other buyer fee is stated"),
   nsReach: nv("nsSellBlog", "no NameSilo page we could read states partner distribution for Marketplace listings"),
