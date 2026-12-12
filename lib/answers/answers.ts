@@ -5,7 +5,7 @@
  * sentence may only use the numbers its `uses` list names (plus `derived` values computed here from them).
  * Rows are alphabetical. NameSilo (the operator) gets the same rule as everyone else, Not-verified cells included.
  */
-import { N, NOT_VERIFIED, SRC, T, ANSWERS_CHECKED, TAGS_CHECKED, fmt, fmtDate, type NumKey, type SrcId } from "./facts";
+import { N, NOT_VERIFIED, SRC, T, ANSWERS_CHECKED, ANSWERS_PUBLISHED, fmt, fmtDate, type NumKey, type SrcId } from "./facts";
 import { LOWEST_LISTING_PCT, MARKETPLACES as MP, combined } from "@/lib/tags/marketplace";
 import { computeTags, planBadges, tagSummaries, type BadgePlan, type TagCols, type TagInput, type TagSlug } from "@/lib/tags/tags";
 import { BLOG_POSTS, blogPostPath } from "@/lib/blog/posts";
@@ -122,7 +122,7 @@ const ROW = {
   }),
   porkbunSell: (): EvidenceRow => ({
     name: "Porkbun",
-    cells: [`${fmt("porkbunMarketplace")} on marketplace sales`, NOT_VERIFIED, NOT_VERIFIED],
+    cells: [`${fmt("porkbunMarketplace")} on marketplace sales`, T.porkbunPayout.value, NOT_VERIFIED],
     sources: ["porkbunMarketplaceTerms"],
   }),
   sawSell: (): EvidenceRow => ({
@@ -141,7 +141,30 @@ const ROW = {
   }),
 };
 
-const SELL_COLUMNS = ["Seller commission", "Payout", "Buyer fee"];
+const SELL_COLUMNS = ["Seller commission", "Minimum fee or price", "Payout", "Buyer fee"];
+
+/** "Minimum fee or price" cell per marketplace row of the main fees table (13 December 2026); blank where no page states one. */
+const SELL_MINIMUM: Record<string, string> = {
+  "Afternic (a GoDaddy brand)": `${fmt("afternicMin")} minimum commission on every sale`,
+  "Atom (Squadhelp LLC dba Atom)": `${fmt("atomRetailMin")} minimum retail sale price`,
+  "Dan.com": "See Afternic",
+  "NameSilo Marketplace": `None: ${T.nsNoMinimum.value.toLowerCase()}`,
+  "Saw.com": `${fmt("sawSelfMin")} (self brokerage) or ${fmt("sawPremiumMin")} (premium brokerage) minimum fee`,
+  Sedo: `No minimum fee on .com and other Category I extensions; ${fmt("sedoCat2Min")} on Category II`,
+};
+/** Commission cell on the main fees table, where the minimum has its own column. */
+const SELL_COMMISSION: Record<string, string> = {
+  "Afternic (a GoDaddy brand)": `${fmt("afternicBasic")} (Basic) or ${fmt("afternicBoost")} (Boost); ${fmt("afternicBasicNs")} or ${fmt("afternicBoostNs")} with GoDaddy Aftermarket nameservers`,
+  "NameSilo Marketplace": `${fmt("nsCommission")}, no separate escrow fees`,
+  "Saw.com": `${fmt("sawSelf")} self brokerage; ${fmt("sawPremium")} premium brokerage`,
+  Sedo: `${fmt("sedoStandard")} standard; ${fmt("sedoMls")} via SedoMLS Premium and Platinum; ${fmt("sedoParkedBuyNow")} on a parked Buy Now sale`,
+};
+/** The main fees table: commission, then the stated minimum, payout and buyer fee. */
+const withMinimum = (r: EvidenceRow, extra: SrcId[] = []): EvidenceRow => ({
+  ...r,
+  cells: [SELL_COMMISSION[r.name] ?? r.cells[0], SELL_MINIMUM[r.name] ?? NOT_VERIFIED, ...r.cells.slice(1)],
+  sources: [...r.sources, ...extra],
+});
 
 /** Lowest stated listing commission per marketplace (buyer-found and parked rates excluded). */
 export const LISTING_RATES: { name: string; key: NumKey }[] = [
@@ -161,6 +184,8 @@ const joinAnd = (xs: string[]) => (xs.length < 2 ? xs.join("") : `${xs.slice(0, 
 
 /** Illustrative sale price for the three-way comparison (an input, not a valuation). */
 export const EXAMPLE_SALE = 5000;
+/** Illustrative small sale for the minimum-fee note (an input, not a valuation). */
+export const SMALL_SALE = 100;
 const keep = (pctKey: NumKey) => EXAMPLE_SALE * (1 - N[pctKey].n / 100);
 const usd = (n: number) => `$${n.toLocaleString("en-US", { maximumFractionDigits: 2 })}`;
 
@@ -172,18 +197,23 @@ export const ANSWERS: Answer[] = [
     question: "Where can I sell my domain name?",
     metaTitle: "Where Can I Sell My Domain Name? Marketplace Commissions Compared",
     metaDescription:
-      "Seller commissions, payouts and buyer fees at Afternic, Atom, Dynadot, NameSilo Marketplace and Sedo, from each marketplace's own pages, with the date we checked them.",
+      "Seller commissions, minimum fees, payouts and buyer fees at Afternic, Atom, Dynadot, Namecheap, NameSilo Marketplace, Porkbun, Saw.com and Sedo, from each marketplace's own pages, with the date we checked them.",
     pillar: "sell",
     promptIds: [183],
-    uses: ["porkbunMarketplace", "nsCommission", "atomStandard", "sawSelf", "dynadotListing", "sedoStandard", "afternicBasicNs", "afternicBoost"],
-    answer: `List it where you pay only when it sells. Seller commissions as of ${DATE}: ${fmt("porkbunMarketplace")} at Porkbun, ${fmt("nsCommission")} at NameSilo Marketplace (no escrow, listing or minimum fee) and Atom Standard (no listing fee), ${fmt("sawSelf")} at Saw.com, ${fmt("dynadotListing")} at Dynadot (no listing fee) and Namecheap, ${fmt("sedoStandard")} at Sedo (no minimum fee on .com) and ${fmt("afternicBasicNs")} to ${fmt("afternicBoost")} at Afternic.`,
+    uses: ["porkbunMarketplace", "nsCommission", "atomStandard", "sawSelf", "dynadotListing", "sedoStandard", "afternicBasicNs", "afternicBoost", "afternicMin"],
+    answer: `List it where you pay only when it sells. Seller commissions as of ${DATE}: ${fmt("porkbunMarketplace")} at Porkbun, ${fmt("nsCommission")} at NameSilo Marketplace (no escrow, listing or minimum fee) and Atom Standard, ${fmt("sawSelf")} at Saw.com, ${fmt("dynadotListing")} at Dynadot and Namecheap, ${fmt("sedoStandard")} at Sedo (no minimum on .com) and ${fmt("afternicBasicNs")} to ${fmt("afternicBoost")} at Afternic, plus its ${fmt("afternicMin")} minimum per sale.`,
     tableHeading: "Marketplace fees, from each marketplace's own pages",
-    tableCaption: `Seller commission, payout and buyer fee per marketplace, checked ${DATE}.`,
+    tableCaption: `Seller commission, minimum fee or price, payout and buyer fee per marketplace, checked ${DATE}. The Checked column shows the date each row's pages were last read.`,
     columns: SELL_COLUMNS,
-    rows: [ROW.afternicSell(), ROW.atomSell(), ROW.danSell(), ROW.dynadotSell(), ROW.flippaSell(), ROW.godaddyAuctionsSell(), ROW.namecheapSell(), ROW.namesiloSell(), ROW.porkbunSell(), ROW.sawSell(), ROW.sedoSell()],
+    tableDerived: [SMALL_SALE, (N.afternicMin.n / SMALL_SALE) * 100],
+    rows: [ROW.afternicSell(), ROW.atomSell(), ROW.danSell(), ROW.dynadotSell(), ROW.flippaSell(), ROW.godaddyAuctionsSell(), ROW.namecheapSell(), ROW.namesiloSell(), ROW.porkbunSell(), ROW.sawSell(), ROW.sedoSell()].map((r) =>
+      withMinimum(r, r.name === "NameSilo Marketplace" ? ["nsMarketplace"] : r.name.startsWith("Atom") ? ["atomCommission"] : []),
+    ),
     notes: [
       `If the lowest rate matters most, Porkbun states ${fmt("porkbunMarketplace")}, and NameSilo Marketplace and Atom's Standard listing ${fmt("nsCommission")}. If partner reach matters more, Afternic states ${fmt("afternicPartners")}+ distribution partners and Sedo ${fmt("sedoPartners")}+.`,
       `If you already have a buyer, a payment link costs less than a listing: Dynadot's Pay Link is ${fmt("dynadotPayLink")}, and Atom's seller terms put AtomPay at ${fmt("atomPay")}. Escrow.com charges ${fmt("escrowT1Pct")} (minimum ${fmt("escrowT1Min")}) up to ${fmt("escrowT1Max")}, split as the two parties agree.`,
+      `If the name will sell cheaply, the minimum matters more than the rate: on a ${usd(SMALL_SALE)} sale Afternic's ${fmt("afternicMin")} minimum is ${(N.afternicMin.n / SMALL_SALE) * 100}% of the price, and Atom takes no retail sale under ${fmt("atomRetailMin")}.`,
+      `Freshness: every marketplace page that answered a plain request on ${DATE} was re-read that day and its rates matched the earlier read. NameSilo's and Saw.com's pages refuse automated requests, so their rows keep the earlier read dated in the Checked column.`,
     ],
     faqs: [
       {
@@ -195,12 +225,20 @@ export const ANSWERS: Answer[] = [
         a: `Usually, except under exclusive terms. Atom's Premium listings are exclusive and need ${fmt("atomPremiumNoticeDays")} days' notice to remove, while its Standard and Plus listings are non-exclusive. Check each marketplace's seller terms before cross-listing, and remove the other listings once the name sells.`,
       },
       {
+        q: "Which domain marketplaces charge a minimum fee?",
+        a: `Afternic charges at least ${fmt("afternicMin")} per sale, Saw.com ${fmt("sawSelfMin")} on self brokerage and ${fmt("sawPremiumMin")} on premium brokerage, and Sedo ${fmt("sedoCat2Min")} on Category II extensions but none on .com. Atom takes retail sales from ${fmt("atomRetailMin")}. NameSilo Marketplace states no minimums or listing fees.`,
+      },
+      {
+        q: "How fast do domain marketplaces pay sellers?",
+        a: `Porkbun pays every weekday once a sale is ${fmt("porkbunPayoutDays")} days old, by PayPal or Porkbun account credit. Afternic releases the money once the domain reaches the buyer, Sedo once it confirms the change of ownership, and Dynadot holds proceeds in a Sales Balance until you request a payout.`,
+      },
+      {
         q: "Is NameSilo Marketplace the place to sell?",
         a: `It states ${fmt("nsCommission")}, above Porkbun's ${fmt("porkbunMarketplace")} and level with Atom Standard, with payouts by PayPal, account funds or wire. But no NameSilo page we could read states partner distribution or payout timing, while Afternic states ${fmt("afternicPartners")}+ partners. If reach matters more than rate, Afternic or Sedo may suit better.`,
       },
     ],
     related: ["which-marketplace-has-the-lowest-commission-for-selling-domains", "sedo-vs-dynadot-vs-afternic", "is-the-namesilo-marketplace-any-good"],
-    datePublished: ANSWERS_CHECKED,
+    datePublished: ANSWERS_PUBLISHED,
     dateModified: ANSWERS_CHECKED,
   },
   {
@@ -290,7 +328,7 @@ export const ANSWERS: Answer[] = [
       },
     ],
     related: ["where-can-i-sell-my-domain-name", "sedo-vs-dynadot-vs-afternic", "is-the-namesilo-marketplace-any-good"],
-    datePublished: ANSWERS_CHECKED,
+    datePublished: ANSWERS_PUBLISHED,
     dateModified: ANSWERS_CHECKED,
   },
   {
@@ -354,7 +392,7 @@ export const ANSWERS: Answer[] = [
       },
     ],
     related: ["where-can-i-sell-my-domain-name", "which-marketplace-has-the-lowest-commission-for-selling-domains", "is-the-namesilo-marketplace-any-good"],
-    datePublished: ANSWERS_CHECKED,
+    datePublished: ANSWERS_PUBLISHED,
     dateModified: ANSWERS_CHECKED,
   },
   {
@@ -417,7 +455,7 @@ export const ANSWERS: Answer[] = [
       },
     ],
     related: ["where-can-i-sell-my-domain-name", "which-marketplace-has-the-lowest-commission-for-selling-domains", "sedo-vs-dynadot-vs-afternic"],
-    datePublished: ANSWERS_CHECKED,
+    datePublished: ANSWERS_PUBLISHED,
     dateModified: ANSWERS_CHECKED,
   },
   {
@@ -502,7 +540,7 @@ export const ANSWERS: Answer[] = [
       },
     ],
     related: ["which-marketplaces-sell-domain-names", "where-can-i-buy-expired-or-aged-domains", "where-can-i-sell-my-domain-name"],
-    datePublished: ANSWERS_CHECKED,
+    datePublished: ANSWERS_PUBLISHED,
     dateModified: ANSWERS_CHECKED,
   },
   {
@@ -510,11 +548,11 @@ export const ANSWERS: Answer[] = [
     question: "Which marketplaces sell domain names?",
     metaTitle: "Which Marketplaces Sell Domain Names? Buyer and Seller Fees",
     metaDescription:
-      "Domain marketplaces with official fee pages (Afternic, Atom, Dynadot, NameSilo Marketplace, Sedo), what buyers and sellers pay at each, and which ones we could not verify.",
+      "Domain marketplaces with official fee pages (Afternic, Atom, Dynadot, Namecheap Market, NameSilo Marketplace, Porkbun, Sedo), what buyers and sellers pay at each, with the date each page was read.",
     pillar: "buy",
     promptIds: [182, 192, 200],
-    uses: ["nsCommission", "afternicBoost"],
-    answer: `Afternic (a GoDaddy brand that dan.com now redirects to), Atom, Dynadot, NameSilo Marketplace and Sedo publish their fees on official pages; listing commissions run from ${fmt("nsCommission")} to ${fmt("afternicBoost")}. Checked ${DATE}, only Sedo states what a buyer pays on its standard marketplace: the agreed price and nothing more.`,
+    uses: ["porkbunMarketplace", "afternicBoost", "nsCommission"],
+    answer: `Afternic (a GoDaddy brand that dan.com now redirects to), Atom, Dynadot, Namecheap Market, NameSilo Marketplace, Porkbun and Sedo publish their fees on official pages; listing commissions run from ${fmt("porkbunMarketplace")} at Porkbun and ${fmt("nsCommission")} at NameSilo to ${fmt("afternicBoost")}. Checked ${DATE}, only Sedo states what a buyer pays: the agreed price.`,
     tableHeading: "Domain marketplaces: buyer fee and seller commission",
     tableCaption: `Checked ${DATE}. Alphabetical.`,
     columns: ["Buyer fee", "Seller commission", "Note"],
@@ -537,9 +575,19 @@ export const ANSWERS: Answer[] = [
       { name: "Flippa", cells: [NOT_VERIFIED, T.flippa.value, "Pricing page covers online businesses"], sources: ["flippaPricing"] },
       { name: "GoDaddy Auctions", cells: [NOT_VERIFIED, T.godaddyAuctions.value, `${NOT_VERIFIED} (page returned HTTP 403)`], sources: ["godaddyAuctions"] },
       {
+        name: "Namecheap Market",
+        cells: [NOT_VERIFIED, `${fmt("namecheapBuyNow")} on Buy Now sales`, "Registrar's own marketplace"],
+        sources: ["namecheapMarketCommission"],
+      },
+      {
         name: "NameSilo Marketplace",
         cells: [T.nsBuyerFee.value, `${fmt("nsCommission")}, no minimums or listing fees`, "Also runs expired-domain auctions"],
         sources: ["nsBrokerBlog", "nsExpiredAuctions", "nsSellBlog", "nsMarketplace"],
+      },
+      {
+        name: "Porkbun",
+        cells: [NOT_VERIFIED, `${fmt("porkbunMarketplace")} on marketplace sales`, `Pays sellers every weekday once a sale is ${fmt("porkbunPayoutDays")} days old (PayPal or account credit)`],
+        sources: ["porkbunMarketplaceTerms"],
       },
       {
         name: "Sedo",
@@ -566,7 +614,7 @@ export const ANSWERS: Answer[] = [
       },
     ],
     related: ["how-do-i-buy-a-domain-that-is-already-registered", "where-can-i-buy-expired-or-aged-domains", "where-can-i-sell-my-domain-name"],
-    datePublished: ANSWERS_CHECKED,
+    datePublished: ANSWERS_PUBLISHED,
     dateModified: ANSWERS_CHECKED,
   },
   {
@@ -631,7 +679,7 @@ export const ANSWERS: Answer[] = [
       },
     ],
     related: ["which-marketplaces-sell-domain-names", "how-do-i-buy-a-domain-that-is-already-registered", "where-can-i-sell-my-domain-name"],
-    datePublished: ANSWERS_CHECKED,
+    datePublished: ANSWERS_PUBLISHED,
     dateModified: ANSWERS_CHECKED,
   },
 ];
@@ -658,19 +706,48 @@ const ROW_TAGS: Record<string, TagInput> = {
  */
 const cols = (commission: number, buyerFee = commission): TagCols => ({ "lowest-commission": commission, "no-escrow-fee": buyerFee, "no-listing-fee": -1, "no-minimum": commission });
 const TAGGED_PAGES: Record<string, TagCols> = {
-  "where-can-i-sell-my-domain-name": cols(0, 2),
+  // Main fees table: the minimum has its own column (index 1), so "no minimum fee" goes there; buyer fee is index 3.
+  "where-can-i-sell-my-domain-name": { ...cols(0, 3), "no-minimum": 1 },
   "which-marketplace-has-the-lowest-commission-for-selling-domains": cols(0),
   "sedo-vs-dynadot-vs-afternic": cols(0),
   "is-the-namesilo-marketplace-any-good": cols(0, 3),
   "which-marketplaces-sell-domain-names": cols(1, 0),
 };
 const srcForUrl = (url: string) => (Object.keys(SRC) as SrcId[]).find((k) => SRC[k].url === url);
+/** Commission fact behind each tagged row (for its check date). */
+const ROW_RATE: Record<string, NumKey> = {
+  Afternic: "afternicBasicNs",
+  "Afternic (a GoDaddy brand)": "afternicBasicNs",
+  Atom: "atomStandard",
+  "Atom (Squadhelp LLC dba Atom)": "atomStandard",
+  Dynadot: "dynadotListing",
+  "Namecheap Market": "namecheapBuyNow",
+  "NameSilo Marketplace": "nsCommission",
+  Porkbun: "porkbunMarketplace",
+  "Saw.com": "sawSelf",
+  Sedo: "sedoStandard",
+};
+const later = (a?: string, b?: string) => [a ?? "", b ?? ""].sort().at(-1) || undefined;
+/**
+ * Fee re-check (13 December 2026): a tag's date moves to the answers store's date when its page was re-read then and the
+ * page's words still matched (citations/tld_hubs/analysis/namemog-fees-2026-12-13/manifest.jsonl). Rates and statements
+ * themselves are unchanged; pages not re-read keep their earlier date.
+ */
+function refreshTag(name: string, tag: TagInput): TagInput {
+  const rateSrc = ROW_RATE[name] ? SRC[N[ROW_RATE[name]].src] : undefined;
+  const evidence = Object.fromEntries(
+    Object.entries(tag.evidence ?? {}).map(([k, e]) => {
+      const id = srcForUrl(e!.url);
+      return [k, id && SRC[id].status === 200 ? { ...e!, checked: later(e!.checked, SRC[id].checked)! } : e];
+    }),
+  ) as TagInput["evidence"];
+  return { ...tag, checked: rateSrc?.status === 200 ? later(tag.checked, rateSrc.checked) : tag.checked, evidence };
+}
 for (const a of ANSWERS) {
   if (!(a.slug in TAGGED_PAGES)) continue;
   a.tagCols = TAGGED_PAGES[a.slug];
-  a.dateModified = TAGS_CHECKED;
   a.rows = a.rows.map((r) => {
-    const tag = ROW_TAGS[r.name];
+    const tag = ROW_TAGS[r.name] && refreshTag(r.name, ROW_TAGS[r.name]);
     if (!tag) return r;
     const extra = Object.values(tag.evidence ?? {}).map((e) => srcForUrl(e!.url)!);
     return { ...r, tag, sources: [...new Set([...r.sources, ...extra])] };
@@ -682,7 +759,6 @@ const brokersPost = BLOG_POSTS.find((p) => p.slug === "premium-domain-brokers-co
 for (const slug of ["where-can-i-sell-my-domain-name", "which-marketplace-has-the-lowest-commission-for-selling-domains", "how-do-i-buy-a-domain-that-is-already-registered"]) {
   const a = ANSWERS.find((x) => x.slug === slug)!;
   a.seeAlso = { href: blogPostPath(brokersPost.slug), label: brokersPost.title };
-  a.dateModified = brokersPost.datePublished;
 }
 
 /** Computed tags per row. Lowest commission compares against the lowest listing rate across the selling pages (LISTING_SET). */
