@@ -124,7 +124,12 @@ for (const a of ANSWERS) {
   // Counter-interest: NameSilo's row keeps its limitations; the page is not an ad.
   const nsRows = a.rows.filter((r) => /NameSilo/.test(r.name));
   const ns = nsRows.length > 0;
-  if (ns) assert(`${id}: a NameSilo row keeps a Not-verified cell`, nsRows.some((r) => r.cells.some((c) => c.includes(NOT_VERIFIED))));
+  // Exception (owner-approved NameSilo perks fix, 14 December 2026): on the expired-domains page every NameSilo cell is now a
+  // quoted fact from NameSilo's own auction FAQ or backorder post; those cells must equal the quoted facts instead.
+  if (ns && a.slug === "where-can-i-buy-expired-or-aged-domains") {
+    const auction = nsRows.find((r) => r.name === "NameSilo expired auctions")!;
+    assert(`${id}: NameSilo auction cost cell is the quoted FAQ fact`, auction.cells[1] === T.nsExpiredCost.value && Boolean(T.nsExpiredCost.quote) && T.nsExpiredCost.src === "nsExpiredAuctions");
+  } else if (ns) assert(`${id}: a NameSilo row keeps a Not-verified cell`, nsRows.some((r) => r.cells.some((c) => c.includes(NOT_VERIFIED))));
   // Prose never disclaims what a company (NameSilo included) lacks; a missing fact is a blank cell (qa-blank-cells).
   const prose = [a.question, a.metaTitle, a.metaDescription, a.answer, a.tableHeading, a.tableCaption, ...a.notes, ...(a.steps?.items ?? []), ...a.faqs.flatMap((f) => [f.q, f.a])].join(" ");
   assert(`${id}: no lack phrase in the answer, notes, meta or FAQs`, !/not verified|not stated|not published|no record|not checked/i.test(prose), prose.match(/.{0,60}(not verified|not stated|not published|no record|not checked)/i)?.[0]);
@@ -174,6 +179,18 @@ const llms = buildLlmsTxt(false);
 assert("llms.txt has an Answers section", llms.includes("## Answers"));
 for (const a of ANSWERS) assert(`llms.txt lists ${a.slug}.md`, llms.includes(`${answerPath(a.slug)}.md`));
 assert("rewrite serves /answers/<slug>.md", readFileSync("next.config.ts", "utf8").includes('{ source: "/answers/:slug.md", destination: "/answers-md/:slug" }'));
+
+/* ------------------------------------------------------------------ NameSilo Marketplace facts (NameSilo perks fix, 14 December 2026) */
+{
+  const all = JSON.stringify(ANSWERS);
+  for (const bad of ["lowest stated rate", "a stated payout time", "Not-verified cells", "Fees, Payouts and Gaps", "do not state", "states partner distribution or payout timing"]) {
+    assert(`no answer says "${bad}"`, !all.includes(bad));
+  }
+  const mp = ANSWERS.find((a) => a.slug === "is-the-namesilo-marketplace-any-good")!;
+  assert("marketplace answer names NameSilo's payout timing", mp.answer.includes("immediately or 7 days after payment"));
+  assert("marketplace answer names Porkbun's 7% as the lowest commission", mp.answer.includes("Porkbun's 7% is the lowest commission"));
+  assert("marketplace table has a Porkbun row", mp.rows.some((r) => r.name === "Porkbun"));
+}
 
 /* ------------------------------------------------------------------ blog posts unchanged */
 // Guard for answers-only branches (ANSWERS_ONLY=1); branches that deliberately change blog posts run qa:blog instead.

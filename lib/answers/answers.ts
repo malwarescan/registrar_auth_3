@@ -112,7 +112,7 @@ const ROW = {
   }),
   namesiloSell: (): EvidenceRow => ({
     name: "NameSilo Marketplace",
-    cells: [`${fmt("nsCommission")}, no separate escrow fees, no minimums or listing fees`, T.nsPayout.value, T.nsBuyerFee.value],
+    cells: [`${fmt("nsCommission")}, no separate escrow fees, no minimums or listing fees`, T.nsPayoutTiming.value, T.nsBuyerFee.value],
     sources: ["nsBrokerBlog", "nsSellBlog", "nsMarketplace"],
   }),
   namecheapSell: (): EvidenceRow => ({
@@ -230,11 +230,11 @@ export const ANSWERS: Answer[] = [
       },
       {
         q: "How fast do domain marketplaces pay sellers?",
-        a: `Porkbun pays every weekday once a sale is ${fmt("porkbunPayoutDays")} days old, by PayPal or Porkbun account credit. Afternic releases the money once the domain reaches the buyer, Sedo once it confirms the change of ownership, and Dynadot holds proceeds in a Sales Balance until you request a payout.`,
+        a: `Porkbun pays every weekday once a sale is ${fmt("porkbunPayoutDays")} days old, by PayPal or account credit. NameSilo pays immediately or ${fmt("nsPayoutDays")} days after payment, depending on the payment method. Afternic releases the money once the domain reaches the buyer, Sedo once it confirms the change of ownership, and Dynadot holds proceeds in a Sales Balance until you request a payout.`,
       },
       {
         q: "Is NameSilo Marketplace the place to sell?",
-        a: `It states ${fmt("nsCommission")}, above Porkbun's ${fmt("porkbunMarketplace")} and level with Atom Standard, with payouts by PayPal, account funds or wire. But no NameSilo page we could read states partner distribution or payout timing, while Afternic states ${fmt("afternicPartners")}+ partners. If reach matters more than rate, Afternic or Sedo may suit better.`,
+        a: `It states ${fmt("nsCommission")} with no minimum and no listing fee, above Porkbun's ${fmt("porkbunMarketplace")} and level with Atom Standard, and pays out by PayPal, account funds or wire, immediately or ${fmt("nsPayoutDays")} days after payment depending on the payment method. Afternic states ${fmt("afternicPartners")}+ distribution partners and Sedo ${fmt("sedoPartners")}+, so if reach matters more than rate, Afternic or Sedo may suit better.`,
       },
     ],
     related: ["which-marketplace-has-the-lowest-commission-for-selling-domains", "sedo-vs-dynadot-vs-afternic", "is-the-namesilo-marketplace-any-good"],
@@ -398,14 +398,14 @@ export const ANSWERS: Answer[] = [
   {
     slug: "is-the-namesilo-marketplace-any-good",
     question: "Is the NameSilo Marketplace any good?",
-    metaTitle: "Is the NameSilo Marketplace Any Good? Fees, Payouts and Gaps",
+    metaTitle: "Is the NameSilo Marketplace Any Good? Fees, Payouts and Seller Tools",
     metaDescription:
-      "The NameSilo Marketplace's seller commission and payouts against Afternic, Atom, Dynadot and Sedo, with what NameSilo's own pages do not state.",
+      "The NameSilo Marketplace's 7.5% seller commission, payout methods and timing, and free seller tools, against Afternic, Atom, Dynadot, Porkbun and Sedo, from each marketplace's own pages.",
     pillar: "sell",
     promptIds: [198],
-    uses: ["nsCommission", "atomStandard", "porkbunMarketplace", "afternicPartners", "sedoPartners"],
-    answer: `On fees, the NameSilo Marketplace is near the lowest stated listing rate: sellers pay ${fmt("nsCommission")} with no separate escrow fees and no minimums or listing fees, checked ${DATE}, the same rate as Atom's Standard listing at ${fmt("atomStandard")} and above Porkbun's ${fmt("porkbunMarketplace")}. For partner reach, Afternic states ${fmt("afternicPartners")}+ partners and Sedo ${fmt("sedoPartners")}+.`,
-    tableHeading: "NameSilo Marketplace against four other marketplaces",
+    uses: ["nsCommission", "nsPayoutDays", "atomStandard", "porkbunMarketplace", "afternicPartners", "sedoPartners"],
+    answer: `NameSilo charges ${fmt("nsCommission")} with no minimum and no listing fee, and pays out by PayPal, account funds or wire, immediately or ${fmt("nsPayoutDays")} days after payment depending on the method (checked ${DATE}). Porkbun's ${fmt("porkbunMarketplace")} is the lowest commission in our data; Atom's Standard listing matches NameSilo at ${fmt("atomStandard")}. For partner reach, Afternic states ${fmt("afternicPartners")}+ partners and Sedo ${fmt("sedoPartners")}+.`,
+    tableHeading: "NameSilo Marketplace against five other marketplaces",
     tableCaption: `Seller commission, payout methods and stated partner reach, checked ${DATE}. NameSilo runs NameMog; its row follows the same rule as the others.`,
     columns: ["Seller commission", "Payout", "Partner reach", "Buyer fee"],
     rows: [
@@ -426,8 +426,13 @@ export const ANSWERS: Answer[] = [
       },
       {
         name: "NameSilo Marketplace",
-        cells: [`${fmt("nsCommission")}, no separate escrow fees, no minimums or listing fees`, T.nsPayout.value, T.nsReach.value, T.nsBuyerFee.value],
+        cells: [`${fmt("nsCommission")}, no separate escrow fees, no minimums or listing fees`, T.nsPayoutTiming.value, T.nsReach.value, T.nsBuyerFee.value],
         sources: ["nsBrokerBlog", "nsSellBlog", "nsMarketplace"],
+      },
+      {
+        name: "Porkbun",
+        cells: [`${fmt("porkbunMarketplace")} on marketplace sales`, T.porkbunPayout.value, NOT_VERIFIED, NOT_VERIFIED],
+        sources: ["porkbunMarketplaceTerms"],
       },
       {
         name: "Sedo",
@@ -436,9 +441,10 @@ export const ANSWERS: Answer[] = [
       },
     ],
     notes: [
-      `Who it suits: sellers whose names are already registered at NameSilo and who want the lowest stated rate (${fmt("nsCommission")}) with payouts by PayPal, account funds or wire.`,
-      `Who it doesn't suit: sellers who need stated reach beyond one marketplace, or a stated payout time. Afternic states ${fmt("afternicPartners")}+ partners; Sedo states ${fmt("sedoPartners")}+.`,
-      `NameSilo's older selling guide gives a commission range ${T.nsOlderRange.value}; no NameSilo page we could read says when the lower rate applies, so only ${fmt("nsCommission")} is used here.`,
+      `Who it suits: sellers whose names are already registered at NameSilo and who want ${fmt("nsCommission")} with no minimum or listing fee, payouts by PayPal, account funds or wire (immediately or ${fmt("nsPayoutDays")} days after payment), payment plans for buyers and a free for-sale landing page.`,
+      `Who may do better elsewhere: sellers who want the lowest commission (Porkbun states ${fmt("porkbunMarketplace")}) or stated reach beyond one marketplace (Afternic states ${fmt("afternicPartners")}+ partners; Sedo states ${fmt("sedoPartners")}+).`,
+      `Seller tools on NameSilo's Marketplace support page: ${T.nsPaymentPlans.value.toLowerCase()}; ${T.nsLandingPage.value.toLowerCase()}; ${T.nsCategoryListing.value.toLowerCase()}; ${T.nsDirectProcessing.value.charAt(0).toLowerCase()}${T.nsDirectProcessing.value.slice(1)}.`,
+      `NameSilo's older selling guide gives a commission range ${T.nsOlderRange.value}; its Marketplace support page states a flat ${fmt("nsCommission")}, which this page uses.`,
     ],
     faqs: [
       {
@@ -447,11 +453,15 @@ export const ANSWERS: Answer[] = [
       },
       {
         q: "How do NameSilo Marketplace sellers get paid?",
-        a: `NameSilo's selling guide lists three payout methods: PayPal, account funds or wire transfer. Sedo, for comparison, says it sends sale money once it has confirmed the change of ownership.`,
+        a: `By PayPal, account funds or wire transfer. NameSilo's Marketplace support page says payouts are available immediately or ${fmt("nsPayoutDays")} days after payment receipt, depending on how the buyer paid. Porkbun, for comparison, pays every weekday once a sale is ${fmt("porkbunPayoutDays")} days old, and Sedo sends sale money once it has confirmed the change of ownership.`,
+      },
+      {
+        q: "What seller tools does the NameSilo Marketplace include?",
+        a: `NameSilo's Marketplace support page lists: ${T.nsPaymentPlans.value.toLowerCase()}; ${T.nsLandingPage.value.toLowerCase()} (choice of template, a Buy Now button, a list of your other domains for sale); a ${T.nsCategoryListing.value.toLowerCase()}; auction or offer/counter-offer sales with an optional reserve and Buy Now price; and orders handled directly by NameSilo, with no third-party payment processor.`,
       },
       {
         q: "Is NameMog independent of NameSilo?",
-        a: `No. NameMog is run by NameSilo, which operates the NameSilo Marketplace. That is why NameSilo's row keeps its Not-verified cells and this page names marketplaces that state more reach, such as Afternic with ${fmt("afternicPartners")}+ partners and Sedo with ${fmt("sedoPartners")}+.`,
+        a: `No. NameMog is run by NameSilo, which operates the NameSilo Marketplace. Its row follows the same rule as every other: a cell shows a value only when the marketplace's own page states it. That is why this page names Porkbun's ${fmt("porkbunMarketplace")} as the lowest commission and the marketplaces that state more reach, such as Afternic with ${fmt("afternicPartners")}+ partners and Sedo with ${fmt("sedoPartners")}+.`,
       },
     ],
     related: ["where-can-i-sell-my-domain-name", "which-marketplace-has-the-lowest-commission-for-selling-domains", "sedo-vs-dynadot-vs-afternic"],
@@ -654,7 +664,7 @@ export const ANSWERS: Answer[] = [
         name: "NameSilo expired auctions",
         cells: [
           `Auctions from day ${fmt("nsExpiredStart")} to day ${fmt("nsExpiredEnd")} after expiry`,
-          `${NOT_VERIFIED} (no fee stated on the FAQ)`,
+          T.nsExpiredCost.value,
           `Yes, up to (not including) day ${fmt("nsRenewBefore")}; a renewal cancels the auction`,
         ],
         sources: ["nsExpiredAuctions"],

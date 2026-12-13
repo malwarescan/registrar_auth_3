@@ -93,6 +93,13 @@
       "label": "NameSilo support: Domain Push (free; receiving account needs a verified email)",
       "checked": "2026-12-03"
     },
+    "nsBlogPush": {
+      "url": "https://www.namesilo.com/blog/en/domain-transfer/how-to-transfer-a-domain-between-accounts-vs-registrars",
+      "label": "NameSilo blog: How to Transfer a Domain Between Accounts vs Registrars (pushes complete instantly and do not trigger the 60-day transfer lock)",
+      "checked": "2026-12-09",
+      "quote": "Internal pushes do NOT trigger the 60-day transfer lock",
+      "note": "Saved 2026-12-09: new-sites/domainmaxxer.com-data/raw/ns-blog-push.txt"
+    },
     "nsLocking": {
       "url": "https://www.namesilo.com/support/v2/articles/domain-manager/domain-locking-unlocking",
       "label": "NameSilo support: Domain locking and unlocking",
@@ -1182,6 +1189,11 @@
       "value": "24 to 72",
       "quote": "Winner payment deadlines typically range from 24 to 72 hours after auction close. Failure to complete payment within this window forfeits the domain",
       "source": "nsBlogBackorders"
+    },
+    "pushInstantNoLock": {
+      "value": "Account pushes complete instantly, cost nothing and do not trigger the 60-day transfer lock",
+      "source": "nsBlogPush",
+      "quote": "Account pushes complete instantly, cost nothing, and require no waiting periods. ... Internal pushes do NOT trigger the 60-day transfer lock"
     }
   },
   "backorder": {
@@ -1420,8 +1432,10 @@
       "source": "nsSellBlog"
     },
     "namesiloPayoutTiming": {
-      "value": "Not verified",
-      "source": "nsSellBlog"
+      "value": "immediately or 7 days after payment receipt, depending on the sale's payment method",
+      "days": 7,
+      "source": "nsMarketplace",
+      "quote": "Payouts via either Account Funds, PayPal or Wire Transfer are available either immediately or 7 days after payment receipt based upon the sale method of payment"
     },
     "namesiloReach": {
       "value": "Not verified",
