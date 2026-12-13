@@ -583,7 +583,7 @@ export const ANSWERS: Answer[] = [
         sources: ["dynadotMarket", "dynadotExpiredHelp"],
       },
       { name: "Flippa", cells: [NOT_VERIFIED, T.flippa.value, "Pricing page covers online businesses"], sources: ["flippaPricing"] },
-      { name: "GoDaddy Auctions", cells: [NOT_VERIFIED, T.godaddyAuctions.value, `${NOT_VERIFIED} (page returned HTTP 403)`], sources: ["godaddyAuctions"] },
+      { name: "GoDaddy Auctions", cells: [NOT_VERIFIED, T.godaddyAuctions.value, NOT_VERIFIED], sources: ["godaddyAuctions"] },
       {
         name: "Namecheap Market",
         cells: [NOT_VERIFIED, `${fmt("namecheapBuyNow")} on Buy Now sales`, "Registrar's own marketplace"],
@@ -676,8 +676,8 @@ export const ANSWERS: Answer[] = [
     ],
     faqs: [
       {
-        q: "Is GoDaddy Auctions the place to buy expired domains?",
-        a: `auctions.godaddy.com returned a bot challenge (HTTP 403) to our plain request on ${DATE}, so the table carries none of its fees or rules. NameSilo and Dynadot publish their expired-auction rules, and catch.club publishes its ${fmt("catchClubPct")} backorder commission.`,
+        q: "Which expired-domain auctions publish their rules?",
+        a: `NameSilo and Dynadot publish their expired-auction rules, and catch.club publishes its ${fmt("catchClubPct")} backorder commission. Each is linked in the table with the date it was checked.`,
       },
       {
         q: "What are the alternatives to GoDaddy Auctions?",

@@ -53,7 +53,6 @@ export const domainBrokerFeesPost: BlogPost = {
     const sedoBelow = cheaperThanSawBelow(K.sedoBuyer.serviceFee, K.sedoBuyer.pct);
     const brannansBelow = cheaperThanSawBelow(K.brannansBuyer.deposit, K.brannansBuyer.pct);
     const sawFloor = K.sawBuyer.minCommission + K.sawBuyer.consultFee;
-    const blocked = fmtDate(FACTS.sources.sawFeeSchedule.checked);
 
     const buyerRows: Array<{ name: string; upfront: string; commission: string; f: (p: number) => number }> = [
       { name: `Dynadot (${cite("help page", "dynadotBuyBroker")})`, upfront: `${usd(K.dynadotBuyer.fee)}, non-refundable`, commission: `${pct(K.dynadotBuyer.pct)}, ${usd(K.dynadotBuyer.minCommission)} minimum`, f: buyerCost.dynadot },
@@ -160,7 +159,7 @@ export const domainBrokerFeesPost: BlogPost = {
             `**Check the name's registration (free, a few minutes).** Look it up in ${cite("ICANN Lookup", "icannLookup")}; an expiring name may be cheaper to backorder than to broker.`,
             `**Price each broker at your ceiling (free).** Use the tables below; at ${usd(small)} the totals run from ${range(small)}, at ${usd(large)} from ${range(large)}.`,
             `**Pay the upfront fee to the broker you pick (${usd(K.dynadotBuyer.fee)} to ${usd(K.sedoBuyer.serviceFee)}, or none at MediaOptions).** Sedo charges its ${usd(K.sedoBuyer.serviceFee)} only once it accepts the request (${cite("Sedo", "sedoBrokerPage")}).`,
-            `**Let the broker negotiate (${K.atomBuyer.weeksMin} to ${K.atomBuyer.weeksMax} weeks for most deals at Atom).** ${cite("Atom", "atomBroker")} gives ${K.atomBuyer.weeksMin} to ${K.atomBuyer.weeksMax} weeks, ${cite("MediaOptions", "mediaOptionsBuy")} ${K.mediaOptionsBuyer.weeksMin} to ${K.mediaOptionsBuyer.weeksMax}, ${cite("Brannans", "brannansBuy")} ${K.brannansBuyer.weeksMin} to ${K.brannansBuyer.weeksMax}; the others state no time.`,
+            `**Let the broker negotiate (${K.atomBuyer.weeksMin} to ${K.atomBuyer.weeksMax} weeks for most deals at Atom).** ${cite("Atom", "atomBroker")} gives ${K.atomBuyer.weeksMin} to ${K.atomBuyer.weeksMax} weeks, ${cite("MediaOptions", "mediaOptionsBuy")} ${K.mediaOptionsBuyer.weeksMin} to ${K.mediaOptionsBuyer.weeksMax}, ${cite("Brannans", "brannansBuy")} ${K.brannansBuyer.weeksMin} to ${K.brannansBuyer.weeksMax}.`,
             `**Close through escrow (${pct(t2.ratePct)} to ${pct(t1.ratePct)} of the price up to ${usd(t2.upTo)}).** ${cite("Escrow.com", "escrowFees")} charges ${pct(t1.ratePct)} (${usd(t1.minFee)} minimum) up to ${usd(t1.upTo)} and ${pct(t2.ratePct)} (${usd(t2.minFee)} minimum) up to ${usd(t2.upTo)}; who pays is agreed in the deal.`,
             `**Expect a transfer restriction afterwards (${I.mayDenyAfterTransferDays.value} days).** Under the ${cite("ICANN Transfer Policy", "icannTransferPolicy")} a registrar may deny a new transfer within ${I.mayDenyAfterTransferDays.value} days of the last one, so plan where the name will live before it moves.`,
           ],
@@ -169,7 +168,7 @@ export const domainBrokerFeesPost: BlogPost = {
         { type: "h2", id: "buyer-cost", text: "What a buyer pays on top of the price" },
         {
           type: "table",
-          caption: `Upfront fee plus commission at each agreed price, ordered by the ${usd(mid)} column. Closing costs differ: Sedo includes its Domain Transfer Service free, Atom handles escrow, Brannans adds Escrow.com fees, and Saw.com's schedule excludes bank, processing and other transaction fees. GoDaddy's and DomainAgents' broker pages returned HTTP ${K.blocked.http} to our plain request on ${blocked}, so their rows carry no figures.`,
+          caption: `Upfront fee plus commission at each agreed price, ordered by the ${usd(mid)} column. Closing costs differ: Sedo includes its Domain Transfer Service free, Atom handles escrow, Brannans adds Escrow.com fees, and Saw.com's schedule excludes bank, processing and other transaction fees.`,
           columns: ["Broker", "Upfront", "Commission", usd(small), usd(mid), usd(large)],
           rows: [
             ...buyerRows.map((r) => [r.name, r.upfront, r.commission, ...at(r.f)]),
@@ -205,7 +204,7 @@ export const domainBrokerFeesPost: BlogPost = {
         { type: "p", text: tagSummaries(sellerRows.map((r) => r.tag), sellerTags).join(" ") },
         {
           type: "p",
-          text: `Dynadot's ${pct(K.dynadotSeller.outboundPct)} outbound brokerage is for names typically worth ${usd(K.dynadotSeller.outboundTypicalValue)} or more (${cite("Dynadot", "dynadotSellBroker")}). MediaOptions says it sells, on average, ${K.mediaOptionsSeller.sellThroughClaimPct}% of the names it takes, its own figure, which we could not check (${cite("MediaOptions", "mediaOptionsSell")}). Sedo's minimum fee for its Category II extensions is ${K.sedoMinimumFee.categoryTwoMin} USD (${cite("Sedo price list", "sedoPriceList")}).`,
+          text: `Dynadot's ${pct(K.dynadotSeller.outboundPct)} outbound brokerage is for names typically worth ${usd(K.dynadotSeller.outboundTypicalValue)} or more (${cite("Dynadot", "dynadotSellBroker")}). MediaOptions says it sells, on average, ${K.mediaOptionsSeller.sellThroughClaimPct}% of the names it takes, by its own figure (${cite("MediaOptions", "mediaOptionsSell")}). Sedo's minimum fee for its Category II extensions is ${K.sedoMinimumFee.categoryTwoMin} USD (${cite("Sedo price list", "sedoPriceList")}).`,
         },
 
         ...tagMethodBlocks("broker", { pct: lowestPct(sellerRows.map((r) => r.tag)), label: "Dynadot's seller brokerage page", id: "dynadotSellBroker" }),
@@ -214,8 +213,7 @@ export const domainBrokerFeesPost: BlogPost = {
         {
           type: "list",
           items: [
-            `**GoDaddy's or DomainAgents' page loads.** Both are common buyer-side routes; their rows fill in once an official page can be read.`,
-            `**A broker credits its upfront fee.** If Brannans' ${usd(K.brannansBuyer.deposit)} deposit or Atom's ${usd(K.atomBuyer.startFee)} counts toward the commission, their totals drop by that amount; neither page says so.`,
+            `**A broker credits its upfront fee.** If Brannans' ${usd(K.brannansBuyer.deposit)} deposit or Atom's ${usd(K.atomBuyer.startFee)} counts toward the commission, their totals drop by that amount.`,
             `**Saw.com changes its minimum.** The ${usd(K.sawBuyer.minCommission)} minimum on its ${cite("fee schedule", "sawFeeSchedule")} decides the Sedo and Brannans crossover prices above.`,
             `**The transfer rules change.** ICANN's Board adopted transfer-policy recommendations on ${fmtDate(I.boardAdoptedTransferRecs.value)} (${cite("ICANN Board", "icannBoardTransfer")}); no effective date is set yet.`,
           ],
@@ -243,7 +241,7 @@ export const domainBrokerFeesPost: BlogPost = {
             },
             {
               question: "Do I get the upfront fee back if the owner won't sell?",
-              answer: `Not at Dynadot or Sedo: both say the fee (${usd(K.dynadotBuyer.fee)} and ${usd(K.sedoBuyer.serviceFee)}) is non-refundable (${cite("Dynadot", "dynadotBuyBroker")}, ${cite("Sedo", "sedoBrokerPage")}). Atom says you pay nothing more if it doesn't land the name, without saying whether the ${usd(K.atomBuyer.startFee)} comes back. MediaOptions charges no upfront fee.`,
+              answer: `Not at Dynadot or Sedo: both say the fee (${usd(K.dynadotBuyer.fee)} and ${usd(K.sedoBuyer.serviceFee)}) is non-refundable (${cite("Dynadot", "dynadotBuyBroker")}, ${cite("Sedo", "sedoBrokerPage")}). Atom says you pay nothing more if it doesn't land the name. MediaOptions charges no upfront fee.`,
             },
           ],
         },

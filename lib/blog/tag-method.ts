@@ -16,7 +16,7 @@ export function tagMethodBlocks(kind: "marketplace" | "broker", lowestSource?: {
   const noEscrow = `${label("no-escrow-fee")}: the marketplace's own page states there is no escrow or transaction fee on marketplace sales. Data: the ${cite("NameSilo blog", "nsBrokerBlog")}, "NameSilo Marketplace charges sellers ${pct(FACTS.sell.namesiloCommissionPct.value)} with no escrow fees".`;
   const noListing =
     kind === "marketplace"
-      ? `${label("no-listing-fee")}: the marketplace's own page states there is no fee to list. Data: ${cite("NameSilo's Marketplace support page", "nsMarketplace")}, "No minimums or listing fees" (read in a browser on ${fmtDate(FACTS.sources.nsMarketplace.checked)}, after plain requests met a bot challenge); ${cite("Atom's listings page", "atomListings")} for Standard and Plus listings; and ${cite("Dynadot's open marketplace page", "dynadotOpenMarketplace")} for Dynadot listings and auctions.`
+      ? `${label("no-listing-fee")}: the marketplace's own page states there is no fee to list. Data: ${cite("NameSilo's Marketplace support page", "nsMarketplace")}, "No minimums or listing fees" (read in a browser on ${fmtDate(FACTS.sources.nsMarketplace.checked)}); ${cite("Atom's listings page", "atomListings")} for Standard and Plus listings; and ${cite("Dynadot's open marketplace page", "dynadotOpenMarketplace")} for Dynadot listings and auctions.`
       : `${label("no-listing-fee")}: the broker's own page states there is no fee to list. Data: ${cite("Atom's listings page", "atomPlusBrokerage")} for Plus listings, which include its brokerage service.`;
   const noMinimum =
     kind === "marketplace"

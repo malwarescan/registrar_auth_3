@@ -94,7 +94,7 @@ export const premiumDomainCostPost: BlogPost = {
               "The name is registered and listed for sale",
               `It is an aftermarket premium. Buy through the marketplace checkout or escrow. Cost: the asking price once (plus ${usd(fee)} at Escrow.com on ${usd(price)} if you pay the whole fee), then standard renewals: ${usd(aftermarketCost(price, years, com, 1), true)} over ${years} years for a .com.`,
               `${cite("ICANN Lookup", "icannLookup")} shows a registrar and creation date for a registered name. Escrow.com charges ${pct(first.ratePct)} with a ${usd(first.minFee, true)} minimum up to ${usd(first.upTo)}, split as the parties agree (${cite("Escrow.com fees", "escrowFees")}, ${cite("who pays", "escrowWhoPays")}).`,
-              `This name's renewal price at your registrar. Section ${R.section} lets a higher renewal stand when the first registrant agreed to it, and the agreement doesn't say what happens to that renewal after a sale.`,
+              `This name's renewal price at your registrar. Section ${R.section} lets a higher renewal stand when the first registrant agreed to it.`,
             ],
             [
               "A .com priced in the hundreds or thousands",

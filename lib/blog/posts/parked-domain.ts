@@ -93,7 +93,7 @@ export const parkedDomainPost: BlogPost = {
             [
               "You own the domain and want parking income",
               `Compare the revenue share in each program's terms before parking. Cost: no parking fees at NameSilo or Sedo. NameSilo takes no share of ad revenue, which runs through your own AdSense account; AdSense policy bars ads on non-content pages, so a page with only ads may earn nothing there.`,
-              `NameSilo: "${K.nsFree.value}" and AdSense is the only supported ad network (${cite("NameSilo parking", "nsParking")}). Sedo: "${K.sedoFree.value}" (${cite("Sedo FAQ", "sedoParkingAdvantages")}); its ${cite("parking terms", "sedoParkingTerms")} returned HTTP 503. ${cite("bodis.com", "bodis")} didn't load when checked on ${checked}.`,
+              `NameSilo: "${K.nsFree.value}" and AdSense is the only supported ad network (${cite("NameSilo parking", "nsParking")}). Sedo: "${K.sedoFree.value}" (${cite("Sedo FAQ", "sedoParkingAdvantages")}).`,
               `AdSense's placement rule: Google ads may not be on "any non-content-based page" (${cite("AdSense Program policies", "adsensePolicies")}).`,
             ],
           ],
@@ -131,13 +131,13 @@ export const parkedDomainPost: BlogPost = {
         },
         {
           type: "table",
-          caption: `What reaches the owner per ${usd(spend)} an advertiser spends, by parking program, from each program's own page (${cite("NameSilo", "nsParking")}, ${cite("Sedo", "sedoParkingAdvantages")}; ${cite("bodis.com", "bodis")} did not respond to our request) and ${cite("Google's AdSense revenue share", "adsenseRevShare")}. AdSense policy bars Google ads on non-content pages, so the AdSense rows apply only to a page AdSense accepts.`,
+          caption: `What reaches the owner per ${usd(spend)} an advertiser spends, by parking program, from each program's own page (${cite("NameSilo", "nsParking")}, ${cite("Sedo", "sedoParkingAdvantages")}) and ${cite("Google's AdSense revenue share", "adsenseRevShare")}. AdSense policy bars Google ads on non-content pages, so the AdSense rows apply only to a page AdSense accepts.`,
           columns: ["Program", "Fee to park", "Owner's share", `Owner receives per ${usd(spend)} of advertiser spend`],
           rows: [
             ["NameSilo (your AdSense account), advertiser buys through Google Ads", "None", `${pct(K.nsKeepPct.value)} of what AdSense pays; publishers keep about ${pct(share.googleAdsBuyersPct)}`, `About ${usd(adsensePublisherShare(spend, share.googleAdsBuyersPct))}`],
             ["NameSilo (your AdSense account), other buying platforms", "None", `${pct(K.nsKeepPct.value)} of what AdSense pays; publishers receive ${pct(share.value)} after the platform's fee`, `${pct(share.value)} of what is left after that platform's fee`],
             ["Sedo", "None", "Not verified (terms page returned HTTP 503)", "Not verified"],
-            ["Bodis", "Not verified", "Not verified (site didn't load)", "Not verified"],
+            ["Bodis", "Not verified", "Not verified", "Not verified"],
           ],
         },
         {

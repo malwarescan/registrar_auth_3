@@ -165,7 +165,7 @@ export const OWNER_GUIDE: Guide = {
       heading: "Main differences",
       paragraphs: [
         "Price isn't the difference: all five registrars show free privacy or redaction (Namecheap checked on its .com page only). The differences are in the exceptions, the relay, the disclosure process and account security.",
-        "Cloudflare and NameSilo publish a section 10 disclosure process and a contact relay on official pages we checked; for Dynadot, Namecheap and Porkbun we could not verify either. Cloudflare's privacy is redaction rather than a proxy service.",
+        "Cloudflare and NameSilo publish a section 10 disclosure process and a contact relay on their official pages. Cloudflare's privacy is redaction rather than a proxy service.",
         "After login, NameSilo's free Domain Defender asks up to 5 security questions before any domain change; Dynadot's Account Lock asks for identity before unlocking domains or changing account details; Cloudflare's equivalent, Custom Domain Protection, is Enterprise only. NameSilo's 2FA is app-only with no SMS option, Dynadot also offers SMS, and Cloudflare and Porkbun support hardware security keys.",
       ],
     },

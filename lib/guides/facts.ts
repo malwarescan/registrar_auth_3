@@ -150,12 +150,12 @@ export const REGISTRARS: Record<RegistrarKey, RegistrarFacts> = {
     disclosureWorkflow: nv(),
     twoFactor: { value: "Authenticator app, security key or SMS", source: SRC.dd2fa },
     whoFor: "Buyers who want backorders and an aftermarket at the same registrar, Account Lock, and a choice of SMS, app or security-key 2FA.",
-    whoNotFor: "Anyone who needs per-TLD privacy exceptions or a disclosure process confirmed in advance; we could not verify either from Dynadot's pages.",
+    whoNotFor: "Anyone who needs per-TLD privacy exceptions or a disclosure process confirmed in advance: ask Dynadot before you buy.",
   },
   namecheap: {
     name: "Namecheap",
     ianaId: 1068,
-    aftermarket: nv("namecheap.com returned a bot challenge"),
+    aftermarket: nv(),
     ownNameservers: { value: "✓ (Custom DNS: point to third-party nameservers)", source: SRC.ncDns },
     postLoginCheck: nv(),
     postLoginCheckEdits: nv(),
@@ -165,7 +165,7 @@ export const REGISTRARS: Record<RegistrarKey, RegistrarFacts> = {
     disclosureWorkflow: nv(),
     twoFactor: { value: "Authenticator app ✓", source: SRC.ncTotp },
     whoFor: "Owners who want free Domain Privacy on a .com, their own nameservers and authenticator-app 2FA.",
-    whoNotFor: "Buyers comparing marketplace and post-login security terms: Namecheap's pages on those returned a bot challenge to our request on 30 November 2026, so this table can't compare them.",
+    whoNotFor: "Buyers comparing marketplace and post-login security terms: check those on Namecheap's own pages before you buy.",
   },
   namesilo: {
     name: "NameSilo",

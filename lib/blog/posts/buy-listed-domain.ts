@@ -97,7 +97,7 @@ export const buyListedDomainPost: BlogPost = {
               "The name isn't listed, or you want someone else to negotiate",
               `Hire a buyer-side broker (choosing between broker, backorder and other routes is covered in [the taken-domain route post](${ROUTE_POST})). Cost at Sedo, if it approves your brokerage application and a deal is reached: the agreed price plus ${pct(broker.pct)} plus a ${usd(broker.serviceFee)} service fee, ${usd(sedoBrokerTotal(small))} on ${usd(small)}; the ${usd(broker.serviceFee)} is kept if no deal is reached.`,
               `Sedo's ${cite("buyer cost FAQ", "sedoBuyerCost")} states the ${pct(broker.pct)} and the non-refundable ${usd(broker.serviceFee)}. Other brokers' terms: Dynadot ${pct(FACTS.brokers.dynadotBuyer.pct)} (${usd(FACTS.brokers.dynadotBuyer.minCommission)} minimum) plus a ${usd(FACTS.brokers.dynadotBuyer.fee)} fee (${cite("Dynadot", "dynadotBuyBroker")}), Atom ${pct(FACTS.brokers.atomBuyer.pct)} plus ${usd(FACTS.brokers.atomBuyer.startFee)} (${cite("Atom", "atomBroker")}), Saw.com ${pct(FACTS.brokers.sawBuyer.pct)} plus a ${usd(FACTS.brokers.sawBuyer.consultFee)} consultative fee with a minimum of ${usd(FACTS.brokers.sawBuyer.minCommission)} plus that fee (${cite("Saw.com fee schedule", "sawFeeSchedule")}), which is ${usd(buyerCost.saw(small))} on ${usd(small)} against Sedo's ${usd(round2(sedoBrokerTotal(small) - small))}.`,
-              `Any minimum price for the broker service: Sedo's ${cite("broker page", "sedoBrokerPage")} states none, and its ${cite("price list", "sedoPriceList")} charges no minimum fee on .com.`,
+              `Any minimum price for the broker service: Sedo's ${cite("price list", "sedoPriceList")} charges no minimum fee on .com.`,
             ],
           ],
         },
@@ -139,7 +139,7 @@ export const buyListedDomainPost: BlogPost = {
           columns: ["Route", `On ${usd(small)}`, `On ${usd(large)}`, "What protects the buyer"],
           rows: [
             ["Sedo standard marketplace, paid in full", usd(small), usd(large), "The buyer pays Sedo the agreed price; the seller pays the commission."],
-            [`Same, paid by card, PayPal or Alipay at Sedo (${pct(express.pct)} express payment fee on amounts over ${usd(express.over)}; Sedo doesn't say whether it applies to the whole amount, so it is computed here on the whole amount)`, usd(round2(small + sedoExpressFee(small))), usd(round2(large + sedoExpressFee(large))), "As above."],
+            [`Same, paid by card, PayPal or Alipay at Sedo (${pct(express.pct)} express payment fee on amounts over ${usd(express.over)}, computed here on the whole amount)`, usd(round2(small + sedoExpressFee(small))), usd(round2(large + sedoExpressFee(large))), "As above."],
             ["Private seller, paid in full through Escrow.com", usd(escrowDirectTotal(small)), usd(escrowDirectTotal(large)), "Escrow.com holds the money until the buyer accepts the domain."],
             [`Sedo buyer-side brokerage (${pct(broker.pct)} plus ${usd(broker.serviceFee)})`, usd(sedoBrokerTotal(small)), usd(sedoBrokerTotal(large)), `Sedo facilitates the payment and the domain transfer once a deal is agreed (${cite("Sedo broker FAQ", "sedoBrokerTransfer")}); the ${usd(broker.serviceFee)} is kept if no deal is reached.`],
             ...months.map((m) => [
