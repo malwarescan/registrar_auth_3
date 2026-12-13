@@ -93,6 +93,13 @@ for (const a of ANSWERS) {
   const anyNum = new Set<number>([...allNums, ...textNums, ...(a.derived ?? []), ...(a.tableDerived ?? [])]);
   for (const s of [...a.notes, ...a.faqs.map((f) => f.a), ...a.rows.flatMap((r) => r.cells), ...(a.steps?.items ?? [])])
     for (const n of numbers(s)) assert(`${id}: number ${n} in prose/cells is in the data store`, has(anyNum, n), s.slice(0, 90));
+  // Review 2026-12-13: a commission range or "who publishes" list in prose starts at the lowest listing commission in the data.
+  const lowestPct = Math.min(N.porkbunMarketplace.n, N.nsCommission.n, N.dynadotListing.n, N.sedoStandard.n, N.namecheapBuyNow.n, N.sawSelf.n);
+  for (const s of [...a.notes, ...a.faqs.map((f) => f.a)]) {
+    const m = s.match(/(\d+(?:\.\d+)?)% to 30% (?:on these marketplaces|here\))/);
+    if (m) assert(`${id}: marketplace commission range starts at the lowest listing rate (${lowestPct}%)`, Number(m[1]) === lowestPct, s.slice(0, 90));
+  }
+  for (const f of a.faqs.filter((f) => /publish their seller commissions/.test(f.a))) assert(`${id}: seller-commission FAQ names the lowest rate`, f.a.includes(`${lowestPct}%`), f.a.slice(0, 90));
   assert(`${id}: answer states the check date`, a.answer.includes(DATE_TEXT));
   assert(`${id}: answer is 40-60 words`, words(a.answer) >= 40 && words(a.answer) <= 60, String(words(a.answer)));
 
