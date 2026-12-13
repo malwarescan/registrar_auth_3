@@ -218,7 +218,7 @@ export const ANSWERS: Answer[] = [
     faqs: [
       {
         q: "What websites let you sell a domain name?",
-        a: `Afternic, Atom, Dynadot, NameSilo Marketplace and Sedo publish their seller commissions: ${fmt("nsCommission")} at NameSilo and Atom Standard, ${fmt("dynadotListing")} at Dynadot, ${fmt("sedoStandard")} at Sedo and ${fmt("afternicBasicNs")} to ${fmt("afternicBoost")} at Afternic. Dan.com now redirects to Afternic.`,
+        a: `Afternic, Atom, Dynadot, Namecheap Market, NameSilo Marketplace, Porkbun, Saw.com and Sedo publish their seller commissions: ${fmt("porkbunMarketplace")} at Porkbun, ${fmt("nsCommission")} at NameSilo and Atom Standard, ${fmt("sawSelf")} at Saw.com, ${fmt("dynadotListing")} at Dynadot and ${fmt("namecheapBuyNow")} at Namecheap, ${fmt("sedoStandard")} at Sedo and ${fmt("afternicBasicNs")} to ${fmt("afternicBoost")} at Afternic. Dan.com now redirects to Afternic.`,
       },
       {
         q: "Can I list the same domain on more than one marketplace?",
@@ -597,7 +597,7 @@ export const ANSWERS: Answer[] = [
     ],
     notes: [
       `If you are buying one name, search several marketplaces: Afternic and Sedo syndicate listings to partner sites (${fmt("afternicPartners")}+ and ${fmt("sedoPartners")}+), so the same name can appear on a registrar's search page too.`,
-      `If you plan to resell (flip), count both sides: the price you pay plus the seller commission when you sell, ${fmt("nsCommission")} to ${fmt("afternicBoost")} on these marketplaces, plus renewals while you hold the name.`,
+      `If you plan to resell (flip), count both sides: the price you pay plus the seller commission when you sell, ${fmt("porkbunMarketplace")} to ${fmt("afternicBoost")} on these marketplaces, plus renewals while you hold the name.`,
     ],
     faqs: [
       {
@@ -606,7 +606,7 @@ export const ANSWERS: Answer[] = [
       },
       {
         q: "Where can I flip domains?",
-        a: `Buy where expired or listed names are sold and resell on a marketplace with reach. Your margin is the resale price minus the purchase price, the commission (${fmt("nsCommission")} to ${fmt("afternicBoost")} here) and every renewal year. These pages give no sell-through rates.`,
+        a: `Buy where expired or listed names are sold and resell on a marketplace with reach. Your margin is the resale price minus the purchase price, the commission (${fmt("porkbunMarketplace")} to ${fmt("afternicBoost")} here) and every renewal year. These pages give no sell-through rates.`,
       },
       {
         q: "Do buyers pay a fee on domain marketplaces?",
