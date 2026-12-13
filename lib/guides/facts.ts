@@ -40,7 +40,7 @@ export const SRC = {
 
   // NameSilo
   nsPricing: { url: "https://www.namesilo.com/pricing", label: "NameSilo: domain pricing (.com $19.99; WHOIS privacy free)", checked: "2026-11-09" },
-  nsApiPrices: { url: "https://www.namesilo.com/api-reference", label: "NameSilo API getPrices, as returned by a NameMog search (registration 9 November 2026, renewal 5 November 2026)", checked: "2026-11-09" },
+  nsApiPrices: { url: "https://www.namesilo.com/api-reference", label: "NameSilo API getPrices (registration and renewal prices, read 12 December 2026 for the shared price dataset)", checked: "2026-12-12" },
   nsMarketplace: { url: "https://www.namesilo.com/support/v2/articles/account-options/marketplace", label: "NameSilo support: Marketplace (7.5% seller commission, no minimums, no listing fees)", checked: "2026-11-09" },
   nsBlogTaken: { url: "https://www.namesilo.com/blog/en/domain-name-search/what-to-do-if-the-domain-you-want-is-already-taken", label: "NameSilo blog: Domain Taken? What to Do Next (28 January 2026; \"Try to Buy\" via Saw.com)", checked: "2026-11-30" },
   nsBlogBackorders: { url: "https://www.namesilo.com/blog/en/domain-backorder/how-multiple-backorders-are-resolved", label: "NameSilo blog: How Multiple Backorders Are Resolved (15 January 2026; catch.club 20% + registration, private auction)", checked: "2026-11-30" },
@@ -77,12 +77,16 @@ export const SRC = {
 
 /* ------------------------------------------------------------- price facts */
 
-/** NameSilo prices as cited on the taken-domain guide. Monitored (Q2 = .net $15.95). */
+/**
+ * NameSilo prices as cited on the taken-domain guide. Monitored (Q2 = .net $15.95).
+ * Re-read 12 December 2026 from new-sites/_shared-prices/dist/prices.json (NameSilo API getPrices, capture run 20261212T231001Z):
+ * .io registration fell from $38.99 to $37.49; .net, .co, .io renewal and .com unchanged.
+ */
 export const NS_PRICE = {
   comRegister: { value: "$19.99", source: SRC.nsPricing },
   netRegister: { value: "$15.95", source: SRC.nsApiPrices },
   coRegister: { value: "$19.49", source: SRC.nsApiPrices },
-  ioRegister: { value: "$38.99", source: SRC.nsApiPrices },
+  ioRegister: { value: "$37.49", source: SRC.nsApiPrices },
   comRenew: { value: "$19.99", source: SRC.nsApiPrices },
   netRenew: { value: "$15.95", source: SRC.nsApiPrices },
   coRenew: { value: "$38.99", source: SRC.nsApiPrices },

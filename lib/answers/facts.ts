@@ -90,6 +90,9 @@ const DYNADOT_RATES =
 const SEDO_MLS = "Why and when do domains sold through SedoMLS Platinum and Premium have 20% commission instead of 15%?";
 const ESCROW_T1 = "$0 - $5,000.00 Standard 2.6% ($50.00 minimum)";
 const ESCROW_T2 = "$5,000.01 - $50,000.00 Standard 2.4% ($130.00 minimum)";
+/** NameSilo Marketplace support page, read in the owner's Safari on 11 December 2026 (capture citations/pricing/captures/browser-safari-namesilo-2026-12-11/ns-support-marketplace.txt). */
+const NS_PAYOUT =
+  "Payouts via either Account Funds, PayPal or Wire Transfer are available either immediately or 7 days after payment receipt based upon the sale method of payment";
 const NS_EXPIRED_START = "Expired domain auctions occur between 5 days after the expiration date and entering the restoration period.";
 const NS_EXPIRED =
   "Expired domain auctions run until day 41 of expiration, but the original registrant may renew the domain only up to (and not including) day 31.";
@@ -175,6 +178,7 @@ export const N = {
   escrowT2Max: { n: 50000, unit: "$", src: "escrowFees", quote: ESCROW_T2 },
   escrowT2Pct: { n: 2.4, unit: "%", src: "escrowFees", quote: ESCROW_T2 },
   escrowT2Min: { n: 130, unit: "$", src: "escrowFees", quote: ESCROW_T2 },
+  nsPayoutDays: { n: 7, unit: "days", src: "nsMarketplace", quote: NS_PAYOUT },
   nsExpiredStart: { n: 5, unit: "days", src: "nsExpiredAuctions", quote: NS_EXPIRED_START },
   nsExpiredEnd: { n: 41, unit: "days", src: "nsExpiredAuctions", quote: NS_EXPIRED },
   nsRenewBefore: { n: 31, unit: "days", src: "nsExpiredAuctions", quote: NS_EXPIRED },
@@ -259,6 +263,20 @@ export const T = {
   nsNoMinimum: { value: "No minimums or listing fees", src: "nsMarketplace", quote: "No minimums or listing fees" },
   nsPayout: { value: "PayPal, Account Funds or Wire Transfer", src: "nsSellBlog", quote: "Secure payouts via either PayPal, Account Funds, or Wire Transfer." },
   nsBuyerFee: nv("nsBrokerBlog", "the blog states no escrow fees; no other buyer fee is stated"),
+  nsPayoutTiming: {
+    value: "PayPal, Account Funds or Wire Transfer; paid immediately or 7 days after payment receipt, depending on the sale's payment method",
+    src: "nsMarketplace",
+    quote: NS_PAYOUT,
+  },
+  nsPaymentPlans: { value: "Optional payment plans, with a configurable maximum length and minimum down payment", src: "nsMarketplace", quote: "Optionally offer payment plans with configurable maximum length and minimum down payment" },
+  nsLandingPage: { value: "A free customizable for-sale landing page", src: "nsMarketplace", quote: "You can easily utilize a free customizable landing page for your domain sales." },
+  nsCategoryListing: { value: "Free category listing", src: "nsMarketplace", quote: "Free category listing" },
+  nsDirectProcessing: { value: "Orders handled directly by NameSilo, with no third-party payment processor", src: "nsMarketplace", quote: "No need to use a third-party for payment processing - all orders handled directly via NameSilo" },
+  nsExpiredCost: {
+    value: "Winning bid plus a 1-year renewal; bidding needs account funds for the bid plus the renewal; every auction has a maximum bid",
+    src: "nsExpiredAuctions",
+    quote: "If you win an auction, you are required to pay for the bid amount plus the renewal price for 1 year for the domain.",
+  },
   nsReach: nv("nsSellBlog", "no NameSilo page we could read states partner distribution for Marketplace listings"),
   nsNoEscrowFee: { value: "Sellers pay 7.5% with no separate escrow fees", src: "nsBrokerBlog", quote: "On NameSilo Marketplace, sellers pay 7.5% commission with no separate escrow fees." },
   nsHowToBuy: {

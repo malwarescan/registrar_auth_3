@@ -67,36 +67,36 @@
    "slug": "domain-taken-which-route-to-take",
    "path": "/reports/domain-taken-which-route-to-take.pdf",
    "pages": 7,
-   "bytes": 275296,
-   "sha256": "9c34e3f6f795b292e1adf3bb2e911c5d61c4a3be839b6c640b75cf04e37c89d5"
+   "bytes": 274690,
+   "sha256": "339d2bb577db35c6a8e19d071dc76e0ce43faf7cbb30c004965da118c01152ef"
   },
   {
    "slug": "paying-for-a-domain-through-escrow",
    "path": "/reports/paying-for-a-domain-through-escrow.pdf",
    "pages": 7,
-   "bytes": 269206,
-   "sha256": "b3c33d0ae3759510162cf5ddb5f51de74375d9011e313c3bedd9b62059ff1fa3"
+   "bytes": 272005,
+   "sha256": "11797857e70fdca8024eb893cf4b21f7f390482e82ea1b710ab39a72f1b8a5ee"
   },
   {
    "slug": "udrp-or-buy-the-domain",
    "path": "/reports/udrp-or-buy-the-domain.pdf",
    "pages": 5,
    "bytes": 199306,
-   "sha256": "92a78388c2bd748144b457d85769672d887b6a5aa9f418c0dc320a016ac057eb"
+   "sha256": "ae8a9b892576df4a01eb0f194b54271f762565c7cf8a67ea88b4f7e1d49e50b0"
   },
   {
    "slug": "where-to-sell-a-domain-commissions-and-payouts",
    "path": "/reports/where-to-sell-a-domain-commissions-and-payouts.pdf",
    "pages": 11,
    "bytes": 468041,
-   "sha256": "c07fa6b710aa3e95737a1534b64d144b24b390b0b9289c7ea042078637426018"
+   "sha256": "7bdc2050f3fa7c93a8c1f0272be69b0b523b71c9dfa271e21c6fee85cc048b95"
   },
   {
    "slug": "reach-a-domain-owner-when-whois-is-redacted",
    "path": "/reports/reach-a-domain-owner-when-whois-is-redacted.pdf",
    "pages": 5,
    "bytes": 218366,
-   "sha256": "5c559f0cbc70a10afe98af34f69206b3c4436c69a54a4b1ddc858e1c6949d8bd"
+   "sha256": "e4546524273896d66712c7efaff74976d67d64fa1aca6f9b03e306ed9719e08e"
   }
  ]
 }

@@ -34,7 +34,7 @@ export const escrowStepByStepPost: BlogPost = {
     sources: [
       "escrowHowItWorks", "escrowFees", "escrowDomains", "escrowWhoPays", "escrowDuration", "escrowInspection", "escrowTransferTime", "escrowHowTo",
       "escrowPushFaq", "escrowConsiderations", "escrowConcierge", "escrowHolding", "escrowDispute", "icannTransferPolicy", "icannBoardTransfer", "gnsoTprReport",
-      "nsMarketplace", "nsBrokerBlog", "nsPush", "nsLocking", "nsTransfers", "nsDomainDefender", "sedoBuy", "icannLookup", "afternicFastTransferBuy", "atomBuyerTransfer", "afternicLeaseToOwn", "atomPaymentPlan", "atomBuyerTerms",
+      "nsMarketplace", "nsBrokerBlog", "nsPush", "nsBlogPush", "nsLocking", "nsTransfers", "nsDomainDefender", "sedoBuy", "icannLookup", "afternicFastTransferBuy", "atomBuyerTransfer", "afternicLeaseToOwn", "atomPaymentPlan", "atomBuyerTerms",
     ],
     blocks: [
       {
@@ -57,7 +57,7 @@ export const escrowStepByStepPost: BlogPost = {
           [
             "Private deal, both of you use the same registrar",
             `Escrow.com plus an account push. Cost: ${pct(first.ratePct)} (${usd(first.minFee, true)} minimum) on deals up to ${usd(first.upTo)}; the push itself is free at NameSilo, for example.`,
-            `Escrow.com says a push is common when the domain is under ICANN's ${I.lockAfterChangeOfRegistrantDays.value}-day transfer lock (${cite("Escrow.com FAQ", "escrowPushFaq")}). NameSilo's push needs an unlocked domain and a receiving account with a verified email (${cite("NameSilo Domain Push", "nsPush")}).`,
+            `Escrow.com says a push is common when the domain is under ICANN's ${I.lockAfterChangeOfRegistrantDays.value}-day transfer lock (${cite("Escrow.com FAQ", "escrowPushFaq")}). NameSilo's push needs an unlocked domain and a receiving account with a verified email (${cite("NameSilo Domain Push", "nsPush")}); NameSilo says its pushes "complete instantly, cost nothing" and "do NOT trigger the 60-day transfer lock" (${cite("NameSilo blog", "nsBlogPush")}).`,
             "The buyer's account username at that registrar.",
           ],
           [

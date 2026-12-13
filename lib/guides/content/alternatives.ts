@@ -154,7 +154,7 @@ export const ALTERNATIVES_GUIDE: Guide = {
       capabilities: [
         { lead: "Fastest path.", text: "An available name registers at checkout, with no owner to negotiate with." },
         { lead: "Known price.", text: `At NameSilo: .net ${P.netRegister.value}, .co ${P.coRegister.value}, .io ${P.ioRegister.value} for the first year (checked ${d(P.netRegister.source)}).` },
-        { lead: "Check the renewal, not just year one.", text: `In NameSilo's price list .io renewed at ${P.ioRenew.value} and .co at ${P.coRenew.value}, against ${P.comRenew.value} for .com and ${P.netRenew.value} for .net (NameSilo API price list, 5 November 2026).` },
+        { lead: "Check the renewal, not just year one.", text: `In NameSilo's price list .io renewed at ${P.ioRenew.value} and .co at ${P.coRenew.value}, against ${P.comRenew.value} for .com and ${P.netRenew.value} for .net (NameSilo API price list, ${d(P.ioRenew.source)}).` },
         { lead: "Country-code rules differ.", text: "Extensions such as .io and .co follow their registry's rules, not ICANN's gTLD expiry timeline." },
       ],
       compareHeading: "How does switching extensions compare with modifying the name?",
@@ -250,7 +250,7 @@ export const ALTERNATIVES_GUIDE: Guide = {
       heading: "How much does a .net cost at NameSilo if the .com I want is taken?",
       faq: true,
       paragraphs: [
-        `If the .com you want is taken, a .net cost ${P.netRegister.value} for the first year at NameSilo on ${d(P.netRegister.source)}, and renewed at ${P.netRenew.value} a year in NameSilo's API price list of 5 November 2026. On the same dates a .co cost ${P.coRegister.value} (renewing at ${P.coRenew.value}) and a .io ${P.ioRegister.value} (renewing at ${P.ioRenew.value}); a .com was ${P.comRegister.value} on ${a("NameSilo's pricing page", SRC.nsPricing)}.`,
+        `If the .com you want is taken, a .net cost ${P.netRegister.value} for the first year at NameSilo on ${d(P.netRegister.source)}, and renewed at ${P.netRenew.value} a year in NameSilo's API price list of ${d(P.netRenew.source)}. On the same dates a .co cost ${P.coRegister.value} (renewing at ${P.coRenew.value}) and a .io ${P.ioRegister.value} (renewing at ${P.ioRenew.value}); a .com was ${P.comRegister.value} on ${a("NameSilo's pricing page", SRC.nsPricing)}.`,
         "A different extension works best when most customers reach you through links, ads or an app-store page. It works worst when a business in your field owns the .com, because people who hear your name will type .com and land on that business. Prices change, so check the price in your cart, and check the trademark register in your country before you build on the name.",
       ],
     },
