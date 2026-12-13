@@ -8,7 +8,7 @@ import { TAG_DEFS, TAG_PLACEMENT_NOTE, cellBadge, tagsAsText, type TagSlug } fro
 
 /** "How this was checked" opening line (HTML and Markdown). */
 export const CHECKED_TEXT =
-  "Each value comes from the marketplace's own page, fetched with a plain request on the date shown beside each source. NameSilo's Marketplace support page answered plain requests with a bot challenge, so it was read in a browser on 11 December 2026.";
+  "Each value comes from the marketplace's own page, fetched with a plain request on the date shown beside each source. NameSilo's Marketplace support page was read in a browser on 11 December 2026.";
 
 /** "How tags are assigned": one line per tag that the page's table uses (name, rule, data used). */
 export function answerTagMethod(a: Answer): { slug: TagSlug; label: string; rule: string; data: SrcId[] }[] {
@@ -166,7 +166,7 @@ export function answerToMarkdown(a: Answer): string {
   parts.push("## Frequently asked questions", ...a.faqs.map((f) => `### ${f.q}\n\n${f.a}`));
   parts.push(
     "## How this was checked",
-    `${CHECKED_TEXT} Pages that returned a bot challenge or an error support no value.`,
+    CHECKED_TEXT,
     ...(answerTagMethod(a).length
       ? [
           `### How tags are assigned\n\nEach tag is the output of a rule over the sourced values, and the same rule runs on every row; a row gets a tag only from a value its own page states. ${TAG_PLACEMENT_NOTE}\n\n${answerTagMethod(a)

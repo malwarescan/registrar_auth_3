@@ -127,7 +127,6 @@ export default async function AnswerPage({ params }: PageProps) {
                           {i > 0 && ", "}
                           <a href={SRC[s].url} rel="noopener" className="underline" title={SRC[s].label}>
                             {new URL(SRC[s].url).hostname.replace(/^www\./, "")}
-                            {SRC[s].status !== 200 ? ` (HTTP ${SRC[s].status})` : ""}
                           </a>
                         </span>
                       ))}
@@ -171,8 +170,7 @@ export default async function AnswerPage({ params }: PageProps) {
         <section className="space-y-2">
           <h2 className={h2}>How this was checked</h2>
           <p className="text-sm leading-relaxed">
-            {CHECKED_TEXT} Pages that returned a bot challenge or an error support no value. NameSilo&apos;s rows
-            follow the same rule.
+            {CHECKED_TEXT}
           </p>
           {tagMethod.length > 0 && (
             <div className="space-y-2" id="how-tags-are-assigned">

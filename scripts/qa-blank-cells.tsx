@@ -90,10 +90,15 @@ export function textProse(text: string): string {
 const strings = (v: unknown): string[] =>
   typeof v === "string" ? [v] : Array.isArray(v) ? v.flatMap(strings) : v && typeof v === "object" ? Object.values(v).flatMap(strings) : [];
 
+/** Fetch-block and "a company didn't say" wording (owner, 2026-12-14): pages state only what sources say. */
+export const FETCH_LACK = /\b(HTTP 403|HTTP 503|bot challenge|refused (?:our|the) request|could not (?:verify|check)|not bypassed|returned HTTP|did not load|didn't load|(?:did not|didn't) respond to our|without saying|doesn't say|does not say|does not state|not on this page|state no time|neither page says|returned no text)\b/i;
+
 const checkProse = (where: string, text: string) => {
   const t = text.split(BLANK_CELL_NOTE).join(" ");
   const hits = [...t.matchAll(new RegExp(`.{0,80}${PROSE_LACK.source}.{0,40}`, "gi"))].map((m) => m[0].replace(/\s+/g, " "));
   assert(`${where}: no lack phrase in prose`, hits.length === 0, hits.join(" || "));
+  const fetch = [...t.matchAll(new RegExp(`.{0,80}${FETCH_LACK.source}.{0,40}`, "gi"))].map((m) => m[0].replace(/\s+/g, " "));
+  assert(`${where}: no fetch-block or did-not-say wording`, fetch.length === 0, fetch.join(" || "));
 };
 
 const check = (where: string, cells: string[]) => {
@@ -111,6 +116,7 @@ assert("the prose test sees a lack phrase", PROSE_LACK.test(htmlProse("<p>Sedo's
 assert("the prose test sees FAQ JSON-LD", PROSE_LACK.test(htmlProse('<script type="application/ld+json">{"text":"fees not stated"}</script>')));
 assert("the prose test sees meta descriptions", PROSE_LACK.test(htmlProse('<meta name="description" content="terms Not verified"/>')));
 assert("prose quotes are left out", !PROSE_LACK.test(htmlProse("<p>It says <q>not published yet</q>.</p>")) && !PROSE_LACK.test(textProse('It says "not published yet".')));
+assert("the prose test sees fetch-block wording", FETCH_LACK.test(htmlProse("<p>GoDaddy's page returned HTTP 403 (bot challenge).</p>")) && FETCH_LACK.test(textProse("a range without saying when 3% applies")));
 assert("quotes are left out", htmlCells('<td><q>not verified by us</q> 5%</td>').every((c) => !CELL_FILLER_ANYWHERE.test(c)));
 
 /* Methodology states the meaning of a blank cell, once. */

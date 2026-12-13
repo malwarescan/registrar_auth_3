@@ -333,12 +333,12 @@
     },
     "nsRdapForm": {
       "url": "https://www.namesilo.com/support/rdap",
-      "label": "NameSilo: RDAP Disclosure Request Form (48-hour acknowledgement, 30-day answer; plain GET returned HTTP 403 on 3 December 2026)",
+      "label": "NameSilo: RDAP Disclosure Request Form (48-hour acknowledgement, 30-day answer)",
       "checked": "2026-11-11"
     },
     "nsContacting": {
       "url": "https://www.namesilo.com/support/v2/articles/policies/contacting-registrants",
-      "label": "NameSilo support: Contacting Registrants (plain GET returned HTTP 403 on 3 December 2026)",
+      "label": "NameSilo support: Contacting Registrants",
       "checked": "2026-11-11"
     },
     "sedoMlsPremium": {
@@ -423,7 +423,7 @@
     },
     "sedoParkingTerms": {
       "url": "https://sedo.com/us/about-us/policies/updated-domain-parking-terms-and-conditions-sedocom/",
-      "label": "Sedo: Domain parking terms and conditions (returned HTTP 503 to a plain request on 4 December 2026)",
+      "label": "Sedo: Domain parking terms and conditions",
       "checked": "2026-12-04"
     },
     "bodis": {
@@ -583,12 +583,12 @@
     },
     "sedoBrokerService": {
       "url": "https://sedo.com/us/services/broker-service/",
-      "label": "Sedo: Domain broker service (returned HTTP 503 to a plain request on 4 December 2026)",
+      "label": "Sedo: Domain broker service",
       "checked": "2026-12-04"
     },
     "godaddyBroker": {
       "url": "https://www.godaddy.com/domain-broker-service",
-      "label": "GoDaddy: Domain broker service (returned HTTP 403 to a plain request on 4 December 2026)",
+      "label": "GoDaddy: Domain broker service",
       "checked": "2026-12-04"
     },
     "escrowHoldingFees": {

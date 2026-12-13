@@ -183,7 +183,7 @@ export const premiumDomainBrokersPost: BlogPost = {
       blocks: [
         {
           type: "p",
-          text: `A buyer-side domain broker charges ${pct(lowestBuyer)} to ${pct(P.vpn.pctHigh)} of the agreed price at the brokers that publish a rate: ${pct(K.atomBuyer.pct)} at ${cite("Atom", "pbAtomBroker")}, ${cite("Dynadot", "pbDynadotBuy")} and ${cite("MediaOptions", "pbMoBuy")}, ${pct(P.discreet.pct)} at ${cite("DiscreetBroker", "pbDiscreetFees")}, ${pct(K.sawBuyer.pct)} at ${cite("Saw.com", "sawFeeSchedule")} and ${cite("Brannans", "pbBrannansBuy")}, ${pct(P.vpn.pctLow)} to ${pct(P.vpn.pctHigh)} at ${cite("VPN.com", "pbVpnBroker")} and ${pct(K.sedoBuyer.pct)} at ${cite("Sedo", "pbSedoBroker")}, with minimums from none (Sedo, on .com) to ${usd(P.vpn.minFee)} (VPN.com) and upfront fees from none to ${usd(K.sedoBuyer.serviceFee)}. A seller-side broker takes ${pct(lowestSeller)} to ${pct(K.sawSeller.pct)} for most premium names (VPN.com ${pct(P.vpn.pctLow)} to ${pct(P.vpn.pctHigh)}), against ${pct(LOWEST_LISTING_PCT)} to ${pct(S.sedoStandardPct.value)} for a marketplace listing where buyers find the name themselves. Terms were read on each broker's own page on ${read} (Saw.com's fee schedule on ${sawRead}); a blank cell means the broker's page states no figure or refused the request.`,
+          text: `A buyer-side domain broker charges ${pct(lowestBuyer)} to ${pct(P.vpn.pctHigh)} of the agreed price at the brokers that publish a rate: ${pct(K.atomBuyer.pct)} at ${cite("Atom", "pbAtomBroker")}, ${cite("Dynadot", "pbDynadotBuy")} and ${cite("MediaOptions", "pbMoBuy")}, ${pct(P.discreet.pct)} at ${cite("DiscreetBroker", "pbDiscreetFees")}, ${pct(K.sawBuyer.pct)} at ${cite("Saw.com", "sawFeeSchedule")} and ${cite("Brannans", "pbBrannansBuy")}, ${pct(P.vpn.pctLow)} to ${pct(P.vpn.pctHigh)} at ${cite("VPN.com", "pbVpnBroker")} and ${pct(K.sedoBuyer.pct)} at ${cite("Sedo", "pbSedoBroker")}, with minimums from none (Sedo, on .com) to ${usd(P.vpn.minFee)} (VPN.com) and upfront fees from none to ${usd(K.sedoBuyer.serviceFee)}. A seller-side broker takes ${pct(lowestSeller)} to ${pct(K.sawSeller.pct)} for most premium names (VPN.com ${pct(P.vpn.pctLow)} to ${pct(P.vpn.pctHigh)}), against ${pct(LOWEST_LISTING_PCT)} to ${pct(S.sedoStandardPct.value)} for a marketplace listing where buyers find the name themselves. Terms were read on each broker's own page on ${read} (Saw.com's fee schedule on ${sawRead}).`,
         },
 
         { type: "h2", id: "answer-by-situation", text: "Answer by situation" },
@@ -233,7 +233,7 @@ export const premiumDomainBrokersPost: BlogPost = {
         { type: "h2", id: "buyer-side-brokers", text: "Buyer-side (acquisition) brokers: confidentiality, fees, minimums, retainers and timelines" },
         {
           type: "table",
-          caption: `What each broker's own page states about buying a domain for you, read on ${read} (Saw.com's fee schedule on ${sawRead}). A blank cell means the page states no figure; GoDaddy's broker pages and DomainAgents' acquisition page returned HTTP 403, and Westmore's pages returned no text, on ${read}.`,
+          caption: `What each broker's own page states about buying a domain for you, read on ${read} (Saw.com's fee schedule on ${sawRead}).`,
           columns: ["Broker", "Confidential outreach", "Buyer fee", "Minimum", "Retainer or upfront fee", "Typical timeline"],
           rows: BUYER_KEYS.map((k) => buyerCells[k]),
           tags: { rows: buyerTags, plan: buyerPlan },
@@ -243,7 +243,7 @@ export const premiumDomainBrokersPost: BlogPost = {
         { type: "h2", id: "seller-side-brokers", text: "Seller-side brokers: commission, minimum, exclusivity and listing fee" },
         {
           type: "table",
-          caption: `Terms for selling a domain through each broker that states at least one seller-side term, read on ${read} (Saw.com's fee schedule on ${sawRead}); a blank cell means the page states no figure. Grit Brokerage and Hilco Digital Assets describe a seller service without terms, and DomainAgents states 0% commission for sellers on its self-directed offer platform, a platform fee rather than a brokerage term, so it has no row (${cite("DomainAgents", "pbDomainAgents")}).`,
+          caption: `Terms for selling a domain through each broker that states at least one seller-side term, read on ${read} (Saw.com's fee schedule on ${sawRead}). Grit Brokerage and Hilco Digital Assets also describe a seller service, and DomainAgents states 0% commission for sellers on its self-directed offer platform, a platform fee rather than a brokerage term (${cite("DomainAgents", "pbDomainAgents")}).`,
           columns: ["Broker", "Commission", "Minimum", "Exclusivity", "Listing or upfront fee"],
           rows: SELLER_KEYS.map((k) => sellerCells[k]!),
           tags: { rows: sellerTags, plan: sellerPlan },
@@ -328,8 +328,7 @@ export const premiumDomainBrokersPost: BlogPost = {
         {
           type: "list",
           items: [
-            `**GoDaddy's, DomainAgents' or Westmore's pages load.** Their rows stay blank until their own pages answer a plain request; on ${read} GoDaddy's and DomainAgents' returned HTTP ${P.blocked.http}.`,
-            `**Saw.com's pages load again.** Its fees come from the fee schedule read on ${sawRead}; its confidentiality, timeline and escrow cells stay blank until its own pages can be read.`,
+            `**Saw.com changes its fee schedule.** Its fees come from the fee schedule read on ${sawRead}.`,
             `**VPN.com quotes your deal.** Its ${pct(P.vpn.pctLow)} to ${pct(P.vpn.pctHigh)} depends on deal size, and the ${usd(P.vpn.minFee)} minimum sets the fee on small deals (${cite("VPN.com", "pbVpnBroker")}).`,
             `**The transfer rules change.** ICANN's Board adopted transfer-policy recommendations on ${fmtDate(I.boardAdoptedTransferRecs.value)} (${cite("ICANN Board", "icannBoardTransfer")}); no effective date is set yet.`,
           ],
