@@ -3974,6 +3974,11 @@
       "lastRow": 1888,
       "source": "dnjLatest"
     },
+    "sawWrittenAppraisalFee": {
+      "value": 499,
+      "source": "sawFeeSchedule",
+      "quote": "Domain Appraisal Services ... Written Single Appraisal $499.00"
+    },
     "sedoAppraisalFee": {
       "value": 99,
       "days": 5,

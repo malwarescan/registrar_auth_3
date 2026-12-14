@@ -62,6 +62,8 @@ export type Answer = {
   tagCols?: TagCols;
   /** "If A → B" routing and limits, shown under the table. */
   notes: string[];
+  /** Sources for facts the notes state about marketplaces outside the table rows (listed under Sources). */
+  noteSources?: SrcId[];
   steps?: { heading: string; items: string[] };
   faqs: AnswerFaq[];
   related: string[];
@@ -376,7 +378,9 @@ export const ANSWERS: Answer[] = [
     notes: [
       `If you want the most kept per sale, Dynadot's ${fmt("dynadotListing")} is the lowest of the three. If you want the widest distribution, Afternic states ${fmt("afternicPartners")}+ partners and Sedo ${fmt("sedoPartners")}+.`,
       `If your domain can point to GoDaddy Aftermarket nameservers, Afternic Basic drops to ${fmt("afternicBasicNs")}, the same as Sedo's standard rate. If the name sells through SedoMLS, Sedo charges ${fmt("sedoMls")} instead.`,
+      `Marketplace commissions, from each marketplace's own page: Porkbun ${fmt("porkbunMarketplace")}, NameSilo ${fmt("nsCommission")} with no minimum or listing fee and payouts immediately or after ${fmt("nsPayoutDays")} days, Dynadot ${fmt("dynadotListing")}, Afternic ${fmt("afternicBasicNs")}–${fmt("afternicBoost")}.`,
     ],
+    noteSources: ["porkbunMarketplaceTerms", "nsBrokerBlog", "nsMarketplace"],
     faqs: [
       {
         q: "Is Afternic or Sedo cheaper for sellers?",
@@ -812,7 +816,7 @@ export function answersForPath(path: string): Answer[] {
 
 /** Every source an answer cites (its rows' sources), in first-use order. */
 export function answerSources(a: Answer): SrcId[] {
-  return [...new Set(a.rows.flatMap((r) => r.sources))];
+  return [...new Set([...a.rows.flatMap((r) => r.sources), ...(a.noteSources ?? [])])];
 }
 
 export const sourceOf = (id: SrcId) => SRC[id];

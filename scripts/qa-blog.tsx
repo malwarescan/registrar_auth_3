@@ -343,7 +343,9 @@ for (const post of posts.filter((p) => p.dataset)) {
     assert(`${post.slug}: Dataset is free`, ds.isAccessibleForFree === true);
     const dist = ds.distribution as Array<Record<string, string>>;
     assert(`${post.slug}: Dataset distribution JSON + CSV`, dist.some((d) => d.contentUrl.endsWith(`/data/${post.slug}.json`) && d.encodingFormat === "application/json") && dist.some((d) => d.contentUrl.endsWith(`/data/${post.slug}.csv`) && d.encodingFormat === "text/csv"));
-    assert(`${post.slug}: Dataset distribution dated`, dist.every((d) => d.dateModified === json.dateModified));
+    // The JSON and CSV carry the dataset's own date; the PDF report is the whole post, so it carries the post's dateModified
+    // (they differ once the post cites a source checked after the dataset, e.g. Saw.com's fee schedule, 2026-12-14).
+    assert(`${post.slug}: Dataset distribution dated`, dist.every((d) => d.dateModified === (d.encodingFormat === "application/pdf" ? post.dateModified : json.dateModified)));
   }
 }
 assert("dataset route exists", readFileSync("app/data/[file]/route.ts", "utf8").includes("generateStaticParams"));

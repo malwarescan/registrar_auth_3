@@ -1,5 +1,5 @@
 import { FACTS } from "./facts";
-import { netPayout } from "./sell";
+import { commission, netPayout } from "./sell";
 
 const F = FACTS.flipping;
 const S = FACTS.sell;
@@ -34,15 +34,22 @@ export const maxNames = (sales: number, renewal: number, price: number, pct: num
 export const yearsUntilUnderwater = (renewal: number, price: number, pct: number, acquisition = 0) =>
   round2((netPayout(price, pct) - acquisition) / renewal);
 
-/** Commission routes used in the post, with the facts they come from. */
-export function flippingRoutes() {
-  return [
-    { pct: S.namesiloCommissionPct.value, label: "NameSilo Marketplace or Atom standard listing" },
-    { pct: S.dynadotListingPct.value, label: "Dynadot marketplace listing" },
-    { pct: S.sedoStandardPct.value, label: "Sedo standard, or Afternic basic with GoDaddy Aftermarket nameservers" },
-    { pct: S.afternicBasicPct.value, label: "Afternic basic" },
+type FlippingRoute = { pct: number; min: number; label: string };
+
+/** Commission routes used in the post, with the facts they come from, lowest rate first. */
+export function flippingRoutes(): FlippingRoute[] {
+  const routes: FlippingRoute[] = [
+    { pct: S.namesiloCommissionPct.value, min: 0, label: "NameSilo Marketplace or Atom standard listing" },
+    { pct: S.sawMarketplacePct.value, min: S.sawMarketplacePct.minCommission, label: `Saw.com self brokerage, $${S.sawMarketplacePct.minCommission} minimum` },
+    { pct: S.dynadotListingPct.value, min: 0, label: "Dynadot marketplace listing" },
+    { pct: S.sedoStandardPct.value, min: 0, label: "Sedo standard, or Afternic basic with GoDaddy Aftermarket nameservers" },
+    { pct: S.afternicBasicPct.value, min: 0, label: "Afternic basic" },
   ];
+  return routes.sort((a, b) => a.pct - b.pct);
 }
+
+/** The commission a route charges at `price` as a percentage, after its minimum fee (e.g. $75 on $500 = 15%). */
+export const routePctAt = (r: FlippingRoute, price: number) => round2((commission(price, r.pct, r.min) / price) * 100);
 
 /** Renewal inputs for the by-extension table, lowest first. */
 export function flippingRenewals() {
@@ -65,7 +72,8 @@ export function flippingComputed(): number[] {
   const route = F.exampleRoutePct.value;
   out.push(round2(F.comRegistryFee.value + F.icannTransactionFee.value), portfolioRenewals(names, com), round2(com - F.comCostFloor.value));
   for (const p of F.salePrices.value)
-    for (const r of flippingRoutes()) {
+    for (const route of flippingRoutes()) {
+      const r = { pct: routePctAt(route, p) };
       for (const renewal of [com, F.comCostFloor.value]) {
         out.push(netPayout(p, r.pct), breakEvenPct(renewal, p, r.pct), namesCoveredPerSale(renewal, p, r.pct), salesNeeded(names, renewal, p, r.pct), yearsUntilUnderwater(renewal, p, r.pct));
         out.push(round2(salesNeeded(names, renewal, p, r.pct) * netPayout(p, r.pct)));
@@ -80,6 +88,7 @@ export function flippingComputed(): number[] {
   const [low] = F.salePrices.value;
   out.push(round2(F.acquisitionPrices.value[1] - netPayout(low, S.afternicBasicPct.value)));
   out.push(round2(S.afternicMinCommission.value / (S.afternicBasicPct.value / 100)));
+  out.push(round2(S.sawMarketplacePct.minCommission / (S.sawMarketplacePct.value / 100)));
   out.push(round2(F.nsRenew.io / com));
   out.push(maxNames(salesNeeded(names, com, price, route), com, price, route));
   out.push(netPayout(price, S.sedoMlsPct.value), breakEvenPct(com, price, S.sedoMlsPct.value));
