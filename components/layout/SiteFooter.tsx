@@ -58,6 +58,7 @@ export function SiteFooter({ locale = "en" }: { locale?: AnyLocale }) {
             ))}
             <li>{L("/guides", en ? "All domain name guides" : t(locale, "footer.allGuides"), "font-medium hover:underline")}</li>
             <li>{L("/blog", en ? "Blog" : t(locale, "footer.blog"), "font-medium hover:underline")}</li>
+            <li>{L("/answers", en ? "Domain marketplace answers" : t(locale, "footer.answers"), "font-medium hover:underline")}</li>
           </ul>
         </nav>
       </div>

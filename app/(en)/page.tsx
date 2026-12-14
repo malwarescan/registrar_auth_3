@@ -77,6 +77,25 @@ const DECISION_GUIDES = [
   },
 ];
 
+/**
+ * Buying from or selling to another owner: links from the home page to the marketplace answers and the broker,
+ * selling and owner-contact posts (indexing fix 2026-12-14: these were "Discovered - currently not indexed" or unknown
+ * to Google). Each label is the target page's own question, shortened.
+ */
+const MARKET_LINKS = [
+  { situation: "Selling a domain you own", href: "/answers/where-can-i-sell-my-domain-name", label: "Where can I sell my domain name?" },
+  { situation: "Comparing seller fees", href: "/answers/which-marketplace-has-the-lowest-commission-for-selling-domains", label: "Which marketplace has the lowest commission for selling domains?" },
+  { situation: "Choosing between the large marketplaces", href: "/answers/sedo-vs-dynadot-vs-afternic", label: "Sedo vs Dynadot vs Afternic: where should I sell?" },
+  { situation: "Selling at $500, $5,000 or $50,000", href: "/blog/where-to-sell-a-domain-commissions-and-payouts", label: "Where to sell a domain: commissions and what you keep" },
+  { situation: "Hiring a broker", href: "/blog/premium-domain-brokers-compared", label: "Premium domain brokers compared: fees, minimums and escrow" },
+  { situation: "Paying or receiving a broker fee", href: "/blog/domain-broker-fees-buyer-and-seller", label: "Domain broker fees: what a buyer or a seller pays" },
+  { situation: "The name you want is registered", href: "/answers/how-do-i-buy-a-domain-that-is-already-registered", label: "How do I buy a domain that is already registered?" },
+  { situation: "Shopping listed names", href: "/answers/which-marketplaces-sell-domain-names", label: "Which marketplaces sell domain names?" },
+  { situation: "Buying an expired or aged name", href: "/answers/where-can-i-buy-expired-or-aged-domains", label: "Where can I buy expired or aged domains?" },
+  { situation: "The owner is hidden in WHOIS", href: "/blog/reach-a-domain-owner-when-whois-is-redacted", label: "How to reach a domain owner when WHOIS is redacted" },
+  { situation: "The name shows a parked page", href: "/blog/parked-domain-meaning-for-sale-parking-revenue", label: "What a parked domain means and whether it's for sale" },
+];
+
 function HomeIntro() {
   return (
     <header className="mb-6 max-w-3xl space-y-3">
@@ -129,11 +148,39 @@ function HomeGuides() {
   );
 }
 
+function HomeMarket() {
+  return (
+    <section aria-labelledby="home-market" className="space-y-3 pt-4">
+      <h2 id="home-market" className="text-base font-semibold text-[var(--on-surface)]">
+        Buying or selling a domain someone already owns
+      </h2>
+      <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {MARKET_LINKS.map((g) => (
+          <li
+            key={g.href}
+            className="rounded-[var(--radius-lg)] border border-[var(--outline-variant)] bg-white p-4"
+          >
+            <p className="text-xs font-semibold uppercase tracking-wide text-[var(--on-surface-variant)]">
+              {g.situation}
+            </p>
+            <Link href={g.href} className={`mt-1 block text-sm ${link}`}>
+              {g.label}
+            </Link>
+          </li>
+        ))}
+      </ul>
+      <p className="text-sm">
+        <Link href="/answers" className={link}>All domain marketplace answers</Link>
+      </p>
+    </section>
+  );
+}
+
 export default function HomePage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(addWorkTranslations(homeJsonLd(), "/")) }} />
-      <SearchPageClient intro={<HomeIntro />} guides={<HomeGuides />} />
+      <SearchPageClient intro={<HomeIntro />} guides={<><HomeGuides /><HomeMarket /></>} />
     </>
   );
 }

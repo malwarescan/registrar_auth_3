@@ -5,8 +5,10 @@ import { ANSWERS, ANSWERS_PATH, answerPath } from "@/lib/answers/answers";
 import { getSiteUrl } from "@/lib/site";
 import { absoluteLanguages } from "@/lib/i18n/metadata";
 
-/** Last real content change to the home, compare, about and methodology pages. Bump when their copy changes. */
+/** Last real content change to the compare, about and methodology pages. Bump when their copy changes. */
 const STATIC_PAGES_UPDATED = "2026-11-05";
+/** Last real content change to the home page (2026-12-14: marketplace answers and selling/broker links). */
+const HOME_UPDATED = "2026-12-14";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const siteUrl = getSiteUrl();
@@ -15,7 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // /portfolio (per-user saved list) and /ask (not launched) are noindexed and left out.
   // /domain/* reports are on-demand and noindexed, so they are not listed either.
   const staticRoutes: MetadataRoute.Sitemap = [
-    { url: `${siteUrl}/`, lastModified: STATIC_PAGES_UPDATED, changeFrequency: "weekly", priority: 1 },
+    { url: `${siteUrl}/`, lastModified: HOME_UPDATED, changeFrequency: "weekly", priority: 1 },
     { url: `${siteUrl}/compare`, lastModified: STATIC_PAGES_UPDATED, changeFrequency: "monthly", priority: 0.8 },
     { url: `${siteUrl}/about`, lastModified: STATIC_PAGES_UPDATED, changeFrequency: "yearly", priority: 0.4 },
     { url: `${siteUrl}/methodology`, lastModified: STATIC_PAGES_UPDATED, changeFrequency: "monthly", priority: 0.6 },

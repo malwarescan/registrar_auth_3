@@ -1,0 +1,58 @@
+/**
+ * Links between /answers and the blog (and the guides), so every answer and every post is reachable from the pages that
+ * share its question. Anchor text is always the target's own question (answer) or title (post), never new copy.
+ * Indexing fix 2026-12-14: GSC URL Inspection showed most answers and the selling/broker posts as "Discovered - currently
+ * not indexed" or unknown; these maps give each one contextual links from related, already-indexed pages.
+ */
+import { answersForPath, getAnswer, pillar, type Answer } from "./answers";
+import { BLOG_POSTS, blogPostPath, listPosts } from "@/lib/blog/posts";
+
+/** Page path (blog post or guide) -> answers that answer a question the page raises, most relevant first. */
+export const PAGE_ANSWERS: Record<string, string[]> = {
+  "/blog/premium-domain-brokers-compared": ["where-can-i-sell-my-domain-name", "how-do-i-buy-a-domain-that-is-already-registered", "which-marketplace-has-the-lowest-commission-for-selling-domains"],
+  "/blog/domain-broker-fees-buyer-and-seller": ["how-do-i-buy-a-domain-that-is-already-registered", "which-marketplace-has-the-lowest-commission-for-selling-domains", "where-can-i-sell-my-domain-name", "which-marketplaces-sell-domain-names"],
+  "/blog/domain-flipping-sell-through-break-even": ["which-marketplace-has-the-lowest-commission-for-selling-domains", "sedo-vs-dynadot-vs-afternic", "where-can-i-sell-my-domain-name"],
+  "/blog/what-a-domain-is-worth-2026-reported-sales": ["where-can-i-sell-my-domain-name", "sedo-vs-dynadot-vs-afternic", "which-marketplaces-sell-domain-names"],
+  "/blog/premium-domain-price-renewal-10-year-cost": ["which-marketplaces-sell-domain-names", "how-do-i-buy-a-domain-that-is-already-registered"],
+  "/blog/parked-domain-meaning-for-sale-parking-revenue": ["how-do-i-buy-a-domain-that-is-already-registered", "where-can-i-buy-expired-or-aged-domains", "where-can-i-sell-my-domain-name"],
+  "/blog/domain-taken-which-route-to-take": ["how-do-i-buy-a-domain-that-is-already-registered", "where-can-i-buy-expired-or-aged-domains", "which-marketplaces-sell-domain-names"],
+  "/blog/buy-listed-domain-buy-now-lease-to-own-or-broker": ["which-marketplaces-sell-domain-names", "how-do-i-buy-a-domain-that-is-already-registered"],
+  "/blog/paying-for-a-domain-through-escrow": ["how-do-i-buy-a-domain-that-is-already-registered", "which-marketplaces-sell-domain-names"],
+  "/blog/udrp-or-buy-the-domain": ["how-do-i-buy-a-domain-that-is-already-registered"],
+  "/blog/reach-a-domain-owner-when-whois-is-redacted": ["how-do-i-buy-a-domain-that-is-already-registered"],
+  "/blog/who-owns-this-domain-what-a-lookup-shows": ["how-do-i-buy-a-domain-that-is-already-registered"],
+  "/guides/alternatives-when-the-domain-name-you-want-is-taken": ["where-can-i-buy-expired-or-aged-domains"],
+  "/guides/how-to-find-out-who-owns-a-domain": ["how-do-i-buy-a-domain-that-is-already-registered"],
+  "/guides/what-signals-make-a-domain-name-valuable": ["where-can-i-sell-my-domain-name", "which-marketplace-has-the-lowest-commission-for-selling-domains"],
+  "/guides/how-to-check-a-used-domains-history-before-buying": ["which-marketplaces-sell-domain-names"],
+};
+
+/** Answer slug -> blog posts that go deeper on its question, most relevant first. */
+export const ANSWER_POSTS: Record<string, string[]> = {
+  "where-can-i-sell-my-domain-name": ["domain-broker-fees-buyer-and-seller", "domain-flipping-sell-through-break-even", "what-a-domain-is-worth-2026-reported-sales", "parked-domain-meaning-for-sale-parking-revenue"],
+  "which-marketplace-has-the-lowest-commission-for-selling-domains": ["domain-broker-fees-buyer-and-seller", "domain-flipping-sell-through-break-even"],
+  "sedo-vs-dynadot-vs-afternic": ["domain-flipping-sell-through-break-even", "what-a-domain-is-worth-2026-reported-sales", "premium-domain-brokers-compared"],
+  "is-the-namesilo-marketplace-any-good": ["domain-flipping-sell-through-break-even", "domain-broker-fees-buyer-and-seller"],
+  "how-do-i-buy-a-domain-that-is-already-registered": ["domain-taken-which-route-to-take", "reach-a-domain-owner-when-whois-is-redacted", "domain-broker-fees-buyer-and-seller", "paying-for-a-domain-through-escrow"],
+  "which-marketplaces-sell-domain-names": ["buy-listed-domain-buy-now-lease-to-own-or-broker", "premium-domain-price-renewal-10-year-cost", "domain-broker-fees-buyer-and-seller"],
+  "where-can-i-buy-expired-or-aged-domains": ["domain-taken-which-route-to-take", "parked-domain-meaning-for-sale-parking-revenue"],
+};
+
+/** Answers linked from a blog post or guide: the pillar's own answers first, then PAGE_ANSWERS, each once. */
+export function answersForPage(path: string): Answer[] {
+  const out = [...answersForPath(path)];
+  for (const slug of PAGE_ANSWERS[path] ?? []) {
+    const a = getAnswer(slug);
+    if (a && !out.includes(a)) out.push(a);
+  }
+  return out;
+}
+
+/** Live posts linked from an answer, minus the posts the page already links ("Full comparison" and "See also"). */
+export function postsForAnswer(a: Answer): { title: string; href: string }[] {
+  const live = new Set(listPosts().map((p) => p.slug));
+  const already = new Set([pillar(a.pillar).href, a.seeAlso?.href].filter(Boolean));
+  return (ANSWER_POSTS[a.slug] ?? [])
+    .filter((slug) => live.has(slug) && !already.has(blogPostPath(slug)))
+    .map((slug) => ({ title: BLOG_POSTS.find((p) => p.slug === slug)!.title, href: blogPostPath(slug) }));
+}

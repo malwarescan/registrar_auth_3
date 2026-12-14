@@ -8,6 +8,7 @@ import { TagBadges, tagRowAttrs } from "@/components/tags/TagBadges";
 import { TAG_PLACEMENT_NOTE, cellBadge, tagDef } from "@/lib/tags/tags";
 import { ANSWERS, ANSWERS_DISCLOSURE, ANSWERS_PATH, answerBadges, answerPath, answerRowTags, answerSources, answerTagSummaries, getAnswer, pillar } from "@/lib/answers/answers";
 import { SRC, fmtDate } from "@/lib/answers/facts";
+import { postsForAnswer } from "@/lib/answers/cross-links";
 import { CHECKED_TEXT, answerJsonLd, answerTagMethod, relatedAnswers, rowChecked } from "@/lib/answers/render";
 import { getSiteUrl, jsonLdString, ogBase, SITE_NAME } from "@/lib/site";
 
@@ -43,6 +44,7 @@ export default async function AnswerPage({ params }: PageProps) {
   if (!a) notFound();
   const up = pillar(a.pillar);
   const related = relatedAnswers(a);
+  const posts = postsForAnswer(a);
   const rowTags = answerRowTags(a);
   const badges = answerBadges(a);
   const tagSummary = answerTagSummaries(a);
@@ -217,6 +219,19 @@ export default async function AnswerPage({ params }: PageProps) {
             <p className="text-sm">
               <Link href={ANSWERS_PATH} className={link}>All answers</Link>
             </p>
+          </section>
+        )}
+
+        {posts.length > 0 && (
+          <section className="space-y-2" aria-labelledby="related-articles">
+            <h2 id="related-articles" className={h2}>Related articles</h2>
+            <ul className="list-disc space-y-1 pl-6">
+              {posts.map((p) => (
+                <li key={p.href}>
+                  <Link href={p.href} className={link}>{p.title}</Link>
+                </li>
+              ))}
+            </ul>
           </section>
         )}
 

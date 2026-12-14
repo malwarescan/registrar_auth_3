@@ -63,21 +63,26 @@ export const PAGE_MAX: Record<string, number> = {
   "/guides/how-do-ai-assistants-choose-which-brand-to-recommend": 3,
 };
 
+/** Blog posts link up to this many sibling posts. */
+export const POST_RELATED_MAX = 4;
+
 export const RELATED_MIN = 2;
 export const RELATED_MAX = 5;
 
 export type RelatedLink = { title: string; href: string };
 
 /** Up to RELATED_MAX (or the page's PAGE_MAX) live posts for a page, by weighted topic overlap; ties keep the blog's own order. */
-export function relatedArticles(pagePath: string, max = PAGE_MAX[pagePath] ?? RELATED_MAX): RelatedLink[] {
-  const topics = PAGE_TOPICS[pagePath];
+export function relatedArticles(pagePath: string, max = PAGE_MAX[pagePath] ?? (pagePath.startsWith("/blog/") ? POST_RELATED_MAX : RELATED_MAX)): RelatedLink[] {
+  // A blog post links its sibling posts by its own topics (never itself), so no post is a dead end for crawlers.
+  const self = pagePath.startsWith("/blog/") ? pagePath.slice("/blog/".length) : undefined;
+  const topics = PAGE_TOPICS[pagePath] ?? (self ? POST_TOPICS[self] : undefined);
   if (!topics) return [];
   const weight = (t: Topic) => {
     const i = topics.indexOf(t);
     return i < 0 ? 0 : topics.length - i;
   };
   const links = listPosts(false)
-    .filter((p) => p.status === "approved" && POST_TOPICS[p.slug])
+    .filter((p) => p.status === "approved" && POST_TOPICS[p.slug] && p.slug !== self)
     .map((p, order) => ({ p, order, score: POST_TOPICS[p.slug].reduce((s, t) => s + weight(t), 0) }))
     .filter((x) => x.score > 0)
     .sort((a, b) => b.score - a.score || a.order - b.order)
