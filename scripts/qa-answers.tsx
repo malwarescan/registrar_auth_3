@@ -12,7 +12,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { renderToStaticMarkup } from "react-dom/server";
 import { AnswersBlock } from "../components/answers/AnswersBlock";
-import { ANSWERS, ANSWERS_DISCLOSURE, PILLARS, SKIPPED, answerPath, answerSources, answersForPillar, getAnswer, type Answer } from "../lib/answers/answers";
+import { ANSWERS, PILLARS, SKIPPED, answerPath, answerSources, answersForPillar, getAnswer, type Answer } from "../lib/answers/answers";
 import { ANSWERS_CHECKED, N, NOT_VERIFIED, SRC, T, fmtDate, type SrcId } from "../lib/answers/facts";
 import { answerJsonLd, answerToMarkdown } from "../lib/answers/render";
 import { buildLlmsTxt } from "../lib/llms";
@@ -162,7 +162,7 @@ for (const a of ANSWERS) {
   // Markdown twin.
   const md = answerToMarkdown(a);
   assert(`${id}: markdown has the answer`, md.includes(a.answer));
-  assert(`${id}: markdown has the disclosure`, md.includes(ANSWERS_DISCLOSURE));
+  assert(`${id}: markdown has no disclosure line`, !/Disclosure:/.test(md));
   assert(`${id}: markdown has every FAQ`, a.faqs.every((f) => md.includes(f.a)));
   assert(`${id}: markdown has every source URL`, answerSources(a).every((s) => md.includes(SRC[s].url)));
   assert(`${id}: markdown links the pillar`, md.includes(PILLARS.find((p) => p.id === a.pillar)!.href));
@@ -170,7 +170,7 @@ for (const a of ANSWERS) {
 }
 
 /* ------------------------------------------------------------------ disclosure, index, pillars, sitemap, llms */
-assert("disclosure names NameSilo as operator", ANSWERS_DISCLOSURE.startsWith("NameMog is run by NameSilo."));
+// Owner rule (2026-12-15): no disclosure lines on answer pages; the ownership statement stays on /about and in the footer.
 for (const p of PILLARS) {
   assert(`pillar ${p.id} has answers`, answersForPillar(p.id).length > 0);
   const html = renderToStaticMarkup(<AnswersBlock path={p.href} />);
@@ -225,7 +225,7 @@ if (existsSync(join(ROOT, "answers.html"))) {
     assert(`built ${a.slug}: Article JSON-LD within the first 32KB`, html.includes('"@type":"Article"') && at < 32768, String(at));
     const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/'/g, "&#x27;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
     assert(`built ${a.slug}: answer sentence in the HTML`, html.includes(esc(a.answer)));
-    assert(`built ${a.slug}: disclosure visible`, html.includes("Disclosure:") && html.includes("NameMog is run by NameSilo."));
+    assert(`built ${a.slug}: no disclosure line`, !html.includes("Disclosure:"));
     assert(`built ${a.slug}: pillar link`, html.includes(`href="${PILLARS.find((p) => p.id === a.pillar)!.href}"`));
     assert(`built ${a.slug}: markdown alternate`, html.includes(`type="text/markdown"`) && html.includes(`${answerPath(a.slug)}.md`));
     const body = html.slice(html.indexOf("<article"), html.indexOf("</article>")).replace(/<[^>]+>/g, " ");
