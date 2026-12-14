@@ -15,9 +15,6 @@ import { HISTORY_SLUG, GUIDES } from "@/lib/guides/guides";
 export const ANSWERS_PATH = "/answers";
 export const answerPath = (slug: string) => `${ANSWERS_PATH}/${slug}`;
 
-export const ANSWERS_DISCLOSURE =
-  "NameMog is run by NameSilo. NameSilo runs the NameSilo Marketplace, its expired-domain auctions and the catch.club backorder service that appear on these pages. They follow the same rule as every other marketplace here: a cell shows a value only when an official page states it, with the date we checked; a blank cell means no source we could read states it.";
-
 export type PillarId = "sell" | "buy" | "expired";
 export type Pillar = { id: PillarId; heading: string; href: string; title: string };
 

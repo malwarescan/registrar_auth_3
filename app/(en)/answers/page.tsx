@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageShell } from "@/components/layout/PageShell";
-import { ANSWERS_DISCLOSURE, ANSWERS_PATH, PILLARS, answerPath, answersForPillar } from "@/lib/answers/answers";
+import { ANSWERS_PATH, PILLARS, answerPath, answersForPillar } from "@/lib/answers/answers";
 import { answersIndexJsonLd } from "@/lib/answers/render";
 import { getSiteUrl, jsonLdString, ogBase } from "@/lib/site";
 
@@ -30,9 +30,6 @@ export default function AnswersIndexPage() {
           <p className="text-[var(--on-surface-variant)]">
             Each page answers one question in its first sentence, then shows the evidence: one row per marketplace, every value from
             that marketplace&apos;s own page with the date we checked it.
-          </p>
-          <p className="text-sm text-[var(--on-surface-variant)]">
-            <strong>Disclosure:</strong> {ANSWERS_DISCLOSURE}
           </p>
         </header>
         {PILLARS.map((p) => (

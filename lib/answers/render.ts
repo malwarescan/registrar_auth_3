@@ -1,7 +1,7 @@
 import { blankCell } from "../blank-cell";
 import { mentionsIn } from "@/lib/entities";
 import { getSiteUrl, ORG_ID, WEBSITE_ID, OG_IMAGE } from "@/lib/site";
-import { ANSWERS, ANSWERS_DISCLOSURE, ANSWERS_PATH, PILLARS, answerBadges, answerPath, answerRowTags, answerSources, answerTagSummaries, answersForPillar, getAnswer, pillar, type Answer } from "./answers";
+import { ANSWERS, ANSWERS_PATH, PILLARS, answerBadges, answerPath, answerRowTags, answerSources, answerTagSummaries, answersForPillar, getAnswer, pillar, type Answer } from "./answers";
 import { SRC, fmtDate, type SrcId } from "./facts";
 import { LOWEST_LISTING_PCT } from "@/lib/tags/marketplace";
 import { TAG_DEFS, TAG_PLACEMENT_NOTE, cellBadge, tagsAsText, type TagSlug } from "@/lib/tags/tags";
@@ -148,7 +148,6 @@ export function answerToMarkdown(a: Answer): string {
     a.answer,
     `Full comparison: [${up.title}](${site}${up.href})`,
     ...(a.seeAlso ? [`Broker comparison: [${a.seeAlso.label}](${site}${a.seeAlso.href})`] : []),
-    `> **Disclosure:** ${ANSWERS_DISCLOSURE}`,
     `## ${a.tableHeading}`,
     `*${a.tableCaption}*`,
     [
