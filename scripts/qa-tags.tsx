@@ -4,6 +4,7 @@
  * After `npm run build` it also checks the built HTML of the tagged pages.
  */
 import { existsSync, readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { homedir } from "node:os";
 import { join } from "node:path";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -263,6 +264,16 @@ for (const slug of POSTS) {
     }
   const c08 = join(base, "namemog-compare-2026-12-08/manifest.json");
   if (existsSync(c08)) for (const r of JSON.parse(readFileSync(c08, "utf8"))) caps.push({ dir: join(base, "namemog-compare-2026-12-08"), url: r.url, file: `raw/${r.file}`, http: Number(r.http) });
+  // saw.com refuses plain GETs: its pages' wording is read from Saw.com's own site source (commit 67e3e18), one text extract per page with
+  // sha256 in the manifest. An extract counts as a capture of that page only if its recorded sha256 still matches the file.
+  const sawSrc = join(base, "namemog-saw-source-2026-12-16");
+  if (existsSync(join(sawSrc, "manifest.jsonl")))
+    for (const l of readFileSync(join(sawSrc, "manifest.jsonl"), "utf8").trim().split("\n")) {
+      const r = JSON.parse(l);
+      const ok = existsSync(join(sawSrc, r.file)) && createHash("sha256").update(readFileSync(join(sawSrc, r.file))).digest("hex") === r.sha256;
+      assert(`saw.com source extract ${r.file}: sha256 matches the manifest`, ok);
+      if (ok) caps.push({ dir: sawSrc, url: r.url, file: r.file, http: 200 });
+    }
   const flat = (t: string) => t.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, "").replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/&#x27;|&#39;|&rsquo;|[’‘]/g, "'").replace(/ /g, " ").replace(/\s+/g, " ");
   const norm = (t: string) => t.replace(/[’‘]/g, "'").replace(/\s+/g, " ").trim();
   for (const [k, e] of Object.entries(BROKER_EVIDENCE)) {
@@ -303,9 +314,11 @@ for (const slug of POSTS) {
         if (Number.isNaN(firstPct(r[col]))) assert(`${name}: a row without a commission is never lowest ("${rowName(r[0])}")`, !t.tags!.rows[j].includes("lowest-commission"));
       });
     }
-    // Saw.com rows: only the fee-schedule tags (no confidentiality, retainer or escrow claim from a page that refused the request).
+    // Saw.com rows: only the fee-schedule tags (no retainer or escrow claim from a page that refused the request). Confidential
+    // acquisition is allowed only from /buy-domain as read from Saw.com's site source (BROKER_EVIDENCE.sawAnon, checked in a sha256-matched extract above).
+    const sawConfOk = BROKER_EVIDENCE.sawAnon.url === "https://saw.com/buy-domain" && BROKER_EVIDENCE.sawAnon.checked === "2026-12-12";
     t.rows.forEach((r, j) => {
-      if (/^Saw\.com/.test(r[0])) assert(`${name}: Saw.com row "${rowName(r[0])}" tags come from its fee schedule only`, t.tags!.rows[j].every((x) => ["lowest-commission", "published-fees", "buyer-side", "seller-side", "no-minimum", "no-listing-fee", "no-escrow-fee"].includes(x) && !(x === "no-minimum" && !/self/.test(r[0]))), t.tags!.rows[j].join(","));
+      if (/^Saw\.com/.test(r[0])) assert(`${name}: Saw.com row "${rowName(r[0])}" tags come from its fee schedule (and its site-source /buy-domain page) only`, t.tags!.rows[j].every((x) => ["lowest-commission", "published-fees", "buyer-side", "seller-side", "no-minimum", "no-listing-fee", "no-escrow-fee", ...(sawConfOk ? ["confidential-acquisition"] : [])].includes(x) && !(x === "no-minimum" && !/self/.test(r[0]))), t.tags!.rows[j].join(","));
       if (/^(GoDaddy|Westmore)/.test(r[0])) assert(`${name}: ${rowName(r[0])} row is blank and untagged`, r.slice(1).every((c) => c === "") && t.tags!.rows[j].length === 0);
     });
     // Summary paragraphs right after the table: one sentence per fired tag, with numbers (rule 8) and the check date (rule 12).

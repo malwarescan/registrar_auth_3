@@ -28,6 +28,8 @@ export const BROKER_EVIDENCE = {
   discreetAnon: ev("pbDiscreetBuy", "The owner deals with us, and your identity is not disclosed without your authorisation."),
   dynadotAnon: ev("pbDynadotBuy", "Your identity will remain anonymous unless you specify otherwise."),
   gritAnon: ev("pbGritBuy", "Our firm offers a stealth acquisition service where we reach out to a domain owner on your behalf"),
+  // Saw.com: its /buy-domain FAQ as rendered by its site source (commit 67e3e18, 12 December 2026; saw.com refuses plain GETs).
+  sawAnon: ev("sawBuyDomain", "Brokers typically contact the owner as SAW.com representing a client"),
   moAnon: ev("pbMoBuy", "Your identity will remain anonymous and private throughout the negotiation process and the transaction's closing."),
   ninjaAnon: ev("pbNameNinja", "Our carefully-honed stealth acquisition services"),
   sedoAnon: ev("pbSedoBroker", "You remain anonymous throughout negotiations."),
@@ -160,7 +162,7 @@ export const BROKERS = {
     buyerChecked: checked("sawFeeSchedule"),
     sellerPct: B.sawSeller.pct,
     sellerChecked: checked("sawFeeSchedule"),
-    buyer: { "published-fees": E.sawBuyerFee },
+    buyer: { "confidential-acquisition": E.sawAnon, "published-fees": E.sawBuyerFee },
     seller: { "published-fees": E.sawSellerFee },
     sides: { "buyer-side": E.sawBuyerFee, "seller-side": E.sawSellerFee },
   },

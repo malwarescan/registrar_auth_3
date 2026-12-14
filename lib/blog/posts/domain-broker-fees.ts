@@ -94,6 +94,7 @@ export const domainBrokerFeesPost: BlogPost = {
         "sawFeeSchedule", "sedoBrokerPage", "sedoPriceList", "sedoBrokerTerms", "atomBroker", "atomPlusBrokerage",
         "dynadotBuyBroker", "dynadotSellBroker", "mediaOptionsBuy", "mediaOptionsSell", "brannansBuy",
         "escrowFees", "escrowWhoPays", "icannLookup", "icannTransferPolicy", "icannBoardTransfer",
+        "afternicLeaseToOwn", "escrowHolding", "atomPaymentPlan", "sawBuyDomain",
       ],
       blocks: [
         {
@@ -206,6 +207,10 @@ export const domainBrokerFeesPost: BlogPost = {
           type: "p",
           text: `Dynadot's ${pct(K.dynadotSeller.outboundPct)} outbound brokerage is for names typically worth ${usd(K.dynadotSeller.outboundTypicalValue)} or more (${cite("Dynadot", "dynadotSellBroker")}). MediaOptions says it sells, on average, ${K.mediaOptionsSeller.sellThroughClaimPct}% of the names it takes, by its own figure (${cite("MediaOptions", "mediaOptionsSell")}). Sedo's minimum fee for its Category II extensions is ${K.sedoMinimumFee.categoryTwoMin} USD (${cite("Sedo price list", "sedoPriceList")}).`,
         },
+        {
+          type: "p",
+          text: `If your buyer wants to pay in instalments, ${cite("Afternic's Lease to Own", "afternicLeaseToOwn")} runs up to 60 months, ${cite("Escrow.com's domain holding", "escrowHolding")} ${E.holdingTerm.value} and ${cite("Atom's payment plans", "atomPaymentPlan")} up to ${FACTS.buying.atomPlanLength.extendedMonths} months or more. ${cite("Saw.com's fee schedule", "sawFeeSchedule")} sets a minimum payment-plan commission of ${pct(FACTS.sell.sawPaymentPlan.pct)} of the price plus the transfer cost, or ${usd(FACTS.sell.sawPaymentPlan.min)} plus that cost, on self brokerage, and ${usd(FACTS.sell.sawPaymentPlan.premiumMin)} on premium brokerage.`,
+        },
 
         ...tagMethodBlocks("broker", { pct: lowestPct(sellerRows.map((r) => r.tag)), label: "Dynadot's seller brokerage page", id: "dynadotSellBroker" }),
 
@@ -237,7 +242,7 @@ export const domainBrokerFeesPost: BlogPost = {
             },
             {
               question: "Can a broker buy a domain without revealing who I am?",
-              answer: `Yes. Sedo, Atom, Dynadot, Brannans and MediaOptions all say the buyer stays anonymous during the deal (${cite("Sedo", "sedoBrokerPage")}, ${cite("MediaOptions", "mediaOptionsBuy")}). Sedo publishes the sale price afterwards unless ${pct(K.sedoPublicityWaiver.pct)} more is paid; [Premium domain brokers compared](/blog/premium-domain-brokers-compared) lists every broker that states confidential outreach.`,
+              answer: `Yes. Sedo, Atom, Dynadot, Brannans and MediaOptions all say the buyer stays anonymous during the deal (${cite("Sedo", "sedoBrokerPage")}, ${cite("MediaOptions", "mediaOptionsBuy")}), and Saw.com says its brokers contact the owner as Saw.com representing a client (${cite("Saw.com", "sawBuyDomain")}). Sedo publishes the sale price afterwards unless ${pct(K.sedoPublicityWaiver.pct)} more is paid; [Premium domain brokers compared](/blog/premium-domain-brokers-compared) lists every broker that states confidential outreach.`,
             },
             {
               question: "Do I get the upfront fee back if the owner won't sell?",

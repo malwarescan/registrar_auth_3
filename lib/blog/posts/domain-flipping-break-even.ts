@@ -57,7 +57,7 @@ export const domainFlippingPost: BlogPost = {
     const lossOnResale = round2(buyHigh - netPayout(low, aft));
 
     return {
-      sources: ["verisignComFees", "icannBillingFaq", "nsPriceSnapshot", "nsMarketplace", "atomCommission", "dynadotMarket", "sedoMls", "sedoCost", "afternicSell", "nsFlippingBlog", "sawFeeSchedule"],
+      sources: ["verisignComFees", "icannBillingFaq", "nsPriceSnapshot", "nsMarketplace", "atomCommission", "dynadotMarket", "sedoMls", "sedoCost", "afternicSell", "nsFlippingBlog", "sawFeeSchedule", "porkbunMarketplaceTerms"],
       blocks: [
         {
           type: "p",
@@ -108,7 +108,7 @@ export const domainFlippingPost: BlogPost = {
           type: "list",
           items: [
             `**Renewal per name per year.** Your registrar's renewal price for each extension you hold. For .com the published cost to a registrar is ${usd(floor)} a year: Verisign's ${usd(F.comRegistryFee.value)} fee (${cite("fee schedule", "verisignComFees")}) plus ICANN's ${usd(F.icannTransactionFee.value, true)} per year (${cite("billing FAQ", "icannBillingFaq")}). ${cite("NameSilo's blog guide to flipping domains", "nsFlippingBlog")} warns against paying retail renewal rates on a ${names}-domain portfolio.`,
-            `**Commission on a sale.** ${pct(ns)} (${cite("NameSilo Marketplace", "nsMarketplace")}) to ${pct(aft)} (${cite("Afternic basic", "afternicSell")}) on the routes used here; [where to sell a domain](${SELL_POST}) has each marketplace's rates, minimums and payout methods.`,
+            `**Commission on a sale.** ${pct(ns)} (${cite("NameSilo Marketplace", "nsMarketplace")}) to ${pct(aft)} (${cite("Afternic basic", "afternicSell")}) on the routes used here. Across marketplaces, seller commissions run ${pct(S.porkbunMarketplacePct.value)} at ${cite("Porkbun", "porkbunMarketplaceTerms")}, ${pct(ns)} at NameSilo Marketplace and Atom Standard, ${pct(S.sawMarketplacePct.value)} at Saw.com self brokerage (${usd(S.sawMarketplacePct.minCommission)} minimum), ${pct(S.dynadotListingPct.value)} at Dynadot, ${pct(S.sedoStandardPct.value)} at Sedo and ${pct(S.afternicBasicNsPct.value)} to ${pct(S.afternicBoostPct.value)} at Afternic; [where to sell a domain](${SELL_POST}) has each marketplace's rates, minimums and payout methods.`,
             "**The price you expect a name to sell at.** Your own number. This post values no name.",
             "**What each name cost to buy.** Zero beyond the first year for a hand-registered name; the auction or aftermarket price for a bought one.",
             "**Your own sell-through.** Names sold in the last 12 months divided by names held, from your own records. No third-party average is used here.",

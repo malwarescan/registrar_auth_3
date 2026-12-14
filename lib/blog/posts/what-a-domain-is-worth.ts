@@ -1,5 +1,6 @@
 import { FACTS, cite, fmtDate, pct, usd } from "../facts";
 import { netPayout } from "../sell";
+import { buyerCost } from "../brokers";
 import { TYPE_LABELS, feeBreakEven, lengthLabel, payoutRoutes, spreadRatio, valuationDataset, wideGroups } from "../valuation";
 import type { BlogPost } from "../types";
 
@@ -69,9 +70,18 @@ export const whatADomainIsWorthPost: BlogPost = {
     const thinWide = `thin (under ${trig.thinN} sales) or wide (upper quartile ${trig.wideRatio} or more times the lower)`;
     const dl = `Download this table: [JSON](/data/${SLUG}.json) · [CSV](/data/${SLUG}.csv) (all segments, CC BY 4.0).`;
     const dnj = (label: string) => cite(label, "dnjArchive");
+    // Buyer-broker cost on a mid-size deal, cheapest first, from the same formulas as the broker-fees post.
+    const BROKER_PRICE = FACTS.brokers.examplePrices.value[1];
+    const BROKER_NAMES: Record<keyof typeof buyerCost, string> = { dynadot: "Dynadot", atom: "Atom", saw: "Saw.com", brannans: "Brannans", sedo: "Sedo", mediaOptions: "MediaOptions" };
+    const brokerCostsAt = (p: number) =>
+      (Object.keys(buyerCost) as (keyof typeof buyerCost)[])
+        .map((k) => ({ name: BROKER_NAMES[k], v: buyerCost[k](p) }))
+        .sort((a, b) => a.v - b.v || a.name.localeCompare(b.name))
+        .map((r) => `${r.name} ${usd(r.v)}`)
+        .join(", ");
 
     return {
-      sources: ["dnjArchive", "dnjLatest", "dnjYtd", "dnjVerification", "sedoAppraisal", "godaddyGoValue", "nsAppraisalTools", "nsComparableSales", "nsAppraisalScam", "nsBrokerBlog", "atomCommission", "dynadotMarket", "dynadotPayLink", "sedoMls", "afternicSell", "sawFeeSchedule"],
+      sources: ["dnjArchive", "dnjLatest", "dnjYtd", "dnjVerification", "sedoAppraisal", "godaddyGoValue", "nsAppraisalTools", "nsComparableSales", "nsAppraisalScam", "nsBrokerBlog", "atomCommission", "dynadotMarket", "dynadotPayLink", "sedoMls", "afternicSell", "sawFeeSchedule", "sawAppraisals"],
       blocks: [
         {
           type: "p",
@@ -99,19 +109,19 @@ export const whatADomainIsWorthPost: BlogPost = {
             [
               "You are buying and the ask is above the group's upper quartile",
               `Use the buyer rule in step 6: counter at or below the upper quartile. Cap: two- or three-word .com upper quartile ${usd(two.p75)}; brandable .com ${usd(brand.p75)}. If your group is thin or wide (incl. the wide-list .com groups), see step 5.`,
-              `Three in four reported sales in those groups closed at or below those prices (${dnj("DNJournal 2026 reports")}, ${n(two.n)} and ${n(brand.n)} sales).`,
+              `Three in four reported sales in those groups closed at or below those prices (${dnj("DNJournal 2026 reports")}, ${n(two.n)} and ${n(brand.n)} sales). If the name has no for-sale listing and a buyer broker negotiates for you, the broker adds this on a ${usd(BROKER_PRICE)} deal: ${brokerCostsAt(BROKER_PRICE)} ([domain broker fees compared](/blog/domain-broker-fees-buyer-and-seller)).`,
               "That the name really belongs in the group (step 1).",
             ],
             [
               "You are selling and have an offer",
               `Use the seller rule in step 6: counter below the lower quartile, accept inside the middle half. If your group is thin or wide (incl. the wide-list .com groups), see step 5. Cost of a sale: ${pct(lo)} to ${pct(hi)} commission on a marketplace listing (a pay link to a buyer you found is lower, ${pct(S.dynadotPayLinkPct.value)} at Dynadot), so a ${usd(com.median)} sale leaves ${usd(netPayout(com.median, hi))} to ${usd(netPayout(com.median, lo))} before minimum commissions, escrow and payout fees.`,
-              `The all-.com middle half, for orientation only (use the name's word-type group), was ${range(com)} (${dnj("DNJournal")}). Commissions: ${cite("Afternic", "afternicSell")} Basic ${pct(S.afternicBasicNsPct.value)} with GoDaddy Aftermarket nameservers and ${pct(S.afternicBasicPct.value)} without (Boost ${pct(S.afternicBoostNsPct.value)} or ${pct(S.afternicBoostPct.value)}), ${cite("Sedo", "sedoMls")} ${pct(S.sedoStandardPct.value)} (${pct(S.sedoMlsPct.value)} for SedoMLS Platinum and Premium), ${cite("Dynadot", "dynadotMarket")} ${pct(S.dynadotListingPct.value)}, ${cite("Atom", "atomCommission")} Standard ${pct(S.atomStandardPct.value)} and NameSilo Marketplace ${pct(S.namesiloCommissionPct.value)} (${cite("NameSilo's blog", "nsBrokerBlog")}). Dynadot's Pay Link is ${pct(S.dynadotPayLinkPct.value)} (${cite("Dynadot Pay Link", "dynadotPayLink")}).`,
+              `The all-.com middle half, for orientation only (use the name's word-type group), was ${range(com)} (${dnj("DNJournal")}). Commissions: ${cite("Afternic", "afternicSell")} Basic ${pct(S.afternicBasicNsPct.value)} with GoDaddy Aftermarket nameservers and ${pct(S.afternicBasicPct.value)} without (Boost ${pct(S.afternicBoostNsPct.value)} or ${pct(S.afternicBoostPct.value)}), ${cite("Sedo", "sedoMls")} ${pct(S.sedoStandardPct.value)} (${pct(S.sedoMlsPct.value)} for SedoMLS Platinum and Premium), ${cite("Dynadot", "dynadotMarket")} ${pct(S.dynadotListingPct.value)}, ${cite("Saw.com", "sawFeeSchedule")} self brokerage ${pct(S.sawMarketplacePct.value)} (${usd(S.sawMarketplacePct.minCommission)} minimum), ${cite("Atom", "atomCommission")} Standard ${pct(S.atomStandardPct.value)} and NameSilo Marketplace ${pct(S.namesiloCommissionPct.value)} (${cite("NameSilo's blog", "nsBrokerBlog")}). Dynadot's Pay Link is ${pct(S.dynadotPayLinkPct.value)} (${cite("Dynadot Pay Link", "dynadotPayLink")}).`,
               "Which venue the sale closes through and which listing level applies; the commission comes out of the price.",
             ],
             [
               "An automated appraisal gives you a figure",
               `Treat it as one reference beside the group's quartiles, not as a price. Cost of the cross-check: nothing, since the quartiles above are free to read.`,
-              `GoDaddy says its appraisal "cannot guarantee what a particular buyer will pay" (${cite("GoDaddy", "godaddyGoValue")}).`,
+              `GoDaddy says its appraisal "cannot guarantee what a particular buyer will pay" (${cite("GoDaddy", "godaddyGoValue")}). Tools differ because their models differ: ${cite("Saw.com's free estimate", "sawAppraisals")} (up to ${V.sawFreeAppraisal.perDay} a day, ${cite("fee schedule", "sawFeeSchedule")}) comes from ${V.sawAppraisalMethod.value}, while GoDaddy's rebuilt model draws on a wide range of training data and shows no comparable sales yet. Written reports cost ${usd(fee.value)} at Sedo and ${usd(saw.value)} at Saw.com.`,
               "Whether the figure is inside the group's middle half.",
             ],
             [
