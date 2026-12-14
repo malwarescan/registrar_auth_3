@@ -185,7 +185,7 @@ export const whereToSellPost: BlogPost = {
         { type: "h2", id: "what-you-keep", text: "What you keep at each sale size" },
         {
           type: "p",
-          text: `The table subtracts each published commission and nothing else: no payout-method fee, bank charge or tax. ${cite("Escrow.com's fee page", "escrowFees")} sets a ${usd(t1.minFee)} minimum that applies at ${usd(small)}, and ${cite("Afternic's", "afternicSell")} ${usd(S.afternicMinCommission.value)} minimum doesn't bind at these prices. The table counts only minimums a page we could read states, so AtomPay's, Dynadot's, Namecheap's and Porkbun's ${usd(small)} cells are upper bounds; NameSilo states no minimum (${cite("NameSilo Marketplace", "nsMarketplace")}) and Sedo has no minimum fee on .com (${cite("Sedo price list", "sedoPriceList")}).`,
+          text: `The table subtracts each published commission and nothing else: no payout-method fee, bank charge or tax. ${cite("Escrow.com's fee page", "escrowFees")} sets a ${usd(t1.minFee)} minimum that applies at ${usd(small)}, and ${cite("Afternic's", "afternicSell")} ${usd(S.afternicMinCommission.value)} minimum doesn't bind at these prices. AtomPay's, Dynadot's, Namecheap's and Porkbun's ${usd(small)} cells are upper bounds; NameSilo states no minimum (${cite("NameSilo Marketplace", "nsMarketplace")}) and Sedo has no minimum fee on .com (${cite("Sedo price list", "sedoPriceList")}).`,
         },
         {
           type: "table",

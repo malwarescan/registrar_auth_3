@@ -81,13 +81,9 @@ for (const locale of LOCALES) {
 }
 
 // 2. Ownership line and translation note: one constant per locale, used verbatim.
-const OWNER_KEY = "{n0} is run by {n1}. {n2} sells domain registrations and runs the {n3} mentioned in some posts. Every fee, period and capability here, {n4}'s included, comes from the official page listed under Sources with the date it was checked; a blank table cell means no source we could read states it.";
 assert("ownership: English constant unchanged", OPERATOR_DISCLOSURE_BY_LOCALE.en === OPERATOR_DISCLOSURE && OPERATOR_DISCLOSURE === "NameMog is run by NameSilo.");
 for (const locale of LOCALES) {
   assert(`ownership ${locale}: footer message equals the constant`, MESSAGES[locale]["footer.ownership"] === OPERATOR_DISCLOSURE_BY_LOCALE[locale]);
-  const closing = CATALOGS[locale][OWNER_KEY] ?? "";
-  const ownSentence = closing.replace("{n0}", "NameMog").replace("{n1}", "NameSilo");
-  assert(`ownership ${locale}: blog closing disclosure starts with the constant`, ownSentence.startsWith(OPERATOR_DISCLOSURE_BY_LOCALE[locale]), ownSentence.slice(0, 80));
   assert(`translation note ${locale}: exact wording`, MESSAGES[locale]["i18n.footerNote"] === FOOTER_NOTE[locale]);
   for (const [id, value] of Object.entries(MESSAGES[locale])) {
     if (REVIEW_CLAIM.test(value)) assert(`messages ${locale}: no review claim in ${id}`, false, value);

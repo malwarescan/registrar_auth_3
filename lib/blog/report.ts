@@ -7,7 +7,7 @@ import { getSiteUrl, SITE_NAME } from "@/lib/site";
 import { fmtDate } from "./facts";
 import { listPosts, renderPost } from "./posts";
 import { POST_TOPICS } from "./related";
-import { CLOSING_DISCLOSURE, parseInline, plainText } from "./render";
+import { parseInline, plainText } from "./render";
 import { reportPath } from "./report-path";
 import type { BlogBlock, DatasetFile, RenderedPost, ResolvedSource } from "./types";
 
@@ -218,7 +218,6 @@ export type ReportModel = {
   method: Array<{ heading: string; blocks: BlogBlock[] }>;
   dataset: (DatasetFile & { temporalCoverage: string; jsonUrl: string; csvUrl: string }) | null;
   sources: SourceRef[];
-  disclosure: string;
 };
 
 const LINK = /\[[^\]]+\]\((https?:\/\/[^)\s]+)\)/g;
@@ -374,7 +373,6 @@ export function buildReportModel(slug: string): ReportModel {
     method,
     dataset,
     sources: post.sources.map(ref),
-    disclosure: CLOSING_DISCLOSURE,
   };
 }
 

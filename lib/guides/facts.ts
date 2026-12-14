@@ -195,7 +195,7 @@ export const REGISTRARS: Record<RegistrarKey, RegistrarFacts> = {
     disclosureWorkflow: nv(),
     twoFactor: { value: "Authenticator app or WebAuthn security key; SMS not mentioned", source: SRC.pb2fa },
     whoFor: "Buyers who want free WHOIS privacy, any nameservers, security-key 2FA, and a marketplace with auctions.",
-    whoNotFor: "Buyers who choose a registrar by its post-login change checks: this table shows those only where a page we could read states them.",
+    whoNotFor: "Buyers who choose a registrar by its post-login change checks: confirm those on the registrar's own pages.",
   },
 };
 

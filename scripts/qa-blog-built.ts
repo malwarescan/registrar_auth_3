@@ -9,6 +9,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { isOwnerHomepage } from "../lib/blog/facts";
 import { listPosts } from "../lib/blog/posts";
+import { LACK_WORDING } from "../lib/blank-cell";
 
 let passed = 0;
 let failed = 0;
@@ -73,6 +74,22 @@ for (const post of served.filter((p) => p.dataset)) {
     } else assert(`${post.slug}: built CSV has a header and rows`, text.trim().split("\n").length > 2 && text.startsWith("group,segment,n,"));
   }
 }
+
+/* Owner rules (2026-12-14/16): no disclosure line and no lack or fetch-block wording in any built page, .md copy,
+   llms.txt or dataset, in every language (es/pt-br/de pages are scanned too). Footer, /about and schema ownership
+   ("NameMog is run by NameSilo.") stay allowed; PDFs are scanned by qa-reports. */
+const walk = (dir: string): string[] =>
+  readdirSync(dir, { withFileTypes: true }).flatMap((d) => (d.isDirectory() ? walk(join(dir, d.name)) : [join(dir, d.name)]));
+let scanned = 0;
+for (const file of walk(ROOT).filter((f) => /\.(html|body)$/.test(f) && !/_not-found|_global-error/.test(f))) {
+  const raw = readFileSync(file, "utf8");
+  const text = (file.endsWith(".html") ? raw.replace(/<script[\s\S]*?<\/script>/g, " ").replace(/<[^>]+>/g, " ") : raw)
+    .replace(/&#x27;|&#39;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, "&").replace(/\s+/g, " ");
+  scanned += 1;
+  assert(`${file}: no disclosure line`, !/\bDisclosure:/.test(text), text.match(/.{0,60}\bDisclosure:.{0,40}/)?.[0]);
+  assert(`${file}: no lack or fetch-block wording`, !LACK_WORDING.test(text), text.match(LACK_WORDING)?.[0]);
+}
+assert("built-output scan covered pages, .md copies and llms.txt", scanned > 50 && existsSync(join(ROOT, "llms.txt.body")), `${scanned}`);
 
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

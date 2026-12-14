@@ -15,10 +15,11 @@ import { getDocument } from "pdfjs-dist/legacy/build/pdf.mjs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { BlogPostView } from "../components/blog/BlogPostView";
 import { BLOG_POSTS, renderPost } from "../lib/blog/posts";
-import { CLOSING_DISCLOSURE, plainText, postJsonLd } from "../lib/blog/render";
+import { plainText, postJsonLd } from "../lib/blog/render";
 import { buildReportModel, reportFor, reportLinkText } from "../lib/blog/report";
 import { reportHeaders, reportPath } from "../lib/blog/report-path";
 import { getSiteUrl } from "../lib/site";
+import { LACK_WORDING } from "../lib/blank-cell";
 
 let passed = 0;
 let failed = 0;
@@ -96,7 +97,10 @@ for (const raw of approved) {
   const { text, outline } = await pdfText(bytes);
   const flat = squash(text);
   assert(`${post.slug}: text has the title`, flat.includes(squash(post.title)));
-  assert(`${post.slug}: text has the disclosure, unchanged`, flat.includes(squash(`Disclosure: ${CLOSING_DISCLOSURE}`)));
+  // Owner rule (2026-12-14): no disclosure line in the PDF; no lack or fetch-block wording either.
+  assert(`${post.slug}: no disclosure line in PDF text`, !/\bDisclosure:|is run by NameSilo/.test(text), text.match(/.{0,60}(\bDisclosure:|is run by NameSilo).{0,30}/)?.[0]);
+  const blocked = text.replace(/\s+/g, " ").match(LACK_WORDING);
+  assert(`${post.slug}: no fetch-block or lack wording in PDF text`, !blocked, blocked?.[0]);
   const lead = plainText(post.blocks[0].type === "p" ? post.blocks[0].text : "");
   for (const n of lead.match(/\$?\d[\d,]*(?:\.\d+)?%?/g) ?? []) assert(`${post.slug}: text has lead number ${n}`, flat.includes(n));
   assert(`${post.slug}: text has the article URL`, flat.includes(squash(`${site}${post.path}`)));
@@ -116,7 +120,8 @@ for (const raw of approved) {
     assert(`${post.slug}: "${w}" only as in the article`, JSON.stringify(raw.build()).toLowerCase().includes(w));
   assert(`${post.slug}: footer on every page`, (text.match(/Page \d+ of \d+/g)?.length ?? 0) === entry.pages);
   const titles = (items: Array<{ title: string; items: unknown[] }>): string[] => items.flatMap((i) => [i.title, ...titles(i.items as typeof items)]);
-  assert(`${post.slug}: outline has the sections`, ["Key findings", "Tables", "Sources", "Disclosure"].every((t) => titles(outline as never).some((x) => x.includes(t))), titles(outline as never).join(" | "));
+  assert(`${post.slug}: outline has no Disclosure section`, !titles(outline as never).some((x) => /Disclosure/.test(x)));
+  assert(`${post.slug}: outline has the sections`, ["Key findings", "Tables", "Sources"].every((t) => titles(outline as never).some((x) => x.includes(t))), titles(outline as never).join(" | "));
   // Every charted value is a token printed in the article's table.
   for (const c of m.charts)
     for (const s of c.series) for (const p of s.points) assert(`${post.slug}: chart value ${p!.label} is in the article`, JSON.stringify(post.blocks).includes(p!.label.replace(/^(up to|about) /i, "")));

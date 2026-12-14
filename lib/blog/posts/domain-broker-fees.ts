@@ -76,8 +76,8 @@ export const domainBrokerFeesPost: BlogPost = {
 
     // Seller-side rows; `tag` is the row-tag input (commission compared within this table, statements from each broker's page).
     const sellerRows: Array<{ cells: string[]; tag: TagInput }> = [
-      { cells: ["Dynadot inbound (leads on a Dynadot listing)", `${pct(K.dynadotSeller.pct)}, ${usd(K.dynadotSeller.minCommission)} minimum`, "Not verified", ...at(sellerCost.dynadot)], tag: { who: "Dynadot inbound brokerage", pct: K.dynadotSeller.pct, checked: FACTS.sources.dynadotSellBroker.checked } },
-      { cells: ["Saw.com premium brokerage", `${pct(K.sawSeller.pct)}, ${usd(K.sawSeller.minCommission)} minimum`, "Not verified", ...at(sellerCost.saw)], tag: { who: "Saw.com premium brokerage", pct: K.sawSeller.pct, checked: FACTS.sources.sawFeeSchedule.checked } },
+      { cells: ["Dynadot inbound (leads on a Dynadot listing)", `${pct(K.dynadotSeller.pct)}, ${usd(K.dynadotSeller.minCommission)} minimum`, "", ...at(sellerCost.dynadot)], tag: { who: "Dynadot inbound brokerage", pct: K.dynadotSeller.pct, checked: FACTS.sources.dynadotSellBroker.checked } },
+      { cells: ["Saw.com premium brokerage", `${pct(K.sawSeller.pct)}, ${usd(K.sawSeller.minCommission)} minimum`, "", ...at(sellerCost.saw)], tag: { who: "Saw.com premium brokerage", pct: K.sawSeller.pct, checked: FACTS.sources.sawFeeSchedule.checked } },
       {
         cells: ["Sedo brokerage", `${pct(K.sedoSeller.pct)}; no minimum on .com`, `Yes, ${K.sedoSeller.exclusiveMonths} months or more`, ...at(sellerCost.sedo)],
         tag: { who: "Sedo brokerage", pct: K.sedoSeller.pct, checked: FACTS.sources.sedoBrokerTerms.checked, evidence: { "no-minimum": EVIDENCE.sedoNoMinimum }, scope: { "no-minimum": ".com and other Category I extensions" } },
@@ -99,7 +99,7 @@ export const domainBrokerFeesPost: BlogPost = {
       blocks: [
         {
           type: "p",
-          text: `A buyer-side domain broker adds ${pct(K.dynadotBuyer.pct)} to ${pct(K.sedoBuyer.pct)} of the agreed price plus an upfront fee of up to ${usd(K.sedoBuyer.serviceFee)} at the six brokers whose fee pages we could read, so a ${usd(mid)} purchase costs ${usd(buyerCost.dynadot(mid))} more at ${cite("Dynadot", "dynadotBuyBroker")}, ${usd(buyerCost.atom(mid))} at ${cite("Atom", "atomBroker")}, ${usd(buyerCost.saw(mid))} at ${cite("Saw.com", "sawFeeSchedule")}, ${usd(buyerCost.brannans(mid))} at ${cite("Brannans", "brannansBuy")}, ${usd(buyerCost.sedo(mid))} at ${cite("Sedo", "sedoBrokerPage")} and ${usd(buyerCost.mediaOptions(mid))} at ${cite("MediaOptions", "mediaOptionsBuy")}. A seller-side broker takes ${pct(K.dynadotSeller.pct)} to ${pct(K.sawSeller.pct)} of the sale (${usd(sellerCost.dynadot(mid))} to ${usd(sellerCost.saw(mid))} on ${usd(mid)}), and minimums change the order on small deals: Sedo costs less than Saw.com below ${usd(sedoBelow)}. For sixteen brokers side by side, with confidentiality, retainers, exclusivity and escrow, see [Premium domain brokers compared](/blog/premium-domain-brokers-compared).`,
+          text: `A buyer-side domain broker adds ${pct(K.dynadotBuyer.pct)} to ${pct(K.sedoBuyer.pct)} of the agreed price plus an upfront fee of up to ${usd(K.sedoBuyer.serviceFee)} at six brokers, so a ${usd(mid)} purchase costs ${usd(buyerCost.dynadot(mid))} more at ${cite("Dynadot", "dynadotBuyBroker")}, ${usd(buyerCost.atom(mid))} at ${cite("Atom", "atomBroker")}, ${usd(buyerCost.saw(mid))} at ${cite("Saw.com", "sawFeeSchedule")}, ${usd(buyerCost.brannans(mid))} at ${cite("Brannans", "brannansBuy")}, ${usd(buyerCost.sedo(mid))} at ${cite("Sedo", "sedoBrokerPage")} and ${usd(buyerCost.mediaOptions(mid))} at ${cite("MediaOptions", "mediaOptionsBuy")}. A seller-side broker takes ${pct(K.dynadotSeller.pct)} to ${pct(K.sawSeller.pct)} of the sale (${usd(sellerCost.dynadot(mid))} to ${usd(sellerCost.saw(mid))} on ${usd(mid)}), and minimums change the order on small deals: Sedo costs less than Saw.com below ${usd(sedoBelow)}. For sixteen brokers side by side, with confidentiality, retainers, exclusivity and escrow, see [Premium domain brokers compared](/blog/premium-domain-brokers-compared).`,
         },
 
         { type: "h2", id: "answer-by-situation", text: "Answer by situation" },
@@ -173,8 +173,8 @@ export const domainBrokerFeesPost: BlogPost = {
           columns: ["Broker", "Upfront", "Commission", usd(small), usd(mid), usd(large)],
           rows: [
             ...buyerRows.map((r) => [r.name, r.upfront, r.commission, ...at(r.f)]),
-            ["GoDaddy Domain Broker Service", "Not verified", "Not verified", "Not verified", "Not verified", "Not verified"],
-            ["DomainAgents", "Not verified", "Not verified", "Not verified", "Not verified", "Not verified"],
+            ["GoDaddy Domain Broker Service", "", "", "", "", ""],
+            ["DomainAgents", "", "", "", "", ""],
           ],
         },
         {
@@ -230,7 +230,7 @@ export const domainBrokerFeesPost: BlogPost = {
           items: [
             {
               question: "What does a domain broker charge a buyer?",
-              answer: `Between ${pct(K.dynadotBuyer.pct)} and ${pct(K.sedoBuyer.pct)} of the agreed price at the six brokers whose pages we could read, plus an upfront fee of up to ${usd(K.sedoBuyer.serviceFee)}; minimums raise the share on small deals. On ${usd(mid)} that totals ${usd(buyerCost.dynadot(mid))} at Dynadot and ${usd(buyerCost.sedo(mid))} at Sedo (${cite("Sedo", "sedoBrokerPage")}).`,
+              answer: `Between ${pct(K.dynadotBuyer.pct)} and ${pct(K.sedoBuyer.pct)} of the agreed price at six brokers, plus an upfront fee of up to ${usd(K.sedoBuyer.serviceFee)}; minimums raise the share on small deals. On ${usd(mid)} that totals ${usd(buyerCost.dynadot(mid))} at Dynadot and ${usd(buyerCost.sedo(mid))} at Sedo (${cite("Sedo", "sedoBrokerPage")}).`,
             },
             {
               question: `Is a ${pct(K.mediaOptionsBuyer.pct)} broker cheaper than a ${pct(K.sawBuyer.pct)} broker?`,

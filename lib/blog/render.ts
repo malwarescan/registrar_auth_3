@@ -1,5 +1,5 @@
 import { mentionsIn } from "@/lib/entities";
-import { OPERATOR, OPERATOR_DISCLOSURE, ORG_ID, SITE_NAME, WEBSITE_ID, getSiteUrl } from "@/lib/site";
+import { ORG_ID, SITE_NAME, WEBSITE_ID, getSiteUrl } from "@/lib/site";
 import { fmtDate } from "./facts";
 import { BLOG_PATH } from "./posts";
 import { reportFor } from "./report-manifest";
@@ -32,9 +32,6 @@ export const plainText = (text: string) =>
 
 /** Organization byline (no invented authors). */
 export const BYLINE = `${SITE_NAME} research`;
-
-/** Closing disclosure, shown at the end of every post after the sources. */
-export const CLOSING_DISCLOSURE = `${OPERATOR_DISCLOSURE} ${OPERATOR.name} sells domain registrations and runs the NameSilo Marketplace mentioned in some posts. Every fee, period and capability here, NameSilo's included, comes from the official page listed under Sources with the date it was checked; a blank table cell means no source we could read states it.`;
 
 /** Heading of the compact list at the bottom of every post (anchor id "sources"). */
 export const SOURCES_HEADING = "Sources & methodology";
@@ -110,7 +107,6 @@ export function postToMarkdown(post: RenderedPost) {
       ...post.blocks.map((block) => blockToMarkdown(block, site)),
       `## ${SOURCES_HEADING}`,
       post.sources.map((s) => `- ${s.linked ? `[${s.label}](${s.url})` : s.label}, checked ${fmtDate(s.checked)}`).join("\n"),
-      `> ${CLOSING_DISCLOSURE}`,
     ].join("\n\n") + "\n"
   );
 }

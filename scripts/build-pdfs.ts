@@ -224,7 +224,6 @@ thead th { border-bottom: 1.5px solid ${C.primary}; font-weight: 600; }
 tbody th { font-weight: 600; }
 td.nv { color: ${C.muted}; }
 .sources li { font-size: 9pt; }
-.disclosure { break-inside: avoid; margin-top: 18px; padding: 12px 14px; border: 1px solid ${C.outline}; border-radius: 8px; background: ${C.tint}; font-size: 9.5pt; }
 .ds dt { font-weight: 600; margin-top: 6px; }
 .ds dd { margin: 0 0 4px; }
 </style></head>
@@ -273,8 +272,6 @@ ${
     : ""
 }
 
-<h2>${section++}. Disclosure</h2>
-<div class="disclosure" aria-label="Ownership disclosure"><strong>Disclosure:</strong> ${esc(m.disclosure)}</div>
 </body></html>`;
 }
 

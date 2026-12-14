@@ -16,3 +16,11 @@ export const BLANK_CELL_NOTE = "A blank cell means no source we could read state
 
 /** A table cell as printed: filler becomes "". */
 export const blankCell = (cell: string): string => (CELL_FILLER.test(cell) ? "" : cell);
+
+/**
+ * Lack and fetch-block wording that no printed page, .md copy, llms.txt or PDF may carry (owner rules 2026-12-14/16:
+ * say only what is known; never say a page refused us or didn't state something). "A registrar may refuse a transfer"
+ * is a policy fact and stays allowed.
+ */
+export const LACK_WORDING =
+  /.{0,60}(not verified|refuses? automated|refused the (plain )?(request|GET)|\bHTTP 403\b|returned (a )?(HTTP )?403|bot challenge|could not (verify|confirm|read|check|be read|re-?fetch)|we could not|does not say|doesn't say|without saying|not stated|pages? we could read).{0,30}/i;

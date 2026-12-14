@@ -80,8 +80,6 @@ export type Guide = {
   answer: string | string[];
   datePublished: string;
   dateModified: string;
-  /** Visible ownership disclosure, rendered in its own box under the opening. */
-  disclosure?: string;
   shortVersion?: ShortVersion;
   optionsHeading?: string;
   optionsIntro?: string;
