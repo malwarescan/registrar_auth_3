@@ -56,6 +56,7 @@ export const whatADomainIsWorthPost: BlogPost = {
     const acr = T.acronym;
     const floor = V.venueTableFloors;
     const fee = V.sedoAppraisalFee;
+    const saw = V.sawWrittenAppraisalFee;
     const share2k = Math.round(V.share2000PlusPct);
     const twoVsBrand = Math.round((two.median / brand.median - 1) * 100);
     const routes = payoutRoutes();
@@ -70,7 +71,7 @@ export const whatADomainIsWorthPost: BlogPost = {
     const dnj = (label: string) => cite(label, "dnjArchive");
 
     return {
-      sources: ["dnjArchive", "dnjLatest", "dnjYtd", "dnjVerification", "sedoAppraisal", "godaddyGoValue", "nsAppraisalTools", "nsComparableSales", "nsAppraisalScam", "nsBrokerBlog", "atomCommission", "dynadotMarket", "dynadotPayLink", "sedoMls", "afternicSell"],
+      sources: ["dnjArchive", "dnjLatest", "dnjYtd", "dnjVerification", "sedoAppraisal", "godaddyGoValue", "nsAppraisalTools", "nsComparableSales", "nsAppraisalScam", "nsBrokerBlog", "atomCommission", "dynadotMarket", "dynadotPayLink", "sedoMls", "afternicSell", "sawFeeSchedule"],
       blocks: [
         {
           type: "p",
@@ -91,8 +92,8 @@ export const whatADomainIsWorthPost: BlogPost = {
             ],
             [
               `A name in a wide or thin group (by extension, word type or length), such as a one-word or 3-character .com (full list in step 5), with ${usd(feeBreakEven(fee.value, V.feeSharePct))} or more at stake`,
-              `Skip the quartile limits and get a paid appraisal before naming or accepting a price. Sedo, which sells the report, is also a marketplace. Cost: ${usd(fee.value)} at Sedo, ${pct(V.feeSharePct)} or less of the price once ${usd(feeBreakEven(fee.value, V.feeSharePct))} or more is at stake.`,
-              `The middle half of one-word .com sales ran from ${range(one)} (${n(one.n)} sales), and of 3-character .com sales from ${range(L["3"])} (${n(L["3"].n)}) (${dnj("DNJournal")}); Sedo's ${usd(fee.value)} report lists comparable names and prices (${cite("Sedo", "sedoAppraisal")}).`,
+              `Skip the quartile limits and get a paid appraisal before naming or accepting a price. Sedo, which sells the report, is also a marketplace. Cost: ${usd(fee.value)} at Sedo, ${pct(V.feeSharePct)} or less of the price once ${usd(feeBreakEven(fee.value, V.feeSharePct))} or more is at stake; Saw.com, also a broker and marketplace, sells a written single-domain appraisal for ${usd(saw.value)}, ${pct(V.feeSharePct)} or less once ${usd(feeBreakEven(saw.value, V.feeSharePct))} or more is at stake.`,
+              `The middle half of one-word .com sales ran from ${range(one)} (${n(one.n)} sales), and of 3-character .com sales from ${range(L["3"])} (${n(L["3"].n)}) (${dnj("DNJournal")}); Sedo's ${usd(fee.value)} report lists comparable names and prices (${cite("Sedo", "sedoAppraisal")}); Saw.com's ${usd(saw.value)} written appraisal is on its ${cite("fee schedule", "sawFeeSchedule")}, checked ${fmtDate(FACTS.sources.sawFeeSchedule.checked)}.`,
               "Whether an obvious end-user company already uses the word; that buyer can pay above the group's range.",
             ],
             [
@@ -143,7 +144,7 @@ export const whatADomainIsWorthPost: BlogPost = {
             `**Read the group's quartiles in the tables below (free).** The lower quartile, median and upper quartile come from ${dnj("DNJournal's 2026 reports")}; groups under ${V.minSegment} sales are left out (this post's rule of thumb). DNJournal calls its column a sample. NameSilo, which runs a marketplace, says on ${cite("its question page on comparable sales", "nsComparableSales")} that comparable sales give context rather than a guaranteed price, especially when the sample is small.`,
             `**Check that the name belongs in the reported market (free).** ${share2k}% of reported sales were ${usd(floor.sedoAtomFrom)} or more, so the quartiles fit only if the name has drawn offers near ${usd(floor.sedoAtomFrom)}, or a similar name appears in ${cite("DNJournal's archived reports", "dnjArchive")} (you would read the ${V.reports} reports for this period yourself). If neither, the realistic price is probably below about ${usd(floor.sedoAtomFrom)}, unless a broker or a paid report shows comparable sales the reports miss. The exception is 1-2 character and numeric .com names (${V.suppressed.com12} and ${V.suppressed.comNumeric} sales): too few to price here; use a paid appraisal if ${usd(feeBreakEven(fee.value, V.feeSharePct))} or more is at stake, otherwise treat any figure as a soft reference.`,
             `**Run an automated appraisal as a cross-check (minutes).** GoDaddy says its appraisal "cannot guarantee what a particular buyer will pay" (${cite("GoDaddy", "godaddyGoValue")}), and NameSilo, which runs a marketplace, says on ${cite("its question page on appraisal tools", "nsAppraisalTools")} that automated figures are estimates based on a model and available data.`,
-            `**Pay for an appraisal only when the fee is ${pct(V.feeSharePct)} or less of the price at stake (${usd(fee.value)} at Sedo, ${fee.days} business days).** By this post's rule of thumb that means a price of ${usd(feeBreakEven(fee.value, V.feeSharePct))} or more and a group that is ${thinWide}. In the tables below and the data file (where the .ai word-type rows are) that means ${wideList}. A .com name counts as wide if either its word-type or its length group is on this list; one-word .ai (${n(V.aiByType["dictionary-1"].n)} sales, ${range(V.aiByType["dictionary-1"])}) is narrow enough to use its quartiles. With less at stake in one of these groups, skip the appraisal and treat the group median only as a soft reference. Two-word (${spreadRatio(two)} times) and brandable (${spreadRatio(brand)} times) .com names do not qualify. ${cite("Sedo", "sedoAppraisal")} says its report includes comparable names and their prices.`,
+            `**Pay for an appraisal only when the fee is ${pct(V.feeSharePct)} or less of the price at stake (${usd(fee.value)} at Sedo, ${fee.days} business days).** By this post's rule of thumb that means a price of ${usd(feeBreakEven(fee.value, V.feeSharePct))} or more and a group that is ${thinWide}. In the tables below and the data file (where the .ai word-type rows are) that means ${wideList}. A .com name counts as wide if either its word-type or its length group is on this list; one-word .ai (${n(V.aiByType["dictionary-1"].n)} sales, ${range(V.aiByType["dictionary-1"])}) is narrow enough to use its quartiles. With less at stake in one of these groups, skip the appraisal and treat the group median only as a soft reference. Two-word (${spreadRatio(two)} times) and brandable (${spreadRatio(brand)} times) .com names do not qualify. ${cite("Sedo", "sedoAppraisal")} says its report includes comparable names and their prices. A second paid option is Saw.com's written single-domain appraisal at ${usd(saw.value)} (${cite("Saw.com fee schedule", "sawFeeSchedule")}); by the same ${pct(V.feeSharePct)} rule it fits from ${usd(feeBreakEven(saw.value, V.feeSharePct))}.`,
             `**Set the walk-away number before you negotiate (free).** Buyer rule: pay no more than the group's upper quartile; go higher only if you need this exact name, and if the name failed step 3, anchor below about ${usd(floor.sedoAtomFrom)}. Seller rule: counter an offer below the lower quartile, accept one inside the middle half (or counter once toward the median), and above the upper quartile check the buyer and close (or counter higher if an obvious end user exists); if the name failed step 3, an offer below the lower quartile may be the market price. For both, if your group is thin or wide (incl. the wide-list .com groups), see step 5. Net after commission, before other fees, is the offer times (1 minus the commission rate): ${usd(netPayout(two.p25, hi))} to ${usd(netPayout(two.p25, lo))} from a ${usd(two.p25)} two-word .com sale at ${pct(hi)} to ${pct(lo)}.`,
           ],
         },
@@ -241,7 +242,7 @@ export const whatADomainIsWorthPost: BlogPost = {
             },
             {
               question: "Is a paid appraisal worth it, or are free tools enough?",
-              answer: `By this post's rule, pay when the ${cite("Sedo", "sedoAppraisal")} fee of ${usd(fee.value)} is ${pct(V.feeSharePct)} or less of the price at stake, which starts at ${usd(feeBreakEven(fee.value, V.feeSharePct))}, and the name's group is ${thinWide}, as one-word .com names are. Two-word .com names (${spreadRatio(two)} times) are under the ${trig.wideRatio}x trigger.`,
+              answer: `By this post's rule, pay when the ${cite("Sedo", "sedoAppraisal")} fee of ${usd(fee.value)} is ${pct(V.feeSharePct)} or less of the price at stake, which starts at ${usd(feeBreakEven(fee.value, V.feeSharePct))} (${usd(feeBreakEven(saw.value, V.feeSharePct))} for Saw.com's ${usd(saw.value)} written appraisal), and the name's group is ${thinWide}, as one-word .com names are. Two-word .com names (${spreadRatio(two)} times) are under the ${trig.wideRatio}x trigger.`,
             },
             {
               question: "Is a shorter domain always worth more than a longer one?",

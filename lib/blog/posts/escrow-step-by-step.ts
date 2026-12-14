@@ -5,6 +5,7 @@ import type { BlogPost } from "../types";
 const E = FACTS.escrow;
 const N = FACTS.namesilo;
 const I = FACTS.icann;
+const S = FACTS.sell;
 const [first, second] = E.tiers;
 /** Example asking prices for the fee table (evidence pack). */
 const PRICES = [500, 1000, 2500, 5000, 10000, 50000, 100000];
@@ -34,7 +35,7 @@ export const escrowStepByStepPost: BlogPost = {
     sources: [
       "escrowHowItWorks", "escrowFees", "escrowDomains", "escrowWhoPays", "escrowDuration", "escrowInspection", "escrowTransferTime", "escrowHowTo",
       "escrowPushFaq", "escrowConsiderations", "escrowConcierge", "escrowHolding", "escrowDispute", "icannTransferPolicy", "icannBoardTransfer", "gnsoTprReport",
-      "nsMarketplace", "nsBrokerBlog", "nsPush", "nsBlogPush", "nsLocking", "nsTransfers", "nsDomainDefender", "sedoBuy", "icannLookup", "afternicFastTransferBuy", "atomBuyerTransfer", "afternicLeaseToOwn", "atomPaymentPlan", "atomBuyerTerms",
+      "nsMarketplace", "nsBrokerBlog", "nsPush", "nsBlogPush", "nsLocking", "nsTransfers", "nsDomainDefender", "sedoBuy", "icannLookup", "afternicFastTransferBuy", "atomBuyerTransfer", "afternicLeaseToOwn", "atomPaymentPlan", "atomBuyerTerms", "sawFeeSchedule",
     ],
     blocks: [
       {
@@ -75,7 +76,7 @@ export const escrowStepByStepPost: BlogPost = {
           [
             "The buyer needs to pay in instalments",
             `Escrow.com domain name holding. Cost: ${pct(E.holdingLeaseWithPurchasePct.value)} of the domain value or ${usd(E.holdingLeaseWithPurchasePct.minPerMonth)}, whichever is higher, per month, plus the escrow fee; ${usd(E.holdingScheduleChangeFee.value)} per schedule change.`,
-            `Escrow.com holds the domain for ${E.holdingTerm.value} while payments run (${cite("Escrow.com holding", "escrowHolding")}). Some NameSilo Marketplace sales also offer payment plans (${cite("NameSilo Marketplace", "nsMarketplace")}), as do ${cite("Afternic's Lease to Own", "afternicLeaseToOwn")} and ${cite("Atom's payment plans", "atomPaymentPlan")} where the seller allows them.`,
+            `Escrow.com holds the domain for ${E.holdingTerm.value} while payments run (${cite("Escrow.com holding", "escrowHolding")}). Some NameSilo Marketplace sales also offer payment plans (${cite("NameSilo Marketplace", "nsMarketplace")}), as do ${cite("Afternic's Lease to Own", "afternicLeaseToOwn")} and ${cite("Atom's payment plans", "atomPaymentPlan")} where the seller allows them. Saw.com also sells domains on payment plans; its ${cite("fee schedule", "sawFeeSchedule")} sets the seller's payment-plan commission at ${pct(S.sawPaymentPlan.pct)} of the sale price plus the cost of the domain transfer.`,
             "That the domain has enough registration time left; Escrow.com notes time typically resets on a registrar transfer.",
           ],
           [

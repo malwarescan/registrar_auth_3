@@ -63,6 +63,7 @@ export function valuationComputed(): number[] {
   for (const r of payoutRoutes()) out.push(netPayout(com, r.pct), netPayout(V.comByType["dictionary-2"].p25, r.pct));
   for (const seg of [...Object.values(V.comByType), ...Object.values(V.comByLength), ...Object.values(V.byExtension), V.all]) out.push(appraisalSharePct(seg.median), appraisalSharePct(seg.p25));
   out.push(feeBreakEven(V.sedoAppraisalFee.value, V.feeSharePct), appraisalSharePct(V.venueTableFloors.sedoAtomFrom));
+  out.push(feeBreakEven(V.sawWrittenAppraisalFee.value, V.feeSharePct));
   out.push(Math.round(V.comByType["dictionary-1"].median / V.comByType["dictionary-2"].median), round2(V.byExtension.ai.median / com));
   for (const k of ["brandable", "acronym", "dictionary-1", "dictionary-2"] as const) out.push(Math.round((V.aiByType[k].median / V.comByType[k].median) * 10) / 10);
   out.push(Math.round((V.aiByType["dictionary-1"].n / V.byExtension.ai.n) * 100), Math.round((V.comByType["dictionary-1"].n / V.byExtension.com.n) * 1000) / 10);

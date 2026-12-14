@@ -1,5 +1,5 @@
 import { FACTS, cite, fmtDate, pct, usd } from "../facts";
-import { maxNames, breakEvenPct, flippingRenewals, flippingRoutes, namesCoveredPerSale, portfolioRenewals, salesNeeded, yearsUntilUnderwater } from "../flipping";
+import { maxNames, breakEvenPct, flippingRenewals, flippingRoutes, namesCoveredPerSale, routePctAt, portfolioRenewals, salesNeeded, yearsUntilUnderwater } from "../flipping";
 import { netPayout } from "../sell";
 import type { BlogPost } from "../types";
 
@@ -57,7 +57,7 @@ export const domainFlippingPost: BlogPost = {
     const lossOnResale = round2(buyHigh - netPayout(low, aft));
 
     return {
-      sources: ["verisignComFees", "icannBillingFaq", "nsPriceSnapshot", "nsMarketplace", "atomCommission", "dynadotMarket", "sedoMls", "sedoCost", "afternicSell", "nsFlippingBlog"],
+      sources: ["verisignComFees", "icannBillingFaq", "nsPriceSnapshot", "nsMarketplace", "atomCommission", "dynadotMarket", "sedoMls", "sedoCost", "afternicSell", "nsFlippingBlog", "sawFeeSchedule"],
       blocks: [
         {
           type: "p",
@@ -136,9 +136,9 @@ export const domainFlippingPost: BlogPost = {
         },
         {
           type: "table",
-          caption: `Break-even yearly sell-through at a ${usd(com)} .com renewal. Commissions from ${cite("Atom", "atomCommission")}, ${cite("Dynadot", "dynadotMarket")}, ${cite("Sedo", "sedoMls")}, ${cite("Afternic", "afternicSell")} and the ${cite("NameSilo Marketplace support page", "nsMarketplace")}.`,
+          caption: `Break-even yearly sell-through at a ${usd(com)} .com renewal. Commissions from ${cite("Atom", "atomCommission")}, ${cite("Dynadot", "dynadotMarket")}, ${cite("Sedo", "sedoMls")}, ${cite("Afternic", "afternicSell")}, the ${cite("NameSilo Marketplace support page", "nsMarketplace")} and ${cite("Saw.com's fee schedule", "sawFeeSchedule")} (checked ${fmtDate(FACTS.sources.sawFeeSchedule.checked)}).`,
           columns: ["Route (commission)", `Sale at ${usd(low)}`, `Sale at ${usd(mid)}`, `Sale at ${usd(high)}`],
-          rows: flippingRoutes().map((r) => [`${r.label} (${pct(r.pct)})`, cell(com, low, r.pct), cell(com, mid, r.pct), cell(com, high, r.pct)]),
+          rows: flippingRoutes().map((r) => [`${r.label} (${pct(r.pct)})`, cell(com, low, routePctAt(r, low)), cell(com, mid, routePctAt(r, mid)), cell(com, high, routePctAt(r, high))]),
         },
         {
           type: "p",
@@ -165,7 +165,7 @@ export const domainFlippingPost: BlogPost = {
           type: "list",
           items: [
             `**A different renewal price.** The break-even scales with the renewal: NameSilo's .io renewal (${usd(F.nsRenew.io)}) gives ${round2(F.nsRenew.io / com)} times the .com rate at the same price and commission. Registry price rises move it too; ${cite("Verisign's", "verisignComFees")} ${usd(F.comRegistryFee.value)} took effect on ${fmtDate(F.comRegistryFee.effective)}.`,
-            `**Minimum commissions.** Afternic charges at least ${usd(S.afternicMinCommission.value)} a sale (${cite("Afternic", "afternicSell")}), which matters only below ${usd(round2(S.afternicMinCommission.value / (aft / 100)))} at ${pct(aft)}. Sedo's minimum commission depends on the extension (${cite("Sedo cost FAQ", "sedoCost")}).`,
+            `**Minimum commissions.** Afternic charges at least ${usd(S.afternicMinCommission.value)} a sale (${cite("Afternic", "afternicSell")}), which matters only below ${usd(round2(S.afternicMinCommission.value / (aft / 100)))} at ${pct(aft)}. Sedo's minimum commission depends on the extension (${cite("Sedo cost FAQ", "sedoCost")}). Saw.com self brokerage charges ${pct(S.sawMarketplacePct.value)} or ${usd(S.sawMarketplacePct.minCommission)}, whichever is higher (${cite("Saw.com fee schedule", "sawFeeSchedule")}), so below ${usd(round2(S.sawMarketplacePct.minCommission / (S.sawMarketplacePct.value / 100)), true)} the ${usd(S.sawMarketplacePct.minCommission)} applies; the ${usd(low)} column above uses it.`,
             `**Payout and escrow fees.** Net here is price minus commission only; payout-method and escrow fees, covered in [where to sell a domain](${SELL_POST}), lower the net and raise the break-even.`,
             `**Selling below the purchase price.** A name bought for ${usd(buyHigh)} and sold at ${usd(low)} through ${pct(aft)} (${cite("Afternic basic", "afternicSell")}) nets ${usd(netPayout(low, aft))}, ${usd(lossOnResale)} less than it cost before any renewal; no sell-through rate covers that.`,
             "**Lapsed names.** A name you stop renewing drops out of both the renewal bill and the names that can sell, so the rate is computed on names you keep.",
