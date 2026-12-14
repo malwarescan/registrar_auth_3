@@ -36,6 +36,15 @@ const s = (url: string, label: string, status = 200, checked = ANSWERS_CHECKED):
 export const TAGS_CHECKED = "2026-12-11";
 /** Pages read for the escrow and lease-to-own comparisons (citations/tld_hubs/analysis/namemog-saw-compare-2026-12-15/manifest.jsonl). */
 export const SAW_COMPARE_CHECKED = "2026-12-14";
+/**
+ * Saw.com pages read from Saw.com's own site source (saw.com refuses automated requests): repo checked out at ~/saw-croutons,
+ * origin/main commit 67e3e18afbb63111f65d1c6d2371a74576d6893d, dated 12 December 2026. Repo paths per page:
+ * /buy-domain = src/routes/buy-domain/+page.svelte (#confidential-acquisition, from src/lib/compare/buy-taken.js) and the FAQ in
+ * src/lib/semantic/pages/buy-domain-page.js; /faq = src/routes/faq/+page.js; /terms-of-service = src/routes/terms-of-service/+page.svelte;
+ * /appraisals = src/lib/semantic/pages/appraisals-page.js; /fee-schedule = src/routes/fee-schedule/+page.svelte and static/provenance.json
+ * (fee:self-brokerage, fee:premium-brokerage). Text extracts with sha256: citations/tld_hubs/analysis/namemog-saw-source-2026-12-16/.
+ */
+export const SAW_SOURCE_CHECKED = "2026-12-12";
 
 export const SRC = {
   afternicSell: s("https://www.afternic.com/sell-domains", "Afternic: Sell your domains (commission rates, $15 minimum)"),
@@ -90,6 +99,10 @@ export const SRC = {
   sedoTransferHelp: s("https://faq-us.sedo.com/app/answers/detail/a_id/1152", "Sedo FAQ: Does the commission fee include Sedo's help with the transfer?", 200, SAW_COMPARE_CHECKED),
   sedoBrokerTransfer: s("https://faq-us.sedo.com/app/answers/detail/a_id/1149", "Sedo FAQ: Is the Domain Transfer Service included when working with Sedo's brokers?", 200, SAW_COMPARE_CHECKED),
   brannansBuy: s("https://www.brannans.com/buy-a-domain/", "Brannans: Buy a domain ($69.99 deposit, 15% commission, Escrow.com)", 200, SAW_COMPARE_CHECKED),
+  // Saw.com, from its site source at commit 67e3e18 (see SAW_SOURCE_CHECKED).
+  sawBuyDomain: s("https://saw.com/buy-domain", "Saw.com: Buy a domain (confidential acquisition, timeline, escrow and transfer)", 200, SAW_SOURCE_CHECKED),
+  sawFaq: s("https://saw.com/faq", "Saw.com: FAQ (payment, escrow partners, payment-plan default)", 200, SAW_SOURCE_CHECKED),
+  sawTerms: s("https://saw.com/terms-of-service", "Saw.com: Terms of service (escrow, time-structured transactions)", 200, SAW_SOURCE_CHECKED),
 } as const satisfies Record<string, AnswerSource>;
 
 export type SrcId = keyof typeof SRC;
@@ -120,6 +133,10 @@ const SEDO_EXPRESS = "Please note that a 3% express payment fee occurs for amoun
 const ESCROW_HOLDING = "Lease with Purchase (0.01% of the domain value OR minimum of $100) x holding period in months";
 const SAW_PLAN = "Minimum Payment Plan Commission 15% of the sale price plus cost of domain transfer or $250.00 plus cost of domain transfer.";
 const SAW_PLAN_NOTE = "*Minimum payment plan commission is $500.00.";
+const SAW_PLAN_DEFAULT =
+  "Failure of any payment due within 15 calendar days of the scheduled payment, shall render the Buyer in default, and the domain name will be returned to the Seller. No payments received prior to default by the Buyer shall be refunded.";
+const SAW_PLAN_TRANSFER = "transfer the domain name to such account as we will instruct the Seller, within ten business days of our receipt of the initial payment from the buyer.";
+const SAW_TIMELINE = "Straightforward transactions can complete in a few days, while most professional acquisitions take about one to four weeks.";
 const ATOM_BROKER = "A one-time $64 fee to get started — that covers research and broker time. If we land the domain, we charge 10% on top.";
 const BRANNANS = "If the seller agrees to sell the domain, you pay the negotiated sale price plus a 15% commission and fees at Escrow.com to securely transfer the domain to you.";
 const SEDO_BROKER_TRANSFER = "Once an agreement has been reached through the use of Sedo’s brokerage services , Sedo will automatically help facilitate the transfer of funds and the transfer of the domain name; a 20% commission fee applies.";
@@ -225,6 +242,7 @@ export const N = {
   sawPlanPct: { n: 15, unit: "%", src: "sawFeeSchedule", quote: SAW_PLAN },
   sawPlanMin: { n: 250, unit: "$", src: "sawFeeSchedule", quote: SAW_PLAN },
   sawPlanMinNote: { n: 500, unit: "$", src: "sawFeeSchedule", quote: SAW_PLAN_NOTE },
+  sawPlanDefaultDays: { n: 15, unit: "days", src: "sawTerms", quote: SAW_PLAN_DEFAULT },
   atomBrokerFee: { n: 64, unit: "$", src: "atomBroker", quote: ATOM_BROKER },
   atomBrokerPct: { n: 10, unit: "%", src: "atomBroker", quote: ATOM_BROKER },
   brannansDeposit: { n: 69.99, unit: "$", src: "brannansBuy", quote: "Your $69.99 deposit secures a dedicated domain broker." },
@@ -345,7 +363,28 @@ export const T = {
   escrowHoldingTerm: { value: "3 months to 5 years", src: "escrowHolding", quote: "Domain holding service transactions have a term minimum of three months and a maximum of five years." },
   escrowHoldingFirst: { value: "First payment set in the holding agreement; released to the seller once the domain is locked in Escrow.com's account", src: "escrowHolding", quote: "When the domain(s) are received and locked in our account, the parties are notified and the first payment is released to the Seller" },
   escrowHoldingHolds: { value: "Escrow.com: the seller transfers the domain to Escrow.com's account", src: "escrowHolding", quote: "When we receive the first payment, Escrow.com prompts the Seller to transfer the domain(s) to our account." },
-  sawPlanLines: { value: "Seller payment-plan commission, as the fee schedule lists it: \"Minimum Payment Plan Commission 15% of the sale price plus cost of domain transfer or $250.00 plus cost of domain transfer.\" and \"*Minimum payment plan commission is $500.00.\"", src: "sawFeeSchedule", quote: "Minimum Payment Plan Commission 15% of the sale price plus cost of domain transfer or $250.00 plus cost of domain transfer. Premium Brokerage Services 15% of the sale price or $250.00 whichever is higher. *Minimum payment plan commission is $500.00." },
+  sawPlanLines: {
+    value: "Self brokerage: minimum payment-plan commission 15% of the sale price plus the domain transfer cost, or $250 plus that cost. Premium brokerage: minimum payment-plan commission $500",
+    src: "sawFeeSchedule",
+    quote: "Self Brokerage Services 9% of the purchase price or $75.00 whichever is higher. Minimum Payment Plan Commission 15% of the sale price plus cost of domain transfer or $250.00 plus cost of domain transfer. Premium Brokerage Services 15% of the sale price or $250.00 whichever is higher. *Minimum payment plan commission is $500.00.",
+  },
+  sawPlanSchedule: {
+    value: "Size, number and schedule of payments set in the transaction record the buyer and seller agree",
+    src: "sawTerms",
+    quote: "The size, number of payments and schedule of such time-structured payment arrangement shall be established in the transaction record agreed to by the Buyer and Seller.",
+  },
+  sawPlanFirst: { value: "An initial payment; the seller then has ten business days to move the domain to the account Saw.com names", src: "sawTerms", quote: SAW_PLAN_TRANSFER },
+  sawPlanHolds: {
+    value: "Saw.com: a registrar account it controls, on the seller's behalf; the buyer is licensed to use the domain during the plan",
+    src: "sawTerms",
+    quote: "The Seller licenses the Buyer to use the domain name during the term hereof, and authorizes us to administer this license by maintaining the domain name on behalf of the Seller in a registrar account controlled by us.",
+  },
+  sawPlanDefault: { value: "A payment more than 15 calendar days late puts the buyer in default: the domain goes back to the seller and earlier payments are not refunded", src: "sawTerms", quote: SAW_PLAN_DEFAULT },
+  sawPlanEarly: { value: "The buyer can pay off the remaining balance at any time", src: "sawTerms", quote: "the total remaining balance of which may be paid in full at any time by the Buyer prior to expiration of the Term specified in the transaction record." },
+  sawFundsHeld: { value: "Saw.com: the buyer pays Saw.com, which notifies the owner that the funds are secured", src: "sawFaq", quote: "Once we receive your payment, we immediately notify the domain owner that funds are secured." },
+  sawEscrowPartners: { value: "or the deal closes through Escrow.com or Escrow.domains", src: "sawFaq", quote: "We work with Escrow. Domains and Escrow.com who are both insured and bonded escrow companies based in the United States." },
+  sawTimeline: { value: "Most professional acquisitions take about one to four weeks", src: "sawBuyDomain", quote: SAW_TIMELINE },
+  sawConfidential: { value: "Brokers contact the owner as Saw.com representing a client, without your name", src: "sawBuyDomain", quote: "Brokers typically contact the owner as SAW.com representing a client, which helps protect brand strategy and reduces the risk of price inflation based on the buyer’s identity." },
   sawTxFees: { value: "Prices are not inclusive of bank, processing, currency risk or other transaction fees", src: "sawFeeSchedule", quote: "All prices are not inclusive of bank, processing, currency risk or other transaction fees." },
   escrowFundsHeld: { value: "Escrow.com: the buyer pays Escrow.com, which releases the funds once the transfer is verified or the inspection period ends", src: "escrowHowItWorks", quote: "When Escrow.com can verify the domain has been transferred to the Buyer or the inspection period has ended, Escrow.com releases the funds to the Seller from the escrow account." },
   escrowTimeline: { value: "Most transactions complete within 1 to 20 business days", src: "escrowDuration", quote: "While most transactions are completed within 1 to 20 business days" },

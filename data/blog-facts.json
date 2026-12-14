@@ -960,6 +960,34 @@
       "label": "DomainAgents: Home (brokered deals for buyers and sellers, seller commission)",
       "checked": "2026-12-11",
       "quote": "Our brokers simplify the process by helping buyers and sellers stay focused on the negotiation. ... 0% commission for sellers"
+    },
+    "sawBuyDomain": {
+      "url": "https://saw.com/buy-domain",
+      "label": "Saw.com: Buy a domain (confidential outreach, timeline, escrow and transfer)",
+      "checked": "2026-12-12",
+      "quote": "Yes. SAW.com can research ownership and begin outreach without disclosing your identity when confidentiality is appropriate. Brokers typically contact the owner as SAW.com representing a client, which helps protect brand strategy and reduces the risk of price inflation based on the buyer’s identity. ... Straightforward transactions can complete in a few days, while most professional acquisitions take about one to four weeks. ... Yes. SAW.com coordinates payment and transfer, or the deal can close through a third-party escrow service: SAW.com works with Escrow.com and Escrow.domains, both insured and bonded escrow companies based in the United States, and may refer deals above US $5,000 to third-party escrow.",
+      "evidence": "Saw.com site source, ~/saw-croutons origin/main commit 67e3e18 (12 December 2026); extract with sha256 in citations/tld_hubs/analysis/namemog-saw-source-2026-12-16/ (src/lib/semantic/pages/buy-domain-page.js; src/routes/buy-domain/+page.svelte #confidential-acquisition)"
+    },
+    "sawFaq": {
+      "url": "https://saw.com/faq",
+      "label": "Saw.com: FAQ (payment, escrow partners, payment plans)",
+      "checked": "2026-12-12",
+      "quote": "Once we receive your payment, we immediately notify the domain owner that funds are secured. ... We work with Escrow. Domains and Escrow.com who are both insured and bonded escrow companies based in the United States. ... The payment plan will default after the buyer is more than fifteen days late. The domain name will be returned to the seller.",
+      "evidence": "Saw.com site source, ~/saw-croutons origin/main commit 67e3e18 (12 December 2026); extract with sha256 in citations/tld_hubs/analysis/namemog-saw-source-2026-12-16/ (src/routes/faq/+page.js)"
+    },
+    "sawTerms": {
+      "url": "https://saw.com/terms-of-service",
+      "label": "Saw.com: Terms of service (escrow, time-structured transactions)",
+      "checked": "2026-12-12",
+      "quote": "The size, number of payments and schedule of such time-structured payment arrangement shall be established in the transaction record agreed to by the Buyer and Seller. ... The Seller licenses the Buyer to use the domain name during the term hereof, and authorizes us to administer this license by maintaining the domain name on behalf of the Seller in a registrar account controlled by us. ... Failure of any payment due within 15 calendar days of the scheduled payment, shall render the Buyer in default, and the domain name will be returned to the Seller.",
+      "evidence": "Saw.com site source, ~/saw-croutons origin/main commit 67e3e18 (12 December 2026); extract with sha256 in citations/tld_hubs/analysis/namemog-saw-source-2026-12-16/ (src/routes/terms-of-service/+page.svelte, section 8)"
+    },
+    "sawAppraisals": {
+      "url": "https://saw.com/appraisals",
+      "label": "Saw.com: Free domain appraisal (how the estimate is made)",
+      "checked": "2026-12-12",
+      "quote": "The number comes from SAW.com's own valuation model, which looks at the extension, how many extensions the keyword is registered in, monthly search volume, keyword rank, registration age and registrar, and lists the reasons next to the value. Some results come from Estibot instead, and those carry the Estibot logo.",
+      "evidence": "Saw.com site source, ~/saw-croutons origin/main commit 67e3e18 (12 December 2026); extract with sha256 in citations/tld_hubs/analysis/namemog-saw-source-2026-12-16/ (src/lib/semantic/pages/appraisals-page.js)"
     }
   },
   "escrow": {
@@ -1687,10 +1715,10 @@
       "note": "spaceship.com/sellerhub returned HTTP 403 to a plain request on 2026-12-08; not bypassed"
     },
     "sawPaymentPlan": {
-      "value": "Minimum Payment Plan Commission: 15% of the sale price plus cost of domain transfer or $250.00 plus cost of domain transfer; footnote: minimum payment plan commission is $500.00",
+      "value": "Self Brokerage Services: Minimum Payment Plan Commission 15% of the sale price plus cost of domain transfer or $250.00 plus cost of domain transfer. Premium Brokerage Services: *Minimum payment plan commission is $500.00.",
       "pct": 15,
       "min": 250,
-      "footnoteMin": 500,
+      "premiumMin": 500,
       "source": "sawFeeSchedule"
     },
     "porkbunPayout": {
@@ -4023,6 +4051,15 @@
       "value": "481 sales under $2,000, most in .nl (152), other ccTLDs (80), .de (61), .uk (49) and .ch (34); every extension group has a few",
       "count": 481,
       "groups": ".nl, other ccTLDs, .de, .uk and .ch"
+    },
+    "sawFreeAppraisal": {
+      "perDay": 5,
+      "source": "sawFeeSchedule",
+      "quote": "Automated Appraisal Single Per Day Free ... 5 Per day Automated Free"
+    },
+    "sawAppraisalMethod": {
+      "value": "its own valuation model: the extension, how many extensions the keyword is registered in, monthly search volume, keyword rank, registration age and registrar",
+      "source": "sawAppraisals"
     }
   },
   "brokers": {
@@ -4165,6 +4202,20 @@
     "postPublished": {
       "value": "2026-12-09",
       "note": "Date the broker-fees post was approved and published (site owner, in chat: \"approve everything\")"
+    },
+    "sawConfidential": {
+      "value": "Brokers contact the owner as SAW.com representing a client",
+      "source": "sawBuyDomain"
+    },
+    "sawTimeline": {
+      "value": "Most professional acquisitions take about one to four weeks",
+      "weeksMin": 1,
+      "weeksMax": 4,
+      "source": "sawBuyDomain"
+    },
+    "sawEscrow": {
+      "value": "Payment through Saw.com, or third-party escrow at Escrow.com or Escrow.domains",
+      "source": "sawFaq"
     }
   },
   "premiumBrokers": {

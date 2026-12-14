@@ -4,15 +4,15 @@
    "slug": "premium-domain-brokers-compared",
    "path": "/reports/premium-domain-brokers-compared.pdf",
    "pages": 9,
-   "bytes": 503081,
-   "sha256": "ef27cf69cd49fead535aa21b308d70a4634b6ce8133bff3a04d95a071284ba05"
+   "bytes": 507522,
+   "sha256": "23a133632435ec9ba6e7f25b310cf550eb87d48c5e4c5d8ceda7c8a3d4268c1c"
   },
   {
    "slug": "domain-broker-fees-buyer-and-seller",
    "path": "/reports/domain-broker-fees-buyer-and-seller.pdf",
-   "pages": 5,
-   "bytes": 284196,
-   "sha256": "4514ec45462d635187c8172620d2cba31dea470176992fb45c117f3efd1a7e14"
+   "pages": 6,
+   "bytes": 292994,
+   "sha256": "47b3502b540ebebe214f691707f13396f4b1ef25a9a484ad1e0ead49aff1ba57"
   },
   {
    "slug": "who-owns-this-domain-what-a-lookup-shows",
@@ -25,15 +25,15 @@
    "slug": "what-a-domain-is-worth-2026-reported-sales",
    "path": "/reports/what-a-domain-is-worth-2026-reported-sales.pdf",
    "pages": 10,
-   "bytes": 326219,
-   "sha256": "133b12ef387472cb55de389bf632444ea133a396cc1154c196650168c71c3e11"
+   "bytes": 331919,
+   "sha256": "3948f2379b85503cacf269190d8f04f3a2704d6cbc3e09191de03d08a38ea6f9"
   },
   {
    "slug": "domain-flipping-sell-through-break-even",
    "path": "/reports/domain-flipping-sell-through-break-even.pdf",
    "pages": 6,
-   "bytes": 260964,
-   "sha256": "6469f978d5744173d59c6bf28e106c2d21d43b71c86ee091e23cc9b76974a5b2"
+   "bytes": 262727,
+   "sha256": "211878ac4091c0bbebeefcfaa8e7174f981831482ba1453ee942ad2ccef4f3f7"
   },
   {
    "slug": "who-hosts-a-website-vs-who-registered-its-domain",
@@ -88,8 +88,8 @@
    "slug": "where-to-sell-a-domain-commissions-and-payouts",
    "path": "/reports/where-to-sell-a-domain-commissions-and-payouts.pdf",
    "pages": 11,
-   "bytes": 467515,
-   "sha256": "3c50dc26d572604832c44ff34c6d3b8b79505a6c25d479a150a820cfb580464e"
+   "bytes": 467576,
+   "sha256": "147ac7f4128387ff872f8394f6f22d328e699f34a96a9b392719ffe67d6acd7d"
   },
   {
    "slug": "reach-a-domain-owner-when-whois-is-redacted",

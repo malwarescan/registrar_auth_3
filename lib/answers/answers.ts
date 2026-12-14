@@ -243,9 +243,9 @@ const ESCROW_ROWS = byCost([
   escrowRow("Sedo marketplace", [`Seller commission ${fmt("sedoStandard")}, no minimum on .com; ${T.sedoTransferIncluded.value}; the buyer pays the agreed price`, T.sedoFundsHeld.value, NOT_VERIFIED], ["sedoMls", "sedoPriceList", "sedoTransferHelp", "sedoBuyerCost"]),
   escrowRow("Saw.com buyer brokerage", [
     `Buyer: ${fmt("sawBuyer")} plus a ${fmt("sawBuyerFee")} consultative fee, or ${fmt("sawBuyerMin")} plus that fee if higher. ${T.sawTxFees.value}`,
-    NOT_VERIFIED,
-    NOT_VERIFIED,
-  ], ["sawFeeSchedule"]),
+    `${T.sawFundsHeld.value}, ${T.sawEscrowPartners.value}`,
+    T.sawTimeline.value,
+  ], ["sawFeeSchedule", "sawFaq", "sawBuyDomain"]),
   escrowRow("Brannans (closes through Escrow.com)", [`Buyer: ${fmt("brannansDeposit")} deposit, plus ${fmt("brannansPct")} commission and Escrow.com's fees`, T.brannansFunds.value, T.brannansTimeline.value], ["brannansBuy", "escrowFees"]),
   escrowRow("Sedo buyer brokerage", [`Buyer: ${fmt("sedoBuyerBrokerFee")} service fee, plus ${fmt("sedoBuyerBrokerPct")} commission on a deal`, T.sedoBrokerFunds.value, NOT_VERIFIED], ["sedoBuyerCost", "sedoBrokerTransfer"]),
 ]);
@@ -282,7 +282,11 @@ const LTO_ROWS = byCost([
     ],
     sources: ["escrowHolding", "escrowFees"],
   }),
-  ltoRow({ name: "Saw.com", cells: [NOT_VERIFIED, NOT_VERIFIED, T.sawPlanLines.value, NOT_VERIFIED], sources: ["sawFeeSchedule"] }),
+  ltoRow({
+    name: "Saw.com",
+    cells: [T.sawPlanSchedule.value, T.sawPlanFirst.value, `${T.sawPlanLines.value}. ${T.sawPlanEarly.value}`, T.sawPlanHolds.value],
+    sources: ["sawFeeSchedule", "sawTerms"],
+  }),
 ]);
 export const ltoRank = (name: string) => LTO_ROWS.findIndex((r) => r.name === name) + 1;
 const COMPARE_DATE = fmtDate(SAW_COMPARE_CHECKED);
@@ -293,6 +297,7 @@ const CMP = {
   atomBroker: routeCost("Atom domain broker"),
   sedoBroker: routeCost("Sedo buyer brokerage"),
   saw: routeCost("Saw.com buyer brokerage"),
+  brannans: routeCost("Brannans (closes through Escrow.com)"),
 };
 
 /* ------------------------------------------------------------------ pages */
@@ -319,8 +324,10 @@ export const ANSWERS: Answer[] = [
       `If the lowest rate matters most, Porkbun states ${fmt("porkbunMarketplace")}, and NameSilo Marketplace and Atom's Standard listing ${fmt("nsCommission")}. If partner reach matters more, Afternic states ${fmt("afternicPartners")}+ distribution partners and Sedo ${fmt("sedoPartners")}+.`,
       `If you already have a buyer, a payment link costs less than a listing: Dynadot's Pay Link is ${fmt("dynadotPayLink")}, and Atom's seller terms put AtomPay at ${fmt("atomPay")}. Escrow.com charges ${fmt("escrowT1Pct")} (minimum ${fmt("escrowT1Min")}) up to ${fmt("escrowT1Max")}, split as the two parties agree.`,
       `If the name will sell cheaply, the minimum matters more than the rate: on a ${usd(SMALL_SALE)} sale Afternic's ${fmt("afternicMin")} minimum is ${(N.afternicMin.n / SMALL_SALE) * 100}% of the price, and Atom takes no retail sale under ${fmt("atomRetailMin")}.`,
+      `If you want buyers to pay monthly, Afternic's Lease to Own runs up to ${fmt("afternicLtoMonths")} months, NameSilo Marketplace lets the seller set a plan's maximum length and minimum down payment, and Saw.com's Domain Management Service holds the domain while the buyer pays, for a minimum plan commission of ${fmt("sawPlanPct")} plus transfer cost or ${fmt("sawPlanMin")} plus that cost on self brokerage (${fmt("sawPlanMinNote")} on premium brokerage).`,
       `Freshness: every marketplace page that answered a plain request on ${DATE} was re-read that day and its rates matched the earlier read. NameSilo's and Saw.com's pages refuse automated requests, so their rows keep the earlier read dated in the Checked column.`,
     ],
+    noteSources: ["afternicLeaseToOwn", "nsMarketplace", "sawTerms"],
     faqs: [
       {
         q: "What websites let you sell a domain name?",
@@ -716,7 +723,9 @@ export const ANSWERS: Answer[] = [
     notes: [
       `If you are buying one name, search several marketplaces: Afternic and Sedo syndicate listings to partner sites (${fmt("afternicPartners")}+ and ${fmt("sedoPartners")}+), so the same name can appear on a registrar's search page too.`,
       `If you plan to resell (flip), count both sides: the price you pay plus the seller commission when you sell, ${fmt("porkbunMarketplace")} to ${fmt("afternicBoost")} on these marketplaces, plus renewals while you hold the name.`,
+      `If the name is not listed, a buyer broker can approach the owner for you; listed names cost the buyer only the price at Sedo. Buyer brokers charge ${fmt("atomBrokerPct")} plus a ${fmt("atomBrokerFee")} start fee at Atom, ${fmt("sawBuyer")} plus a ${fmt("sawBuyerFee")} consultative fee (${fmt("sawBuyerMin")} minimum) at Saw.com and ${fmt("sedoBuyerBrokerPct")} plus a ${fmt("sedoBuyerBrokerFee")} service fee at Sedo.`,
     ],
+    noteSources: ["atomBroker", "sawFeeSchedule", "sedoBuyerCost"],
     faqs: [
       {
         q: "Which domain marketplaces suit investors in 2026?",
@@ -822,20 +831,20 @@ export const ANSWERS: Answer[] = [
     notes: [
       `If buyer and seller have already agreed a price, Escrow.com is the neutral holder: the buyer pays Escrow.com, the seller transfers the domain, and Escrow.com releases the money once the transfer is verified. Its fee is ${fmt("escrowT1Pct")} (minimum ${fmt("escrowT1Min")}) up to ${fmt("escrowT1Max")} and ${fmt("escrowT2Pct")} (minimum ${fmt("escrowT2Min")}) up to ${fmt("escrowT2Max")}.`,
       `If the name is listed on a marketplace, the marketplace takes the payment and the seller's commission covers the closing: Sedo's buyer pays the agreed price into Sedo's account, and Afternic releases the seller's payout once a Fast Transfer domain moves.`,
-      `If you need someone to find and negotiate with the owner, a broker's fee includes the closing: Atom handles escrow itself, Brannans closes through Escrow.com with the buyer paying Escrow.com's fees on top, and Sedo's brokers facilitate the transfer of funds and the domain.`,
+      `If you need someone to find and negotiate with the owner, a broker's fee includes the closing: Atom handles escrow itself, Brannans closes through Escrow.com with the buyer paying Escrow.com's fees on top, Sedo's brokers facilitate the transfer of funds and the domain, and Saw.com takes the buyer's payment itself or closes through Escrow.com or Escrow.domains.`,
     ],
     faqs: [
       {
         q: "Who holds the money in a domain escrow?",
-        a: "At Escrow.com the buyer pays Escrow.com, which releases the funds to the seller once it verifies the transfer or the inspection period ends. On Sedo the buyer pays into Sedo's account, and Sedo issues the funds, less commission, after confirming the new ownership.",
+        a: "Escrow.com releases the buyer's payment to the seller once it verifies the transfer or the inspection period ends. Sedo takes the payment into its own account and pays the seller, less commission, after confirming the new ownership. Saw.com takes the buyer's payment and notifies the owner that the funds are secured, or closes through Escrow.com or Escrow.domains.",
       },
       {
         q: "How long does domain escrow take?",
-        a: "Escrow.com says most transactions complete within 1 to 20 business days. Afternic's Fast Transfer moves the domain instantly once the buyer pays, Atom typically transfers within a few hours of verifying payment, and broker deals take two to eight weeks at Atom and two to six at Brannans.",
+        a: "Escrow.com says most transactions complete within 1 to 20 business days. Afternic's Fast Transfer moves the domain instantly once the buyer pays, Atom typically transfers within a few hours of verifying payment, and broker deals take about one to four weeks for most acquisitions at Saw.com, two to six at Brannans and two to eight at Atom.",
       },
       {
         q: "Does a domain broker handle the escrow?",
-        a: `Atom says it handles negotiation, escrow, payment and transfer; Sedo's brokers facilitate the transfer of funds and the domain for a ${fmt("sedoBrokerTransferPct")} commission; Brannans closes through Escrow.com. Saw.com's fee schedule lists buyer brokerage at ${fmt("sawBuyer")} plus a ${fmt("sawBuyerFee")} consultative fee, ${fmt("sawBuyerMin")} minimum.`,
+        a: `Atom says it handles negotiation, escrow, payment and transfer; Sedo's brokers facilitate the transfer of funds and the domain for a ${fmt("sedoBrokerTransferPct")} commission; Brannans closes through Escrow.com. Saw.com coordinates payment and transfer itself or closes through Escrow.com or Escrow.domains, for ${fmt("sawBuyer")} plus a ${fmt("sawBuyerFee")} consultative fee, ${fmt("sawBuyerMin")} minimum.`,
       },
       {
         q: "What does Escrow.com charge on a $30,000 domain?",
@@ -855,24 +864,25 @@ export const ANSWERS: Answer[] = [
     pillar: "buy",
     promptIds: [],
     checked: SAW_COMPARE_CHECKED,
-    uses: ["afternicLtoMonths", "atomPlanMonths", "escrowHoldingMin", "sawPlanPct"],
-    answer: `Checked ${COMPARE_DATE}: Afternic (a GoDaddy brand that dan.com redirects to) and Escrow.com's domain holding allow the longest payment plans, up to ${fmt("afternicLtoMonths")} months; Atom offers up to ${fmt("atomPlanMonths")} months or above and keeps the domain until it is paid. Escrow.com charges at least ${fmt("escrowHoldingMin")} a month plus its escrow fee; Saw.com charges sellers a ${fmt("sawPlanPct")} payment-plan commission.`,
+    uses: ["afternicLtoMonths", "atomPlanMonths", "escrowHoldingMin", "sawPlanPct", "sawPlanMin", "sawPlanMinNote"],
+    answer: `Checked ${COMPARE_DATE}: Afternic and Escrow.com's domain holding allow the longest plans, up to ${fmt("afternicLtoMonths")} months; Atom offers up to ${fmt("atomPlanMonths")} months or above. Escrow.com charges at least ${fmt("escrowHoldingMin")} a month plus its escrow fee. Saw.com's minimum seller plan commission is ${fmt("sawPlanPct")} plus transfer cost, or ${fmt("sawPlanMin")} plus transfer cost, on self brokerage; ${fmt("sawPlanMinNote")} on premium brokerage.`,
     tableHeading: "Lease-to-own and payment plans: term, down payment, fees, who holds the domain",
     tableCaption: `Checked ${COMPARE_DATE} (Saw.com: fee schedule read 9 December 2026). Rows sorted by the longest term each service states, in months (Escrow.com's five years = ${ESCROW_HOLDING_MONTHS}), longest first.`,
     rowHeader: "Service",
     rowOrder: "Sorted by the longest stated term in months, longest first.",
     columns: ["Term", "Down payment", "Fees", "Who holds the domain"],
-    tableDerived: [ltoHoldingTotal, ESCROW_SORT_PRICE, LTO_EXAMPLE_MONTHS],
+    tableDerived: [ltoHoldingTotal, ESCROW_SORT_PRICE, LTO_EXAMPLE_MONTHS, CMP.atomBroker, CMP.saw, CMP.brannans, CMP.sedoBroker],
     rows: LTO_ROWS,
     notes: [
-      `If you want to use the domain during the plan, Afternic lets the buyer use it while it stays locked, and Atom lets the buyer update DNS after the first payment while the domain stays in an Atom-managed account.`,
+      `If you want to use the domain during the plan, Afternic lets the buyer use it while it stays locked, Atom lets the buyer update DNS after the first payment while the domain stays in an Atom-managed account, and Saw.com licenses the buyer to use it while it sits in a registrar account Saw.com controls.`,
       `If the seller is not on a marketplace, Escrow.com's domain holding service keeps the domain in Escrow.com's account while the buyer pays: ${fmt("escrowHoldingPct")} of the value or ${fmt("escrowHoldingMin")} minimum per month, plus the standard escrow fee. On ${money2(ESCROW_SORT_PRICE)} over ${LTO_EXAMPLE_MONTHS} months that is ${money2(ltoHoldingTotal)}.`,
-      `If a payment fails at Atom, the buyer has ${fmt("atomPlanGraceDays")} days to fix it before the plan is cancelled and earlier payments are forfeited.`,
+      `If a payment fails at Atom, the buyer has ${fmt("atomPlanGraceDays")} days to fix it before the plan is cancelled and earlier payments are forfeited. On a Saw.com plan, a payment more than ${fmt("sawPlanDefaultDays")} calendar days late puts the buyer in default: the domain goes back to the seller and earlier payments are not refunded; the balance can be paid off early at any time.`,
+      `If you would rather pay in full and need a broker to reach an owner whose name is not listed, the buyer-broker cost on a ${money2(ESCROW_SORT_PRICE)} deal is ${money2(CMP.atomBroker)} at Atom, ${money2(CMP.saw)} at Saw.com, ${money2(CMP.brannans)} at Brannans (with Escrow.com's fee) and ${money2(CMP.sedoBroker)} at Sedo.`,
     ],
     faqs: [
       {
         q: "Who owns the domain during a lease-to-own plan?",
-        a: "The buyer pays first and owns it after the last payment. Afternic keeps the domain locked while the buyer uses it, Atom keeps it in an Atom-managed account under its sole custody, and Escrow.com holds it in its own account; each transfers it after the final payment.",
+        a: "The buyer pays first and owns it after the last payment. Afternic keeps the domain locked while the buyer uses it, Atom keeps it in an Atom-managed account under its sole custody, Escrow.com holds it in its own account, and Saw.com keeps it in a registrar account it controls on the seller's behalf; each transfers it after the final payment.",
       },
       {
         q: "What happens if I miss a payment on an Atom payment plan?",
@@ -884,7 +894,7 @@ export const ANSWERS: Answer[] = [
       },
       {
         q: "Does Saw.com offer payment plans?",
-        a: `Saw.com's fee schedule lists a payment plan commission for sellers: ${fmt("sawPlanPct")} of the sale price plus the cost of the domain transfer, or ${fmt("sawPlanMin")} plus that cost, and notes that the minimum payment plan commission is ${fmt("sawPlanMinNote")}.`,
+        a: `Yes, through its Domain Management Service: the seller moves the domain to an account Saw.com controls within ten business days of the first payment, and the buyer can use it while paying. The minimum plan commission is ${fmt("sawPlanPct")} of the sale price plus transfer cost, or ${fmt("sawPlanMin")} plus that cost, on self brokerage, and ${fmt("sawPlanMinNote")} on premium brokerage.`,
       },
     ],
     related: ["domain-escrow-services-compared", "which-marketplaces-sell-domain-names", "how-do-i-buy-a-domain-that-is-already-registered"],

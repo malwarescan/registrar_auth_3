@@ -44,7 +44,7 @@ const PRODUCT_NAMES = [
   "Account Lock", "Domain Defender", "Domain Privacy", "Custom DNS", "Custom Domain Protection", "NameServer Manager", "Disclosure Request Form",
   "Registration Data Policy", "Registration Data Access Protocol", "Registration Data Request Service", "Expired Registration Recovery Policy",
   "Uniform Domain-Name Dispute-Resolution Policy", "Certificate Transparency", "Contacting Registrants", "Domain Taken? What to Do Next",
-  "client transfer prohibited", "Registrar", "Lookup", "Enterprise", "Standard", "Plus", "Premium", "Basic", "Boost", "Platinum", "Market",
+  "Lease to Own", "Buy It Now", "client transfer prohibited", "Registrar", "Lookup", "Enterprise", "Standard", "Plus", "Premium", "Basic", "Boost", "Platinum", "Market",
 ];
 
 const decode = (html: string) =>
