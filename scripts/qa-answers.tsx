@@ -31,9 +31,10 @@ function assert(name: string, condition: boolean, detail?: string) {
 const words = (s: string) => s.split(/\s+/).filter(Boolean).length;
 const DATE_TEXT = fmtDate(ANSWERS_CHECKED);
 /** Numbers in prose, with the check date, "HTTP nnn" codes and ".md" removed. "$4,250" -> 4250, "7.5%" -> 7.5. */
-function numbers(text: string): number[] {
+function numbers(text: string, dateText = DATE_TEXT): number[] {
   const t = text
     .replaceAll(DATE_TEXT, " ")
+    .replaceAll(dateText, " ")
     .replace(/\bHTTP \d{3}\b/g, " ")
     .replace(/\b(?:in|from) 2026\b/g, " ");
   return [...t.matchAll(/\d[\d,]*(?:\.\d+)?/g)].map((m) => Number(m[0].replace(/,/g, "")));
@@ -59,7 +60,7 @@ const PROMPT_IDS = [182, 183, 184, 185, 188, 189, 192, 194, 195, 196, 197, 198, 
 
 /* ------------------------------------------------------------------ data store */
 const OFFICIAL_HOSTS =
-  /(^|\.)(afternic\.com|dan\.com|sedo\.com|porkbun\.com|saw\.com|namecheap\.com|atom\.com|squadhelp\.com|dynadot\.com|namesilo\.com|escrow\.com|flippa\.com|godaddy\.com|google\.com|icann\.org)$/;
+  /(^|\.)(afternic\.com|brannans\.com|dan\.com|sedo\.com|porkbun\.com|saw\.com|namecheap\.com|atom\.com|squadhelp\.com|dynadot\.com|namesilo\.com|escrow\.com|flippa\.com|godaddy\.com|google\.com|icann\.org)$/;
 const ageDays = (iso: string) => (Date.now() - Date.parse(`${iso}T00:00:00+08:00`)) / 86400000;
 for (const [id, s] of Object.entries(SRC)) {
   assert(`source ${id}: official host`, OFFICIAL_HOSTS.test(new URL(s.url).hostname), s.url);
@@ -86,13 +87,14 @@ for (const a of ANSWERS) {
   const id = a.slug;
   const text = pageText(a);
   // Data-prose parity: every number in the answer sentence is one the page's data provides.
+  const pageDate = fmtDate(a.checked ?? ANSWERS_CHECKED);
   const allowed = new Set<number>([...a.uses.map((k) => N[k].n), ...(a.derived ?? [])]);
-  for (const n of numbers(a.answer)) assert(`${id}: answer number ${n} comes from its data`, allowed.has(n));
-  for (const k of a.uses) assert(`${id}: answer prints ${k}`, numbers(a.answer).includes(N[k].n));
-  for (const d of a.derived ?? []) assert(`${id}: derived ${d} is printed`, numbers(a.answer).includes(d));
+  for (const n of numbers(a.answer, pageDate)) assert(`${id}: answer number ${n} comes from its data`, allowed.has(n));
+  for (const k of a.uses) assert(`${id}: answer prints ${k}`, numbers(a.answer, pageDate).includes(N[k].n));
+  for (const d of a.derived ?? []) assert(`${id}: derived ${d} is printed`, numbers(a.answer, pageDate).includes(d));
   const anyNum = new Set<number>([...allNums, ...textNums, ...(a.derived ?? []), ...(a.tableDerived ?? [])]);
   for (const s of [...a.notes, ...a.faqs.map((f) => f.a), ...a.rows.flatMap((r) => r.cells), ...(a.steps?.items ?? [])])
-    for (const n of numbers(s)) assert(`${id}: number ${n} in prose/cells is in the data store`, has(anyNum, n), s.slice(0, 90));
+    for (const n of numbers(s, pageDate)) assert(`${id}: number ${n} in prose/cells is in the data store`, has(anyNum, n), s.slice(0, 90));
   // Review 2026-12-13: a commission range or "who publishes" list in prose starts at the lowest listing commission in the data.
   const lowestPct = Math.min(N.porkbunMarketplace.n, N.nsCommission.n, N.dynadotListing.n, N.sedoStandard.n, N.namecheapBuyNow.n, N.sawSelf.n);
   for (const s of [...a.notes, ...a.faqs.map((f) => f.a)]) {
@@ -100,7 +102,7 @@ for (const a of ANSWERS) {
     if (m) assert(`${id}: marketplace commission range starts at the lowest listing rate (${lowestPct}%)`, Number(m[1]) === lowestPct, s.slice(0, 90));
   }
   for (const f of a.faqs.filter((f) => /publish their seller commissions/.test(f.a))) assert(`${id}: seller-commission FAQ names the lowest rate`, f.a.includes(`${lowestPct}%`), f.a.slice(0, 90));
-  assert(`${id}: answer states the check date`, a.answer.includes(DATE_TEXT));
+  assert(`${id}: answer states the check date`, a.answer.includes(pageDate));
   assert(`${id}: answer is 40-60 words`, words(a.answer) >= 40 && words(a.answer) <= 60, String(words(a.answer)));
 
   // No "best".
@@ -113,7 +115,13 @@ for (const a of ANSWERS) {
 
   // Evidence table: alphabetical rows, cell count, sources, Not verified for challenged pages.
   const names = a.rows.map((r) => r.name.toLowerCase());
-  assert(`${id}: rows alphabetical`, JSON.stringify(names) === JSON.stringify([...names].sort()), names.join(", "));
+  if (a.rowOrder) {
+    // Comparison pages (14 December 2026): rows ordered by the computed number each row carries, ties alphabetical; the caption states the rule.
+    assert(`${id}: every row carries its sort number`, a.rows.every((r) => typeof r.sortValue === "number"));
+    const sorted = [...a.rows].sort((x, y) => x.sortValue! - y.sortValue! || x.name.localeCompare(y.name));
+    assert(`${id}: rows in computed order`, JSON.stringify(sorted.map((r) => r.name)) === JSON.stringify(a.rows.map((r) => r.name)), names.join(", "));
+    assert(`${id}: caption states the order rule`, /sorted by/i.test(a.tableCaption));
+  } else assert(`${id}: rows alphabetical`, JSON.stringify(names) === JSON.stringify([...names].sort()), names.join(", "));
   for (const r of a.rows) {
     assert(`${id}/${r.name}: one cell per column`, r.cells.length === a.columns.length);
     assert(`${id}/${r.name}: has a source`, r.sources.length > 0 && r.sources.every((s) => SRC[s]));

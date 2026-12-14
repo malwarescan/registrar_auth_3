@@ -99,7 +99,7 @@ export default async function AnswerPage({ params }: PageProps) {
               <caption className={`mb-2 text-left text-xs ${muted}`}>{a.tableCaption}</caption>
               <thead>
                 <tr className="border-b border-[var(--outline-variant)] text-left align-bottom">
-                  <th scope="col" className="py-2 pr-3 font-semibold">Marketplace</th>
+                  <th scope="col" className="py-2 pr-3 font-semibold">{a.rowHeader ?? "Marketplace"}</th>
                   {a.columns.map((c) => (
                     <th key={c} scope="col" className="py-2 pr-3 font-semibold">{c}</th>
                   ))}

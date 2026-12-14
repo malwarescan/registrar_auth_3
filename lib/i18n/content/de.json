@@ -1086,5 +1086,9 @@
  "✗ (nameservers only)": "✗ (nur Nameserver)",
  "✗ (owner's price)": "✗ (Preis des Inhabers)",
  "✗ (shows who hosts the site and mail, and which certificates were issued)": "✗ (zeigt, wer Website und E-Mail hostet und welche Zertifikate ausgestellt wurden)",
- "✗ ({n0} nameservers only)": "✗ (nur Nameserver von {n0})"
+ "✗ ({n0} nameservers only)": "✗ (nur Nameserver von {n0})",
+ "Paying through escrow": "Über einen Treuhanddienst (Escrow) bezahlen",
+ "Paying in installments": "In Raten zahlen",
+ "Which domain escrow service costs least, and who holds the money?": "Welcher Domain-Treuhanddienst kostet am wenigsten, und wer verwahrt das Geld?",
+ "Which domain lease-to-own and payment plans are there, and who holds the domain?": "Welche Domain-Mietkauf- und Ratenzahlungspläne gibt es, und wer verwahrt die Domain?"
 }

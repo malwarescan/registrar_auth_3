@@ -34,6 +34,8 @@ const s = (url: string, label: string, status = 200, checked = ANSWERS_CHECKED):
 
 /** Pages re-read with a plain GET on 11 December 2026 for the row tags (citations/tld_hubs/analysis/namemog-tags-2026-12-11/manifest.jsonl). */
 export const TAGS_CHECKED = "2026-12-11";
+/** Pages read for the escrow and lease-to-own comparisons (citations/tld_hubs/analysis/namemog-saw-compare-2026-12-15/manifest.jsonl). */
+export const SAW_COMPARE_CHECKED = "2026-12-14";
 
 export const SRC = {
   afternicSell: s("https://www.afternic.com/sell-domains", "Afternic: Sell your domains (commission rates, $15 minimum)"),
@@ -75,6 +77,19 @@ export const SRC = {
   googleSpam: s("https://developers.google.com/search/docs/essentials/spam-policies", "Google Search Central: Spam policies (expired domain abuse)"),
   icannRenewalFaq: s("https://www.icann.org/resources/pages/domain-name-renewal-expiration-faqs-2018-12-07-en", "ICANN: FAQs for registrants, domain name renewals and expiration", 200, FIRST_READ),
   icannLookup: s("https://lookup.icann.org/", "ICANN Lookup (registration data via RDAP)"),
+  // Escrow and lease-to-own comparison (14 December 2026): plain curl GET, raw HTML + sha256 in
+  // citations/tld_hubs/analysis/namemog-saw-compare-2026-12-15/manifest.jsonl. Saw.com was not requested; its rows use the 8 December fee schedule capture.
+  afternicLeaseToOwn: s("https://www.afternic.com/lease-to-own", "Afternic: Lease to Own (terms up to 60 months, seller commission discounts)", 200, SAW_COMPARE_CHECKED),
+  escrowHolding: s("https://www.escrow.com/domain-name-holding", "Escrow.com: Domain name holding (Holding Fee, 3 months to 5 years)", 200, SAW_COMPARE_CHECKED),
+  escrowHowItWorks: s("https://www.escrow.com/domains/how-it-works", "Escrow.com: How to buy and sell domains (who holds the payment)", 200, SAW_COMPARE_CHECKED),
+  escrowDuration: s("https://www.escrow.com/support/faqs/how-long-does-the-escrow-process-take", "Escrow.com FAQ: How long does the escrow process take?", 200, SAW_COMPARE_CHECKED),
+  atomPaymentPlan: s("https://www.atom.com/help/article/buying-a-domain-on-a-payment-plan", "Atom help: Buying a domain on a payment plan", 200, SAW_COMPARE_CHECKED),
+  atomPaymentPlanTerms: s("https://www.atom.com/help/article/purchasing-a-domain-on-payment-plan-terms-for-buyers", "Atom: Purchasing a domain on a payment plan, terms for buyers", 200, SAW_COMPARE_CHECKED),
+  atomBroker: s("https://www.atom.com/domain-broker", "Atom: Domain broker service ($64 start fee, 10% if landed, escrow handled)", 200, SAW_COMPARE_CHECKED),
+  atomTransfer: s("https://www.atom.com/help/article/how-does-the-domain-transfer-process-work", "Atom help: How does the domain transfer process work?", 200, SAW_COMPARE_CHECKED),
+  sedoTransferHelp: s("https://faq-us.sedo.com/app/answers/detail/a_id/1152", "Sedo FAQ: Does the commission fee include Sedo's help with the transfer?", 200, SAW_COMPARE_CHECKED),
+  sedoBrokerTransfer: s("https://faq-us.sedo.com/app/answers/detail/a_id/1149", "Sedo FAQ: Is the Domain Transfer Service included when working with Sedo's brokers?", 200, SAW_COMPARE_CHECKED),
+  brannansBuy: s("https://www.brannans.com/buy-a-domain/", "Brannans: Buy a domain ($69.99 deposit, 15% commission, Escrow.com)", 200, SAW_COMPARE_CHECKED),
 } as const satisfies Record<string, AnswerSource>;
 
 export type SrcId = keyof typeof SRC;
@@ -102,6 +117,12 @@ const DD_DEPOSIT = "To place a bid of $2,000 or more, a deposit of 10% of the bi
 const SEDO_BUYER =
   "If a buyer uses Sedo's buyer-side brokerage service, the application is approved, and a sales agreement is reached, the buyer will be required to pay a 20% sales commission fee in addition to the agreed purchase price and the brokerage service fee. Keep in mind that if the brokerage process is unsuccessful, the buyer is still liable for the non-refundable $99 brokerage service fee.";
 const SEDO_EXPRESS = "Please note that a 3% express payment fee occurs for amounts over 500 USD/EUR/GBP when using Credit Card, Paypal or Alipay.";
+const ESCROW_HOLDING = "Lease with Purchase (0.01% of the domain value OR minimum of $100) x holding period in months";
+const SAW_PLAN = "Minimum Payment Plan Commission 15% of the sale price plus cost of domain transfer or $250.00 plus cost of domain transfer.";
+const SAW_PLAN_NOTE = "*Minimum payment plan commission is $500.00.";
+const ATOM_BROKER = "A one-time $64 fee to get started — that covers research and broker time. If we land the domain, we charge 10% on top.";
+const BRANNANS = "If the seller agrees to sell the domain, you pay the negotiated sale price plus a 15% commission and fees at Escrow.com to securely transfer the domain to you.";
+const SEDO_BROKER_TRANSFER = "Once an agreement has been reached through the use of Sedo’s brokerage services , Sedo will automatically help facilitate the transfer of funds and the transfer of the domain name; a 20% commission fee applies.";
 const ICANN_RGP =
   "If deleted, the domain name will enter into a redemption period for 30 days, under which it remains available to restore. If it is not restored, the domain name will enter into PendingDelete status for 5 days.";
 
@@ -194,6 +215,21 @@ export const N = {
   dynadotDepositFrom: { n: 2000, unit: "$", src: "dynadotExpiredHelp", quote: DD_DEPOSIT },
   icannRedemption: { n: 30, unit: "days", src: "icannRenewalFaq", quote: ICANN_RGP },
   icannPendingDelete: { n: 5, unit: "days", src: "icannRenewalFaq", quote: ICANN_RGP },
+  afternicLtoMonths: { n: 60, unit: "count", src: "afternicLeaseToOwn", quote: "Lease to Own allows buyers to purchase a domain name over a set term of up to 60 months." },
+  atomPlanMonths: { n: 24, unit: "count", src: "atomPaymentPlan", quote: "Some domains offer payment plans up to a 6 month duration while others may offer extended payment options up to 24 months or above" },
+  atomPlanGraceDays: { n: 10, unit: "days", src: "atomPaymentPlanTerms", quote: "If a payment fails you have 10 days to fix it, or the plan is cancelled and earlier payments are forfeited." },
+  escrowHoldingPct: { n: 0.01, unit: "%", src: "escrowHolding", quote: ESCROW_HOLDING },
+  escrowHoldingMin: { n: 100, unit: "$", src: "escrowHolding", quote: ESCROW_HOLDING },
+  escrowHoldingChange: { n: 250, unit: "$", src: "escrowHolding", quote: "each requested update to the payment schedule will be charged a $250 fee." },
+  escrowHoldingDns: { n: 85, unit: "$", src: "escrowHolding", quote: "Each request for Administrative Changes to the held domain name will be charged a $85 fee." },
+  sawPlanPct: { n: 15, unit: "%", src: "sawFeeSchedule", quote: SAW_PLAN },
+  sawPlanMin: { n: 250, unit: "$", src: "sawFeeSchedule", quote: SAW_PLAN },
+  sawPlanMinNote: { n: 500, unit: "$", src: "sawFeeSchedule", quote: SAW_PLAN_NOTE },
+  atomBrokerFee: { n: 64, unit: "$", src: "atomBroker", quote: ATOM_BROKER },
+  atomBrokerPct: { n: 10, unit: "%", src: "atomBroker", quote: ATOM_BROKER },
+  brannansDeposit: { n: 69.99, unit: "$", src: "brannansBuy", quote: "Your $69.99 deposit secures a dedicated domain broker." },
+  brannansPct: { n: 15, unit: "%", src: "brannansBuy", quote: BRANNANS },
+  sedoBrokerTransferPct: { n: 20, unit: "%", src: "sedoBrokerTransfer", quote: SEDO_BROKER_TRANSFER },
 } as const satisfies Record<string, Num>;
 
 export type NumKey = keyof typeof N;
@@ -296,6 +332,34 @@ export const T = {
     src: "nsSellBlog",
     quote: "(between 3.0-7.5%)",
   },
+  afternicLtoTerm: { value: "Up to 60 months, chosen by the buyer; Buy It Now price $495 to $5,000,000", src: "afternicLeaseToOwn", quote: "Lease to Own allows buyers to purchase a domain name over a set term of up to 60 months. Buyers select the desired term length" },
+  afternicLtoPrice: { value: "Buy It Now price between $495 and $5,000,000", src: "afternicLeaseToOwn", quote: "Place a Buy it Now price between $495 and $5,000,000 on domains within your Afternic portfolio." },
+  afternicLtoBuyerFees: { value: "Buyer: the total cost of the domain plus applicable fees, split over the months chosen", src: "afternicLeaseToOwn", quote: "we automatically split the total cost of the domain (plus applicable fees) over the number of months selected." },
+  afternicLtoSeller: { value: "Seller: standard commission, 5% off for 13–24 months, 10% for 25–36, 15% for 37–60", src: "afternicLeaseToOwn", quote: "Seller commission discount by term length: 2–12 months: no commission discount 13–24 months: 5% discount 25–36 months: 10% discount 37–60 months: 15% discount" },
+  afternicLtoHolds: { value: "Locked while the buyer uses it; transferred to the buyer after the last payment", src: "afternicLeaseToOwn", quote: "buyers can immediately start using the domain during the lease period, but the domain remains in a locked state. After all of the payments are made, the domain is officially transferred to the buyer." },
+  atomPlanTerm: { value: "Up to 6 months on some domains, up to 24 months or above on others", src: "atomPaymentPlan", quote: "Some domains offer payment plans up to a 6 month duration while others may offer extended payment options up to 24 months or above" },
+  atomPlanFirst: { value: "First month's payment billed at setup", src: "atomPaymentPlan", quote: "As soon as you setup the payment plan, we will bill your credit card for the first month's payment." },
+  atomPlanDown: { value: "Down payment where applicable, then monthly installments", src: "atomPaymentPlanTerms", quote: "You agree to pay the total purchase price for the domain through a down payment (if applicable) and monthly installments" },
+  atomPlanFees: { value: "No additional charge in most cases; a small administrative fee may apply on plans of 12 months or longer; no early-payoff fee", src: "atomPaymentPlan", quote: "In most cases, there is no additional charge for monthly payments. However, if you choose an extended payment plan of 12 months or longer, a small administrative fee may apply." },
+  atomPlanHolds: { value: "Atom: an Atom-managed account under Atom's sole custody until paid in full; the buyer can update DNS", src: "atomPaymentPlanTerms", quote: "we will place the domain in an Atom-managed registrar account and allow you to update its DNS settings. The domain will remain under Atom’s sole custody and control until the full purchase price is paid in full." },
+  escrowHoldingTerm: { value: "3 months to 5 years", src: "escrowHolding", quote: "Domain holding service transactions have a term minimum of three months and a maximum of five years." },
+  escrowHoldingFirst: { value: "First payment set in the holding agreement; released to the seller once the domain is locked in Escrow.com's account", src: "escrowHolding", quote: "When the domain(s) are received and locked in our account, the parties are notified and the first payment is released to the Seller" },
+  escrowHoldingHolds: { value: "Escrow.com: the seller transfers the domain to Escrow.com's account", src: "escrowHolding", quote: "When we receive the first payment, Escrow.com prompts the Seller to transfer the domain(s) to our account." },
+  sawPlanLines: { value: "Seller payment-plan commission, as the fee schedule lists it: \"Minimum Payment Plan Commission 15% of the sale price plus cost of domain transfer or $250.00 plus cost of domain transfer.\" and \"*Minimum payment plan commission is $500.00.\"", src: "sawFeeSchedule", quote: "Minimum Payment Plan Commission 15% of the sale price plus cost of domain transfer or $250.00 plus cost of domain transfer. Premium Brokerage Services 15% of the sale price or $250.00 whichever is higher. *Minimum payment plan commission is $500.00." },
+  sawTxFees: { value: "Prices are not inclusive of bank, processing, currency risk or other transaction fees", src: "sawFeeSchedule", quote: "All prices are not inclusive of bank, processing, currency risk or other transaction fees." },
+  escrowFundsHeld: { value: "Escrow.com: the buyer pays Escrow.com, which releases the funds once the transfer is verified or the inspection period ends", src: "escrowHowItWorks", quote: "When Escrow.com can verify the domain has been transferred to the Buyer or the inspection period has ended, Escrow.com releases the funds to the Seller from the escrow account." },
+  escrowTimeline: { value: "Most transactions complete within 1 to 20 business days", src: "escrowDuration", quote: "While most transactions are completed within 1 to 20 business days" },
+  sedoFundsHeld: { value: "Sedo: the buyer pays into Sedo's account; funds go to the seller, less commission, once new ownership is confirmed", src: "sedoTransferHelp", quote: "1. The buyer makes payment to Sedo’s account. 2. The buyer initiates the transfer request. 3. The seller accepts the transfer request. 4. New ownership of the domain is confirmed. 5. Funds are issued to the seller, less any commission fees." },
+  sedoBrokerFunds: { value: "Sedo facilitates the transfer of the funds and of the domain", src: "sedoBrokerTransfer", quote: SEDO_BROKER_TRANSFER },
+  sedoTransferIncluded: { value: "Transfer Service included at no charge", src: "sedoPriceList", quote: "Our Transfer Services are included at no charge." },
+  afternicFundsHeld: { value: "Buyer completes payment; with Fast Transfer the domain moves and the seller's payout is released", src: "afternicFastTransfer", quote: "You get paid faster as soon as the buyer completes payment, the domain transfers immediately and your payout is released." },
+  afternicTimeline: { value: "Fast Transfer: the domain moves to the buyer instantly", src: "afternicFastTransfer", quote: "When a domain with Fast Transfer enabled is sold, the domain is transferred to the buyer instantly." },
+  atomFundsHeld: { value: "Atom verifies the buyer's payment, then transfers the domain", src: "atomTransfer", quote: "After verifying your payment, the domain is typically transferred into your Atom managed registrar account within a few hours." },
+  atomTimeline: { value: "Typically within a few hours of the payment being verified", src: "atomTransfer", quote: "After verifying your payment, the domain is typically transferred into your Atom managed registrar account within a few hours." },
+  atomBrokerFunds: { value: "Atom handles negotiation, escrow, payment and transfer", src: "atomBroker", quote: "Negotiation, escrow, payment, and transfer — all handled in one place." },
+  atomBrokerTimeline: { value: "Most deals take two to eight weeks", src: "atomBroker", quote: "Most deals take two to eight weeks." },
+  brannansFunds: { value: "Escrow.com: Brannans closes through Escrow.com", src: "brannansBuy", quote: "We find the owner, make contact anonymously, negotiate the price, and close through Escrow.com." },
+  brannansTimeline: { value: "Typically two to six weeks from first contact to closing", src: "brannansBuy", quote: "The process typically takes two to six weeks from first contact to closing." },
   googleExpiredAbuse: {
     value: "Buying an expired domain mainly to rank low-value content on its old reputation is expired domain abuse",
     src: "googleSpam",
