@@ -141,7 +141,7 @@ const cell = (t: string) => t.replace(/\|/g, "\\|").replace(/\n/g, " ");
 export function answerToMarkdown(a: Answer): string {
   const site = getSiteUrl();
   const up = pillar(a.pillar);
-  const cols = ["Marketplace", ...a.columns, "Checked", "Source"];
+  const cols = [a.rowHeader ?? "Marketplace", ...a.columns, "Checked", "Source"];
   const parts = [
     `# ${a.question}`,
     `Source: ${site}${answerPath(a.slug)} · Updated ${fmtDate(a.dateModified)}`,

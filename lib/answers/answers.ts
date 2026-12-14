@@ -5,7 +5,7 @@
  * sentence may only use the numbers its `uses` list names (plus `derived` values computed here from them).
  * Rows are alphabetical. NameSilo (the operator) gets the same rule as everyone else, Not-verified cells included.
  */
-import { N, NOT_VERIFIED, SRC, T, ANSWERS_CHECKED, ANSWERS_PUBLISHED, fmt, fmtDate, type NumKey, type SrcId } from "./facts";
+import { N, NOT_VERIFIED, SRC, T, ANSWERS_CHECKED, ANSWERS_PUBLISHED, SAW_COMPARE_CHECKED, fmt, fmtDate, type NumKey, type SrcId } from "./facts";
 import { LOWEST_LISTING_PCT, MARKETPLACES as MP, combined } from "@/lib/tags/marketplace";
 import { computeTags, planBadges, tagSummaries, type BadgePlan, type TagCols, type TagInput, type TagSlug } from "@/lib/tags/tags";
 import { BLOG_POSTS, blogPostPath } from "@/lib/blog/posts";
@@ -33,7 +33,8 @@ export const PILLARS: Pillar[] = [
 export const pillar = (id: PillarId) => PILLARS.find((p) => p.id === id)!;
 
 /** `tag`: the row's tag input (lib/tags), set by applyRowTags below; its evidence pages are added to `sources`. */
-export type EvidenceRow = { name: string; cells: string[]; sources: SrcId[]; tag?: TagInput };
+/** `sortValue`: the computed number the row is ordered by on pages with `rowOrder` (ascending; ties alphabetical). */
+export type EvidenceRow = { name: string; cells: string[]; sources: SrcId[]; tag?: TagInput; sortValue?: number };
 export type AnswerFaq = { q: string; a: string };
 
 export type Answer = {
@@ -55,6 +56,12 @@ export type Answer = {
   tableDerived?: number[];
   tableHeading: string;
   tableCaption: string;
+  /** Header of the first column (default "Marketplace"). */
+  rowHeader?: string;
+  /** Pages ordered by a computed number instead of alphabetically: the rule, as the caption states it. */
+  rowOrder?: string;
+  /** Check date the answer sentence prints, when it differs from ANSWERS_CHECKED. */
+  checked?: string;
   /** Columns between the row name and the Checked/Source columns. */
   columns: string[];
   rows: EvidenceRow[];
@@ -190,6 +197,106 @@ export const EXAMPLE_SALE = 5000;
 export const SMALL_SALE = 100;
 const keep = (pctKey: NumKey) => EXAMPLE_SALE * (1 - N[pctKey].n / 100);
 const usd = (n: number) => `$${n.toLocaleString("en-US", { maximumFractionDigits: 2 })}`;
+
+
+/* ------------------------------------------------------------------ escrow and lease-to-own comparisons (14 December 2026) */
+
+/** Illustrative agreed prices for the escrow comparison (inputs, not valuations). */
+export const ESCROW_PRICES = [2000, 10000, 30000] as const;
+const ESCROW_SORT_PRICE = 10000;
+const r2 = (n: number) => Math.round(n * 100) / 100;
+const pctOf = (price: number, key: NumKey) => r2((price * N[key].n) / 100);
+/** Escrow.com standard fee: the tier's rate, at least the tier's minimum (tiers up to $50,000). */
+export const escrowComFee = (price: number) =>
+  price <= N.escrowT1Max.n ? Math.max(pctOf(price, "escrowT1Pct"), N.escrowT1Min.n) : Math.max(pctOf(price, "escrowT2Pct"), N.escrowT2Min.n);
+/** What each closing route charges on a deal at `price`, from its own stated rate, fee and minimum. */
+export const ESCROW_ROUTES: { name: string; cost: (price: number) => number }[] = [
+  { name: "Escrow.com standard escrow", cost: escrowComFee },
+  { name: "Atom marketplace (Standard listing)", cost: (p) => pctOf(p, "atomStandard") },
+  { name: "Atom domain broker", cost: (p) => r2(N.atomBrokerFee.n + pctOf(p, "atomBrokerPct")) },
+  { name: "Afternic (a GoDaddy brand; dan.com redirects here)", cost: (p) => Math.max(pctOf(p, "afternicBasicNs"), N.afternicMin.n) },
+  { name: "Sedo marketplace", cost: (p) => pctOf(p, "sedoStandard") },
+  { name: "Saw.com buyer brokerage", cost: (p) => r2(N.sawBuyerFee.n + Math.max(pctOf(p, "sawBuyer"), N.sawBuyerMin.n)) },
+  { name: "Brannans (closes through Escrow.com)", cost: (p) => r2(N.brannansDeposit.n + pctOf(p, "brannansPct") + escrowComFee(p)) },
+  { name: "Sedo buyer brokerage", cost: (p) => r2(N.sedoBuyerBrokerFee.n + pctOf(p, "sedoBuyerBrokerPct")) },
+];
+const routeCost = (name: string, price = ESCROW_SORT_PRICE) => ESCROW_ROUTES.find((r) => r.name === name)!.cost(price);
+const money2 = (n: number) => `$${n.toLocaleString("en-US", { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 })}`;
+const atPrices = (name: string) => ESCROW_PRICES.map((p) => money2(routeCost(name, p))).join(" / ");
+const escrowRow = (name: string, cells: [string, string, string], sources: SrcId[]): EvidenceRow => ({
+  name,
+  cells: [cells[0], atPrices(name), cells[1], cells[2]],
+  sources,
+  sortValue: routeCost(name),
+});
+const byCost = (rows: EvidenceRow[]) => [...rows].sort((a, b) => a.sortValue! - b.sortValue! || a.name.localeCompare(b.name));
+const ESCROW_ROWS = byCost([
+  escrowRow("Escrow.com standard escrow", [
+    `${fmt("escrowT1Pct")} (minimum ${fmt("escrowT1Min")}) up to ${fmt("escrowT1Max")}; ${fmt("escrowT2Pct")} (minimum ${fmt("escrowT2Min")}) up to ${fmt("escrowT2Max")}. ${T.escrowWhoPays.value}`,
+    T.escrowFundsHeld.value,
+    T.escrowTimeline.value,
+  ], ["escrowFees", "escrowWhoPays", "escrowHowItWorks", "escrowDuration"]),
+  escrowRow("Atom marketplace (Standard listing)", [`Seller commission ${fmt("atomStandard")} (Standard) to ${fmt("atomPremiumHigh")} (Premium)`, T.atomFundsHeld.value, T.atomTimeline.value], ["atomSellerTerms", "atomTransfer"]),
+  escrowRow("Atom domain broker", [`Buyer: ${fmt("atomBrokerFee")} to start, plus ${fmt("atomBrokerPct")} if Atom lands the domain`, T.atomBrokerFunds.value, T.atomBrokerTimeline.value], ["atomBroker"]),
+  escrowRow("Afternic (a GoDaddy brand; dan.com redirects here)", [
+    `Seller commission ${fmt("afternicBasicNs")} (Basic with GoDaddy Aftermarket nameservers) to ${fmt("afternicBoost")}; ${fmt("afternicMin")} minimum`,
+    T.afternicFundsHeld.value,
+    T.afternicTimeline.value,
+  ], ["afternicSell", "afternicFastTransfer", "afternicAbout", "danCom"]),
+  escrowRow("Sedo marketplace", [`Seller commission ${fmt("sedoStandard")}, no minimum on .com; ${T.sedoTransferIncluded.value}; the buyer pays the agreed price`, T.sedoFundsHeld.value, NOT_VERIFIED], ["sedoMls", "sedoPriceList", "sedoTransferHelp", "sedoBuyerCost"]),
+  escrowRow("Saw.com buyer brokerage", [
+    `Buyer: ${fmt("sawBuyer")} plus a ${fmt("sawBuyerFee")} consultative fee, or ${fmt("sawBuyerMin")} plus that fee if higher. ${T.sawTxFees.value}`,
+    NOT_VERIFIED,
+    NOT_VERIFIED,
+  ], ["sawFeeSchedule"]),
+  escrowRow("Brannans (closes through Escrow.com)", [`Buyer: ${fmt("brannansDeposit")} deposit, plus ${fmt("brannansPct")} commission and Escrow.com's fees`, T.brannansFunds.value, T.brannansTimeline.value], ["brannansBuy", "escrowFees"]),
+  escrowRow("Sedo buyer brokerage", [`Buyer: ${fmt("sedoBuyerBrokerFee")} service fee, plus ${fmt("sedoBuyerBrokerPct")} commission on a deal`, T.sedoBrokerFunds.value, NOT_VERIFIED], ["sedoBuyerCost", "sedoBrokerTransfer"]),
+]);
+const ESCROW_TABLE_NUMS = [...ESCROW_PRICES, ...ESCROW_ROUTES.flatMap((r) => ESCROW_PRICES.map((p) => r.cost(p)))];
+export const escrowRank = (name: string) => ESCROW_ROWS.findIndex((r) => r.name === name) + 1;
+
+/** Lease-to-own: order by the longest term each service states, in months (Escrow.com's five years = 60). Longest first. */
+const ESCROW_HOLDING_MONTHS = 5 * 12;
+const LTO_EXAMPLE_MONTHS = 12;
+const ltoHoldingFee = r2(Math.max(pctOf(ESCROW_SORT_PRICE, "escrowHoldingPct"), N.escrowHoldingMin.n) * LTO_EXAMPLE_MONTHS);
+const ltoHoldingTotal = r2(ltoHoldingFee + escrowComFee(ESCROW_SORT_PRICE));
+const ltoRow = (r: EvidenceRow & { months?: number }): EvidenceRow => ({ name: r.name, cells: r.cells, sources: r.sources, sortValue: r.months === undefined ? Number.MAX_SAFE_INTEGER : -r.months });
+const LTO_ROWS = byCost([
+  ltoRow({
+    name: "Afternic (a GoDaddy brand; dan.com redirects here)",
+    months: N.afternicLtoMonths.n,
+    cells: [T.afternicLtoTerm.value, NOT_VERIFIED, `${T.afternicLtoBuyerFees.value}. ${T.afternicLtoSeller.value}`, T.afternicLtoHolds.value],
+    sources: ["afternicLeaseToOwn", "afternicAbout", "danCom"],
+  }),
+  ltoRow({
+    name: "Atom",
+    months: N.atomPlanMonths.n,
+    cells: [T.atomPlanTerm.value, T.atomPlanFirst.value, T.atomPlanFees.value, T.atomPlanHolds.value],
+    sources: ["atomPaymentPlan", "atomPaymentPlanTerms"],
+  }),
+  ltoRow({
+    name: "Escrow.com domain holding",
+    months: ESCROW_HOLDING_MONTHS,
+    cells: [
+      T.escrowHoldingTerm.value,
+      T.escrowHoldingFirst.value,
+      `Lease with purchase: ${fmt("escrowHoldingPct")} of the domain value or ${fmt("escrowHoldingMin")} minimum, per month, plus the standard escrow fee (${money2(ltoHoldingTotal)} on ${money2(ESCROW_SORT_PRICE)} over ${LTO_EXAMPLE_MONTHS} months); ${fmt("escrowHoldingChange")} per schedule change, ${fmt("escrowHoldingDns")} per DNS change`,
+      T.escrowHoldingHolds.value,
+    ],
+    sources: ["escrowHolding", "escrowFees"],
+  }),
+  ltoRow({ name: "Saw.com", cells: [NOT_VERIFIED, NOT_VERIFIED, T.sawPlanLines.value, NOT_VERIFIED], sources: ["sawFeeSchedule"] }),
+]);
+export const ltoRank = (name: string) => LTO_ROWS.findIndex((r) => r.name === name) + 1;
+const COMPARE_DATE = fmtDate(SAW_COMPARE_CHECKED);
+const CMP = {
+  escrow: routeCost("Escrow.com standard escrow"),
+  atomMkt: routeCost("Atom marketplace (Standard listing)"),
+  afternic: routeCost("Afternic (a GoDaddy brand; dan.com redirects here)"),
+  atomBroker: routeCost("Atom domain broker"),
+  sedoBroker: routeCost("Sedo buyer brokerage"),
+  saw: routeCost("Saw.com buyer brokerage"),
+};
 
 /* ------------------------------------------------------------------ pages */
 
@@ -553,7 +660,7 @@ export const ANSWERS: Answer[] = [
         a: `A broker helps when the owner is unknown or not answering, and it hides your identity. It costs more than a listing: Sedo's buyer-side brokerage is ${fmt("sedoBuyerBrokerPct")} on top of the price plus a ${fmt("sedoBuyerBrokerFee")} fee you lose if no deal is reached.`,
       },
     ],
-    related: ["which-marketplaces-sell-domain-names", "where-can-i-buy-expired-or-aged-domains", "where-can-i-sell-my-domain-name"],
+    related: ["domain-escrow-services-compared", "domain-lease-to-own-and-payment-plans-compared", "which-marketplaces-sell-domain-names", "where-can-i-buy-expired-or-aged-domains"],
     datePublished: ANSWERS_PUBLISHED,
     dateModified: ANSWERS_CHECKED,
   },
@@ -627,7 +734,7 @@ export const ANSWERS: Answer[] = [
         a: `Sedo says buyers on its standard marketplace pay only the agreed price, plus a ${fmt("sedoExpressPct")} express fee over ${fmt("sedoExpressOver")} USD/EUR/GBP by card, PayPal or Alipay. The table shows a buyer fee only where a page we could read states one.`,
       },
     ],
-    related: ["how-do-i-buy-a-domain-that-is-already-registered", "where-can-i-buy-expired-or-aged-domains", "where-can-i-sell-my-domain-name"],
+    related: ["how-do-i-buy-a-domain-that-is-already-registered", "domain-lease-to-own-and-payment-plans-compared", "domain-escrow-services-compared", "where-can-i-buy-expired-or-aged-domains"],
     datePublished: ANSWERS_PUBLISHED,
     dateModified: ANSWERS_CHECKED,
   },
@@ -695,6 +802,97 @@ export const ANSWERS: Answer[] = [
     related: ["which-marketplaces-sell-domain-names", "how-do-i-buy-a-domain-that-is-already-registered", "where-can-i-sell-my-domain-name"],
     datePublished: ANSWERS_PUBLISHED,
     dateModified: ANSWERS_CHECKED,
+  },
+  {
+    slug: "domain-escrow-services-compared",
+    question: "Which domain escrow service costs least, and who holds the money?",
+    metaTitle: "Domain Escrow Compared: Fees on $2,000, $10,000 and $30,000, Who Holds the Funds",
+    metaDescription:
+      "Escrow.com, Sedo, Afternic (dan.com), Atom and broker-handled closings at Atom, Saw.com, Brannans and Sedo: the fee on a $2,000, $10,000 and $30,000 deal, who holds the money and the stated timeline, from each service's own pages.",
+    pillar: "buy",
+    promptIds: [],
+    checked: SAW_COMPARE_CHECKED,
+    uses: ["escrowT2Pct"],
+    derived: [ESCROW_SORT_PRICE, CMP.escrow, CMP.atomMkt, CMP.afternic, CMP.atomBroker, CMP.sedoBroker, CMP.saw],
+    tableDerived: ESCROW_TABLE_NUMS,
+    answer: `Checked ${COMPARE_DATE}, Escrow.com's standard fee is the lowest cost here to close a ${money2(ESCROW_SORT_PRICE)} domain deal: ${money2(CMP.escrow)} (${fmt("escrowT2Pct")}), paid by whichever side the two agree. Marketplace checkout costs the seller ${money2(CMP.atomMkt)} (Atom Standard) to ${money2(CMP.afternic)} (Afternic, Sedo); broker-handled deals cost ${money2(CMP.atomBroker)} (Atom) to ${money2(CMP.sedoBroker)} (Sedo), Saw.com ${money2(CMP.saw)}.`,
+    tableHeading: "Escrow and closing fees, who holds the funds, and timelines",
+    tableCaption: `Fee on a $2,000 / $10,000 / $30,000 deal, computed from each service's stated rate, fixed fee and minimum (the lower end where a page gives a range), checked ${COMPARE_DATE} (Saw.com: fee schedule read 9 December 2026). Rows sorted by the fee on ${money2(ESCROW_SORT_PRICE)}, lowest first.`,
+    rowHeader: "Route",
+    rowOrder: `Sorted by the computed fee on a ${money2(ESCROW_SORT_PRICE)} deal, lowest first.`,
+    columns: ["Fee terms and who pays", "Fee on $2,000 / $10,000 / $30,000", "Who holds the funds", "Stated timeline"],
+    rows: ESCROW_ROWS,
+    notes: [
+      `If buyer and seller have already agreed a price, Escrow.com is the neutral holder: the buyer pays Escrow.com, the seller transfers the domain, and Escrow.com releases the money once the transfer is verified. Its fee is ${fmt("escrowT1Pct")} (minimum ${fmt("escrowT1Min")}) up to ${fmt("escrowT1Max")} and ${fmt("escrowT2Pct")} (minimum ${fmt("escrowT2Min")}) up to ${fmt("escrowT2Max")}.`,
+      `If the name is listed on a marketplace, the marketplace takes the payment and the seller's commission covers the closing: Sedo's buyer pays the agreed price into Sedo's account, and Afternic releases the seller's payout once a Fast Transfer domain moves.`,
+      `If you need someone to find and negotiate with the owner, a broker's fee includes the closing: Atom handles escrow itself, Brannans closes through Escrow.com with the buyer paying Escrow.com's fees on top, and Sedo's brokers facilitate the transfer of funds and the domain.`,
+    ],
+    faqs: [
+      {
+        q: "Who holds the money in a domain escrow?",
+        a: "At Escrow.com the buyer pays Escrow.com, which releases the funds to the seller once it verifies the transfer or the inspection period ends. On Sedo the buyer pays into Sedo's account, and Sedo issues the funds, less commission, after confirming the new ownership.",
+      },
+      {
+        q: "How long does domain escrow take?",
+        a: "Escrow.com says most transactions complete within 1 to 20 business days. Afternic's Fast Transfer moves the domain instantly once the buyer pays, Atom typically transfers within a few hours of verifying payment, and broker deals take two to eight weeks at Atom and two to six at Brannans.",
+      },
+      {
+        q: "Does a domain broker handle the escrow?",
+        a: `Atom says it handles negotiation, escrow, payment and transfer; Sedo's brokers facilitate the transfer of funds and the domain for a ${fmt("sedoBrokerTransferPct")} commission; Brannans closes through Escrow.com. Saw.com's fee schedule lists buyer brokerage at ${fmt("sawBuyer")} plus a ${fmt("sawBuyerFee")} consultative fee, ${fmt("sawBuyerMin")} minimum.`,
+      },
+      {
+        q: "What does Escrow.com charge on a $30,000 domain?",
+        a: `${money2(escrowComFee(30000))}: ${fmt("escrowT2Pct")} with a ${fmt("escrowT2Min")} minimum on deals above ${fmt("escrowT1Max")} up to ${fmt("escrowT2Max")}. Below that the rate is ${fmt("escrowT1Pct")} with a ${fmt("escrowT1Min")} minimum, so a $2,000 deal costs ${money2(escrowComFee(2000))}. Buyer and seller choose who pays: either one, or half each.`,
+      },
+    ],
+    related: ["how-do-i-buy-a-domain-that-is-already-registered", "domain-lease-to-own-and-payment-plans-compared", "which-marketplaces-sell-domain-names"],
+    datePublished: SAW_COMPARE_CHECKED,
+    dateModified: SAW_COMPARE_CHECKED,
+  },
+  {
+    slug: "domain-lease-to-own-and-payment-plans-compared",
+    question: "Which domain lease-to-own and payment plans are there, and who holds the domain?",
+    metaTitle: "Domain Lease to Own and Payment Plans Compared: Term, Down Payment, Fees, Who Holds the Domain",
+    metaDescription:
+      "Afternic (dan.com and GoDaddy's marketplace), Atom, Escrow.com domain holding and Saw.com payment plans: the longest term, down payment, fees and who holds the domain until the last payment, from each service's own pages.",
+    pillar: "buy",
+    promptIds: [],
+    checked: SAW_COMPARE_CHECKED,
+    uses: ["afternicLtoMonths", "atomPlanMonths", "escrowHoldingMin", "sawPlanPct"],
+    answer: `Checked ${COMPARE_DATE}: Afternic (a GoDaddy brand that dan.com redirects to) and Escrow.com's domain holding allow the longest payment plans, up to ${fmt("afternicLtoMonths")} months; Atom offers up to ${fmt("atomPlanMonths")} months or above and keeps the domain until it is paid. Escrow.com charges at least ${fmt("escrowHoldingMin")} a month plus its escrow fee; Saw.com charges sellers a ${fmt("sawPlanPct")} payment-plan commission.`,
+    tableHeading: "Lease-to-own and payment plans: term, down payment, fees, who holds the domain",
+    tableCaption: `Checked ${COMPARE_DATE} (Saw.com: fee schedule read 9 December 2026). Rows sorted by the longest term each service states, in months (Escrow.com's five years = ${ESCROW_HOLDING_MONTHS}), longest first.`,
+    rowHeader: "Service",
+    rowOrder: "Sorted by the longest stated term in months, longest first.",
+    columns: ["Term", "Down payment", "Fees", "Who holds the domain"],
+    tableDerived: [ltoHoldingTotal, ESCROW_SORT_PRICE, LTO_EXAMPLE_MONTHS],
+    rows: LTO_ROWS,
+    notes: [
+      `If you want to use the domain during the plan, Afternic lets the buyer use it while it stays locked, and Atom lets the buyer update DNS after the first payment while the domain stays in an Atom-managed account.`,
+      `If the seller is not on a marketplace, Escrow.com's domain holding service keeps the domain in Escrow.com's account while the buyer pays: ${fmt("escrowHoldingPct")} of the value or ${fmt("escrowHoldingMin")} minimum per month, plus the standard escrow fee. On ${money2(ESCROW_SORT_PRICE)} over ${LTO_EXAMPLE_MONTHS} months that is ${money2(ltoHoldingTotal)}.`,
+      `If a payment fails at Atom, the buyer has ${fmt("atomPlanGraceDays")} days to fix it before the plan is cancelled and earlier payments are forfeited.`,
+    ],
+    faqs: [
+      {
+        q: "Who owns the domain during a lease-to-own plan?",
+        a: "The buyer pays first and owns it after the last payment. Afternic keeps the domain locked while the buyer uses it, Atom keeps it in an Atom-managed account under its sole custody, and Escrow.com holds it in its own account; each transfers it after the final payment.",
+      },
+      {
+        q: "What happens if I miss a payment on an Atom payment plan?",
+        a: `Atom's buyer terms give you ${fmt("atomPlanGraceDays")} days to fix a failed payment; after that the plan is cancelled and earlier payments are forfeited. Payments are non-refundable, and you can pay off the balance early at any time with no early-payoff fee.`,
+      },
+      {
+        q: "What does Escrow.com's domain holding cost?",
+        a: `Lease with purchase costs ${fmt("escrowHoldingPct")} of the domain value or a ${fmt("escrowHoldingMin")} minimum per month, plus the standard escrow fee. On ${money2(ESCROW_SORT_PRICE)} over ${LTO_EXAMPLE_MONTHS} months that is ${money2(ltoHoldingTotal)} in all; each schedule change costs ${fmt("escrowHoldingChange")}.`,
+      },
+      {
+        q: "Does Saw.com offer payment plans?",
+        a: `Saw.com's fee schedule lists a payment plan commission for sellers: ${fmt("sawPlanPct")} of the sale price plus the cost of the domain transfer, or ${fmt("sawPlanMin")} plus that cost, and notes that the minimum payment plan commission is ${fmt("sawPlanMinNote")}.`,
+      },
+    ],
+    related: ["domain-escrow-services-compared", "which-marketplaces-sell-domain-names", "how-do-i-buy-a-domain-that-is-already-registered"],
+    datePublished: SAW_COMPARE_CHECKED,
+    dateModified: SAW_COMPARE_CHECKED,
   },
 ];
 

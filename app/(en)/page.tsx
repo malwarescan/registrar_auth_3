@@ -90,6 +90,8 @@ const MARKET_LINKS = [
   { situation: "Hiring a broker", href: "/blog/premium-domain-brokers-compared", label: "Premium domain brokers compared: fees, minimums and escrow" },
   { situation: "Paying or receiving a broker fee", href: "/blog/domain-broker-fees-buyer-and-seller", label: "Domain broker fees: what a buyer or a seller pays" },
   { situation: "The name you want is registered", href: "/answers/how-do-i-buy-a-domain-that-is-already-registered", label: "How do I buy a domain that is already registered?" },
+  { situation: "Paying through escrow", href: "/answers/domain-escrow-services-compared", label: "Which domain escrow service costs least, and who holds the money?" },
+  { situation: "Paying in installments", href: "/answers/domain-lease-to-own-and-payment-plans-compared", label: "Which domain lease-to-own and payment plans are there, and who holds the domain?" },
   { situation: "Shopping listed names", href: "/answers/which-marketplaces-sell-domain-names", label: "Which marketplaces sell domain names?" },
   { situation: "Buying an expired or aged name", href: "/answers/where-can-i-buy-expired-or-aged-domains", label: "Where can I buy expired or aged domains?" },
   { situation: "The owner is hidden in WHOIS", href: "/blog/reach-a-domain-owner-when-whois-is-redacted", label: "How to reach a domain owner when WHOIS is redacted" },

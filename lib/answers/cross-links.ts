@@ -9,15 +9,15 @@ import { BLOG_POSTS, blogPostPath, listPosts } from "@/lib/blog/posts";
 
 /** Page path (blog post or guide) -> answers that answer a question the page raises, most relevant first. */
 export const PAGE_ANSWERS: Record<string, string[]> = {
-  "/blog/premium-domain-brokers-compared": ["where-can-i-sell-my-domain-name", "how-do-i-buy-a-domain-that-is-already-registered", "which-marketplace-has-the-lowest-commission-for-selling-domains"],
+  "/blog/premium-domain-brokers-compared": ["where-can-i-sell-my-domain-name", "how-do-i-buy-a-domain-that-is-already-registered", "domain-escrow-services-compared", "which-marketplace-has-the-lowest-commission-for-selling-domains"],
   "/blog/domain-broker-fees-buyer-and-seller": ["how-do-i-buy-a-domain-that-is-already-registered", "which-marketplace-has-the-lowest-commission-for-selling-domains", "where-can-i-sell-my-domain-name", "which-marketplaces-sell-domain-names"],
   "/blog/domain-flipping-sell-through-break-even": ["which-marketplace-has-the-lowest-commission-for-selling-domains", "sedo-vs-dynadot-vs-afternic", "where-can-i-sell-my-domain-name"],
   "/blog/what-a-domain-is-worth-2026-reported-sales": ["where-can-i-sell-my-domain-name", "sedo-vs-dynadot-vs-afternic", "which-marketplaces-sell-domain-names"],
   "/blog/premium-domain-price-renewal-10-year-cost": ["which-marketplaces-sell-domain-names", "how-do-i-buy-a-domain-that-is-already-registered"],
   "/blog/parked-domain-meaning-for-sale-parking-revenue": ["how-do-i-buy-a-domain-that-is-already-registered", "where-can-i-buy-expired-or-aged-domains", "where-can-i-sell-my-domain-name"],
   "/blog/domain-taken-which-route-to-take": ["how-do-i-buy-a-domain-that-is-already-registered", "where-can-i-buy-expired-or-aged-domains", "which-marketplaces-sell-domain-names"],
-  "/blog/buy-listed-domain-buy-now-lease-to-own-or-broker": ["which-marketplaces-sell-domain-names", "how-do-i-buy-a-domain-that-is-already-registered"],
-  "/blog/paying-for-a-domain-through-escrow": ["how-do-i-buy-a-domain-that-is-already-registered", "which-marketplaces-sell-domain-names"],
+  "/blog/buy-listed-domain-buy-now-lease-to-own-or-broker": ["domain-lease-to-own-and-payment-plans-compared", "domain-escrow-services-compared", "which-marketplaces-sell-domain-names", "how-do-i-buy-a-domain-that-is-already-registered"],
+  "/blog/paying-for-a-domain-through-escrow": ["domain-escrow-services-compared", "domain-lease-to-own-and-payment-plans-compared", "how-do-i-buy-a-domain-that-is-already-registered", "which-marketplaces-sell-domain-names"],
   "/blog/udrp-or-buy-the-domain": ["how-do-i-buy-a-domain-that-is-already-registered"],
   "/blog/reach-a-domain-owner-when-whois-is-redacted": ["how-do-i-buy-a-domain-that-is-already-registered"],
   "/blog/who-owns-this-domain-what-a-lookup-shows": ["how-do-i-buy-a-domain-that-is-already-registered"],
@@ -36,6 +36,8 @@ export const ANSWER_POSTS: Record<string, string[]> = {
   "how-do-i-buy-a-domain-that-is-already-registered": ["domain-taken-which-route-to-take", "reach-a-domain-owner-when-whois-is-redacted", "domain-broker-fees-buyer-and-seller", "paying-for-a-domain-through-escrow"],
   "which-marketplaces-sell-domain-names": ["buy-listed-domain-buy-now-lease-to-own-or-broker", "premium-domain-price-renewal-10-year-cost", "domain-broker-fees-buyer-and-seller"],
   "where-can-i-buy-expired-or-aged-domains": ["domain-taken-which-route-to-take", "parked-domain-meaning-for-sale-parking-revenue"],
+  "domain-escrow-services-compared": ["paying-for-a-domain-through-escrow", "domain-broker-fees-buyer-and-seller", "premium-domain-brokers-compared"],
+  "domain-lease-to-own-and-payment-plans-compared": ["buy-listed-domain-buy-now-lease-to-own-or-broker", "paying-for-a-domain-through-escrow"],
 };
 
 /** Answers linked from a blog post or guide: the pillar's own answers first, then PAGE_ANSWERS, each once. */
