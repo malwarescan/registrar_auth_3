@@ -325,7 +325,7 @@ export const ANSWERS: Answer[] = [
       `If you already have a buyer, a payment link costs less than a listing: Dynadot's Pay Link is ${fmt("dynadotPayLink")}, and Atom's seller terms put AtomPay at ${fmt("atomPay")}. Escrow.com charges ${fmt("escrowT1Pct")} (minimum ${fmt("escrowT1Min")}) up to ${fmt("escrowT1Max")}, split as the two parties agree.`,
       `If the name will sell cheaply, the minimum matters more than the rate: on a ${usd(SMALL_SALE)} sale Afternic's ${fmt("afternicMin")} minimum is ${(N.afternicMin.n / SMALL_SALE) * 100}% of the price, and Atom takes no retail sale under ${fmt("atomRetailMin")}.`,
       `If you want buyers to pay monthly, Afternic's Lease to Own runs up to ${fmt("afternicLtoMonths")} months, NameSilo Marketplace lets the seller set a plan's maximum length and minimum down payment, and Saw.com's Domain Management Service holds the domain while the buyer pays, for a minimum plan commission of ${fmt("sawPlanPct")} plus transfer cost or ${fmt("sawPlanMin")} plus that cost on self brokerage (${fmt("sawPlanMinNote")} on premium brokerage).`,
-      `Freshness: every marketplace page that answered a plain request on ${DATE} was re-read that day and its rates matched the earlier read. NameSilo's and Saw.com's pages refuse automated requests, so their rows keep the earlier read dated in the Checked column.`,
+      `Freshness: the Checked column shows the date each row's pages were last read; the pages re-read on ${DATE} matched the earlier read.`,
     ],
     noteSources: ["afternicLeaseToOwn", "nsMarketplace", "sawTerms"],
     faqs: [
@@ -737,7 +737,7 @@ export const ANSWERS: Answer[] = [
       },
       {
         q: "Do buyers pay a fee on domain marketplaces?",
-        a: `Sedo says buyers on its standard marketplace pay only the agreed price, plus a ${fmt("sedoExpressPct")} express fee over ${fmt("sedoExpressOver")} USD/EUR/GBP by card, PayPal or Alipay. The table shows a buyer fee only where a page we could read states one.`,
+        a: `Sedo says buyers on its standard marketplace pay only the agreed price, plus a ${fmt("sedoExpressPct")} express fee over ${fmt("sedoExpressOver")} USD/EUR/GBP by card, PayPal or Alipay.`,
       },
     ],
     related: ["how-do-i-buy-a-domain-that-is-already-registered", "domain-lease-to-own-and-payment-plans-compared", "domain-escrow-services-compared", "where-can-i-buy-expired-or-aged-domains"],

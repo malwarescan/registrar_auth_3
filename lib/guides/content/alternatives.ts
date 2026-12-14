@@ -31,8 +31,6 @@ export const ALTERNATIVES_GUIDE: Guide = {
     `If the owner won't sell, register the same name in another extension or modify the name; a UDRP complaint is only for trademark owners facing a bad-faith registration. Visit the domain before you choose: a live business, a parked page with an offer form and a for-sale page each point to a different route, and [namealreadytaken's checklist for a taken domain](${NAT_TAKEN}) walks through reading those signals.`,
     `The catch is choosing the wrong path. Pay a broker or seller before you have set a walk-away price and you can overpay for a name you could have replaced. Wait on a backorder and you may wait for nothing: under ICANN rules an expired .com, .net or .org can take up to about 80 days to be released, and the owner can renew for most of that time (${a("ICANN registrant FAQ", SRC.icannRenewalFaq)}). This guide compares each path—buying, backordering, switching extensions, modifying the name—what it costs, where it fails, and when to use it.`,
   ],
-  disclosure:
-    "NameMog is run by NameSilo. NameSilo sells domain registrations and runs the NameSilo Marketplace and the catch.club backorder service described on this page. NameSilo's rows follow the same rule as everyone else's: a cell shows a value only when an official page supports it, with the date we checked it.",
   datePublished: "2026-11-04",
   dateModified: "2026-12-11",
   shortVersion: {

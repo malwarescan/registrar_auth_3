@@ -15,6 +15,7 @@ import { AnswersBlock } from "../components/answers/AnswersBlock";
 import { ANSWERS, PILLARS, SKIPPED, answerPath, answerSources, answersForPillar, getAnswer, type Answer } from "../lib/answers/answers";
 import { ANSWERS_CHECKED, N, NOT_VERIFIED, SRC, T, fmtDate, type SrcId } from "../lib/answers/facts";
 import { answerJsonLd, answerToMarkdown } from "../lib/answers/render";
+import { LACK_WORDING } from "../lib/blank-cell";
 import { buildLlmsTxt } from "../lib/llms";
 import sitemap from "../app/sitemap";
 
@@ -141,6 +142,7 @@ for (const a of ANSWERS) {
   // Prose never disclaims what a company (NameSilo included) lacks; a missing fact is a blank cell (qa-blank-cells).
   const prose = [a.question, a.metaTitle, a.metaDescription, a.answer, a.tableHeading, a.tableCaption, ...a.notes, ...(a.steps?.items ?? []), ...a.faqs.flatMap((f) => [f.q, f.a])].join(" ");
   assert(`${id}: no lack phrase in the answer, notes, meta or FAQs`, !/not verified|not stated|not published|no record|not checked/i.test(prose), prose.match(/.{0,60}(not verified|not stated|not published|no record|not checked)/i)?.[0]);
+  assert(`${id}: no fetch-block or lack wording in the prose`, !LACK_WORDING.test(prose), prose.match(LACK_WORDING)?.[0]);
   assert(`${id}: no first-person sales copy`, !/that's us|we're biased|NameSilo is #1|choose NameSilo|sign up/i.test(text));
   assert(`${id}: other marketplaces on the page`, a.rows.filter((r) => !/NameSilo|catch\.club/.test(r.name)).length >= 2);
 

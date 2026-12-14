@@ -106,11 +106,11 @@ export const premiumDomainCostPost: BlogPost = {
               "A premium .tech, .online or .store name (Radix)",
               `Ask the registrar for this name's renewal price in writing before you pay. Cost: Radix's H1 2026 report counts ${p1.registrations + p2.registrations + p3.registrations} of its ${P.radixPricePoints.newPremiumRegistrations} new premium registrations at ${usd(p1.perYear)}, ${usd(p2.perYear)} or ${usd(p3.perYear)} a year, and doesn't publish the prices of the rest; at ${usd(p1.perYear)} a year, ${years} years is ${usd(registryRecurringCost(p1.perYear, years))}.`,
               `${cite("Radix's policies", "radixPolicies")}: "${P.radixPricingTiers.value}". Its ${cite("H1 2026 report", "radixReport")} counts ${p1.registrations} registrations at ${usd(p1.perYear)}/year, ${p2.registrations} at ${usd(p2.perYear)}/year and ${p3.registrations} at ${usd(p3.perYear)}/year.`,
-              "Whether the renewal shown is the tier price or the extension's standard renewal; no Radix page we could read states it per tier.",
+              "Whether the renewal shown is the tier price or the extension's standard renewal.",
             ],
             [
               "A premium name in an Identity Digital or Google Registry extension (such as .app or .dev)",
-              `Read the renewal price at checkout; no public page we could read from either registry states what a premium name renews at. Cost: the premium price the registry gives registrars (Google Registry by rate card, Identity Digital through EPP), which no public page we could read lists; NameSilo's standard .app renewal was ${usd(P.nsRenew.app)} and .dev ${usd(P.nsRenew.dev)}.`,
+              `Read the renewal price at checkout. Cost: the premium price the registry gives registrars (Google Registry by rate card, Identity Digital through EPP); NameSilo's standard .app renewal was ${usd(P.nsRenew.app)} and .dev ${usd(P.nsRenew.dev)}.`,
               `Google Registry defines premium names as ones that "carry an annual registration fee that is greater than the standard domain registration fee" (${cite(".app", "googleAppPricing")}, ${cite(".dev", "googleDevPricing")}). Identity Digital shows registrars a premium name's price through an EPP domain check (${cite("help center", "idPriceCategories")}), and its EPP spec carries a separate renewal charge per name (${cite("charge extension", "idEppCharge")}).`,
               "The renewal amount next to the registration amount at checkout.",
             ],
@@ -181,7 +181,7 @@ export const premiumDomainCostPost: BlogPost = {
           type: "list",
           items: [
             `**A country-code extension.** Section ${R.section} is in the ${cite("base agreement", "icannBaseRa")} for generic extensions; .io, .co and other country codes renew under their registry's own terms; check the registry's.`,
-            `**A registry changes a tier.** ${cite("Radix", "radixPolicies")} says a Pricing Tier's price "may be updated from time to time at Radix's discretion subject to the terms established in the registry-registrar agreement", which isn't on any Radix page we could read.`,
+            `**A registry changes a tier.** ${cite("Radix", "radixPolicies")} says a Pricing Tier's price "may be updated from time to time at Radix's discretion subject to the terms established in the registry-registrar agreement".`,
             `**Renewal price increases.** Under the ${cite("base registry agreement", "icannBaseRa")}, a registry can raise uniform renewal prices after at least ${P.baseRaRenewalNoticeDays.value} days' notice to registrars, or ${P.baseRaRenewalNoticeDays.shortNoticeDays} days in the limited cases section ${P.baseRaRenewalNoticeDays.section} sets out; NameSilo's prices above are from ${asOf}.`,
             "**Registrar markup on premium names.** The tables use the registry's premium price as the price you pay; a registrar may add a markup on top.",
             `**Paying by card or PayPal.** ${cite("Escrow.com", "escrowFees")} adds ${pct(E.cardOrPaypalExtraPct.value)} for card or PayPal in its $0 to ${usd(E.cardOrPaypalMaxAmount.value)} tier (${usd(round2((price * E.cardOrPaypalExtraPct.value) / 100), true)} on ${usd(price)}); the tables assume a wire or another method without that fee, and a US buyer: Escrow.com adds ${usd(E.intlWireBuyerFee.value, true)} when a buyer outside the US pays by international wire, whoever pays the escrow fee.`,

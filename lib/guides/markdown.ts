@@ -34,7 +34,6 @@ export function guideToMarkdown(guide: Guide): string {
   parts.push(`# ${guide.question}`);
   parts.push(`Source: ${url} · Updated ${fmtDate(guide.dateModified)}`);
   parts.push(answer.join("\n\n"));
-  if (guide.disclosure) parts.push(`> **Disclosure:** ${guide.disclosure}`);
 
   if (guide.shortVersion) {
     const sv = guide.shortVersion;

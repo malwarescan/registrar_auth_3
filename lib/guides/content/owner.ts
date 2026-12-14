@@ -17,8 +17,6 @@ export const OWNER_GUIDE: Guide = {
     `The catch is that the lookup often stops short of a name. Under ICANN's Registration Data Policy, a registrar that redacts personal data must remove the owner's name, street, postal code and phone number, so you usually get a redacted record or a privacy service, an email relay or web form that reaches the owner, and the registrar's abuse contact. Some country-code domains can't use privacy at all: NameSilo, for example, does not allow it on .us or .in (${a("NameSilo: WHOIS Privacy", SRC.nsWhoisPrivacy)}). When the owner is private, you have three routes: message them through the relay, file a disclosure request with the registrar if you have a legal basis such as a trademark or abuse complaint, or, if you want to buy, look for a marketplace listing or an offer form, or use a broker.`,
     "This guide shows how to trace domain ownership using RDAP, DNS, and historical records—and how registrars actually protect (or expose) your own ownership data.",
   ],
-  disclosure:
-    "NameMog is run by NameSilo, a domain registrar. NameSilo provides free WHOIS privacy through PrivacyGuardian.org, and namemog.com, the worked example on this page, is registered at NameSilo with that privacy turned on. NameSilo's row in the registrar table follows the same rule as the others: a value only where an official page supports it.",
   datePublished: "2026-11-12",
   dateModified: "2026-11-30",
   shortVersion: {

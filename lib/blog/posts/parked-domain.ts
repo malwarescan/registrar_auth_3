@@ -51,7 +51,7 @@ export const parkedDomainPost: BlogPost = {
       blocks: [
         {
           type: "p",
-          text: `A parked domain is a registered name that shows ads, related links or a for-sale notice instead of a website; ${cite("Google", "googleParkedSite")} defines it as "a web address that was purchased but not thoroughly developed". For a buyer, parked means taken: a price or an offer form on the page means the owner is open to selling, while the ${I.redemptionDays.value}-day redemptionPeriod or a pendingDelete status in ${cite("ICANN Lookup", "icannLookup")} means the name is being deleted and a backorder may catch it; at expiry a registrar may instead offer a 1 to 45-day grace period in which it may auction the name. For the owner, ${cite("NameSilo's parking", "nsParking")} charges no fee and takes no share, with ads on the owner's own AdSense account, which passes publishers about ${pct(share.googleAdsBuyersPct)} of what advertisers spend through Google Ads, but AdSense bars ads on "any non-content-based page"; ${cite("Sedo's", "sedoParkingAdvantages")} parking is free and no Sedo page we could read states its share.`,
+          text: `A parked domain is a registered name that shows ads, related links or a for-sale notice instead of a website; ${cite("Google", "googleParkedSite")} defines it as "a web address that was purchased but not thoroughly developed". For a buyer, parked means taken: a price or an offer form on the page means the owner is open to selling, while the ${I.redemptionDays.value}-day redemptionPeriod or a pendingDelete status in ${cite("ICANN Lookup", "icannLookup")} means the name is being deleted and a backorder may catch it; at expiry a registrar may instead offer a 1 to 45-day grace period in which it may auction the name. For the owner, ${cite("NameSilo's parking", "nsParking")} charges no fee and takes no share, with ads on the owner's own AdSense account, which passes publishers about ${pct(share.googleAdsBuyersPct)} of what advertisers spend through Google Ads, but AdSense bars ads on "any non-content-based page"; ${cite("Sedo's", "sedoParkingAdvantages")} parking is free.`,
         },
 
         { type: "h2", id: "answer-by-situation", text: "Answer by situation" },
@@ -127,7 +127,7 @@ export const parkedDomainPost: BlogPost = {
         { type: "h2", id: "what-parking-earns", text: "What parking pays the owner, and what a parked sale keeps" },
         {
           type: "p",
-          text: `Parking earns from ads and from sales. Sedo says owners earn money whenever a visitor clicks on the advertising links (${cite("Sedo parking", "sedoParking")}). AdSense pays publishers an effective cost per mille (eCPM) for advertiser bids (${cite("AdSense revenue share", "adsenseRevShare")}). Google's own parked-domain search ads, where a click on a related search led to a page of sponsored ads, stopped being a Search Partner Network ad surface on ${fmtDate(K.googleAfdEnded.value)} (${cite("Google Ads Help", "googleParkedSite")}); no program we could read publishes earnings per visit, so the table shows shares, not income.`,
+          text: `Parking earns from ads and from sales. Sedo says owners earn money whenever a visitor clicks on the advertising links (${cite("Sedo parking", "sedoParking")}). AdSense pays publishers an effective cost per mille (eCPM) for advertiser bids (${cite("AdSense revenue share", "adsenseRevShare")}). Google's own parked-domain search ads, where a click on a related search led to a page of sponsored ads, stopped being a Search Partner Network ad surface on ${fmtDate(K.googleAfdEnded.value)} (${cite("Google Ads Help", "googleParkedSite")}); the table shows shares, not income.`,
         },
         {
           type: "table",
@@ -136,8 +136,8 @@ export const parkedDomainPost: BlogPost = {
           rows: [
             ["NameSilo (your AdSense account), advertiser buys through Google Ads", "None", `${pct(K.nsKeepPct.value)} of what AdSense pays; publishers keep about ${pct(share.googleAdsBuyersPct)}`, `About ${usd(adsensePublisherShare(spend, share.googleAdsBuyersPct))}`],
             ["NameSilo (your AdSense account), other buying platforms", "None", `${pct(K.nsKeepPct.value)} of what AdSense pays; publishers receive ${pct(share.value)} after the platform's fee`, `${pct(share.value)} of what is left after that platform's fee`],
-            ["Sedo", "None", "Not verified (terms page returned HTTP 503)", "Not verified"],
-            ["Bodis", "Not verified", "Not verified", "Not verified"],
+            ["Sedo", "None", "", ""],
+            ["Bodis", "", "", ""],
           ],
         },
         {

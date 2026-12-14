@@ -16,7 +16,7 @@ import { buyingComputed } from "../lib/blog/buying";
 import { brokersComputed } from "../lib/blog/brokers";
 import { premiumBrokersComputed } from "../lib/blog/premium-brokers";
 import { datasetCsv, valuationComputed } from "../lib/blog/valuation";
-import { CLOSING_DISCLOSURE, SOURCES_HEADING, inlineLinks, linkedUrls, plainText, postJsonLd, postToMarkdown } from "../lib/blog/render";
+import { SOURCES_HEADING, inlineLinks, linkedUrls, plainText, postJsonLd, postToMarkdown } from "../lib/blog/render";
 import { isOwnerHomepage, isOwnerUrl, source } from "../lib/blog/facts";
 import type { BlogBlock, RenderedPost } from "../lib/blog/types";
 import { buildLlmsTxt } from "../lib/llms";
@@ -242,11 +242,11 @@ for (const post of posts) {
   const leadText = post.blocks[0]?.type === "p" ? post.blocks[0].text.split(/[[*]/)[0].slice(0, 30) : "";
   const h1 = html.indexOf("<h1");
   const leadAt = html.indexOf(leadText.replace(/&/g, "&amp;").replace(/'/g, "&#x27;").replace(/"/g, "&quot;"));
-  const disclosureAt = html.indexOf("NameMog is run by NameSilo.");
   assert(`${post.slug}: SSR has h1`, h1 >= 0);
   assert(`${post.slug}: lead right after the H1`, leadAt > h1 && html.slice(h1, leadAt).match(/<p/g)?.length === 1, `${h1} ${leadAt}`);
   assert(`${post.slug}: lead before byline and Jump to`, leadAt < html.indexOf("By NameMog research") && leadAt < html.indexOf("Jump to:"));
-  assert(`${post.slug}: disclosure at the end, after Sources`, disclosureAt > html.indexOf('id="sources"') && disclosureAt > html.lastIndexOf("<details"));
+  // Owner rule (2026-12-14): no disclosure line on posts; ownership stays in the footer, on /about and in the Organization schema.
+  assert(`${post.slug}: no disclosure line`, !/Disclosure:|Ownership disclosure|NameMog is run by NameSilo/.test(html));
   assert(`${post.slug}: .md link`, html.includes(`href="${post.path}.md"`));
   for (const h of h2s(post)) assert(`${post.slug}: anchor ${h.id}`, html.includes(`id="${h.id}"`));
   for (const s of post.sources)
@@ -263,7 +263,8 @@ for (const post of posts) {
   const md = postToMarkdown(post);
   assert(`${post.slug}: md title`, md.startsWith(`# ${post.title}`));
   assert(`${post.slug}: md dates`, md.includes(`Updated: ${post.dateModified}`));
-  assert(`${post.slug}: md disclosure after sources`, md.indexOf(CLOSING_DISCLOSURE) > md.indexOf(`## ${SOURCES_HEADING}`));
+  assert(`${post.slug}: md has sources`, md.includes(`## ${SOURCES_HEADING}`));
+  assert(`${post.slug}: md has no disclosure line`, !/Disclosure:|NameMog is run by NameSilo/.test(md));
   for (const s of post.sources.filter((x) => !x.linked)) assert(`${post.slug}: md lists unlinked owner source as text ${s.id}`, !md.includes(`](${s.url})`) && md.includes(`- ${s.label}, checked`));
 
   const graph = postJsonLd(post)["@graph"] as Array<Record<string, unknown>>;

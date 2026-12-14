@@ -239,12 +239,6 @@ export default async function GuidePage({ params }: PageProps) {
           )}
         </header>
 
-        {guide.disclosure && (
-          <aside aria-label="Ownership disclosure" className={`${card} bg-[var(--surface-container-low)] text-sm`}>
-            <strong>Disclosure:</strong> {guide.disclosure}
-          </aside>
-        )}
-
         {guide.shortVersion && (
           <section className="space-y-3" id="short-version">
             <h2 className={h2}>{guide.shortVersion.heading}</h2>

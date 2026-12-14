@@ -4,7 +4,6 @@ import { notFound } from "next/navigation";
 import { PageShell } from "@/components/layout/PageShell";
 import { fmtDate } from "@/lib/blog/facts";
 import { blogPostPath, listPosts } from "@/lib/blog/posts";
-import { CLOSING_DISCLOSURE } from "@/lib/blog/render";
 import { getSiteUrl, ogBase } from "@/lib/site";
 
 const DESCRIPTION =
@@ -49,9 +48,6 @@ export default function BlogIndexPage() {
             </li>
           ))}
         </ul>
-        <blockquote className="rounded-[var(--radius-lg)] border border-[var(--outline-variant)] bg-[var(--surface-container-low)] p-4 text-sm">
-          <strong>Disclosure:</strong> {CLOSING_DISCLOSURE}
-        </blockquote>
       </div>
     </PageShell>
   );
