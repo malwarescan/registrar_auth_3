@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { AnswersBlock } from "@/components/answers/AnswersBlock";
 import { BlogPostView } from "@/components/blog/BlogPostView";
+import { RelatedArticles } from "@/components/blog/RelatedArticles";
 import { PageShell } from "@/components/layout/PageShell";
 import { blogPostPath, getPost, listPosts } from "@/lib/blog/posts";
 import { postJsonLd } from "@/lib/blog/render";
@@ -39,8 +40,9 @@ export default async function BlogPostPage({ params }: PageProps) {
     <PageShell headerTitle="Blog" showSearch={false} backHref="/blog">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(addWorkTranslations(postJsonLd(post), blogPostPath(post.slug))) }} />
       <BlogPostView post={post} />
-      {/* Outside the post's <article>: links down to the /answers pages that cite this post as their pillar. */}
+      {/* Outside the post's <article>: links to the /answers pages that cite this post as their pillar or share its question. */}
       <AnswersBlock path={blogPostPath(post.slug)} className="mx-auto mt-8 max-w-3xl space-y-2" />
+      <RelatedArticles path={blogPostPath(post.slug)} className="mx-auto mt-8 max-w-3xl space-y-2" />
     </PageShell>
   );
 }

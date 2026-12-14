@@ -1,9 +1,10 @@
 import Link from "next/link";
-import { ANSWERS_PATH, answerPath, answersForPath } from "@/lib/answers/answers";
+import { ANSWERS_PATH, answerPath } from "@/lib/answers/answers";
+import { answersForPage } from "@/lib/answers/cross-links";
 
-/** "Answers" block on a pillar page: server-rendered links down to the /answers pages that link up to it. */
+/** "Answers" block on a guide or blog post: server-rendered links to the /answers pages that link up to it or share its question. */
 export function AnswersBlock({ path, className = "space-y-2" }: { path: string; className?: string }) {
-  const answers = answersForPath(path);
+  const answers = answersForPage(path);
   if (!answers.length) return null;
   return (
     <section className={className} aria-labelledby="answers-block">

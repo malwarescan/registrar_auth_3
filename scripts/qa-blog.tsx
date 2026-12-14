@@ -22,6 +22,8 @@ import type { BlogBlock, RenderedPost } from "../lib/blog/types";
 import { buildLlmsTxt } from "../lib/llms";
 import { PAGE_TOPICS, POST_TOPICS, RELATED_MAX, RELATED_MIN, relatedArticles } from "../lib/blog/related";
 import { RelatedArticles } from "../components/blog/RelatedArticles";
+import { ANSWER_POSTS, PAGE_ANSWERS, answersForPage, postsForAnswer } from "../lib/answers/cross-links";
+import { ANSWERS, getAnswer } from "../lib/answers/answers";
 import { SiteFooter } from "../components/layout/SiteFooter";
 import { GUIDES } from "../lib/guides/guides";
 import sitemap from "../app/sitemap";
@@ -430,6 +432,49 @@ assert("llms.txt preview lists every post", BLOG_POSTS.every((p) => buildLlmsTxt
   assert("footer: disclosure text kept", footer.includes("NameMog is run by NameSilo."));
   const urls = sitemap().map((e) => e.url);
   assert("related: /blog is in the sitemap", live.length === 0 || urls.some((u) => u.endsWith("/blog")));
+}
+
+/* ------------------------------------------------ crawl links to answers and posts (GSC indexing fix 2026-12-14) */
+{
+  const live = listPosts();
+  for (const [page, slugs] of Object.entries(PAGE_ANSWERS)) {
+    assert(`cross-links: ${page} is a live post or a guide`, live.some((p) => `/blog/${p.slug}` === page) || GUIDES.some((g) => `/guides/${g.slug}` === page));
+    for (const s of slugs) assert(`cross-links: ${page} -> answer ${s} exists`, Boolean(getAnswer(s)));
+    assert(`cross-links: ${page} lists each answer once`, new Set(answersForPage(page).map((a) => a.slug)).size === answersForPage(page).length);
+  }
+  for (const [slug, posts] of Object.entries(ANSWER_POSTS)) {
+    assert(`cross-links: answer ${slug} exists`, Boolean(getAnswer(slug)));
+    for (const p of posts) assert(`cross-links: ${slug} -> post ${p} exists`, BLOG_POSTS.some((x) => x.slug === p));
+  }
+  // every answer is linked from at least two blog posts or guides, and every answer links at least one post
+  for (const a of ANSWERS) {
+    const from = [...live.map((p) => `/blog/${p.slug}`), ...GUIDES.map((g) => `/guides/${g.slug}`)].filter((page) => answersForPage(page).includes(a));
+    // the operator's own marketplace review keeps its single pillar link (no extra links that would promote NameSilo)
+    const need = a.slug === "is-the-namesilo-marketplace-any-good" ? 1 : 2;
+    assert(`cross-links: answer ${a.slug} linked from ${need}+ posts or guides`, from.length >= need, String(from.length));
+    const posts = postsForAnswer(a);
+    assert(`cross-links: answer ${a.slug} links 1+ related post`, posts.length >= 1);
+    for (const l of posts) assert(`cross-links: ${a.slug} link text is the post title`, BLOG_POSTS.some((p) => `/blog/${p.slug}` === l.href && p.title === l.title));
+  }
+  // every live post links 2+ sibling posts and is linked from 2+ sibling posts
+  for (const p of live) {
+    const out = relatedArticles(`/blog/${p.slug}`);
+    assert(`related: post ${p.slug} links 2+ sibling posts, never itself`, out.length >= RELATED_MIN && !out.some((l) => l.href === `/blog/${p.slug}`));
+    const inl = live.filter((q) => relatedArticles(`/blog/${q.slug}`).some((l) => l.href === `/blog/${p.slug}`));
+    assert(`related: post ${p.slug} linked from 2+ sibling posts`, inl.length >= 2, String(inl.length));
+  }
+  assert("blog post page renders RelatedArticles", readFileSync("app/(en)/blog/[slug]/page.tsx", "utf8").includes("<RelatedArticles path={blogPostPath(post.slug)}"));
+  assert("answer page renders related posts", readFileSync("app/(en)/answers/[slug]/page.tsx", "utf8").includes("postsForAnswer(a)"));
+  // the home page links /answers and every answer except the operator's own marketplace review
+  const home = readFileSync("app/(en)/page.tsx", "utf8");
+  assert("home: links /answers", home.includes('href="/answers"'));
+  for (const a of ANSWERS.filter((x) => x.slug !== "is-the-namesilo-marketplace-any-good")) assert(`home: links /answers/${a.slug}`, home.includes(`href: "/answers/${a.slug}"`));
+  for (const s of ["where-to-sell-a-domain-commissions-and-payouts", "premium-domain-brokers-compared", "domain-broker-fees-buyer-and-seller", "reach-a-domain-owner-when-whois-is-redacted", "parked-domain-meaning-for-sale-parking-revenue"])
+    assert(`home: links /blog/${s}`, home.includes(`href: "/blog/${s}"`));
+  assert("footer: links /answers", renderToStaticMarkup(<SiteFooter />).includes('href="/answers"'));
+  const urls = sitemap().map((e) => e.url);
+  for (const a of ANSWERS) assert(`sitemap: /answers/${a.slug}`, urls.some((u) => u.endsWith(`/answers/${a.slug}`)));
+  for (const p of live) assert(`sitemap: /blog/${p.slug}`, urls.some((u) => u.endsWith(`/blog/${p.slug}`)));
 }
 
 console.log(`\n${passed} passed, ${failed} failed`);
