@@ -28,8 +28,8 @@ export const SEO: Record<Locale, Record<string, Seo>> = {
       description: "Lo que cobran los brókeres de dominios al comprador y al vendedor: pago inicial, comisión, mínimo y total para tres importes, según cada bróker.",
     },
     "/guides/alternatives-when-the-domain-name-you-want-is-taken": {
-      title: "Dominio ya registrado: comprar, backorder o alternativa",
-      description: "Si el dominio que quieres ya está registrado: comprarlo, hacer un backorder, otra extensión o modificar el nombre, con costos, riesgos y plazos.",
+      title: "Dominio registrado: ¿en venta, vendedor o alternativa?",
+      description: "Si el dominio ya está registrado: comprueba si está en venta, contacta al vendedor o a un bróker, haz backorder o elige otra opción, con costos y plazos.",
     },
     "/guides/how-to-find-out-who-owns-a-domain": {
       title: "Cómo saber quién es el dueño de un dominio (guía 2026)",
@@ -54,8 +54,8 @@ export const SEO: Record<Locale, Record<string, Seo>> = {
       description: "Quanto os corretores de domínios cobram do comprador e do vendedor: pagamento inicial, comissão, mínimo e total em três valores de negócio.",
     },
     "/guides/alternatives-when-the-domain-name-you-want-is-taken": {
-      title: "Domínio já registrado: comprar, backorder ou alternativa",
-      description: "Se o domínio que você quer já foi registrado: comprar, fazer backorder, outra extensão ou modificar o nome, com custos, riscos e prazos.",
+      title: "Domínio registrado: à venda, vendedor ou alternativa",
+      description: "Se o domínio já foi registrado: veja se está à venda, fale com o vendedor ou um corretor, faça backorder ou escolha outra opção, com custos e prazos.",
     },
     "/guides/how-to-find-out-who-owns-a-domain": {
       title: "Como descobrir quem é o dono de um domínio (guia 2026)",
@@ -80,8 +80,8 @@ export const SEO: Record<Locale, Record<string, Seo>> = {
       description: "Was Domain-Broker Käufern und Verkäufern berechnen: Vorabgebühr, Provision, Mindestbetrag und Gesamtkosten bei drei Geschäftsgrößen.",
     },
     "/guides/alternatives-when-the-domain-name-you-want-is-taken": {
-      title: "Domain vergeben? Kaufen, Backorder oder Alternative",
-      description: "Wunschdomain vergeben? Kaufen, Backorder, andere Endung oder Namen abwandeln: Kosten, Risiken und Fristen jedes Wegs, mit Quellen.",
+      title: "Domain vergeben? Angebot, Verkäufer oder Alternative",
+      description: "Wunschdomain vergeben? Verkaufsangebot prüfen, Verkäufer oder Broker erreichen, Backorder oder Alternative: Kosten und Fristen jedes Wegs.",
     },
     "/guides/how-to-find-out-who-owns-a-domain": {
       title: "Wem gehört eine Domain? So finden Sie es heraus (2026)",
