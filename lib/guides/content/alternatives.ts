@@ -10,6 +10,8 @@ const HISTORY = "how-to-check-a-used-domains-history-before-buying";
 
 /** Sister site's checklist for a taken domain (same operator; linked as a reader resource). */
 const NAT_TAKEN = "https://namealreadytaken.com/what-to-do-when-a-domain-is-taken";
+/** Sister site's route-by-route cost comparison; owns the "buy a domain that is taken" query (GSC overlap 2026-12-16). */
+const NAT_ROUTES = "https://namealreadytaken.com/buy-a-domain-someone-owns-routes-compared";
 
 /* Buyer-side costs, from data/blog-facts.json (broker pages captured 8 December 2026; escrow tiers; catch.club). */
 const BR = BLOG_FACTS.brokers;
@@ -22,12 +24,13 @@ const money = (n: number) => `$${n.toLocaleString("en-US", { minimumFractionDigi
 
 export const ALTERNATIVES_GUIDE: Guide = {
   slug: "alternatives-when-the-domain-name-you-want-is-taken",
-  question: "What can I do when the domain name I want is taken?",
-  metaTitle: "Domain Name Taken? Buy It, Backorder It or Pick an Alternative (2026)",
+  question: "Domain name taken: how do I check the listing, reach the seller or pick an alternative?",
+  metaTitle: "Domain Name Taken? Check the Listing, Reach the Seller or Pick an Alternative (2026)",
   metaDescription:
-    "When the domain you want is taken, you can buy it from the owner, backorder it, register another extension or modify the name. What each path costs, where it fails and when to use it, with prices and ICANN timelines and their check dates.",
+    "When the domain you want is taken, check whether it is listed for sale, reach the seller directly or through a broker, backorder it, or score an available alternative. What each path costs, where it fails and when to use it, with prices and ICANN timelines and their check dates.",
   answer: [
     `Yes, you can buy a domain that is already taken if its owner will sell. Look it up in ${a("ICANN Lookup", SRC.icannLookup)} (WHOIS/RDAP) for its registrar and expiry date, buy it from a marketplace listing (at NameSilo and Sedo the seller pays the commission), contact the owner or hire a broker (${BROKER_LOW}% to ${BROKER_HIGH}% commission at ${BUYER_BROKERS.length} brokers), or backorder it if it may expire (catch.club: ${CATCH_PCT}% plus registration, on success).`,
+    `[Every route to buy a domain someone owns, with costs](${NAT_ROUTES}) compares a marketplace listing, a private deal, a buyer broker and a backorder by what each adds to the price.`,
     `If the owner won't sell, register the same name in another extension or modify the name; a UDRP complaint is only for trademark owners facing a bad-faith registration. Visit the domain before you choose: a live business, a parked page with an offer form and a for-sale page each point to a different route, and [namealreadytaken's checklist for a taken domain](${NAT_TAKEN}) walks through reading those signals.`,
     `The catch is choosing the wrong path. Pay a broker or seller before you have set a walk-away price and you can overpay for a name you could have replaced. Wait on a backorder and you may wait for nothing: under ICANN rules an expired .com, .net or .org can take up to about 80 days to be released, and the owner can renew for most of that time (${a("ICANN registrant FAQ", SRC.icannRenewalFaq)}). This guide compares each path—buying, backordering, switching extensions, modifying the name—what it costs, where it fails, and when to use it.`,
   ],
