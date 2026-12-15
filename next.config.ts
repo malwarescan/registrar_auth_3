@@ -13,6 +13,13 @@ const withPWA = withPWAInit({
 
 const LOCALE_PREFIXES = ["es", "pt-br", "de"] as const;
 
+/**
+ * Machine files (post datasets at /data/<slug>.json|csv, JSON API responses) stay crawlable and downloadable but carry
+ * X-Robots-Tag: noindex so the article holds the search result (GSC deep analysis 2026-12-17). Markdown twins set the
+ * header in their own routes; /llms.txt stays indexable.
+ */
+export const NOINDEX_SOURCES = ["/data/:path*", "/api/:path*"];
+
 const nextConfig: NextConfig = {
   turbopack: {},
   experimental: {
@@ -46,7 +53,8 @@ const nextConfig: NextConfig = {
         { source: `/${locale}/:path*`, headers: [{ key: "Content-Language", value }] },
       ];
     });
-    return [...contentLanguage, ...(await reportHeaders())];
+    const noindex = NOINDEX_SOURCES.map((source) => ({ source, headers: [{ key: "X-Robots-Tag", value: "noindex" }] }));
+    return [...contentLanguage, ...noindex, ...(await reportHeaders())];
   },
   async redirects() {
     return [
