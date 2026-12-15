@@ -73,6 +73,7 @@ export function valuationComputed(): number[] {
   out.push(Math.round((1 - V.comByLength["15+"].median / V.comByLength["7-8"].median) * 100));
   out.push(Math.round((V.comByType["dictionary-2"].median / V.comByType.brandable.median - 1) * 100));
   out.push(V.byExtension.com.n + V.byExtension.ai.n);
+  out.push(Math.round((1 - V.comByQuarter.q4.median / V.comByQuarter.q1.median) * 100));
   return out.map(round2);
 }
 
@@ -83,6 +84,10 @@ const SEGMENT_ROWS = () => {
   for (const [k, s] of Object.entries(V.comByLength)) rows.push({ group: "com_length", segment: lengthLabel(k), ...s });
   for (const [k, s] of Object.entries(V.comByType)) rows.push({ group: "com_word_type", segment: TYPE_LABELS[k], ...s });
   for (const [k, s] of Object.entries(V.aiByType)) rows.push({ group: "ai_word_type", segment: TYPE_LABELS[k], ...s });
+  for (const [k, s] of Object.entries(V.byVenue)) rows.push({ group: "venue", segment: k, n: s.n, p25: s.p25, median: s.median, p75: s.p75, share10kPlus: s.share10kPlus });
+  const Q: Record<string, string> = { q1: "reports dated January-March 2026", q2: "reports dated April-June 2026", q3: "reports dated July-September 2026", q4: "reports dated October-December 2026" };
+  for (const [k, s] of Object.entries(V.byQuarter)) rows.push({ group: "quarter", segment: Q[k], ...s });
+  for (const [k, s] of Object.entries(V.comByQuarter)) rows.push({ group: "com_quarter", segment: Q[k], ...s });
   return rows;
 };
 
@@ -92,13 +97,13 @@ export function valuationDataset(slug: string): DatasetFile {
   return {
     title: "Reported domain sales, 2026: median and quartiles by extension, length and word type",
     description: `Aggregates of the ${V.n.toLocaleString("en-US")} domain sales DNJournal reported in its ${V.reports} biweekly sales reports covering ${fmtDate(V.periodFrom)} to ${fmtDate(V.periodTo)}. Reported sales are a voluntary, high-end sample: ${Math.round(V.share2000PlusPct)}% are $2,000 or more, so the low end of the market is not represented.`,
-    dateModified: archive.checked,
+    dateModified: source("dnjLatest16").checked,
     method:
-      "Each report's chart and table rows (a domain cell and a USD cell; for foreign-currency sales the USD conversion DNJournal shows) plus sales named with a price in the report text, one row per domain per report, a name repeated at the same price in a later report dropped. Amounts written as '$N million' in report text were skipped (the tables carry the largest sales). Text amounts at or above a report's 20th-highest charted price were dropped as likely references to older sales or totals (this can also drop a real sale mentioned only in text). Extension = public suffix; length = characters before the extension; word type from an English word list (the top 25,000 words of the OpenSubtitles 2018 50k frequency list, kept only if the word or its stem is in the web2 dictionary): numeric; one dictionary word (3+ letters, one listed word); acronym (any other 2-4 letter name); two or three words (5+ letters, each part a listed word or a short function word such as 'of'); brandable (other letters-only, incl. rarer words and longer phrases); mixed (digits, hyphen or IDN). Quartiles: Python statistics.quantiles, inclusive method. Segments under 20 sales are omitted.",
+      "Each report's chart and table rows (a domain cell and a USD cell; for foreign-currency sales the USD conversion DNJournal shows) plus sales named with a price in the report text, one row per domain per report, a name repeated at the same price in a later report dropped. Amounts written as '$N million' in report text were skipped (the tables carry the largest sales). Text amounts at or above a report's 20th-highest charted price were dropped as likely references to older sales or totals (this can also drop a real sale mentioned only in text). Extension = public suffix; length = characters before the extension; word type from an English word list (the top 25,000 words of the OpenSubtitles 2018 50k frequency list, kept only if the word or its stem is in the web2 dictionary): numeric; one dictionary word (3+ letters, one listed word); acronym (any other 2-4 letter name); two or three words (5+ letters, each part a listed word or a short function word such as 'of'); brandable (other letters-only, incl. rarer words and longer phrases); mixed (digits, hyphen or IDN). Venue (added 16 December 2026): the chart\'s Where Sold cell, or the heading of an Additional <venue> Sales table; sales named only in report text have none. Quarter: the report\'s date. Quartiles: Python statistics.quantiles, inclusive method. Segments under 20 sales are omitted.",
     sampleFrame: `DNJournal domain sales reports listed in its 2026 archive plus the latest report (${V.reports} reports, sales periods ${V.periodFrom} to ${V.periodTo}). Not a census: DNJournal says many sales are kept private, and its tables start near $2,000 (about $1,000 for one venue).`,
     n: V.n,
     columns: [
-      { name: "group", unit: "text", definition: "all, extension, com_length (.com by characters), com_word_type (.com by word type) or ai_word_type (.ai by word type)" },
+      { name: "group", unit: "text", definition: "all, extension, com_length (.com by characters), com_word_type (.com by word type), ai_word_type (.ai by word type), venue (where DNJournal says the sale closed), quarter or com_quarter (by report date)" },
       { name: "segment", unit: "text", definition: "The extension, length band or word type" },
       { name: "n", unit: "sales", definition: "Reported sales in the segment" },
       { name: "p25_usd", unit: "USD", definition: "25th percentile reported price" },
@@ -107,7 +112,7 @@ export function valuationDataset(slug: string): DatasetFile {
       { name: "share_10k_plus_pct", unit: "percent", definition: "Share of the segment's sales at $10,000 or more" },
     ],
     rows: SEGMENT_ROWS().map((r) => ({ group: r.group, segment: r.segment, n: r.n, p25_usd: r.p25, median_usd: r.median, p75_usd: r.p75, share_10k_plus_pct: r.share10kPlus })),
-    sources: ["dnjArchive", "dnjLatest", "dnjYtd", "dnjVerification"].map((id) => ({ url: source(id).url, checked: source(id).checked })),
+    sources: ["dnjArchive", "dnjLatest", "dnjYtd", "dnjVerification", "dnjLatest16"].map((id) => ({ url: source(id).url, checked: source(id).checked })),
     license: "CC BY 4.0",
     url: `/data/${slug}.json`,
   };

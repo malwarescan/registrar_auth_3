@@ -51,7 +51,8 @@ export const WAVE_B_ROUTES: readonly string[] = [
 export const ENABLED_ROUTES: Record<Locale, readonly string[]> = {
   es: WAVE_B_ROUTES,
   "pt-br": WAVE_B_ROUTES,
-  de: WAVE_B_ROUTES,
+  // German: the domain-value post too (saw.com's German query "wie viel ist meine domain wert", 2026-12-16).
+  de: [...WAVE_B_ROUTES, "/blog/what-a-domain-is-worth-2026-reported-sales"],
 };
 
 /** Enabled pages that also have a Markdown mirror in English (and so get one per locale). */

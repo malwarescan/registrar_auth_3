@@ -37,6 +37,7 @@ export const POST_TOPICS: Record<string, Topic[]> = {
   "what-a-domain-is-worth-2026-reported-sales": ["value", "selling", "buy-domain"],
   "domain-broker-fees-buyer-and-seller": ["buy-domain", "selling", "payment"],
   "premium-domain-brokers-compared": ["broker", "selling", "premium"],
+  "why-premium-domains-are-so-expensive": ["premium", "value", "renewal-cost"],
 };
 
 /** What each indexed page is about, most important topic first. Keys are site paths. */

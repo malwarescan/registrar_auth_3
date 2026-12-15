@@ -16,6 +16,7 @@ import { buyingComputed } from "../lib/blog/buying";
 import { brokersComputed } from "../lib/blog/brokers";
 import { premiumBrokersComputed } from "../lib/blog/premium-brokers";
 import { datasetCsv, valuationComputed } from "../lib/blog/valuation";
+import { premiumWhyComputed } from "../lib/blog/premium-why";
 import { SOURCES_HEADING, inlineLinks, linkedUrls, plainText, postJsonLd, postToMarkdown } from "../lib/blog/render";
 import { isOwnerHomepage, isOwnerUrl, source } from "../lib/blog/facts";
 import type { BlogBlock, RenderedPost } from "../lib/blog/types";
@@ -220,6 +221,8 @@ brokersComputed().forEach((n) => allowed.add(n));
 premiumBrokersComputed().forEach((n) => allowed.add(n));
 // Valuation post: commission nets, appraisal-fee shares and ratios, recomputed from the facts.
 valuationComputed().forEach((n) => allowed.add(n));
+// Why-premium post: feature medians as multiples of the .com median, Radix counts.
+premiumWhyComputed().forEach((n) => allowed.add(n));
 assert("snapshot date = nsPriceSnapshot source date", priceSnapshot.checked === facts.sources.nsPriceSnapshot.checked);
 
 const MONTHS = "January|February|March|April|May|June|July|August|September|October|November|December";
@@ -324,7 +327,8 @@ for (const post of posts.filter((p) => p.dataset)) {
   const text = prose(post);
   const row = (group: string, segment: string) => json.rows.find((r) => r.group === group && r.segment === segment);
   const money = (v: unknown) => `$${Number(v).toLocaleString("en-US")}`;
-  for (const [g, seg] of [["extension", ".com"], ["extension", ".ai"], ["all", "all reported sales"], ["com_word_type", "One dictionary word"], ["com_word_type", "Two or three words"], ["com_word_type", "Brandable (other letters-only, incl. rare or non-English words)"], ["com_length", "3 characters"]]) {
+  // Segment checks below are the valuation file's own rows; other datasets are checked by their own columns above.
+  if (post.slug === "what-a-domain-is-worth-2026-reported-sales") for (const [g, seg] of [["extension", ".com"], ["extension", ".ai"], ["all", "all reported sales"], ["com_word_type", "One dictionary word"], ["com_word_type", "Two or three words"], ["com_word_type", "Brandable (other letters-only, incl. rare or non-English words)"], ["com_length", "3 characters"]]) {
     const r = row(g, seg);
     assert(`${post.slug}: dataset row ${g}/${seg}`, Boolean(r));
     if (r) for (const k of ["p25_usd", "median_usd", "p75_usd"]) assert(`${post.slug}: post states ${g}/${seg} ${k} = file`, text.includes(money(r[k])), money(r[k]));

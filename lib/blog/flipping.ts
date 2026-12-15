@@ -92,5 +92,11 @@ export function flippingComputed(): number[] {
   out.push(round2(F.nsRenew.io / com));
   out.push(maxNames(salesNeeded(names, com, price, route), com, price, route));
   out.push(netPayout(price, S.sedoMlsPct.value), breakEvenPct(com, price, S.sedoMlsPct.value));
+  // Against reported 2026 sales: .com median and lower quartile (valuation facts), Sedo standard commission.
+  const V = FACTS.valuation.byExtension.com;
+  for (const sale of [V.median, V.p25]) {
+    out.push(netPayout(sale, S.sedoStandardPct.value), breakEvenPct(com, sale, S.sedoStandardPct.value), breakEvenPct(F.comCostFloor.value, sale, S.sedoStandardPct.value));
+    for (const k of F.holdingPortfolios.value) out.push(portfolioRenewals(k, com), salesNeeded(k, com, sale, S.sedoStandardPct.value));
+  }
   return out.map(round2);
 }
