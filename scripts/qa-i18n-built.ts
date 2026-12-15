@@ -45,6 +45,7 @@ const PRODUCT_NAMES = [
   "Registration Data Policy", "Registration Data Access Protocol", "Registration Data Request Service", "Expired Registration Recovery Policy",
   "Uniform Domain-Name Dispute-Resolution Policy", "Certificate Transparency", "Contacting Registrants", "Domain Taken? What to Do Next",
   "Lease to Own", "Buy It Now", "client transfer prohibited", "Registrar", "Lookup", "Enterprise", "Standard", "Plus", "Premium", "Basic", "Boost", "Platinum", "Market",
+  "CC BY", // licence name (Creative Commons), on dataset download lines
 ];
 
 const decode = (html: string) =>

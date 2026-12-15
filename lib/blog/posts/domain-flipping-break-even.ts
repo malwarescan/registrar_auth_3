@@ -57,7 +57,7 @@ export const domainFlippingPost: BlogPost = {
     const lossOnResale = round2(buyHigh - netPayout(low, aft));
 
     return {
-      sources: ["verisignComFees", "icannBillingFaq", "nsPriceSnapshot", "nsMarketplace", "atomCommission", "dynadotMarket", "sedoMls", "sedoCost", "afternicSell", "nsFlippingBlog", "sawFeeSchedule", "porkbunMarketplaceTerms"],
+      sources: ["verisignComFees", "icannBillingFaq", "nsPriceSnapshot", "nsMarketplace", "atomCommission", "dynadotMarket", "sedoMls", "sedoCost", "afternicSell", "nsFlippingBlog", "sawFeeSchedule", "porkbunMarketplaceTerms", "dnjArchive"],
       blocks: [
         {
           type: "p",
@@ -158,6 +158,18 @@ export const domainFlippingPost: BlogPost = {
             ["Hand-registered (nothing beyond the first year)", usd(com), `${breakEvenPct(com, price, route)}%`, String(namesCoveredPerSale(com, price, route))],
             ...[buyLow, buyHigh].map((a) => [usd(a), usd(round2(com + a / yearsSpread), true), `${breakEvenPct(com, price, route, a, yearsSpread)}%`, String(namesCoveredPerSale(com, price, route, a, yearsSpread))]),
           ],
+        },
+
+        { type: "h2", id: "against-reported-sales", text: "Holding cost against what names sold for in 2026" },
+        {
+          type: "p",
+          text: `Using real sale prices instead of illustrative ones: the median reported .com sale in 2026 was ${usd(FACTS.valuation.byExtension.com.median)} and the lower quartile ${usd(FACTS.valuation.byExtension.com.p25)} (${cite("DNJournal's 2026 reports", "dnjArchive")}, ${FACTS.valuation.byExtension.com.n.toLocaleString("en-US")} sales). After Sedo's ${pct(S.sedoStandardPct.value)} commission (${cite("Sedo FAQ", "sedoMls")}), a ${usd(com)} renewal needs ${breakEvenPct(com, FACTS.valuation.byExtension.com.median, S.sedoStandardPct.value)}% of names to sell each year at the median and ${breakEvenPct(com, FACTS.valuation.byExtension.com.p25, S.sedoStandardPct.value)}% at the lower quartile. Reported sales are mostly ${usd(FACTS.valuation.venueTableFloors.sedoAtomFrom)} or more, so a portfolio whose names would sell for less needs a higher rate.`,
+        },
+        {
+          type: "table",
+          caption: `Sales a year needed to pay a portfolio's ${usd(com)} .com renewals (NameSilo, ${cite("API", "nsPriceSnapshot")}, ${asOf}) at the reported 2026 .com median and lower quartile, after a ${pct(S.sedoStandardPct.value)} commission.`,
+          columns: ["Names held", "Renewals a year", `Sales at ${usd(FACTS.valuation.byExtension.com.median)} (median)`, `Sales at ${usd(FACTS.valuation.byExtension.com.p25)} (lower quartile)`],
+          rows: F.holdingPortfolios.value.map((k) => [String(k), usd(portfolioRenewals(k, com), true), String(salesNeeded(k, com, FACTS.valuation.byExtension.com.median, S.sedoStandardPct.value)), String(salesNeeded(k, com, FACTS.valuation.byExtension.com.p25, S.sedoStandardPct.value))]),
         },
 
         { type: "h2", id: "what-would-change-this-answer", text: "What would change this answer" },

@@ -11,9 +11,9 @@ const range = (s: { p25: number; p75: number }) => `${usd(s.p25)} to ${usd(s.p75
 
 export const whatADomainIsWorthPost: BlogPost = {
   slug: SLUG,
-  title: "What a domain is worth: 2026 reported sales by extension, length and word type",
+  title: "What is a domain worth: median prices from 5,358 reported 2026 sales by length, extension, word type and venue",
   description:
-    "Medians and quartiles from 5,358 domain sales DNJournal reported between 22 December 2025 and 29 November 2026, by extension, .com length and word type, with how to price-check a name against them, when an automated or paid appraisal helps, and the walk-away prices for buyers and sellers.",
+    "Medians and quartiles from 5,358 domain sales DNJournal reported between 22 December 2025 and 29 November 2026, by extension, .com length, word type, venue and quarter, with an appraisal-tool comparison, how to price-check a name against them, when an automated or paid appraisal helps, and the walk-away prices for buyers and sellers.",
   archetype: "explainer_guide",
   primaryChannel: "seo_aeo",
   datePublished: "2026-12-05",
@@ -57,6 +57,13 @@ export const whatADomainIsWorthPost: BlogPost = {
     const acr = T.acronym;
     const floor = V.venueTableFloors;
     const fee = V.sedoAppraisalFee;
+    const VV = V.byVenue;
+    const VC = V.venueCoverage;
+    const VQ = V.byQuarter;
+    const VCQ = V.comByQuarter;
+    const VENUE_ORDER = (Object.keys(VV) as (keyof typeof VV)[]).sort((a, b) => VV[b].n - VV[a].n);
+    const QUARTERS = [["q1", "January to March"], ["q2", "April to June"], ["q3", "July to September"], ["q4", "October to December"]] as const;
+    const comDrop = Math.round((1 - VCQ.q4.median / VCQ.q1.median) * 100);
     const saw = V.sawWrittenAppraisalFee;
     const share2k = Math.round(V.share2000PlusPct);
     const twoVsBrand = Math.round((two.median / brand.median - 1) * 100);
@@ -81,11 +88,15 @@ export const whatADomainIsWorthPost: BlogPost = {
         .join(", ");
 
     return {
-      sources: ["dnjArchive", "dnjLatest", "dnjYtd", "dnjVerification", "sedoAppraisal", "godaddyGoValue", "nsAppraisalTools", "nsComparableSales", "nsAppraisalScam", "nsBrokerBlog", "atomCommission", "dynadotMarket", "dynadotPayLink", "sedoMls", "afternicSell", "sawFeeSchedule", "sawAppraisals"],
+      sources: ["dnjArchive", "dnjLatest", "dnjYtd", "dnjVerification", "sedoAppraisal", "godaddyGoValue", "nsAppraisalTools", "nsComparableSales", "nsAppraisalScam", "nsBrokerBlog", "atomCommission", "dynadotMarket", "dynadotPayLink", "sedoMls", "afternicSell", "sawFeeSchedule", "sawAppraisals", "estibotSite", "dnjLatest16"],
       blocks: [
         {
           type: "p",
-          text: `Price a name against its group of reported sales and, unless you need that exact name or the group is thin or wide, pay no more than the group's upper quartile. In ${n(V.n)} sales from ${dnj("DNJournal's 2026 reports")}, the middle half of .com sales ran from ${range(com)} (median ${usd(com.median)}) and one-word .com names had a median of ${usd(one.median)}. These are reported sales only, mostly ${usd(floor.sedoAtomFrom)} or more.`,
+          text: `A domain is worth about what comparable names have sold for: in ${n(V.n)} sales ${dnj("DNJournal reported in 2026")}, the median .com sold for ${usd(com.median)} (middle half ${range(com)}) and the median one-word .com for ${usd(one.median)}. Names that never draw an offer near ${usd(floor.sedoAtomFrom)} usually sell for less, so price yours against its group's quartiles below.`,
+        },
+        {
+          type: "p",
+          text: `The rule: unless you need that exact name or its group is thin or wide, a buyer pays no more than the group's upper quartile and a seller counters offers below the lower quartile. Reported sales are a high-end sample: ${share2k}% were ${usd(floor.sedoAtomFrom)} or more.`,
         },
 
         { type: "h2", id: "answer-by-situation", text: "Answer by situation" },
@@ -214,6 +225,55 @@ export const whatADomainIsWorthPost: BlogPost = {
         {
           type: "p",
           text: `Length matters most at the short end: the .com median dropped from ${usd(L["3"].median)} at 3 characters to ${usd(L["4"].median)} at 4 and ${usd(L["5-6"].median)} at 5-6, changed little from ${usd(L["7-8"].median)} at 7-8 to ${usd(L["11-14"].median)} at 11-14, and fell to ${usd(L["15+"].median)} at 15 or more, ${Math.round((1 - L["15+"].median / L["7-8"].median) * 100)}% below 7-8 (${dnj("DNJournal 2026 reports")}). 4-character .com names are mostly acronyms (${V.shortMix.c4Acronym} of ${V.shortMix.c4Total}) and 3-character ones are mostly acronyms (${V.shortMix.c3Acronym} of ${L["3"].n}) and names with digits or a hyphen (${V.shortMix.c3Mixed}), so part of the short-end premium is word type, not length.`,
+        },
+
+        { type: "h2", id: "by-venue", text: "Reported sales by venue" },
+        {
+          type: "p",
+          text: `Where a sale was reported says more about what each venue reports than about what it adds to a price. In ${dnj("DNJournal's 2026 reports")}, Nameshift's median was ${usd(VV.Nameshift.median)} and Spaceship's ${usd(VV.Spaceship.median)}, but ${VV.Spaceship.topExtSharePct}% of Spaceship's reported sales were .ai names and ${VV.Nameshift.topExtSharePct}% of Nameshift's were .nl, whose tables go down to about ${usd(floor.nameshiftFrom)}. Sedo, with ${n(VV.Sedo.n)} of the ${n(VC.withVenue)} sales that name a venue, had a median of ${usd(VV.Sedo.median)}.`,
+        },
+        {
+          type: "table",
+          caption: `Reported sales by venue, ${fmtDate(V.periodFrom)} to ${fmtDate(V.periodTo)} (${dnj("DNJournal")}). Venue is the chart's "Where Sold" cell or the "Additional <venue> Sales" table heading; ${n(VC.notStated)} sales (mostly ones named only in report text) carry no venue, ${n(VC.otherVenues)} went through other brokers or marketplaces and ${VC.privateSales} were private sales.`,
+          columns: ["Venue", "Sales", "Middle half", "Median", "Main extension"],
+          rows: VENUE_ORDER.map((k) => {
+            const x = VV[k];
+            return [k, n(x.n), range(x), usd(x.median), `${x.topExt.startsWith("other") ? x.topExt : `.${x.topExt}`} (${x.topExtSharePct}%)`];
+          }),
+        },
+        {
+          type: "p",
+          text: `So compare a name with sales of the same extension and type, whatever the venue: the .com share of reported sales was ${VV.Atom.comSharePct}% at Atom and NameJet or DropCatch, ${VV.Sedo.comSharePct}% at Sedo and ${VV.Spaceship.comSharePct}% at Spaceship (${dnj("DNJournal 2026 reports")}).`,
+        },
+
+        { type: "h2", id: "by-quarter", text: "Reported prices by quarter of 2026" },
+        {
+          type: "table",
+          caption: `Reported sales by the quarter of the report date (${dnj("DNJournal")}). The first reports cover sales from ${fmtDate(V.periodFrom)}; the last covers the two weeks to ${fmtDate(V.periodTo)}. A re-read of ${cite("DNJournal's current report page", "dnjLatest16")} on ${fmtDate(FACTS.sources.dnjLatest16.checked)} still showed that report.`,
+          columns: ["Reports dated", "Sales", "Median, all", ".com sales", "Median, .com"],
+          rows: QUARTERS.map(([k, label]) => [label, n(VQ[k].n), usd(VQ[k].median), n(VCQ[k].n), usd(VCQ[k].median)]),
+        },
+        {
+          type: "p",
+          text: `The .com median fell ${comDrop}% from ${usd(VCQ.q1.median)} in reports dated January to March to ${usd(VCQ.q4.median)} in October to December, while the number of reported .com sales rose from ${n(VCQ.q1.n)} to ${n(VCQ.q4.n)} (${dnj("DNJournal 2026 reports")}). More smaller sales in the reports pulls the median down, so read it as a change in what got reported, not proof that every name lost value; for pricing, the full-year group quartiles above are the steadier reference.`,
+        },
+
+        { type: "h2", id: "appraisal-tools", text: "Appraisal tools compared: price, limit and method" },
+        {
+          type: "p",
+          text: `Free automated estimates and paid written reports answer different questions. ${cite("Sedo", "sedoAppraisal")} charges ${usd(fee.value)} for a report that lists comparable domain names and their selling prices; Saw.com's free estimate allows up to ${V.sawFreeAppraisal.perDay} a day from its own model (${cite("Saw.com appraisal page", "sawAppraisals")}); ${cite("GoDaddy", "godaddyGoValue")} shows values up to ${usd(V.goValueCap.value)}+. Use any of them as one reference beside the group quartiles.`,
+        },
+        {
+          type: "table",
+          caption: `Rows in alphabetical order. Each cell is from the tool's own page, listed under Sources with the date checked; Saw.com's rows are from its site source (commit 67e3e18, ${fmtDate(FACTS.sources.sawAppraisals.checked)}). A blank cell means no source we could read states it.`,
+          columns: ["Tool", "Price", "Limit or turnaround", "Method, as the tool describes it", "What the result includes"],
+          rows: [
+            ["EstiBot", `Free (${cite("EstiBot", "estibotSite")})`, "Guest users verify with Google or Apple first", "", "A domain appraisal"],
+            ["GoDaddy appraisal", "", `Values up to ${usd(V.goValueCap.value)}+`, `Automated model rebuilt from ${V.goValueCap.rebuilt}, drawing on a wide range of training data (${cite("GoDaddy", "godaddyGoValue")})`, "A dollar value"],
+            ["Saw.com, automated", "Free", `Up to ${V.sawFreeAppraisal.perDay} a day (${cite("fee schedule", "sawFeeSchedule")})`, `Own model: ${V.sawAppraisalMethod.value.replace(/^its own valuation model: /, "")}; some results come from Estibot`, `A US-dollar estimate with the reasons behind it; values under ${usd(V.sawAppraisalDisplay.under)} shown as "<${usd(V.sawAppraisalDisplay.under)}" (${cite("Saw.com appraisal page", "sawAppraisals")})`],
+            ["Saw.com, written", usd(saw.value), "", "", `A written single-domain appraisal (${cite("fee schedule", "sawFeeSchedule")})`],
+            ["Sedo", usd(fee.value), `Sent by email within ${fee.days} business days`, `Professional appraisal with market indicators (${cite("Sedo", "sedoAppraisal")})`, "Comparable domain names and the prices they sold for"],
+          ],
         },
 
         { type: "h2", id: "how-the-data-was-built", text: "How the 2026 reported-sales table was built" },

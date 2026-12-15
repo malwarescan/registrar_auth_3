@@ -63,6 +63,10 @@ export const SEO: Record<Locale, Record<string, Seo>> = {
     },
   },
   de: {
+    "/blog/what-a-domain-is-worth-2026-reported-sales": {
+      title: "Wie viel ist meine Domain wert? Verkaufspreise 2026",
+      description: "Mediane und Quartile aus 5.358 gemeldeten Domainverkäufen 2026 nach Endung, Länge, Worttyp und Verkaufsplatz, mit Bewertungstools im Vergleich.",
+    },
     "/": {
       title: "Domainnamen bewerten und vergleichen | NameMog",
       description: "Domainnamen nach Marke, SEO und KI-Klarheit bewerten und vergleichen und vor dem Kauf Verfügbarkeit und Preis prüfen.",

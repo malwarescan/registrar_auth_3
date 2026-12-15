@@ -839,6 +839,10 @@ export const ANSWERS: Answer[] = [
         a: "Escrow.com releases the buyer's payment to the seller once it verifies the transfer or the inspection period ends. Sedo takes the payment into its own account and pays the seller, less commission, after confirming the new ownership. Saw.com takes the buyer's payment and notifies the owner that the funds are secured, or closes through Escrow.com or Escrow.domains.",
       },
       {
+        q: "What is Escrow.com and how does it work for a domain?",
+        a: "Escrow.com is an escrow service that holds the buyer's payment while the domain moves. The buyer and seller agree the terms, the buyer pays Escrow.com, the seller transfers the domain, and Escrow.com releases the funds once it can verify the transfer or the inspection period ends. Who pays the fee is agreed between the two.",
+      },
+      {
         q: "How long does domain escrow take?",
         a: "Escrow.com says most transactions complete within 1 to 20 business days. Afternic's Fast Transfer moves the domain instantly once the buyer pays, Atom typically transfers within a few hours of verifying payment, and broker deals take about one to four weeks for most acquisitions at Saw.com, two to six at Brannans and two to eight at Atom.",
       },

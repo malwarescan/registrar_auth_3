@@ -988,6 +988,21 @@
       "checked": "2026-12-12",
       "quote": "The number comes from SAW.com's own valuation model, which looks at the extension, how many extensions the keyword is registered in, monthly search volume, keyword rank, registration age and registrar, and lists the reasons next to the value. Some results come from Estibot instead, and those carry the Estibot logo.",
       "evidence": "Saw.com site source, ~/saw-croutons origin/main commit 67e3e18 (12 December 2026); extract with sha256 in citations/tld_hubs/analysis/namemog-saw-source-2026-12-16/ (src/lib/semantic/pages/appraisals-page.js)"
+    },
+    "estibotSite": {
+      "url": "https://www.estibot.com/",
+      "label": "EstiBot: Free domain appraisal and domain investment tools (site template)",
+      "checked": "2026-12-16",
+      "kind": "vendor",
+      "quote": "Free domain appraisal and domain investment tools. ... To prevent bots from scraping our site we have eliminated captchas and now require Google or Apple verification for guest users. Registered users can login. ... Verification is required for all guest users.",
+      "evidence": "Captured 2026-12-16 from an estibot.com page carrying the site template (citations/saw-questions-2026-12-16/captures/appraisal/www.estibot.com_pricing.html, sha256 in REPORT.md); the home page answered with a browser check, which was not bypassed."
+    },
+    "dnjLatest16": {
+      "url": "https://www.dnjournal.com/domainsales.htm",
+      "label": "DNJournal: Current domain sales report (re-read 16 December 2026)",
+      "checked": "2026-12-16",
+      "kind": "vendor",
+      "quote": "Highest Reported Domain Sales - Mon. Nov. 16 - Sun. Nov. 29, 2026"
     }
   },
   "escrow": {
@@ -2250,6 +2265,14 @@
     "examplePrice": {
       "value": 2000,
       "note": "The sale price used for the renewal-by-extension and acquisition tables"
+    },
+    "holdingPortfolios": {
+      "value": [
+        10,
+        100,
+        500
+      ],
+      "note": "Illustrative portfolio sizes for the sales-needed table against reported 2026 sale prices (added 2026-12-16)"
     }
   },
   "buying": {
@@ -4060,6 +4083,173 @@
     "sawAppraisalMethod": {
       "value": "its own valuation model: the extension, how many extensions the keyword is registered in, monthly search volume, keyword rank, registration age and registrar",
       "source": "sawAppraisals"
+    },
+    "byVenue": {
+      "Sedo": {
+        "n": 2033,
+        "p25": 3480,
+        "median": 4800,
+        "p75": 6975,
+        "share10kPlus": 20,
+        "topExt": "com",
+        "topExtSharePct": 48,
+        "comSharePct": 48
+      },
+      "NameJet / DropCatch": {
+        "n": 856,
+        "p25": 2988,
+        "median": 3700,
+        "p75": 5298,
+        "share10kPlus": 13,
+        "topExt": "com",
+        "topExtSharePct": 81,
+        "comSharePct": 81
+      },
+      "Atom": {
+        "n": 359,
+        "p25": 2995,
+        "median": 3666,
+        "p75": 8999,
+        "share10kPlus": 24,
+        "topExt": "com",
+        "topExtSharePct": 81,
+        "comSharePct": 81
+      },
+      "Nameshift": {
+        "n": 260,
+        "p25": 1140,
+        "median": 1588,
+        "p75": 2276,
+        "share10kPlus": 3,
+        "topExt": "nl",
+        "topExtSharePct": 38,
+        "comSharePct": 1
+      },
+      "Spaceship": {
+        "n": 103,
+        "p25": 48000,
+        "median": 72500,
+        "p75": 100000,
+        "share10kPlus": 92,
+        "topExt": "ai",
+        "topExtSharePct": 82,
+        "comSharePct": 3
+      },
+      "Dynadot": {
+        "n": 74,
+        "p25": 3798,
+        "median": 9844,
+        "p75": 14978,
+        "share10kPlus": 47,
+        "topExt": "com",
+        "topExtSharePct": 50,
+        "comSharePct": 50
+      },
+      "Afternic": {
+        "n": 28,
+        "p25": 24972,
+        "median": 49998,
+        "p75": 112500,
+        "share10kPlus": 93,
+        "topExt": "com",
+        "topExtSharePct": 43,
+        "comSharePct": 43
+      },
+      "GoDaddy": {
+        "n": 22,
+        "p25": 2190,
+        "median": 3850,
+        "p75": 17062,
+        "share10kPlus": 27,
+        "topExt": "other gTLD",
+        "topExtSharePct": 73,
+        "comSharePct": 9
+      }
+    },
+    "venueCoverage": {
+      "value": "Sales with a venue named in DNJournal's chart cell or \"Additional <venue> Sales\" table heading",
+      "withVenue": 3967,
+      "n": 5358,
+      "otherVenues": 218,
+      "privateSales": 14,
+      "notStated": 1391,
+      "builtOn": "2026-12-16",
+      "evidence": "citations/saw-questions-2026-12-16/scripts/sales_venue.py, sales/venue-aggregates.json (sha256 in REPORT.md)"
+    },
+    "byQuarter": {
+      "q1": {
+        "n": 991,
+        "p25": 3246,
+        "median": 4799,
+        "p75": 8865,
+        "share10kPlus": 22
+      },
+      "q2": {
+        "n": 1444,
+        "p25": 2931,
+        "median": 4199,
+        "p75": 7499,
+        "share10kPlus": 16
+      },
+      "q3": {
+        "n": 1245,
+        "p25": 2993,
+        "median": 4500,
+        "p75": 8000,
+        "share10kPlus": 20
+      },
+      "q4": {
+        "n": 1678,
+        "p25": 2690,
+        "median": 3920,
+        "p75": 7000,
+        "share10kPlus": 16
+      }
+    },
+    "comByQuarter": {
+      "q1": {
+        "n": 534,
+        "p25": 3720,
+        "median": 5368,
+        "p75": 10000,
+        "share10kPlus": 25
+      },
+      "q2": {
+        "n": 686,
+        "p25": 3800,
+        "median": 4995,
+        "p75": 8788,
+        "share10kPlus": 19
+      },
+      "q3": {
+        "n": 621,
+        "p25": 3499,
+        "median": 4960,
+        "p75": 8796,
+        "share10kPlus": 20
+      },
+      "q4": {
+        "n": 935,
+        "p25": 2995,
+        "median": 3999,
+        "p75": 6675,
+        "share10kPlus": 15
+      }
+    },
+    "quarterRule": {
+      "value": "Quarter of the report date: Q1 = reports dated January-March 2026 (the first covers sales from 22 December 2025), Q4 = reports dated October-December 2026 (the last covers sales to 29 November 2026)"
+    },
+    "latestCheck": {
+      "value": "A fresh read of DNJournal's current report page on 16 December 2026 still showed the two weeks ending 29 November 2026, so no newer report was added",
+      "checked": "2026-12-16",
+      "sha256": "6981d82a2e97229751c342de818e5b2ef4d8a6d86d5ddf33e5fe784901dd976a"
+    },
+    "sawAppraisalDisplay": {
+      "value": "Values under $700 are shown as \"<$700\" rather than an exact figure",
+      "under": 700,
+      "source": "sawAppraisals",
+      "quote": "Values under $700 are shown as \"<$700\" rather than an exact figure.",
+      "evidence": "~/saw-croutons origin/main commit 67e3e18, src/lib/semantic/pages/appraisals-page.js line 48 (read with git show)"
     }
   },
   "brokers": {

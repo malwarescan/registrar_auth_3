@@ -75,7 +75,7 @@ export const premiumDomainCostPost: BlogPost = {
         },
         {
           type: "p",
-          text: `An aftermarket price is paid once and the name then renews at the standard price; a registry premium price can repeat every year. DNJournal lists only higher-value reported sales (its smallest counted sale is ${usd(V.min)}), so the bands describe reported sales, not every premium listing.`,
+          text: `An aftermarket price is paid once and the name then renews at the standard price; a registry premium price can repeat every year. DNJournal lists only higher-value reported sales (its smallest counted sale is ${usd(V.min)}), so the bands describe reported sales, not every premium listing. Which name features carry the premium (one word, short length, extension) is broken down in [why premium domains are so expensive](/blog/why-premium-domains-are-so-expensive).`,
         },
 
         { type: "h2", id: "answer-by-situation", text: "Answer by situation" },

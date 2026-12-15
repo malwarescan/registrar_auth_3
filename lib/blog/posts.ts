@@ -13,6 +13,7 @@ import { whoOwnsThisDomainPost } from "./posts/who-owns-this-domain";
 import { whatADomainIsWorthPost } from "./posts/what-a-domain-is-worth";
 import { domainBrokerFeesPost } from "./posts/domain-broker-fees";
 import { premiumDomainBrokersPost } from "./posts/premium-domain-brokers";
+import { whyPremiumDomainsPost } from "./posts/why-premium-domains-are-expensive";
 import type { BlogBlock, BlogPost, RenderedPost } from "./types";
 import { blankCell } from "../blank-cell";
 
@@ -23,7 +24,7 @@ export const BLOG_POSTS: BlogPost[] = [domainFlippingPost, hostVsRegistrarPost, 
   b.datePublished.localeCompare(a.datePublished)
 );
 // Posts added after this list was written are appended here, then the list is re-sorted (stable, newest first).
-BLOG_POSTS.push(whoOwnsThisDomainPost, whatADomainIsWorthPost, domainBrokerFeesPost, premiumDomainBrokersPost);
+BLOG_POSTS.push(whoOwnsThisDomainPost, whatADomainIsWorthPost, domainBrokerFeesPost, premiumDomainBrokersPost, whyPremiumDomainsPost);
 BLOG_POSTS.sort((a, b) => b.datePublished.localeCompare(a.datePublished));
 
 /**
