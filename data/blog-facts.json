@@ -4250,6 +4250,62 @@
       "source": "sawAppraisals",
       "quote": "Values under $700 are shown as \"<$700\" rather than an exact figure.",
       "evidence": "~/saw-croutons origin/main commit 67e3e18, src/lib/semantic/pages/appraisals-page.js line 48 (read with git show)"
+    },
+    "priceBands": {
+      "_about": "Count of the n = 5,358 reported sales (and the 2,776 .com sales) in each USD price band, lower bound inclusive, upper bound exclusive. Counted on 2026-12-19 from citations/tld_hubs/analysis/datasets-2026-12-05/domain-value-reported-sales/raw/sales-classified.jsonl (the same rows as the aggregates above). Shares are of all 5,358 sales, rounded to one decimal.",
+      "source": "dnjArchive",
+      "countedOn": "2026-12-19",
+      "value": [
+        {
+          "from": 1000,
+          "to": 2000,
+          "all": 481,
+          "allPct": 9.0,
+          "com": 1
+        },
+        {
+          "from": 2000,
+          "to": 5000,
+          "all": 2707,
+          "allPct": 50.5,
+          "com": 1526
+        },
+        {
+          "from": 5000,
+          "to": 10000,
+          "all": 1203,
+          "allPct": 22.5,
+          "com": 722
+        },
+        {
+          "from": 10000,
+          "to": 25000,
+          "all": 549,
+          "allPct": 10.2,
+          "com": 333
+        },
+        {
+          "from": 25000,
+          "to": 100000,
+          "all": 296,
+          "allPct": 5.5,
+          "com": 127
+        },
+        {
+          "from": 100000,
+          "to": 1000000,
+          "all": 109,
+          "allPct": 2.0,
+          "com": 55
+        },
+        {
+          "from": 1000000,
+          "to": null,
+          "all": 13,
+          "allPct": 0.2,
+          "com": 12
+        }
+      ]
     }
   },
   "brokers": {

@@ -16,7 +16,13 @@ function table(columns: string[], rows: string[][], caption?: string): string {
   return (caption ? `${caption}\n\n` : "") + out.join("\n");
 }
 
-const section = (s: GuideSection, level = "##") => `${level} ${s.heading}\n\n${s.paragraphs.join("\n\n")}`;
+const section = (s: GuideSection, level = "##") =>
+  [
+    `${level} ${s.heading}`,
+    s.paragraphs.join("\n\n"),
+    ...(s.steps?.length ? [s.steps.map((x, i) => `${i + 1}. ${x}`).join("\n")] : []),
+    ...(s.table ? [table(s.table.columns, s.table.rows, `*${s.table.caption}*`)] : []),
+  ].join("\n\n");
 const gtable = (t: GuideTable) => table(t.columns, t.rows, `*${t.caption}*`);
 const micro = (t: MicroTable) => table(t.columns, t.rows, `*${t.caption}*`);
 
@@ -34,6 +40,11 @@ export function guideToMarkdown(guide: Guide): string {
   parts.push(`# ${guide.question}`);
   parts.push(`Source: ${url} · Updated ${fmtDate(guide.dateModified)}`);
   parts.push(answer.join("\n\n"));
+
+  if (guide.howTo) {
+    parts.push(`## ${guide.howTo.heading}`);
+    parts.push(guide.howTo.steps.map((x, i) => `${i + 1}. ${x}`).join("\n"));
+  }
 
   if (guide.shortVersion) {
     const sv = guide.shortVersion;

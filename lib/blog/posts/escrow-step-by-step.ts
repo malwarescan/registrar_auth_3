@@ -12,9 +12,9 @@ const PRICES = [500, 1000, 2500, 5000, 10000, 50000, 100000];
 
 export const escrowStepByStepPost: BlogPost = {
   slug: "paying-for-a-domain-through-escrow",
-  title: "Paying for a domain you bought from a stranger: escrow step by step, with the fees and the 60-day lock",
+  title: "Domain escrow service: how domain transfer escrow works, the fees at each price, and the 60-day lock",
   description:
-    "When to use escrow for a private domain purchase, what Escrow.com charges at each price, who pays, how long each step takes, and how ICANN's 60-day transfer lock decides whether the seller pushes the domain or transfers it out.",
+    "How a domain escrow service works for a private purchase, what Escrow.com charges at each price, who pays, how long each step takes, how it compares with marketplace checkout, and how ICANN's 60-day transfer lock decides whether the seller pushes the domain or transfers it out.",
   archetype: "explainer_guide",
   primaryChannel: "seo_aeo",
   datePublished: "2026-12-03",
@@ -35,12 +35,25 @@ export const escrowStepByStepPost: BlogPost = {
     sources: [
       "escrowHowItWorks", "escrowFees", "escrowDomains", "escrowWhoPays", "escrowDuration", "escrowInspection", "escrowTransferTime", "escrowHowTo",
       "escrowPushFaq", "escrowConsiderations", "escrowConcierge", "escrowHolding", "escrowDispute", "icannTransferPolicy", "icannBoardTransfer", "gnsoTprReport",
-      "nsMarketplace", "nsBrokerBlog", "nsPush", "nsBlogPush", "nsLocking", "nsTransfers", "nsDomainDefender", "sedoBuy", "icannLookup", "afternicFastTransferBuy", "atomBuyerTransfer", "afternicLeaseToOwn", "atomPaymentPlan", "atomBuyerTerms", "sawFeeSchedule",
+      "nsMarketplace", "atomCommission", "sedoMls", "nsBrokerBlog", "nsPush", "nsBlogPush", "nsLocking", "nsTransfers", "nsDomainDefender", "sedoBuy", "icannLookup", "afternicFastTransferBuy", "atomBuyerTransfer", "afternicLeaseToOwn", "atomPaymentPlan", "atomBuyerTerms", "sawFeeSchedule",
     ],
     blocks: [
       {
         type: "p",
-        text: `For a private domain sale, pay through escrow rather than the seller: the buyer funds Escrow.com, the seller moves the domain, and the money is released only when the buyer accepts it or the ${E.inspectionDays.value}-day inspection period ends. ${cite("Escrow.com", "escrowFees")} charges ${pct(first.ratePct)} with a ${usd(first.minFee, true)} minimum up to ${usd(first.upTo)}, so the fee is ${usd(escrowFee(1000), true)} on a ${usd(1000)} domain and ${usd(escrowFee(5000), true)} on a ${usd(5000)} one. Agree how the domain moves before anyone pays: ICANN's ${cite("Transfer Policy", "icannTransferPolicy")} blocks a move to another registrar for ${I.lockAfterChangeOfRegistrantDays.value} days after a change of owner unless the seller opted out first, so a same-registrar push is often the route.`,
+        text: `A domain escrow service holds the buyer's payment until the domain has been transferred: the buyer funds Escrow.com, the seller moves the domain, and the money is released only when the buyer accepts it or the ${E.inspectionDays.value}-day inspection period ends. ${cite("Escrow.com", "escrowFees")} charges ${pct(first.ratePct)} with a ${usd(first.minFee, true)} minimum up to ${usd(first.upTo)}, so the fee is ${usd(escrowFee(1000), true)} on a ${usd(1000)} domain and ${usd(escrowFee(5000), true)} on a ${usd(5000)} one, paid by the buyer, the seller or both. Agree how the domain moves before anyone pays: ICANN's ${cite("Transfer Policy", "icannTransferPolicy")} blocks a move to another registrar for ${I.lockAfterChangeOfRegistrantDays.value} days after a change of owner unless the seller opted out first, so a same-registrar push is often the route.`,
+      },
+
+      { type: "h2", id: "escrow-options-compared", text: "Domain escrow options compared: fee on a $5,000 domain, who holds what, how long" },
+      {
+        type: "table",
+        caption: `Fees from ${cite("Escrow.com's fee page", "escrowFees")}, ${cite("Domain Concierge page", "escrowConcierge")} and ${cite("domain holding page", "escrowHolding")}; times from ${cite("Escrow.com's FAQ", "escrowDuration")}; marketplace rates from ${cite("NameSilo", "nsMarketplace")}, ${cite("Atom", "atomCommission")} and ${cite("Sedo", "sedoMls")}.`,
+        columns: ["Option", "Fee on a $5,000 domain", "Who holds what", "Typical time"],
+        rows: [
+          ["Escrow.com standard escrow", `${usd(escrowFee(5000), true)} (${pct(first.ratePct)}), paid by either side or split`, "Escrow.com holds the payment; the seller moves the domain", `${E.typicalBusinessDays.value} business days for most transactions`],
+          ["Escrow.com Domain Concierge", `${usd(conciergeFee(5000), true)} (${pct(first.conciergePct)})`, "Escrow.com takes the domain into its own registrar account, then transfers it and pays the seller", ""],
+          ["Escrow.com domain holding (payment plan)", `${usd(E.holdingLeaseWithPurchasePct.minPerMonth)} a month (the minimum, or ${pct(E.holdingLeaseWithPurchasePct.value)} of the value), plus the escrow fee`, "Escrow.com holds the domain while the payments run", E.holdingTerm.value],
+          ["Marketplace checkout", `Paid by the seller as commission: ${pct(N.marketplaceSellerCommissionPct.value)} at NameSilo Marketplace and Atom Standard, ${pct(S.sedoStandardPct.value)} at Sedo`, "The marketplace takes the payment and handles the transfer", "Minutes to hours for most buy-now sales"],
+        ],
       },
 
       { type: "h2", id: "answer-by-situation", text: "Answer by situation" },
@@ -160,6 +173,10 @@ export const escrowStepByStepPost: BlogPost = {
       {
         type: "faq",
         items: [
+          {
+            question: "What is a domain escrow service?",
+            answer: `A third party that holds the buyer's money while a domain changes hands. With ${cite("Escrow.com", "escrowHowItWorks")}, buyer and seller agree the terms, the buyer pays Escrow.com, the seller transfers the domain, and Escrow.com releases the funds once the buyer accepts it or the inspection period ends. Its fee is ${pct(first.ratePct)}, ${usd(first.minFee, true)} minimum, up to ${usd(first.upTo)}.`,
+          },
           {
             question: "Who pays the escrow fee, the buyer or the seller?",
             answer: `Whoever the parties agree: ${cite("Escrow.com", "escrowWhoPays")} supports buyer pays, seller pays or a 50/50 split. The buyer's share is added to the payment and the seller's is deducted from the payout. If the buyer rejects the domain or the deal is cancelled after funding, the buyer pays the whole fee.`,

@@ -20,64 +20,55 @@ const BROKER_LOW = Math.min(...BUYER_BROKERS.map((b) => b.pct));
 const BROKER_HIGH = Math.max(...BUYER_BROKERS.map((b) => b.pct));
 const CATCH_PCT = BLOG_FACTS.namesilo.catchClubFee.pct;
 const ESCROW_T1 = BLOG_FACTS.escrow.tiers[0];
+const FS = BLOG_FACTS.sources;
+/** A blog-facts source as a guide Source (same URL, label and check date). */
+const bs = (id: keyof typeof FS): Source => ({ url: FS[id].url, label: FS[id].label, checked: FS[id].checked });
+const ESCROW_T2 = BLOG_FACTS.escrow.tiers[1];
+const ESCROW_DAYS = BLOG_FACTS.escrow.typicalBusinessDays.value;
+const NS_SELLER_PCT = BLOG_FACTS.namesilo.marketplaceSellerCommissionPct.value;
 const money = (n: number) => `$${n.toLocaleString("en-US", { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 })}`;
 
 export const ALTERNATIVES_GUIDE: Guide = {
   slug: "alternatives-when-the-domain-name-you-want-is-taken",
-  question: "Domain name taken: how do I check the listing, reach the seller or pick an alternative?",
-  metaTitle: "Domain Name Taken? Check the Listing, Reach the Seller or Pick an Alternative (2026)",
+  question: "How to buy a domain that's already taken (and what to do if the owner won't sell)",
+  metaTitle: "How to Buy a Domain That's Already Taken: Routes and Costs",
   metaDescription:
-    "When the domain you want is taken, check whether it is listed for sale, reach the seller directly or through a broker, backorder it, or score an available alternative. What each path costs, where it fails and when to use it, with prices and ICANN timelines and their check dates.",
+    "Buy a taken domain: check if it is listed, use the marketplace or a broker, contact the owner via WHOIS/RDAP, or backorder it. Cost and timeline per route.",
   answer: [
-    `Yes, you can buy a domain that is already taken if its owner will sell. Look it up in ${a("ICANN Lookup", SRC.icannLookup)} (WHOIS/RDAP) for its registrar and expiry date, buy it from a marketplace listing (at NameSilo and Sedo the seller pays the commission), contact the owner or hire a broker (${BROKER_LOW}% to ${BROKER_HIGH}% commission at ${BUYER_BROKERS.length} brokers), or backorder it if it may expire (catch.club: ${CATCH_PCT}% plus registration, on success).`,
-    `[Every route to buy a domain someone owns, with costs](${NAT_ROUTES}) compares a marketplace listing, a private deal, a buyer broker and a backorder by what each adds to the price.`,
-    `If the owner won't sell, register the same name in another extension or modify the name; a UDRP complaint is only for trademark owners facing a bad-faith registration. Visit the domain before you choose: a live business, a parked page with an offer form and a for-sale page each point to a different route, and [namealreadytaken's checklist for a taken domain](${NAT_TAKEN}) walks through reading those signals.`,
-    `The catch is choosing the wrong path. Pay a broker or seller before you have set a walk-away price and you can overpay for a name you could have replaced. Wait on a backorder and you may wait for nothing: under ICANN rules an expired .com, .net or .org can take up to about 80 days to be released, and the owner can renew for most of that time (${a("ICANN registrant FAQ", SRC.icannRenewalFaq)}). This guide compares each path—buying, backordering, switching extensions, modifying the name—what it costs, where it fails, and when to use it.`,
+    `To buy a domain that's already taken, check whether it is listed for sale and buy it through that marketplace; if it isn't listed, contact the owner through the address in its ${a("WHOIS/RDAP record", SRC.icannLookup)} or hire a buyer broker, agree a price and pay through escrow; if it is close to expiry, backorder it. You can only buy it if the owner agrees to sell, so set a walk-away price first and keep an available alternative ready.`,
+    `What each route adds to the price: nothing for the buyer on a listing where the seller pays the commission (${NS_SELLER_PCT}% at NameSilo Marketplace; Sedo also charges the seller), ${ESCROW_T1.ratePct}% (${money(ESCROW_T1.minFee)} minimum) at ${a("Escrow.com", bs("escrowFees"))} on a private deal up to ${money(ESCROW_T1.upTo)}, ${BROKER_LOW}% to ${BROKER_HIGH}% at ${BUYER_BROKERS.length} buyer brokers, or catch.club's ${CATCH_PCT}% plus registration if a backorder succeeds. [Every route to buy a domain someone owns, with costs](${NAT_ROUTES}) compares the same routes side by side.`,
+    `If the owner won't sell, register the same name in another extension or modify the name; a UDRP complaint is only for trademark owners facing a bad-faith registration. Under ICANN rules an expired .com, .net or .org can take up to about 80 days to be released, and the owner can renew for most of that time (${a("ICANN registrant FAQ", SRC.icannRenewalFaq)}); [namealreadytaken's checklist for a taken domain](${NAT_TAKEN}) walks through reading what the domain is used for.`,
   ],
   datePublished: "2026-11-04",
-  dateModified: "2026-12-11",
+  dateModified: "2026-12-19",
+  howTo: {
+    heading: "How to buy a taken domain, step by step",
+    steps: [
+      `Look the domain up in ${a("ICANN Lookup", SRC.icannLookup)} (free, seconds). Note the registrar, the expiry date and the status codes; the owner's name is usually redacted, but the record carries an email relay or web form that reaches them.`,
+      "Visit the domain. A for-sale page or a parked page with a price or an offer form means the owner is selling; a live business usually means they are not.",
+      `Search the marketplaces for the name. A buy-now listing is the fastest route: NameSilo Marketplace delivers most buy-now sales immediately (${a("NameSilo Marketplace", SRC.nsMarketplace)}), ${a("Afternic Fast Transfer", bs("afternicFastTransferBuy"))} moves eligible names instantly, and ${a("Atom", bs("atomBuyerTransfer"))} typically delivers within hours of verifying payment.`,
+      `If it isn't listed, write to the owner through the relay with a short offer, or hire a buyer broker to approach them without naming you (${BR.sawTimeline.weeksMin} to ${BR.sawTimeline.weeksMax} weeks for most Saw.com acquisitions, ${BR.brannansBuyer.weeksMin} to ${BR.brannansBuyer.weeksMax} at Brannans, ${BR.atomBuyer.weeksMin} to ${BR.atomBuyer.weeksMax} at ${a("Atom", bs("pbAtomBroker"))} and MediaOptions).`,
+      `Agree the price, then pay through the marketplace checkout or an escrow service, never by wire to a stranger. ${a("Escrow.com", bs("escrowDuration"))} says most transactions complete in ${ESCROW_DAYS} business days.`,
+      `If the owner won't sell and the expiry date is near, place a backorder: catch.club charges ${CATCH_PCT}% plus registration only when it catches the name (${a("NameSilo blog", SRC.nsBlogBackorders)}). Otherwise register an alternative.`,
+    ],
+  },
   shortVersion: {
-    heading: "The short version",
-    caption: `Costs are shown only where an official page states them; dates are when we checked. NameSilo prices: ${d(P.netRegister.source)}.`,
-    columns: ["Option", "Typical cost & timeline", "Biggest risk", "Who it's for"],
+    heading: "Every route to buy a taken domain, compared",
+    caption: `What each route adds to the owner's price, how long it takes and what decides whether it works. Fees from Escrow.com (${d(bs("escrowFees"))}), the brokers' own pages (${d(bs("pbAtomBroker"))}) and catch.club's terms via NameSilo's blog (${d(SRC.nsBlogBackorders)}).`,
+    columns: ["Route", "Cost on top of the price", "Typical time", "What decides it"],
     rows: [
-      [
-        "Buy it from the owner",
-        `The owner's asking price. On the NameSilo Marketplace the seller pays a ${P.marketplaceCommission.value} commission and buy-now sales are delivered immediately for most sales; a transfer in from another registrar takes ${P.transferDays.value} at NameSilo.`,
-        "Paying before you know your walk-away price; some owners will not sell at any price.",
-        "Brands that need the exact name and can pay a market price.",
-      ],
-      [
-        "Backorder it",
-        `Pay only if the catch succeeds: catch.club charges a ${P.catchClubFee.value}. Release can take up to about 80 days after expiry.`,
-        "The owner renews, the registrar sells the name before deletion, or another service catches it first.",
-        "Buyers who can wait and already have an available fallback name.",
-      ],
-      [
-        "Switch extensions",
-        `The registration price. At NameSilo: .net ${P.netRegister.value}, .co ${P.coRegister.value}, .io ${P.ioRegister.value} for the first year. An available name registers at checkout.`,
-        `A business on the .com gets your type-in visitors; renewals can cost more than year one (.io renews at ${P.ioRenew.value}).`,
-        "Brands that reach customers through links, ads or app-store pages.",
-      ],
-      [
-        "Modify the name",
-        `The registration price of any available name (a .com was ${P.comRegister.value} at NameSilo).`,
-        "A variation that looks like a copy of an active business in your field.",
-        "Founders who want a .com now and can live with a prefix, suffix or reordering.",
-      ],
-      [
-        "File a UDRP complaint (trademark only)",
-        "Fees are set by the dispute-resolution provider and are not covered here.",
-        "Fails if the name was registered before your trademark existed or without bad faith.",
-        "Trademark owners facing cybersquatting.",
-      ],
+      ["Buy a marketplace listing", `None for the buyer where the seller pays the commission (NameSilo ${NS_SELLER_PCT}%, Sedo)`, "Minutes to hours for buy-now; a few days for a registrar transfer", "Whether the price is under your walk-away number"],
+      ["Contact the owner directly", `Escrow.com: ${ESCROW_T1.ratePct}% (${money(ESCROW_T1.minFee)} min.) to ${money(ESCROW_T1.upTo)}, ${ESCROW_T2.ratePct}% (${money(ESCROW_T2.minFee)} min.) to ${money(ESCROW_T2.upTo)}, split as agreed`, `${ESCROW_DAYS} business days in escrow, after the owner replies`, "Whether the owner answers the relay and wants to sell"],
+      ["Hire a buyer broker", `${BROKER_LOW}% to ${BROKER_HIGH}% commission, plus up to ${money(BR.sedoBuyer.serviceFee)} upfront; minimums up to ${money(BR.mediaOptionsBuyer.minCommission)}`, `${BR.sawTimeline.weeksMin} to ${BR.atomBuyer.weeksMax} weeks`, "Whether the owner will sell; a broker can approach without naming you"],
+      ["Backorder it", `catch.club: ${CATCH_PCT}% plus registration, only on success`, "Up to about 80 days after expiry (.com, .net, .org)", "The owner not renewing, and no rival catching it first"],
+      ["Register an alternative", `Registration only: .net ${P.netRegister.value}, .com ${P.comRegister.value} at NameSilo`, "At checkout", "Availability, and no business in your field on the original"],
     ],
     picks: [
-      "Buy it when the name is listed or parked with an offer form and the price is under your walk-away number.",
-      "Backorder it when the domain is unused, close to expiry and you have an available alternative ready.",
-      "Switch extensions when nobody in your field owns the .com and your traffic doesn't depend on people typing the name.",
-      "Modify the name when you want a .com today and the taken name belongs to someone outside your field.",
-      "File a UDRP complaint only when the name copies your trademark in bad faith, and only after talking to a trademark lawyer.",
+      "Buy the listing when the domain is listed and the price is under your walk-away number.",
+      "Contact the owner directly when the record has a relay or the parked page has an offer form, and you are happy to negotiate under your own name.",
+      "Hire a broker when the owner is hard to reach, the name is worth thousands, or your company name would raise the price.",
+      "Backorder it when the domain is unused, close to expiry and you can wait.",
+      "Register an alternative when the owner won't sell or the price is above what the exact name is worth to you.",
     ],
   },
   optionsHeading: "Your options, compared",
@@ -240,6 +231,49 @@ export const ALTERNATIVES_GUIDE: Guide = {
   },
   sections: [
     {
+      heading: "If the owner won't sell: every option compared",
+      paragraphs: [
+        "If the owner won't sell at a price you accept, you still have four options: wait for a possible expiry, change the extension, change the name, or, for trademark owners facing bad faith, a UDRP complaint. Pick from what the taken domain is doing and what you can wait for.",
+      ],
+      table: {
+        heading: "If the owner won't sell: every option compared",
+        caption: `Costs are shown only where an official page states them; dates are when we checked. NameSilo prices: ${d(P.netRegister.source)}.`,
+        columns: ["Option", "Typical cost & timeline", "Biggest risk", "Who it's for"],
+      rows: [
+        [
+          "Buy it from the owner",
+          `The owner's asking price. On the NameSilo Marketplace the seller pays a ${P.marketplaceCommission.value} commission and buy-now sales are delivered immediately for most sales; a transfer in from another registrar takes ${P.transferDays.value} at NameSilo.`,
+          "Paying before you know your walk-away price; some owners will not sell at any price.",
+          "Brands that need the exact name and can pay a market price.",
+        ],
+        [
+          "Backorder it",
+          `Pay only if the catch succeeds: catch.club charges a ${P.catchClubFee.value}. Release can take up to about 80 days after expiry.`,
+          "The owner renews, the registrar sells the name before deletion, or another service catches it first.",
+          "Buyers who can wait and already have an available fallback name.",
+        ],
+        [
+          "Switch extensions",
+          `The registration price. At NameSilo: .net ${P.netRegister.value}, .co ${P.coRegister.value}, .io ${P.ioRegister.value} for the first year. An available name registers at checkout.`,
+          `A business on the .com gets your type-in visitors; renewals can cost more than year one (.io renews at ${P.ioRenew.value}).`,
+          "Brands that reach customers through links, ads or app-store pages.",
+        ],
+        [
+          "Modify the name",
+          `The registration price of any available name (a .com was ${P.comRegister.value} at NameSilo).`,
+          "A variation that looks like a copy of an active business in your field.",
+          "Founders who want a .com now and can live with a prefix, suffix or reordering.",
+        ],
+        [
+          "File a UDRP complaint (trademark only)",
+          "Fees are set by the dispute-resolution provider and are not covered here.",
+          "Fails if the name was registered before your trademark existed or without bad faith.",
+          "Trademark owners facing cybersquatting.",
+        ],
+      ],
+      },
+    },
+    {
       heading: "How do I find out who owns a taken domain and when it expires?",
       faq: true,
       paragraphs: [
@@ -352,6 +386,10 @@ export const ALTERNATIVES_GUIDE: Guide = {
       a: `The owner's price plus any fees you agree to. Escrow.com charges ${ESCROW_T1.ratePct}% (${money(ESCROW_T1.minFee)} minimum) up to ${money(ESCROW_T1.upTo)}. Buyer brokers take a commission on success, most plus a set fee: Atom ${BR.atomBuyer.pct}% plus ${money(BR.atomBuyer.startFee)}, Dynadot ${BR.dynadotBuyer.pct}% plus ${money(BR.dynadotBuyer.fee)}, MediaOptions typically ${BR.mediaOptionsBuyer.pct}% (${money(BR.mediaOptionsBuyer.minCommission)} minimum), Brannans ${BR.brannansBuyer.pct}% plus ${money(BR.brannansBuyer.deposit)}, Saw.com ${BR.sawBuyer.pct}% plus ${money(BR.sawBuyer.consultFee)} (${money(BR.sawBuyer.minCommission)} minimum), Sedo ${BR.sedoBuyer.pct}% plus ${money(BR.sedoBuyer.serviceFee)}.`,
     },
     {
+      q: "How long does it take to buy a domain that is already taken?",
+      a: `Minutes to hours for a buy-now listing, ${ESCROW_DAYS} business days for most Escrow.com transactions once a price is agreed, and ${BR.sawTimeline.weeksMin} to ${BR.atomBuyer.weeksMax} weeks through a buyer broker (Saw.com ${BR.sawTimeline.weeksMin} to ${BR.sawTimeline.weeksMax}, Brannans ${BR.brannansBuyer.weeksMin} to ${BR.brannansBuyer.weeksMax}, Atom and MediaOptions ${BR.atomBuyer.weeksMin} to ${BR.atomBuyer.weeksMax}). A backorder can take up to about 80 days after the expiry date, and the owner can renew for most of that time.`,
+    },
+    {
       q: "What if the taken domain isn't in use?",
       a: `Visit it first: a parked page may show a price or an offer form; if not, contact the owner or a broker. If the expiry date is close, backorder it: catch.club charges ${CATCH_PCT}% plus registration only when it catches the name. An expired .com can take up to about 80 days to be released, and the owner can renew for most of that time.`,
     },
@@ -383,5 +421,10 @@ function ALTERNATIVES_SOURCES_LIST(): Source[] {
   SRC.nsMcp,
   SRC.dropcatch,
   SRC.ddBackorder,
+  bs("escrowFees"),
+  bs("escrowDuration"),
+  bs("afternicFastTransferBuy"),
+  bs("atomBuyerTransfer"),
+  bs("pbAtomBroker"),
   ];
 }

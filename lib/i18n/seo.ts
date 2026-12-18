@@ -16,8 +16,8 @@ export const SEO: Record<Locale, Record<string, Seo>> = {
       description: "Puntúa y compara nombres de dominio por marca, SEO y claridad para la IA, y comprueba la disponibilidad y el precio antes de comprar.",
     },
     "/blog/premium-domain-brokers-compared": {
-      title: "Brókeres de dominios premium: tarifas, mínimos y custodia",
-      description: "Comisiones, mínimos, anticipos, confidencialidad y custodia de dieciséis brókeres de dominios premium, según la página de cada uno y con fecha.",
+      title: "Brókeres de nombres de dominio: tarifas, mínimos y custodia",
+      description: "Qué cuestan los servicios de corretaje de dominios: comisión, mínimo, anticipo, confidencialidad y custodia de dieciséis brókeres, según su propia página.",
     },
     "/blog/where-to-sell-a-domain-commissions-and-payouts": {
       title: "Dónde vender un dominio: comisiones y lo que te queda",
@@ -28,12 +28,12 @@ export const SEO: Record<Locale, Record<string, Seo>> = {
       description: "Lo que cobran los brókeres de dominios al comprador y al vendedor: pago inicial, comisión, mínimo y total para tres importes, según cada bróker.",
     },
     "/guides/alternatives-when-the-domain-name-you-want-is-taken": {
-      title: "Dominio registrado: ¿en venta, vendedor o alternativa?",
-      description: "Si el dominio ya está registrado: comprueba si está en venta, contacta al vendedor o a un bróker, haz backorder o elige otra opción, con costos y plazos.",
+      title: "Cómo comprar un dominio ya registrado: vías y costos",
+      description: "Compra un dominio registrado: comprueba si está en venta, usa el marketplace o un bróker, contacta al dueño por WHOIS/RDAP o haz backorder. Costo y plazo.",
     },
     "/guides/how-to-find-out-who-owns-a-domain": {
-      title: "Cómo saber quién es el dueño de un dominio (guía 2026)",
-      description: "Busca el dominio en ICANN Lookup (RDAP) para ver registrador, fechas y estado. Si el titular es privado: reenvío de contacto o solicitud de divulgación.",
+      title: "Quién es el dueño de un dominio: WHOIS, RDAP y .de",
+      description: "Averigua el dueño de un dominio con ICANN Lookup (RDAP) o la consulta .de de DENIC: qué muestra cada una y cómo contactar o pedir los datos del titular.",
     },
   },
   "pt-br": {
@@ -42,8 +42,8 @@ export const SEO: Record<Locale, Record<string, Seo>> = {
       description: "Pontue e compare nomes de domínio por marca, SEO e clareza para IA, e confira disponibilidade e preço antes de comprar.",
     },
     "/blog/premium-domain-brokers-compared": {
-      title: "Corretores de domínios premium: taxas, mínimos e custódia",
-      description: "Comissões, mínimos, adiantamentos, sigilo e custódia de dezesseis corretores de domínios premium, tirados da página de cada um, com data.",
+      title: "Corretores de nomes de domínio: taxas, mínimos e custódia",
+      description: "Quanto custam os serviços de corretagem de domínios: comissão, mínimo, adiantamento, sigilo e custódia de dezesseis corretores, da página de cada um.",
     },
     "/blog/where-to-sell-a-domain-commissions-and-payouts": {
       title: "Onde vender um domínio: comissões e quanto sobra",
@@ -54,12 +54,12 @@ export const SEO: Record<Locale, Record<string, Seo>> = {
       description: "Quanto os corretores de domínios cobram do comprador e do vendedor: pagamento inicial, comissão, mínimo e total em três valores de negócio.",
     },
     "/guides/alternatives-when-the-domain-name-you-want-is-taken": {
-      title: "Domínio registrado: à venda, vendedor ou alternativa",
-      description: "Se o domínio já foi registrado: veja se está à venda, fale com o vendedor ou um corretor, faça backorder ou escolha outra opção, com custos e prazos.",
+      title: "Como comprar um domínio já registrado: vias e custos",
+      description: "Compre um domínio registrado: veja se está à venda, use o marketplace ou um corretor, contate o dono via WHOIS/RDAP ou faça backorder. Custos e prazos.",
     },
     "/guides/how-to-find-out-who-owns-a-domain": {
-      title: "Como descobrir quem é o dono de um domínio (guia 2026)",
-      description: "Pesquise o domínio no ICANN Lookup (RDAP) para ver registrador, datas e status. Se o titular for privado: encaminhamento ou pedido de divulgação.",
+      title: "Quem é o dono de um domínio: WHOIS, RDAP e .de",
+      description: "Descubra o dono de um domínio com o ICANN Lookup (RDAP) ou a consulta .de da DENIC: o que cada uma mostra e como contatar o titular ou pedir os dados.",
     },
   },
   de: {
@@ -72,8 +72,8 @@ export const SEO: Record<Locale, Record<string, Seo>> = {
       description: "Domainnamen nach Marke, SEO und KI-Klarheit bewerten und vergleichen und vor dem Kauf Verfügbarkeit und Preis prüfen.",
     },
     "/blog/premium-domain-brokers-compared": {
-      title: "Premium-Domain-Broker im Vergleich: Gebühren und Treuhand",
-      description: "Provision, Mindestbetrag, Vorschuss, Vertraulichkeit und Treuhand bei sechzehn Premium-Domain-Brokern, von der Seite jedes Brokers, mit Datum.",
+      title: "Domain-Broker im Vergleich: Gebühren, Minimum, Treuhand",
+      description: "Was Domain-Brokerage kostet: Provision, Mindestbetrag, Vorschuss, Vertraulichkeit und Treuhand bei sechzehn Domain-Brokern, von der Seite jedes Brokers.",
     },
     "/blog/where-to-sell-a-domain-commissions-and-payouts": {
       title: "Domain verkaufen: Marktplatz-Provisionen im Vergleich",
@@ -84,12 +84,12 @@ export const SEO: Record<Locale, Record<string, Seo>> = {
       description: "Was Domain-Broker Käufern und Verkäufern berechnen: Vorabgebühr, Provision, Mindestbetrag und Gesamtkosten bei drei Geschäftsgrößen.",
     },
     "/guides/alternatives-when-the-domain-name-you-want-is-taken": {
-      title: "Domain vergeben? Angebot, Verkäufer oder Alternative",
-      description: "Wunschdomain vergeben? Verkaufsangebot prüfen, Verkäufer oder Broker erreichen, Backorder oder Alternative: Kosten und Fristen jedes Wegs.",
+      title: "Vergebene Domain kaufen: Wege, Kosten und Dauer",
+      description: "Vergebene Domain kaufen: Angebot prüfen, Marktplatz oder Broker nutzen, Inhaber per WHOIS/RDAP kontaktieren oder Backorder. Kosten und Dauer je Weg.",
     },
     "/guides/how-to-find-out-who-owns-a-domain": {
-      title: "Wem gehört eine Domain? So finden Sie es heraus (2026)",
-      description: "Domain in ICANN Lookup (RDAP) nachschlagen: Registrar, Daten und Status. Bei privatem Inhaber: Kontakt-Weiterleitung oder Offenlegungsanfrage.",
+      title: "Domain-Inhaber herausfinden: Whois, RDAP und DENIC (.de)",
+      description: "Domain-Inhaber herausfinden: ICANN Lookup (RDAP) oder DENIC-Domainabfrage für .de. Was sie zeigen, warum Privatpersonen verborgen sind, wie Sie anfragen.",
     },
   },
 };

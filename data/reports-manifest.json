@@ -10,9 +10,9 @@
   {
    "slug": "premium-domain-brokers-compared",
    "path": "/reports/premium-domain-brokers-compared.pdf",
-   "pages": 9,
-   "bytes": 503688,
-   "sha256": "8c9b4906a807f1a9edfb5095acc237aaecaf5cfe82536d9dc9e0e4183c6d8db8"
+   "pages": 10,
+   "bytes": 525886,
+   "sha256": "0ebb83eda5a19cc9596d6643d3d6b783fb3d817fa38ba48286fba156ef86666e"
   },
   {
    "slug": "domain-broker-fees-buyer-and-seller",
@@ -52,9 +52,9 @@
   {
    "slug": "premium-domain-price-renewal-10-year-cost",
    "path": "/reports/premium-domain-price-renewal-10-year-cost.pdf",
-   "pages": 6,
-   "bytes": 276962,
-   "sha256": "4b2a6ac3c7d6343a8b0eaae6ad91df1740c77c0f26aa9e2e46c5db6c904558ee"
+   "pages": 7,
+   "bytes": 295810,
+   "sha256": "7a8f6e3b8c1fcc963a4b79a6e95015e9edd4865c3365b8491f5b7dc3a478f4b4"
   },
   {
    "slug": "parked-domain-meaning-for-sale-parking-revenue",
@@ -80,9 +80,9 @@
   {
    "slug": "paying-for-a-domain-through-escrow",
    "path": "/reports/paying-for-a-domain-through-escrow.pdf",
-   "pages": 7,
-   "bytes": 270478,
-   "sha256": "dbeffb4c9675b23ed805abc5e38bc3c022834587943500de9d1d69c74a0c7e4c"
+   "pages": 8,
+   "bytes": 303288,
+   "sha256": "e774d1a6201871ad866947f3e3849dad67fee61e9bbd930bababcc2791a2ef68"
   },
   {
    "slug": "udrp-or-buy-the-domain",
