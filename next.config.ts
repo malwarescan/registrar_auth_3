@@ -59,6 +59,13 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        // Canonical host: www.namemog.com gets one 301 to the apex, path and query kept (2026-12-19).
+        source: "/:path*",
+        has: [{ type: "host", value: "www.namemog.com" }],
+        destination: "https://namemog.com/:path*",
+        statusCode: 301,
+      },
+      {
         // Guide re-angled from "SEO relevance" to a used-domain history audit (2026-11-05).
         source: "/guides/how-to-check-domain-name-seo-relevance",
         destination: "/guides/how-to-check-a-used-domains-history-before-buying",
