@@ -21,9 +21,9 @@ const summaryBlocks = (sentences: string[]): BlogBlock[] => {
 
 export const premiumDomainBrokersPost: BlogPost = {
   slug: "premium-domain-brokers-compared",
-  title: "Premium domain brokers compared: buyer and seller fees, minimums, confidentiality and escrow",
+  title: "Domain name brokers compared: premium domain broker fees, minimums, confidentiality and escrow",
   description:
-    "Buyer-side and seller-side terms at sixteen domain brokers, including Saw.com, GoDaddy, MediaOptions, Grit Brokerage, Brannans, Hilco Digital Assets, Sedo, Atom, Dynadot, DomainAgents, VPN.com, Westmore and DiscreetBroker: commission, minimum, retainer, timeline, exclusivity and escrow, from each broker's own page with the date it was read.",
+    "What domain brokerage services cost at sixteen domain name brokers, including Saw.com, GoDaddy, MediaOptions, Grit Brokerage, Brannans, Hilco Digital Assets, Sedo, Atom, Dynadot, DomainAgents, VPN.com, Westmore and DiscreetBroker: commission, minimum, retainer, timeline, exclusivity and escrow, from each broker's own page with the date it was read.",
   archetype: "explainer_guide",
   primaryChannel: "seo_aeo",
   datePublished: "2026-12-11",
@@ -183,7 +183,24 @@ export const premiumDomainBrokersPost: BlogPost = {
       blocks: [
         {
           type: "p",
-          text: `A buyer-side domain broker charges ${pct(lowestBuyer)} to ${pct(P.vpn.pctHigh)} of the agreed price at the brokers that publish a rate: ${pct(K.atomBuyer.pct)} at ${cite("Atom", "pbAtomBroker")}, ${cite("Dynadot", "pbDynadotBuy")} and ${cite("MediaOptions", "pbMoBuy")}, ${pct(P.discreet.pct)} at ${cite("DiscreetBroker", "pbDiscreetFees")}, ${pct(K.sawBuyer.pct)} at ${cite("Saw.com", "sawFeeSchedule")} and ${cite("Brannans", "pbBrannansBuy")}, ${pct(P.vpn.pctLow)} to ${pct(P.vpn.pctHigh)} at ${cite("VPN.com", "pbVpnBroker")} and ${pct(K.sedoBuyer.pct)} at ${cite("Sedo", "pbSedoBroker")}, with minimums from none (Sedo, on .com) to ${usd(P.vpn.minFee)} (VPN.com) and upfront fees from none to ${usd(K.sedoBuyer.serviceFee)}. A seller-side broker takes ${pct(lowestSeller)} to ${pct(K.sawSeller.pct)} for most premium names (VPN.com ${pct(P.vpn.pctLow)} to ${pct(P.vpn.pctHigh)}), against ${pct(LOWEST_LISTING_PCT)} to ${pct(S.sedoStandardPct.value)} for a marketplace listing where buyers find the name themselves. Terms were read on each broker's own page on ${read} (Saw.com's fee schedule on ${sawRead}).`,
+          text: `A premium domain broker is an agent who buys or sells a domain name for you and is paid a commission when the deal closes: buyer-side brokers charge ${pct(lowestBuyer)} to ${pct(P.vpn.pctHigh)} of the agreed price at the brokers that publish a rate, with minimums from none (Sedo, on .com) to ${usd(P.vpn.minFee)} (VPN.com) and upfront fees from none to ${usd(K.sedoBuyer.serviceFee)}. A seller-side broker takes ${pct(lowestSeller)} to ${pct(K.sawSeller.pct)} for most premium names (VPN.com ${pct(P.vpn.pctLow)} to ${pct(P.vpn.pctHigh)}), against ${pct(LOWEST_LISTING_PCT)} to ${pct(S.sedoStandardPct.value)} for a marketplace listing where buyers find the name themselves. Terms were read on each broker's own page on ${read} (Saw.com's fee schedule on ${sawRead}).`,
+        },
+
+        { type: "h2", id: "brokers-at-a-glance", text: "Domain name brokers at a glance: buyer fee, minimum and how you pay" },
+        {
+          type: "table",
+          caption: `Buyer-side terms at each broker whose own page states a rate, read on ${read} (Saw.com's fee schedule on ${sawRead}). Alphabetical; full buyer and seller terms are in the tables below.`,
+          columns: ["Broker", "Buyer fee", "Minimum", "How you pay"],
+          rows: [
+            [name("Atom", "broker page", "pbAtomBroker"), `${pct(K.atomBuyer.pct)} on top of the price`, "", `${usd(K.atomBuyer.startFee)} to start, commission if the domain is landed`],
+            [name("Brannans", "buy page", "pbBrannansBuy"), pct(K.brannansBuyer.pct), "", `${usd(K.brannansBuyer.deposit)} deposit per domain, plus the commission`],
+            [name("DiscreetBroker", "fee page", "pbDiscreetFees"), pct(P.discreet.pct), "", "Commission only when a deal completes"],
+            [name("Dynadot", "help page", "pbDynadotBuy"), pct(K.dynadotBuyer.pct), usd(K.dynadotBuyer.minCommission), `${usd(K.dynadotBuyer.fee)} non-refundable fee, commission on a sale`],
+            [name("MediaOptions", "acquisitions page", "pbMoBuy"), `Typically ${pct(K.mediaOptionsBuyer.pct)}`, usd(K.mediaOptionsBuyer.minCommission), "No upfront cost; you pay on success"],
+            [name("Saw.com", "fee schedule", "sawFeeSchedule"), pct(K.sawBuyer.pct), usd(K.sawBuyer.minCommission), `${usd(K.sawBuyer.consultFee)} consultative fee, plus the commission`],
+            [name("Sedo", "broker page", "pbSedoBroker"), pct(K.sedoBuyer.pct), "None on .com", `${usd(K.sedoBuyer.serviceFee)} non-refundable once accepted, commission on success`],
+            [name("VPN.com", "broker page", "pbVpnBroker"), `${pct(P.vpn.pctLow)} to ${pct(P.vpn.pctHigh)}, typically ${pct(P.vpn.typicalPct)}`, usd(P.vpn.minFee), "No upfront cost; due at closing through Escrow.com"],
+          ],
         },
 
         { type: "h2", id: "answer-by-situation", text: "Answer by situation" },
@@ -341,6 +358,10 @@ export const premiumDomainBrokersPost: BlogPost = {
             {
               question: "What does a premium domain broker charge a buyer?",
               answer: `Between ${pct(lowestBuyer)} and ${pct(P.vpn.pctHigh)} of the agreed price at the brokers that publish a rate, plus an upfront fee of up to ${usd(K.sedoBuyer.serviceFee)}. On ${usd(large)} that is ${usd(cost.atom(large))} at Atom, ${usd(cost.mediaOptions(large))} at MediaOptions, ${usd(cost.saw(large))} at Saw.com and ${usd(cost.sedo(large))} at ${cite("Sedo", "pbSedoBroker")}.`,
+            },
+            {
+              question: "What do domain brokerage services include?",
+              answer: `Finding and contacting the owner, negotiating the price, and arranging escrow and the transfer. A buyer-side broker approaches the owner for you, often without naming you; a seller-side broker markets a name to likely buyers, often under an exclusive agreement such as Sedo's ${K.sedoSeller.exclusiveMonths} months. ${cite("Atom", "pbAtomBroker")} says it handles negotiation, escrow, payment and transfer in one place.`,
             },
             {
               question: "Can a broker buy a domain without revealing who I am?",

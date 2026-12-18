@@ -8,17 +8,17 @@ const HISTORY = "how-to-check-a-used-domains-history-before-buying";
 
 export const OWNER_GUIDE: Guide = {
   slug: "how-to-find-out-who-owns-a-domain",
-  question: "How do I find out who owns a domain name?",
-  metaTitle: "How to Find Out Who Owns a Domain (2026 RDAP Guide)",
+  question: "How to find out who owns a domain name (WHOIS, RDAP and .de)",
+  metaTitle: "Who Owns a Domain? WHOIS/RDAP Owner Lookup, .de Included",
   metaDescription:
-    "Look the domain up in ICANN Lookup (RDAP) to see its registrar, dates and status. If the owner is private, use the registrar's contact relay, or file a disclosure request if you have a legal basis. Plus how five registrars protect your own ownership data.",
+    "Find a domain's owner with ICANN Lookup (RDAP) or DENIC's .de query. What each shows, why private owners are hidden, and how to reach or request the owner.",
   answer: [
-    `To find out who owns a domain name, look it up in ${a("ICANN Lookup", SRC.icannLookup)}. The lookup is free, takes seconds, and returns the domain's registration data over RDAP, the protocol that replaced WHOIS: the registrar, the creation and expiry dates, the status codes and, where the owner has allowed it, the owner's name and organization.`,
-    `The catch is that the lookup often stops short of a name. Under ICANN's Registration Data Policy, a registrar that redacts personal data must remove the owner's name, street, postal code and phone number, so you usually get a redacted record or a privacy service, an email relay or web form that reaches the owner, and the registrar's abuse contact. Some country-code domains can't use privacy at all: NameSilo, for example, does not allow it on .us or .in (${a("NameSilo: WHOIS Privacy", SRC.nsWhoisPrivacy)}). When the owner is private, you have three routes: message them through the relay, file a disclosure request with the registrar if you have a legal basis such as a trademark or abuse complaint, or, if you want to buy, look for a marketplace listing or an offer form, or use a broker.`,
-    "This guide shows how to trace domain ownership using RDAP, DNS, and historical records—and how registrars actually protect (or expose) your own ownership data.",
+    `To find out who owns a domain, look it up in ${a("ICANN Lookup", SRC.icannLookup)} for .com, .net, .org and other generic domains, or in ${a("DENIC's domain query", SRC.denicWhois)} for .de: both are free and show the registrar (or DENIC member), the registration dates and, when the owner is a company or has agreed to publication, the owner's name. A private owner is usually hidden: ICANN's Registration Data Policy makes a registrar that redacts remove the owner's name, street, postal code and phone, and for .de DENIC keeps the data of private persons out of the public query for data-protection reasons.`,
+    `When the owner is hidden, you have three routes: message them through the email relay or web form in the record, ask for the data with a legal basis (a disclosure request to the registrar, answered within 30 calendar days, or for .de ${a("DENIC's request forms", SRC.denicThirdParty)} for name and trademark holders, authorities, creditors and insolvency administrators), or, if you want to buy, look for a marketplace listing or an offer form, or use a broker. Some country-code domains can't use privacy at all: NameSilo, for example, does not allow it on .us or .in (${a("NameSilo: WHOIS Privacy", SRC.nsWhoisPrivacy)}).`,
+    "This guide shows what a lookup reveals for each type of domain, how to trace ownership using RDAP, DNS and historical records, and how registrars protect (or expose) your own ownership data.",
   ],
   datePublished: "2026-11-12",
-  dateModified: "2026-11-30",
+  dateModified: "2026-12-19",
   shortVersion: {
     heading: "The short version",
     caption: `What each method reveals for a .com, .net or .org today, per ICANN policy (checked ${d(SRC.icannRdp)}) and the DNS and Certificate Transparency standards.`,
@@ -37,6 +37,34 @@ export const OWNER_GUIDE: Guide = {
     ],
   },
   sections: [
+    {
+      heading: "What does a domain owner lookup show for each type of domain?",
+      paragraphs: [
+        `What a lookup shows depends on the extension and on who holds the domain. Generic domains such as .com follow ICANN's ${a("Registration Data Policy", SRC.icannRdp)}; .de follows ${a("DENIC's rules", SRC.denicWhois)}, which separate legal entities (companies, registered associations, foundations, public bodies) from natural persons.`,
+      ],
+      table: {
+        heading: "What a domain owner lookup shows",
+        caption: `Per ICANN's Registration Data Policy (checked ${d(SRC.icannRdp)}) and DENIC's whois service page (checked ${d(SRC.denicWhois)}).`,
+        columns: ["Domain and holder", "Owner's name in the lookup", "How to reach the owner", "How to get hidden data"],
+        rows: [
+          [".com, .net, .org: private person", "Redacted; state and country often shown", "Email relay or web form in the record", "Disclosure request to the registrar (answer within 30 days) or ICANN's RDRS"],
+          [".com, .net, .org: privacy service", "The privacy service's name", "The service's forwarding address", "Disclosure request to the registrar"],
+          [".com, .net, .org: company that consents", "Organization name", "Contact in the record", "Shown in the lookup"],
+          [".de: private person", "Hidden for data protection; registration date and DENIC member shown", "General Request and Abuse contacts kept by the provider", "DENIC request form, with a name or trademark right, as an authority, creditor or insolvency administrator"],
+          [".de: company, association or other legal entity", "Name and address, email and phone", "Holder's email and phone", "Shown in the lookup"],
+          [".de via RDAP or whois.denic.de (port 43)", "Status, technical data and date of last change", "Use the web domain query", "As for the web query"],
+        ],
+      },
+    },
+    {
+      heading: "How do I find out who owns a .de domain?",
+      faq: true,
+      paragraphs: [
+        `To find out who owns a .de domain, enter it in ${a("DENIC's domain query", SRC.denicWhois)} (webwhois.denic.de). For a domain held by a company, registered association or other legal entity, it shows the holder's name and address, email address and phone number, the registration date and the managing DENIC member; for a domain held by a private person it shows only the registration date and the DENIC member, because personal holder data stays protected under the GDPR.`,
+        `For a private holder, DENIC gives out the holder's details only on an individual request in set cases: owners of a name or trademark right the domain may infringe, public authorities acting in their legal powers, creditors with an enforceable title, and insolvency administrators, each through DENIC's own form (${a("DENIC: third-party requests", SRC.denicThirdParty)}, checked ${d(SRC.denicThirdParty)}). If a website's content is illegal and affects you personally, DENIC asks for a written explanation with evidence to whois@denic.de; in all other cases it says it will normally give no information.`,
+        "For a .de website, the operator is usually named in the site's imprint (Impressum), and DENIC points there first; the holder of the domain is not necessarily the operator of the website. DENIC's RDAP service and whois.denic.de on port 43 return only the status, technical data and the date of the last change. A holder can view their own stored data through a personal, time-limited link requested in the domain query.",
+      ],
+    },
     {
       heading: "How do I look up who owns a domain?",
       paragraphs: [
@@ -178,6 +206,7 @@ export const OWNER_GUIDE: Guide = {
     heading: "When this answer changes",
     paragraphs: [
       `The rules on this page apply to generic top-level domains such as .com, .net and .org, which follow ICANN policy. Country-code domains follow their registry's rules: for example, NameSilo does not allow WHOIS privacy on .us, .in or .tickets domains, and .ca domains cannot use privacy, although the details of individual .ca owners can be hidden (${a("NameSilo: WHOIS Privacy", SRC.nsWhoisPrivacy)}).`,
+      `For .de, DENIC's own rules apply: holder data of legal entities is public in the domain query and that of natural persons is not (${a("DENIC whois service", SRC.denicWhois)}, checked ${d(SRC.denicWhois)}).`,
       "Registrars may redact more than ICANN requires, and some publish more when the owner consents, so two domains with the same extension can show different amounts of data. RDRS only reaches registrars that take part in it; for others, use the registrar's own disclosure process. Policy details and registrar capabilities on this page were checked on the dates shown.",
     ],
   },
@@ -185,7 +214,20 @@ export const OWNER_GUIDE: Guide = {
     text: "If the owner won't sell, enter the name or a description of your business to see which variations and other extensions are available, with their NameSilo prices and scores.",
     links: [{ href: "/", label: "Search available alternatives" }],
   },
-  faqs: [],
+  faqs: [
+    {
+      q: "Can I find out who owns a domain for free?",
+      a: "Yes. ICANN Lookup (RDAP) and DENIC's .de domain query are free and show the registrar or DENIC member, the dates and the status. The owner's name appears only for companies and other organizations that publish it; for a private owner you get a relay address, and the real details only through a disclosure request with a legal basis.",
+    },
+    {
+      q: "Why does the lookup show the registrar but not the owner?",
+      a: "Because the owner is a private person or uses a privacy service. ICANN's Registration Data Policy makes a registrar that redacts remove the owner's name, street, postal code and phone number; for .de, DENIC publishes holder data only for legal entities. The registrar manages the registration; it is not the owner.",
+    },
+    {
+      q: "Is the owner of a .de domain the same as the website operator?",
+      a: "Not necessarily. DENIC notes that the domain holder is not always the operator of the website. For a .de website, the operator is usually named in the imprint (Impressum); DENIC's own holder data for a private person is released only on a request in the cases its forms set out.",
+    },
+  ],
   sources: toLinks([
     SRC.icannLookup,
     SRC.icannRdap,
@@ -201,6 +243,8 @@ export const OWNER_GUIDE: Guide = {
     SRC.cfRedaction,
     SRC.cfWhoisRequests,
     SRC.verisignRdapNamemog,
+    SRC.denicWhois,
+    SRC.denicThirdParty,
   ]),
   related: [
     "alternatives-when-the-domain-name-you-want-is-taken",

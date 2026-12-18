@@ -72,6 +72,9 @@ export const SRC = {
   ncTotp: { url: "https://www.namecheap.com/support/knowledgebase/article.aspx/9253/45/how-can-i-enabledisable-twofactor-authentication/", label: "Namecheap KB: two-factor authentication (authenticator app is one option; tld.reviews capture)", checked: "2026-09-10" },
 
   // Backorder evidence (urlsnatcher research)
+  denicWhois: { url: "https://www.denic.de/en/services/whois-service/", label: "DENIC: whois service (what the .de domain query shows for legal entities and for natural persons; RDAP and port 43)", checked: "2026-12-19" },
+  denicThirdParty: { url: "https://www.denic.de/en/services/whois-service/third-party-requests-for-holder-data/", label: "DENIC: Third-party requests for holder data (name and trademark rights, authorities, garnishment, insolvency)", checked: "2026-12-19" },
+
   dropcatch: { url: "https://www.dropcatch.com/hiw/overview", label: "DropCatch: How it works (charged only on success)", checked: "2026-11-30" },
 } satisfies Record<string, Source>;
 

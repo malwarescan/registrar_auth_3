@@ -7,12 +7,13 @@ const P = FACTS.premium;
 const E = FACTS.escrow;
 const V = FACTS.valuation;
 const first = E.tiers[0];
+const B = V.priceBands.value;
 const round2 = (n: number) => Math.round(n * 100) / 100;
 
 export const premiumDomainCostPost: BlogPost = {
   slug: "premium-domain-price-renewal-10-year-cost",
-  title: "Premium domain cost: price bands, what a premium renews at, and the 10-year cost against a standard name",
-  description: `How much a premium domain costs: price bands from ${FACTS.valuation.n.toLocaleString("en-US")} reported aftermarket sales and Radix's registry premium tiers, the ICANN rule that decides whether a premium renews at the premium price, and a computed 10-year cost for the same price under each model.`,
+  title: "Premium domain cost: 2026 price bands, the one-time fee vs a premium renewal, and the 10-year cost",
+  description: `How much a premium domain costs: how many of ${FACTS.valuation.n.toLocaleString("en-US")} reported 2026 aftermarket sales fell in each price band, Radix's registry premium tiers, when a premium is a one-time fee and when it renews at the premium price, and a computed 10-year cost for each.`,
   archetype: "explainer_guide",
   primaryChannel: "seo_aeo",
   datePublished: "2026-12-04",
@@ -51,11 +52,28 @@ export const premiumDomainCostPost: BlogPost = {
       blocks: [
         {
           type: "p",
-          text: `A premium domain costs whatever its seller or registry sets: the middle half of the ${V.n.toLocaleString("en-US")} aftermarket sales in ${cite("DNJournal's 2026 sales reports", "dnjArchive")} went for ${usd(V.all.p25)} to ${usd(V.all.p75)} (median ${usd(V.all.median)}), and ${cite("Radix's H1 2026 report", "radixReport")} counts ${radixListed} of its ${P.radixPricePoints.newPremiumRegistrations.toLocaleString("en-US")} new registry premiums at ${usd(p1.perYear)} to ${usd(p3.perYear)} a year. An aftermarket .com is a one-time purchase followed by standard renewals (${usd(com)} a year at NameSilo); a registry premium renews at the extension's uniform price unless you agreed at registration to a premium renewal every year (section ${R.section} of ${cite("ICANN's base registry agreement", "icannBaseRa")}). Over ${years} years a ${usd(price)} price costs ${usd(aftermarketCost(price, years, com, 1), true)} as an aftermarket .com bought through Escrow.com, or ${usd(registryRecurringCost(price, years))} as a registry premium renewing at ${usd(price)}.`,
+          text: `A premium domain typically costs a one-time ${usd(V.all.p25)} to ${usd(V.all.p75)}: that is the middle half of the ${V.n.toLocaleString("en-US")} aftermarket sales in ${cite("DNJournal's 2026 sales reports", "dnjArchive")} (median ${usd(V.all.median)}), with ${B[1].allPct}% selling for ${usd(B[1].from)} to under ${usd(B[1].to!)} and ${V.share100kPlusPct}% for ${usd(B[5].from)} or more. Bought from its owner, that price is paid once and the name then renews at the standard price (${usd(com)} a year for a .com at NameSilo); a registry premium can instead renew at its premium price every year if you agreed to that at registration (section ${R.section} of ${cite("ICANN's base registry agreement", "icannBaseRa")}), and ${cite("Radix's H1 2026 report", "radixReport")} counts ${radixListed} of its ${P.radixPricePoints.newPremiumRegistrations.toLocaleString("en-US")} new registry premiums at ${usd(p1.perYear)} to ${usd(p3.perYear)} a year. Over ${years} years a ${usd(price)} price costs ${usd(aftermarketCost(price, years, com, 1), true)} as an aftermarket .com bought through Escrow.com, or ${usd(registryRecurringCost(price, years))} as a registry premium renewing at ${usd(price)}.`,
         },
         {
           type: "p",
           text: `Which kind of premium you are looking at decides that gap. A registry premium is an unregistered name the registry has put in a higher price tier; an aftermarket premium is a registered name its current holder is selling. The ${cite(".com registry agreement", "icannComRa")} caps the registry's price for every new and renewal .com year, so a .com priced in the thousands is a seller's price, not a registry tier.`,
+        },
+
+        { type: "h2", id: "how-much-premium-domains-sell-for", text: "How much premium domains sell for: sales by price band" },
+        {
+          type: "table",
+          caption: `One-time prices of the ${V.n.toLocaleString("en-US")} sales in ${cite("DNJournal's 2026 reports", "dnjArchive")} (sales periods ${fmtDate(V.periodFrom)} to ${fmtDate(V.periodTo)}), counted by price band; ${V.byExtension.com.n.toLocaleString("en-US")} of them were .com.`,
+          columns: ["Price paid (one-time)", "Sales", "Share of all sales", ".com sales"],
+          rows: B.map((b) => [
+            b.to === null ? `${usd(b.from)} or more` : `${usd(b.from)} to under ${usd(b.to)}`,
+            b.all.toLocaleString("en-US"),
+            `${b.allPct}%`,
+            b.com.toLocaleString("en-US"),
+          ]),
+        },
+        {
+          type: "p",
+          text: `Half of all reported sales (${B[1].allPct}%) sit between ${usd(B[1].from)} and ${usd(B[1].to!)}, and ${V.count100kPlus} sales (${V.share100kPlusPct}%) reached ${usd(B[5].from)} or more, ${V.count1mPlus} of them ${usd(B[6].from)} or more. ${cite("DNJournal", "dnjLatest")} lists only higher-value reported sales: Nameshift's tables go down to about ${usd(V.venueTableFloors.nameshiftFrom)} (mostly ${V.venueTableFloors.lowFloorExtensions}), while Sedo and Atom list their extra sales from ${usd(V.venueTableFloors.sedoAtomFrom)}, so sales under ${usd(B[1].from)} are under-counted.`,
         },
 
         { type: "h2", id: "price-bands", text: "Premium domain price bands by who sets the price" },

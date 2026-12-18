@@ -31,6 +31,10 @@ export type GuideSection = {
   paragraphs: string[];
   /** Also emit heading + first paragraph as a FAQPage Question (the text is visible on the page). */
   faq?: boolean;
+  /** Optional ordered steps, rendered after the paragraphs. Items may contain [label](url) links. */
+  steps?: string[];
+  /** Optional table, rendered after the paragraphs and steps. */
+  table?: GuideTable;
 };
 
 /** "The short version": a 4-column summary table plus one sentence per option on when to pick it. */
@@ -80,6 +84,8 @@ export type Guide = {
   answer: string | string[];
   datePublished: string;
   dateModified: string;
+  /** Step-by-step answer rendered right after the direct answer, before the short version. */
+  howTo?: { heading: string; steps: string[] };
   shortVersion?: ShortVersion;
   optionsHeading?: string;
   optionsIntro?: string;

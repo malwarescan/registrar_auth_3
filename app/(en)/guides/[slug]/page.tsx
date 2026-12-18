@@ -239,6 +239,17 @@ export default async function GuidePage({ params }: PageProps) {
           )}
         </header>
 
+        {guide.howTo && (
+          <section className="space-y-3" id="how-to">
+            <h2 className={h2}>{guide.howTo.heading}</h2>
+            <ol className="list-decimal space-y-2 pl-6">
+              {guide.howTo.steps.map((s) => (
+                <li key={s} className="leading-relaxed"><Inline text={s} /></li>
+              ))}
+            </ol>
+          </section>
+        )}
+
         {guide.shortVersion && (
           <section className="space-y-3" id="short-version">
             <h2 className={h2}>{guide.shortVersion.heading}</h2>
@@ -314,6 +325,14 @@ export default async function GuidePage({ params }: PageProps) {
             {sec.paragraphs.map((para) => (
               <p key={para} className="leading-relaxed"><Inline text={para} /></p>
             ))}
+            {sec.steps && (
+              <ol className="list-decimal space-y-2 pl-6">
+                {sec.steps.map((s) => (
+                  <li key={s} className="leading-relaxed"><Inline text={s} /></li>
+                ))}
+              </ol>
+            )}
+            {sec.table && <SimpleTable columns={sec.table.columns} rows={sec.table.rows} caption={sec.table.caption} />}
           </section>
         ))}
 
