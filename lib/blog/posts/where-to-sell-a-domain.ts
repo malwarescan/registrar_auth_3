@@ -103,12 +103,17 @@ export const whereToSellPost: BlogPost = {
         "atomSell", "atomSellerTerms", "atomCommission", "atomListings",
         "dynadotMarket", "dynadotPayLink", "dynadotPayout",
         "porkbunMarketplaceTerms", "porkbunAuctionTerms", "sedoPriceList", "sawFeeSchedule", "namecheapMarketCommission", "dynadotOpenMarketplace",
-        "escrowFees", "escrowWhoPays", "icannBoardTransfer", "gnsoTprReport",
+        "escrowFees", "escrowWhoPays", "icannBoardTransfer", "gnsoTprReport", "dnbbSellGuide",
       ],
       blocks: [
         {
           type: "p",
           text: `Without a buyer yet, list where the commission is lowest: ${cite("Porkbun", "porkbunMarketplaceTerms")} takes ${pct(floor)} on marketplace sales, the ${cite("NameSilo Marketplace", "nsMarketplace")} ${pct(base)}, no escrow fees, no minimums or listing fees ("No minimums or listing fees" on its support page; "NameSilo Marketplace charges sellers ${pct(base)} with no escrow fees" in ${cite("a NameSilo blog post", "nsBrokerBlog")}), an ${cite("Atom Standard", "atomListings")} listing ${pct(S.atomStandardPct.value)} with no listing fee, Saw.com self brokerage ${pct(S.sawMarketplacePct.value)} (${usd(S.sawMarketplacePct.minCommission)} minimum), ${cite("Dynadot", "dynadotOpenMarketplace")} ${pct(S.dynadotListingPct.value)} with no listing fee, Namecheap ${pct(S.namecheapBuyNowPct.value)}, ${cite("Sedo", "sedoPriceList")} ${pct(S.sedoStandardPct.value)} with no minimum fee on .com, and Afternic ${pct(lowest)} to ${pct(highest)}. Afternic says it lists names with ${S.afternicPartners.partners}+ distribution partners, but a ${usd(mid)} sale there has to reach ${usd(priceToMatch(mid, floor, lowest))} to ${usd(priceToMatch(mid, floor, highest))} to leave as much as the ${pct(floor)} sale, and no marketplace states a price uplift that can be checked against that break-even. Once you have a buyer, a pay link keeps more than a ${pct(base)} listing wherever no minimum applies (${cite("Dynadot's Pay Link", "dynadotPayLink")} is ${pct(payLink)}, AtomPay ${pct(atomPay)} in ${cite("Atom's seller terms", "atomSellerTerms")}), and ${cite("Escrow.com", "escrowFees")} paid by the seller (${pct(t1.ratePct)}, ${usd(t1.minFee)} minimum) keeps more than both above ${usd(escrowMinBreakEven(atomPay))}, if the buyer pays by wire or ACH; card or PayPal adds ${pct(card)}.`,
+        },
+
+        {
+          type: "p",
+          text: `For the wider selling process (choosing between a registrar marketplace, an aftermarket listing and a broker, pricing the name and closing through escrow), ${cite("DN Black Book's guide to selling a domain name", "dnbbSellGuide")} walks through each channel and lists the registrar marketplaces, NameSilo Marketplace among them.`,
         },
 
         { type: "h2", id: "answer-by-situation", text: "Answer by situation" },

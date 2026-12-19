@@ -1,109 +1,109 @@
 {
- "reports": [
-  {
-   "slug": "why-premium-domains-are-so-expensive",
-   "path": "/reports/why-premium-domains-are-so-expensive.pdf",
-   "pages": 7,
-   "bytes": 246520,
-   "sha256": "39be2f4cedae443442f839da12c74ca604b6909163c1fdaeb5783acac23ca737"
-  },
-  {
-   "slug": "premium-domain-brokers-compared",
-   "path": "/reports/premium-domain-brokers-compared.pdf",
-   "pages": 10,
-   "bytes": 525886,
-   "sha256": "0ebb83eda5a19cc9596d6643d3d6b783fb3d817fa38ba48286fba156ef86666e"
-  },
-  {
-   "slug": "domain-broker-fees-buyer-and-seller",
-   "path": "/reports/domain-broker-fees-buyer-and-seller.pdf",
-   "pages": 5,
-   "bytes": 287770,
-   "sha256": "b047ca8694a71ad6cc98fb2bcee58436357708b352f61b5c8d0f041ade287adb"
-  },
-  {
-   "slug": "who-owns-this-domain-what-a-lookup-shows",
-   "path": "/reports/who-owns-this-domain-what-a-lookup-shows.pdf",
-   "pages": 8,
-   "bytes": 311902,
-   "sha256": "df1f882e17a12fcab3b7bdefb156e13dc5ba3f4d2a6424c1ef4eb14059557126"
-  },
-  {
-   "slug": "what-a-domain-is-worth-2026-reported-sales",
-   "path": "/reports/what-a-domain-is-worth-2026-reported-sales.pdf",
-   "pages": 12,
-   "bytes": 402377,
-   "sha256": "217902d366957ff024ba4288d322e2d66e8352b11ebc9213e46b6e4bc6d3f18e"
-  },
-  {
-   "slug": "domain-flipping-sell-through-break-even",
-   "path": "/reports/domain-flipping-sell-through-break-even.pdf",
-   "pages": 6,
-   "bytes": 270331,
-   "sha256": "af554f57a4a586e3a260f2b242bae8c03ee3130cbac82cbcf9cfaeed04cd2c35"
-  },
-  {
-   "slug": "who-hosts-a-website-vs-who-registered-its-domain",
-   "path": "/reports/who-hosts-a-website-vs-who-registered-its-domain.pdf",
-   "pages": 5,
-   "bytes": 234990,
-   "sha256": "51cdfb80ce0fbda42cb60659a04d46bb1fa98c581b0bc6814fb437a67c811cf0"
-  },
-  {
-   "slug": "premium-domain-price-renewal-10-year-cost",
-   "path": "/reports/premium-domain-price-renewal-10-year-cost.pdf",
-   "pages": 7,
-   "bytes": 295810,
-   "sha256": "7a8f6e3b8c1fcc963a4b79a6e95015e9edd4865c3365b8491f5b7dc3a478f4b4"
-  },
-  {
-   "slug": "parked-domain-meaning-for-sale-parking-revenue",
-   "path": "/reports/parked-domain-meaning-for-sale-parking-revenue.pdf",
-   "pages": 7,
-   "bytes": 268027,
-   "sha256": "4c777326a453ffdda6bfdecf6ff234b726f0ad7d89fa4cca56b536af73ecbc3a"
-  },
-  {
-   "slug": "buy-listed-domain-buy-now-lease-to-own-or-broker",
-   "path": "/reports/buy-listed-domain-buy-now-lease-to-own-or-broker.pdf",
-   "pages": 9,
-   "bytes": 359854,
-   "sha256": "093ff7cb699cf4f439a2242f9eed3366d0a31169f9ee116b6bcd1ee5162541d4"
-  },
-  {
-   "slug": "domain-taken-which-route-to-take",
-   "path": "/reports/domain-taken-which-route-to-take.pdf",
-   "pages": 7,
-   "bytes": 270280,
-   "sha256": "5ad3224c26af0157359639ce80e19630d3f41fcbc9792711f1f4e25fcf4ea48d"
-  },
-  {
-   "slug": "paying-for-a-domain-through-escrow",
-   "path": "/reports/paying-for-a-domain-through-escrow.pdf",
-   "pages": 8,
-   "bytes": 303288,
-   "sha256": "e774d1a6201871ad866947f3e3849dad67fee61e9bbd930bababcc2791a2ef68"
-  },
-  {
-   "slug": "udrp-or-buy-the-domain",
-   "path": "/reports/udrp-or-buy-the-domain.pdf",
-   "pages": 5,
-   "bytes": 195631,
-   "sha256": "a7dff8aaf9d4eda3cc27382d783ed698b8eef36b1841cdbec495e27e61c99869"
-  },
-  {
-   "slug": "where-to-sell-a-domain-commissions-and-payouts",
-   "path": "/reports/where-to-sell-a-domain-commissions-and-payouts.pdf",
-   "pages": 11,
-   "bytes": 463837,
-   "sha256": "ba7437a3cf4a7cfe3430e4b6956d1b799a24718f3798df6c15245a69ecbccc66"
-  },
-  {
-   "slug": "reach-a-domain-owner-when-whois-is-redacted",
-   "path": "/reports/reach-a-domain-owner-when-whois-is-redacted.pdf",
-   "pages": 5,
-   "bytes": 213950,
-   "sha256": "9acb60c446f6ac3b42e478bdcab0494c5481eb4a248dd0c2c815d97bcd1213fb"
-  }
- ]
+  "reports": [
+    {
+      "slug": "why-premium-domains-are-so-expensive",
+      "path": "/reports/why-premium-domains-are-so-expensive.pdf",
+      "pages": 7,
+      "bytes": 246520,
+      "sha256": "39be2f4cedae443442f839da12c74ca604b6909163c1fdaeb5783acac23ca737"
+    },
+    {
+      "slug": "premium-domain-brokers-compared",
+      "path": "/reports/premium-domain-brokers-compared.pdf",
+      "pages": 10,
+      "bytes": 525886,
+      "sha256": "0ebb83eda5a19cc9596d6643d3d6b783fb3d817fa38ba48286fba156ef86666e"
+    },
+    {
+      "slug": "domain-broker-fees-buyer-and-seller",
+      "path": "/reports/domain-broker-fees-buyer-and-seller.pdf",
+      "pages": 5,
+      "bytes": 287770,
+      "sha256": "b047ca8694a71ad6cc98fb2bcee58436357708b352f61b5c8d0f041ade287adb"
+    },
+    {
+      "slug": "who-owns-this-domain-what-a-lookup-shows",
+      "path": "/reports/who-owns-this-domain-what-a-lookup-shows.pdf",
+      "pages": 8,
+      "bytes": 311902,
+      "sha256": "df1f882e17a12fcab3b7bdefb156e13dc5ba3f4d2a6424c1ef4eb14059557126"
+    },
+    {
+      "slug": "what-a-domain-is-worth-2026-reported-sales",
+      "path": "/reports/what-a-domain-is-worth-2026-reported-sales.pdf",
+      "pages": 12,
+      "bytes": 402377,
+      "sha256": "217902d366957ff024ba4288d322e2d66e8352b11ebc9213e46b6e4bc6d3f18e"
+    },
+    {
+      "slug": "domain-flipping-sell-through-break-even",
+      "path": "/reports/domain-flipping-sell-through-break-even.pdf",
+      "pages": 6,
+      "bytes": 270331,
+      "sha256": "af554f57a4a586e3a260f2b242bae8c03ee3130cbac82cbcf9cfaeed04cd2c35"
+    },
+    {
+      "slug": "who-hosts-a-website-vs-who-registered-its-domain",
+      "path": "/reports/who-hosts-a-website-vs-who-registered-its-domain.pdf",
+      "pages": 5,
+      "bytes": 234990,
+      "sha256": "51cdfb80ce0fbda42cb60659a04d46bb1fa98c581b0bc6814fb437a67c811cf0"
+    },
+    {
+      "slug": "premium-domain-price-renewal-10-year-cost",
+      "path": "/reports/premium-domain-price-renewal-10-year-cost.pdf",
+      "pages": 7,
+      "bytes": 295810,
+      "sha256": "7a8f6e3b8c1fcc963a4b79a6e95015e9edd4865c3365b8491f5b7dc3a478f4b4"
+    },
+    {
+      "slug": "parked-domain-meaning-for-sale-parking-revenue",
+      "path": "/reports/parked-domain-meaning-for-sale-parking-revenue.pdf",
+      "pages": 7,
+      "bytes": 268027,
+      "sha256": "4c777326a453ffdda6bfdecf6ff234b726f0ad7d89fa4cca56b536af73ecbc3a"
+    },
+    {
+      "slug": "buy-listed-domain-buy-now-lease-to-own-or-broker",
+      "path": "/reports/buy-listed-domain-buy-now-lease-to-own-or-broker.pdf",
+      "pages": 9,
+      "bytes": 359854,
+      "sha256": "093ff7cb699cf4f439a2242f9eed3366d0a31169f9ee116b6bcd1ee5162541d4"
+    },
+    {
+      "slug": "domain-taken-which-route-to-take",
+      "path": "/reports/domain-taken-which-route-to-take.pdf",
+      "pages": 7,
+      "bytes": 270280,
+      "sha256": "5ad3224c26af0157359639ce80e19630d3f41fcbc9792711f1f4e25fcf4ea48d"
+    },
+    {
+      "slug": "paying-for-a-domain-through-escrow",
+      "path": "/reports/paying-for-a-domain-through-escrow.pdf",
+      "pages": 8,
+      "bytes": 303288,
+      "sha256": "e774d1a6201871ad866947f3e3849dad67fee61e9bbd930bababcc2791a2ef68"
+    },
+    {
+      "slug": "udrp-or-buy-the-domain",
+      "path": "/reports/udrp-or-buy-the-domain.pdf",
+      "pages": 5,
+      "bytes": 195631,
+      "sha256": "a7dff8aaf9d4eda3cc27382d783ed698b8eef36b1841cdbec495e27e61c99869"
+    },
+    {
+      "slug": "where-to-sell-a-domain-commissions-and-payouts",
+      "path": "/reports/where-to-sell-a-domain-commissions-and-payouts.pdf",
+      "pages": 11,
+      "bytes": 465615,
+      "sha256": "05e9460afac8ab1ff6aa79b3b393dd8a113a411a1b404383c27ec17372e1bd0f"
+    },
+    {
+      "slug": "reach-a-domain-owner-when-whois-is-redacted",
+      "path": "/reports/reach-a-domain-owner-when-whois-is-redacted.pdf",
+      "pages": 5,
+      "bytes": 213950,
+      "sha256": "9acb60c446f6ac3b42e478bdcab0494c5481eb4a248dd0c2c815d97bcd1213fb"
+    }
+  ]
 }
