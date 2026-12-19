@@ -1003,6 +1003,14 @@
       "checked": "2026-12-16",
       "kind": "vendor",
       "quote": "Highest Reported Domain Sales - Mon. Nov. 16 - Sun. Nov. 29, 2026"
+    },
+    "dnbbSellGuide": {
+      "url": "https://dnblackbook.com/guides/how-to-sell-a-domain-name/",
+      "label": "DN Black Book: How to Sell a Domain Name: Channels, Pricing and Escrow",
+      "checked": "2026-12-20",
+      "kind": "neutral",
+      "quote": "Registrar marketplaces include Dynadot's marketplace, Namecheap Marketplace, Spaceship's SellerHub and NameSilo Marketplace; check each one's fees and transfer process.",
+      "note": "Plain curl GET 2026-12-20; capture citations/tld_hubs/analysis/namemog-dnblackbook-2026-12-20/"
     }
   },
   "escrow": {
