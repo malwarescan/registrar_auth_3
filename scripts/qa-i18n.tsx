@@ -129,9 +129,8 @@ async function main() {
       );
       assert(`${locale} ${path}: og:locale`, (meta.openGraph as { locale?: string })?.locale === LOCALE_INFO[locale].og);
       const title = typeof meta.title === "string" ? meta.title : (meta.title as { absolute?: string })?.absolute ?? "";
-      const bare = title.replace(/ \| NameMog$/, "");
-      assert(`${locale} ${path}: title ≤ 60 characters before the site suffix`, bare.length <= 60, `${bare.length}: ${bare}`);
-      assert(`${locale} ${path}: meta description ≤ 155 characters`, typeof meta.description === "string" && meta.description.length <= 155, String(meta.description?.length));
+      assert(`${locale} ${path}: title ≤ 60 characters, site suffix included`, title.length > 0 && title.length <= 60, `${title.length}: ${title}`);
+      assert(`${locale} ${path}: meta description 135–155 characters`, typeof meta.description === "string" && meta.description.length >= 135 && meta.description.length <= 155, String(meta.description?.length));
 
       if (markdownPathFor(path)) {
         drainMisses();

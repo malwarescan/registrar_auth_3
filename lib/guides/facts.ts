@@ -63,7 +63,7 @@ export const SRC = {
   cf2fa: { url: "https://developers.cloudflare.com/fundamentals/user-profiles/2fa/", label: "Cloudflare docs: two-factor authentication (security keys, TOTP apps or email)", checked: "2026-11-30" },
   pbFaq: { url: "https://porkbun.com/about/porkbun-faq", label: "Porkbun FAQ (free WHOIS privacy on every extension that allows it; any nameservers; Porkbun Marketplace)", checked: "2026-11-30" },
   pb2fa: { url: "https://kb.porkbun.com/article/119-how-to-secure-your-account-with-a-physical-security-key-using-webauthn", label: "Porkbun KB: 2FA with an app and WebAuthn security keys", checked: "2026-11-30" },
-  ddPrivacy: { url: "https://www.dynadot.com/domain/privacy", label: "Dynadot: pricing page (\"Free Domain Privacy\")", checked: "2026-11-30" },
+  ddPrivacy: { url: "https://www.dynadot.com/domain/prices", label: "Dynadot: pricing page (\"Free Domain Privacy\")", checked: "2026-12-21" },
   ddAccountLock: { url: "https://dynadot.com/community/help/question/what-is-account-lock", label: "Dynadot help: What is Account Lock?", checked: "2026-11-30" },
   dd2fa: { url: "https://www.dynadot.com/help/question/two-step-verification", label: "Dynadot help: two-step verification (SMS, authenticator, security key)", checked: "2026-11-30" },
   ddBackorder: { url: "https://www.dynadot.com/help/question/place-a-backorder", label: "Dynadot help: How do I place a backorder request ($5 spending requirement)", checked: "2026-11-30" },

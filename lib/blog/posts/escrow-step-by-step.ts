@@ -15,6 +15,9 @@ export const escrowStepByStepPost: BlogPost = {
   title: "Domain escrow service: how domain transfer escrow works, the fees at each price, and the 60-day lock",
   description:
     "How a domain escrow service works for a private purchase, what Escrow.com charges at each price, who pays, how long each step takes, how it compares with marketplace checkout, and how ICANN's 60-day transfer lock decides whether the seller pushes the domain or transfers it out.",
+  seoTitle: "Domain Escrow: How It Works, Fees, 60-Day Lock",
+  metaDescription:
+    "Escrow.com charges 2.6% with a $50.00 minimum up to $5,000: $50.00 on a $1,000 domain, $130.00 on $5,000. Who pays, each step's timing and the 60-day lock.",
   archetype: "explainer_guide",
   primaryChannel: "seo_aeo",
   datePublished: "2026-12-03",

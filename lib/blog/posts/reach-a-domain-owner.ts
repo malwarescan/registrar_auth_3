@@ -13,6 +13,9 @@ export const reachDomainOwnerPost: BlogPost = {
   title: "How to reach a domain owner when WHOIS is redacted: the ICANN disclosure request and its deadlines",
   description:
     "Which route reaches a private domain owner: the registrar's relay, a disclosure request under ICANN's Registration Data Policy section 10 (acknowledged within 2 business days, answered within 30 calendar days), ICANN's RDRS, or a purchase route that needs no disclosure at all.",
+  seoTitle: "Reach a Domain Owner When WHOIS Is Redacted",
+  metaDescription:
+    "Write through the registrar's relay, or file a disclosure request: registrars must acknowledge within 2 business days and answer within 30 calendar days.",
   archetype: "explainer_guide",
   primaryChannel: "seo_aeo",
   datePublished: "2026-12-03",

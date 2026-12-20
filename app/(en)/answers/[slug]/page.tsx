@@ -10,7 +10,7 @@ import { ANSWERS, ANSWERS_PATH, answerBadges, answerPath, answerRowTags, answerS
 import { SRC, fmtDate } from "@/lib/answers/facts";
 import { postsForAnswer } from "@/lib/answers/cross-links";
 import { CHECKED_TEXT, answerJsonLd, answerTagMethod, relatedAnswers, rowChecked } from "@/lib/answers/render";
-import { getSiteUrl, jsonLdString, ogBase, SITE_NAME } from "@/lib/site";
+import { getSiteUrl, jsonLdString, ogBase, searchTitle, SITE_NAME } from "@/lib/site";
 
 type PageProps = { params: Promise<{ slug: string }> };
 
@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!a) return {};
   const url = `${getSiteUrl()}${answerPath(a.slug)}`;
   return {
-    title: a.metaTitle,
+    title: searchTitle(a.metaTitle),
     description: a.metaDescription,
     alternates: { canonical: url, types: { "text/markdown": `${url}.md` } },
     openGraph: { ...ogBase(), title: a.metaTitle, description: a.metaDescription, type: "article", url, publishedTime: a.datePublished, modifiedTime: a.dateModified },

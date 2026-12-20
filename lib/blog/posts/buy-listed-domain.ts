@@ -17,6 +17,9 @@ export const buyListedDomainPost: BlogPost = {
   title: "Buying a listed domain: pay in full, lease-to-own or a broker, with the total each costs and what a missed payment loses",
   description:
     "How to buy a domain that is listed for sale: pay the full price at checkout or through escrow, spread it with a marketplace lease-to-own plan or an Escrow.com holding plan, or hire a buyer-side broker. Each route's total on a $2,000 and a $10,000 name, how fast the domain arrives, and what a missed installment costs.",
+  seoTitle: "Buy a Listed Domain: Buy Now, Lease to Own, Broker",
+  metaDescription:
+    "On a $2,000 domain, paying in full costs $2,000 to $2,060; a 12-month Escrow.com holding plan costs $3,252. Each route's total and missed-payment risk.",
   archetype: "explainer_guide",
   primaryChannel: "seo_aeo",
   datePublished: "2026-12-04",

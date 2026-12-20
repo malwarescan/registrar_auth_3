@@ -14,12 +14,15 @@ export const premiumDomainCostPost: BlogPost = {
   slug: "premium-domain-price-renewal-10-year-cost",
   title: "Premium domain cost: 2026 price bands, the one-time fee vs a premium renewal, and the 10-year cost",
   description: `How much a premium domain costs: how many of ${FACTS.valuation.n.toLocaleString("en-US")} reported 2026 aftermarket sales fell in each price band, Radix's registry premium tiers, when a premium is a one-time fee and when it renews at the premium price, and a computed 10-year cost for each.`,
+  seoTitle: "Premium Domain Cost: Price Bands and 10-Year Cost",
+  metaDescription:
+    "A premium domain typically costs a one-time $2,900 to $7,748 (median $4,298 in 5,358 sales). When a registry premium renews at its premium price instead.",
   archetype: "explainer_guide",
   primaryChannel: "seo_aeo",
   datePublished: "2026-12-04",
   status: "approved",
   approval: { by: "site owner (in chat: \"ok continue\" / \"work autonomously\")", date: "2026-12-04" },
-  critic: { date: "2026-12-04", passes: 10, result: "clean on pass 10 (passes 1-9: 16, 9, 4, 2, 2, 3, 2, 2 and 1 findings across both posts, all fixed)" },
+  critic: { date: "2026-12-21", passes: 11, result: "clean on pass 10 (passes 1-9: 16, 9, 4, 2, 2, 3, 2, 2 and 1 findings across both posts, all fixed); 21 Dec visibility audit W1: Radix sentence limited to the tiers its report prices (lack wording removed), pass 11 clean" },
   evidence: {
     trigger:
       "Searchers ask why some domains are premium, why they cost so much and whether they are worth it; the answers they get stop at 'short names cost more' and never separate a registry's price tier from a seller's asking price, or say what each costs to keep.",
@@ -122,7 +125,7 @@ export const premiumDomainCostPost: BlogPost = {
             ],
             [
               "A premium .tech, .online or .store name (Radix)",
-              `Ask the registrar for this name's renewal price in writing before you pay. Cost: Radix's H1 2026 report counts ${p1.registrations + p2.registrations + p3.registrations} of its ${P.radixPricePoints.newPremiumRegistrations} new premium registrations at ${usd(p1.perYear)}, ${usd(p2.perYear)} or ${usd(p3.perYear)} a year, and doesn't publish the prices of the rest; at ${usd(p1.perYear)} a year, ${years} years is ${usd(registryRecurringCost(p1.perYear, years))}.`,
+              `Ask the registrar for this name's renewal price in writing before you pay. Cost: Radix's H1 2026 report counts ${p1.registrations + p2.registrations + p3.registrations} of its ${P.radixPricePoints.newPremiumRegistrations} new premium registrations at ${usd(p1.perYear)}, ${usd(p2.perYear)} or ${usd(p3.perYear)} a year; at ${usd(p1.perYear)} a year, ${years} years is ${usd(registryRecurringCost(p1.perYear, years))}.`,
               `${cite("Radix's policies", "radixPolicies")}: "${P.radixPricingTiers.value}". Its ${cite("H1 2026 report", "radixReport")} counts ${p1.registrations} registrations at ${usd(p1.perYear)}/year, ${p2.registrations} at ${usd(p2.perYear)}/year and ${p3.registrations} at ${usd(p3.perYear)}/year.`,
               "Whether the renewal shown is the tier price or the extension's standard renewal.",
             ],

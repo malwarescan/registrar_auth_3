@@ -1,7 +1,7 @@
 import type { Locale } from "./config";
 
 /**
- * Search titles (≤ 60 characters before " | NameMog") and meta descriptions (≤ 155 characters) for the
+ * Search titles (≤ 60 characters; " | NameMog" is added only when it still fits) and meta descriptions (135–155 characters) for the
  * localized pages, written in the editorial review pass. The English <title> and description are the
  * post or guide title and its answer-first lead, which run 70–250 characters; the localized head uses
  * these shorter versions instead, and the H1 and lead on the page stay the full translations.
@@ -13,7 +13,7 @@ export const SEO: Record<Locale, Record<string, Seo>> = {
   es: {
     "/": {
       title: "Puntuación y comparación de nombres de dominio | NameMog",
-      description: "Puntúa y compara nombres de dominio por marca, SEO y claridad para la IA, y comprueba la disponibilidad y el precio antes de comprar.",
+      description: "Puntúa y compara nombres de dominio por marca, SEO y claridad para la IA, y comprueba la disponibilidad y el precio de cada uno antes de comprar.",
     },
     "/blog/premium-domain-brokers-compared": {
       title: "Brókeres de nombres de dominio: tarifas, mínimos y custodia",
@@ -21,7 +21,7 @@ export const SEO: Record<Locale, Record<string, Seo>> = {
     },
     "/blog/where-to-sell-a-domain-commissions-and-payouts": {
       title: "Dónde vender un dominio: comisiones y lo que te queda",
-      description: "Comisiones para el vendedor, métodos y plazos de cobro en los marketplaces de dominios, con lo que te queda a tres precios de venta.",
+      description: "Porkbun cobra un 7 % y Afternic hasta un 30 %: comisiones para el vendedor, métodos y plazos de cobro, y lo que te queda a tres precios de venta.",
     },
     "/blog/domain-broker-fees-buyer-and-seller": {
       title: "Tarifas de brókeres de dominios: comprador y vendedor",
@@ -39,7 +39,7 @@ export const SEO: Record<Locale, Record<string, Seo>> = {
   "pt-br": {
     "/": {
       title: "Pontuação e comparação de nomes de domínio | NameMog",
-      description: "Pontue e compare nomes de domínio por marca, SEO e clareza para IA, e confira disponibilidade e preço antes de comprar.",
+      description: "Pontue e compare nomes de domínio por marca, SEO e clareza para IA, e confira a disponibilidade e o preço de cada um antes de comprar o seu domínio.",
     },
     "/blog/premium-domain-brokers-compared": {
       title: "Corretores de nomes de domínio: taxas, mínimos e custódia",
@@ -47,7 +47,7 @@ export const SEO: Record<Locale, Record<string, Seo>> = {
     },
     "/blog/where-to-sell-a-domain-commissions-and-payouts": {
       title: "Onde vender um domínio: comissões e quanto sobra",
-      description: "Comissões para o vendedor, formas e prazos de pagamento nos marketplaces de domínios, com quanto sobra em três preços de venda.",
+      description: "A Porkbun cobra 7% e a Afternic até 30%: comissões para o vendedor, formas e prazos de pagamento nos marketplaces e quanto sobra em três preços de venda.",
     },
     "/blog/domain-broker-fees-buyer-and-seller": {
       title: "Taxas de corretores de domínios: comprador e vendedor",
@@ -69,7 +69,7 @@ export const SEO: Record<Locale, Record<string, Seo>> = {
     },
     "/": {
       title: "Domainnamen bewerten und vergleichen | NameMog",
-      description: "Domainnamen nach Marke, SEO und KI-Klarheit bewerten und vergleichen und vor dem Kauf Verfügbarkeit und Preis prüfen.",
+      description: "Domainnamen nach Marke, SEO und KI-Klarheit bewerten und nebeneinander vergleichen, dann vor dem Kauf die Verfügbarkeit und den Preis jedes Namens prüfen.",
     },
     "/blog/premium-domain-brokers-compared": {
       title: "Domain-Broker im Vergleich: Gebühren, Minimum, Treuhand",
@@ -77,11 +77,11 @@ export const SEO: Record<Locale, Record<string, Seo>> = {
     },
     "/blog/where-to-sell-a-domain-commissions-and-payouts": {
       title: "Domain verkaufen: Marktplatz-Provisionen im Vergleich",
-      description: "Verkäuferprovisionen, Auszahlungswege und -zeiten der Domain-Marktplätze, mit dem Betrag, der Ihnen bei drei Verkaufspreisen bleibt.",
+      description: "Porkbun nimmt 7 %, Afternic bis zu 30 %: Verkäuferprovisionen, Auszahlungswege und -zeiten der Domain-Marktplätze und was bei drei Preisen bleibt.",
     },
     "/blog/domain-broker-fees-buyer-and-seller": {
       title: "Domain-Broker-Gebühren für Käufer und Verkäufer",
-      description: "Was Domain-Broker Käufern und Verkäufern berechnen: Vorabgebühr, Provision, Mindestbetrag und Gesamtkosten bei drei Geschäftsgrößen.",
+      description: "Was Domain-Broker Käufern und Verkäufern berechnen: Vorabgebühr, Provision, Mindestbetrag und Gesamtkosten bei drei Geschäftsgrößen, je Broker.",
     },
     "/guides/alternatives-when-the-domain-name-you-want-is-taken": {
       title: "Vergebene Domain kaufen: Wege, Kosten und Dauer",

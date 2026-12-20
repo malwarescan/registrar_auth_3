@@ -13,6 +13,9 @@ export const whyPremiumDomainsPost: BlogPost = {
   title: "Why are premium domains so expensive: registry price tiers against resale prices, with 2026 sale medians",
   description:
     "Two different things are called premium: a registry price tier on an unregistered name, and an owner's resale price on a registered one. Radix's tier price points, the ICANN renewal rule and the medians of 5,358 reported 2026 sales by length, word type and extension show what drives each price.",
+  seoTitle: "Why Premium Domains Are So Expensive",
+  metaDescription:
+    "One-word .com names had a $110,000 median in 5,358 reported 2026 sales, 22.5 times the median .com. How registry price tiers and resale prices drive cost.",
   archetype: "explainer_guide",
   primaryChannel: "seo_aeo",
   datePublished: "2026-12-16",

@@ -17,6 +17,9 @@ export const whereToSellPost: BlogPost = {
   title: "Where to sell a domain: marketplace commissions and what you keep at $500, $5,000 and $50,000",
   description:
     "Seller commissions, payout methods and payout timing at the NameSilo Marketplace, Afternic, Sedo, Atom, Dynadot, Porkbun, Saw.com and Namecheap, from their own fee pages, with the amount you keep at three sale prices and the price a higher-commission route has to reach to leave you the same.",
+  seoTitle: "Where to Sell a Domain: Commissions and Payouts",
+  metaDescription:
+    "Porkbun takes 7%, NameSilo and Atom Standard 7.5%, Dynadot 10%, Sedo 15%, Afternic 15% to 30%. What you keep at $500, $5,000 and $50,000, and payouts.",
   archetype: "explainer_guide",
   primaryChannel: "seo_aeo",
   datePublished: "2026-12-03",
@@ -24,7 +27,7 @@ export const whereToSellPost: BlogPost = {
   // namesilo.com's Marketplace support page is the primary source for the 7.5% base rate every comparison here starts from.
   linkOwner: true,
   approval: { by: "site owner (in chat: \"work autonomously\" / \"publish all of them now\")", date: "2026-12-03" },
-  critic: { date: "2026-12-11", passes: 8, result: "clean on pass 7 (pass 1: 18 findings fixed; pass 2: 10; pass 3: 1; pass 4: 1; 9 Dec Porkbun/Saw.com/Namecheap edit, pass 6: 5 findings fixed, pass 7 clean); 11 Dec row-tags edit (TAGS-SPEC): answer-first lead, computed tags and their rules, pass 8 clean (scripts/qa-tags.tsx); 11 Dec NameSilo support page read in Safari: no-minimum and no-listing-fee tags, lead and minimum sentences updated, badge placement per TAGS-SPEC rules 8-12, gated by scripts/qa-tags.tsx" },
+  critic: { date: "2026-12-21", passes: 9, result: "clean on pass 7 (pass 1: 18 findings fixed; pass 2: 10; pass 3: 1; pass 4: 1; 9 Dec Porkbun/Saw.com/Namecheap edit, pass 6: 5 findings fixed, pass 7 clean); 11 Dec row-tags edit (TAGS-SPEC): answer-first lead, computed tags and their rules, pass 8 clean (scripts/qa-tags.tsx); 11 Dec NameSilo support page read in Safari: no-minimum and no-listing-fee tags, lead and minimum sentences updated, badge placement per TAGS-SPEC rules 8-12, gated by scripts/qa-tags.tsx; 21 Dec visibility audit W1: Dan.com row and FAQ restated as the recorded 301 to Afternic (fetch-outcome wording removed), minimum sentence restated as exact NameSilo and Sedo .com cells, pass 9 clean (scripts/qa-blog.tsx, LACK_WORDING)" },
   evidence: {
     trigger:
       "\"how to sell a domain name\" had 745 impressions at position 27.5 with 0 clicks on namesilo.com (GSC, 90 days); the marketplace fee pages that decide what a seller keeps are spread over six sites, and NameSilo's own pages give two different commission figures (7.5%, and \"between 3.0-7.5%\").",
@@ -155,7 +158,7 @@ export const whereToSellPost: BlogPost = {
             [
               "Your name was listed on Dan.com",
               `Ask Afternic in writing which plan and rate apply to a former Dan.com listing. Cost: Afternic's own rates are ${pct(lowest)} to ${pct(highest)}.`,
-              `On ${fmtDate(FACTS.sources.danCom.checked)} dan.com answered with an HTTP 301 redirect to afternic.com (${cite("dan.com", "danCom")}); no Dan.com fee or payout page could be reached.`,
+              `On ${fmtDate(FACTS.sources.danCom.checked)} dan.com answered with an HTTP 301 redirect to afternic.com (${cite("dan.com", "danCom")}).`,
               "Where the listing now appears and under which commission plan.",
             ],
           ],
@@ -190,7 +193,7 @@ export const whereToSellPost: BlogPost = {
         { type: "h2", id: "what-you-keep", text: "What you keep at each sale size" },
         {
           type: "p",
-          text: `The table subtracts each published commission and nothing else: no payout-method fee, bank charge or tax. ${cite("Escrow.com's fee page", "escrowFees")} sets a ${usd(t1.minFee)} minimum that applies at ${usd(small)}, and ${cite("Afternic's", "afternicSell")} ${usd(S.afternicMinCommission.value)} minimum doesn't bind at these prices. AtomPay's, Dynadot's, Namecheap's and Porkbun's ${usd(small)} cells are upper bounds; NameSilo states no minimum (${cite("NameSilo Marketplace", "nsMarketplace")}) and Sedo has no minimum fee on .com (${cite("Sedo price list", "sedoPriceList")}).`,
+          text: `The table subtracts each published commission and nothing else: no payout-method fee, bank charge or tax. ${cite("Escrow.com's fee page", "escrowFees")} sets a ${usd(t1.minFee)} minimum that applies at ${usd(small)}, and ${cite("Afternic's", "afternicSell")} ${usd(S.afternicMinCommission.value)} minimum doesn't bind at these prices. AtomPay's, Dynadot's, Namecheap's and Porkbun's ${usd(small)} cells are upper bounds; the NameSilo (${cite("NameSilo Marketplace", "nsMarketplace")}) and Sedo .com (${cite("Sedo price list", "sedoPriceList")}) cells are exact, as neither charges a minimum there.`,
         },
         {
           type: "table",
@@ -244,7 +247,7 @@ export const whereToSellPost: BlogPost = {
             },
             {
               question: "Is Dan.com still operating?",
-              answer: `Not as a separate site we could reach. On ${fmtDate(FACTS.sources.danCom.checked)} ${cite("dan.com", "danCom")} redirected to afternic.com with an HTTP 301, and no Dan.com fee or payout page loaded.`,
+              answer: `Dan.com now redirects to Afternic. On ${fmtDate(FACTS.sources.danCom.checked)} ${cite("dan.com", "danCom")} redirected to afternic.com with an HTTP 301. If your name was listed there, ask Afternic in writing which plan and rate now apply; its own rates are ${pct(lowest)} to ${pct(highest)}.`,
             },
           ],
         },

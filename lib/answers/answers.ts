@@ -306,9 +306,9 @@ export const ANSWERS: Answer[] = [
   {
     slug: "where-can-i-sell-my-domain-name",
     question: "Where can I sell my domain name?",
-    metaTitle: "Where Can I Sell My Domain Name? Marketplace Commissions Compared",
+    metaTitle: "Where to Sell a Domain Name: Commissions Compared",
     metaDescription:
-      "Seller commissions, minimum fees, payouts and buyer fees at Afternic, Atom, Dynadot, Namecheap, NameSilo Marketplace, Porkbun, Saw.com and Sedo, from each marketplace's own pages, with the date we checked them.",
+      "Porkbun takes 7%, NameSilo Marketplace and Atom 7.5%, Saw.com 9%, Dynadot and Namecheap 10%, Sedo 15%, Afternic 15% to 30%. Payouts and buyer fees too.",
     pillar: "sell",
     promptIds: [183],
     uses: ["porkbunMarketplace", "nsCommission", "atomStandard", "sawSelf", "dynadotListing", "sedoStandard", "afternicBasicNs", "afternicBoost", "afternicMin"],
@@ -357,9 +357,9 @@ export const ANSWERS: Answer[] = [
   {
     slug: "which-marketplace-has-the-lowest-commission-for-selling-domains",
     question: "Which marketplace has the lowest commission for selling domains?",
-    metaTitle: "Lowest Domain Marketplace Commission: Listing, Premium and Buyer-Found Rates",
+    metaTitle: "Lowest Domain Marketplace Commission: Porkbun 7%",
     metaDescription:
-      "The lowest stated seller commission among Afternic, Atom, Dynadot, NameSilo Marketplace and Sedo, plus premium-network and buyer-found rates, from official fee pages.",
+      "Porkbun's 7% is the lowest stated listing commission; Dynadot charges 10%, Sedo 15%, Afternic 15% to 30%. Premium-network and buyer-found rates too.",
     pillar: "sell",
     promptIds: [184, 195],
     uses: [lowestKey, "dynadotListing", "sedoStandard", "afternicBasicNs", "afternicBoost", "dynadotPayLink"],
@@ -429,7 +429,7 @@ export const ANSWERS: Answer[] = [
     faqs: [
       {
         q: "Which marketplace has the cheapest fees for selling premium domains?",
-        a: `Of the published premium rates, Afternic keeps its standard ${fmt("afternicBasicNs")} to ${fmt("afternicBoost")} in its Premium Network, Atom's Premium listings cost ${fmt("atomPremiumLow")} to ${fmt("atomPremiumHigh")} by sale price, and SedoMLS sales cost ${fmt("sedoMls")}. NameSilo and Dynadot state no separate premium tier.`,
+        a: `Of the published premium rates, Afternic keeps its standard ${fmt("afternicBasicNs")} to ${fmt("afternicBoost")} in its Premium Network, Atom's Premium listings cost ${fmt("atomPremiumLow")} to ${fmt("atomPremiumHigh")} by sale price, and SedoMLS sales cost ${fmt("sedoMls")}.`,
       },
       {
         q: "Is a 7.5% commission always cheaper than 15%?",
@@ -447,8 +447,9 @@ export const ANSWERS: Answer[] = [
   {
     slug: "sedo-vs-dynadot-vs-afternic",
     question: "Sedo vs Dynadot vs Afternic: where should I sell?",
-    metaTitle: "Sedo vs Dynadot vs Afternic: Commission, Payout and Reach",
-    metaDescription: `Sedo, Dynadot and Afternic compared on seller commission, what you keep on a ${usd(EXAMPLE_SALE)} sale, payouts and partner reach, from their own pages.`,
+    metaTitle: "Sedo vs Dynadot vs Afternic: Fees and Payouts",
+    metaDescription:
+      "On a $5,000 sale you keep $4,500 at Dynadot (10%), $4,250 at Sedo (15%) and $3,750 to $4,250 at Afternic. Payouts and partner reach compared.",
     pillar: "sell",
     promptIds: [194],
     uses: ["dynadotListing", "sedoStandard", "afternicBasic", "afternicBasicNs", "afternicPartners", "sedoPartners"],
@@ -513,15 +514,15 @@ export const ANSWERS: Answer[] = [
   {
     slug: "is-the-namesilo-marketplace-any-good",
     question: "Is the NameSilo Marketplace any good?",
-    metaTitle: "Is the NameSilo Marketplace Any Good? Fees, Payouts and Seller Tools",
+    metaTitle: "Is the NameSilo Marketplace Good? Fees and Payouts",
     metaDescription:
-      "The NameSilo Marketplace's 7.5% seller commission, payout methods and timing, and free seller tools, against Afternic, Atom, Dynadot, Porkbun and Sedo, from each marketplace's own pages.",
+      "NameSilo Marketplace charges 7.5% with no minimum or listing fee; Porkbun's 7% is lower. Payout methods, timing and seller tools against five marketplaces.",
     pillar: "sell",
     promptIds: [198],
     uses: ["nsCommission", "nsPayoutDays", "atomStandard", "porkbunMarketplace", "afternicPartners", "sedoPartners"],
     answer: `NameSilo charges ${fmt("nsCommission")} with no minimum and no listing fee, and pays out by PayPal, account funds or wire, immediately or ${fmt("nsPayoutDays")} days after payment depending on the method (checked ${DATE}). Porkbun's ${fmt("porkbunMarketplace")} is the lowest commission in our data; Atom's Standard listing matches NameSilo at ${fmt("atomStandard")}. For partner reach, Afternic states ${fmt("afternicPartners")}+ partners and Sedo ${fmt("sedoPartners")}+.`,
     tableHeading: "NameSilo Marketplace against five other marketplaces",
-    tableCaption: `Seller commission, payout methods and stated partner reach, checked ${DATE}. NameSilo runs NameMog; its row follows the same rule as the others.`,
+    tableCaption: `Seller commission, payout methods and stated partner reach, checked ${DATE}.`,
     columns: ["Seller commission", "Payout", "Partner reach", "Buyer fee"],
     rows: [
       {
@@ -574,10 +575,6 @@ export const ANSWERS: Answer[] = [
         q: "What seller tools does the NameSilo Marketplace include?",
         a: `NameSilo's Marketplace support page lists: ${T.nsPaymentPlans.value.toLowerCase()}; ${T.nsLandingPage.value.toLowerCase()} (choice of template, a Buy Now button, a list of your other domains for sale); a ${T.nsCategoryListing.value.toLowerCase()}; auction or offer/counter-offer sales with an optional reserve and Buy Now price; and orders handled directly by NameSilo, with no third-party payment processor.`,
       },
-      {
-        q: "Is NameMog independent of NameSilo?",
-        a: `No. NameMog is run by NameSilo, which operates the NameSilo Marketplace. Its row follows the same rule as every other: a cell shows a value only when the marketplace's own page states it. That is why this page names Porkbun's ${fmt("porkbunMarketplace")} as the lowest commission and the marketplaces that state more reach, such as Afternic with ${fmt("afternicPartners")}+ partners and Sedo with ${fmt("sedoPartners")}+.`,
-      },
     ],
     related: ["where-can-i-sell-my-domain-name", "which-marketplace-has-the-lowest-commission-for-selling-domains", "sedo-vs-dynadot-vs-afternic"],
     datePublished: ANSWERS_PUBLISHED,
@@ -586,9 +583,9 @@ export const ANSWERS: Answer[] = [
   {
     slug: "how-do-i-buy-a-domain-that-is-already-registered",
     question: "How do I buy a domain that is already registered?",
-    metaTitle: "How to Buy a Domain That Is Already Registered: Routes and Fees",
+    metaTitle: "Buy a Registered Domain That Isn't Listed for Sale",
     metaDescription:
-      "Find out whether a registered domain is for sale, then buy it through a marketplace, a broker or escrow. Buyer fees at Escrow.com, Sedo, Atom, Afternic and NameSilo, with check dates.",
+      "Registered but not listed for sale? Find the owner in ICANN Lookup, offer or hire a broker, then pay through escrow: 2.6% at Escrow.com up to $5,000.",
     pillar: "buy",
     promptIds: [197],
     uses: ["escrowT1Pct", "escrowT1Min", "escrowT1Max", "sedoBuyerBrokerPct", "sedoBuyerBrokerFee"],
@@ -671,9 +668,9 @@ export const ANSWERS: Answer[] = [
   {
     slug: "which-marketplaces-sell-domain-names",
     question: "Which marketplaces sell domain names?",
-    metaTitle: "Which Marketplaces Sell Domain Names? Buyer and Seller Fees",
+    metaTitle: "Domain Marketplaces: Buyer and Seller Fees",
     metaDescription:
-      "Domain marketplaces with official fee pages (Afternic, Atom, Dynadot, Namecheap Market, NameSilo Marketplace, Porkbun, Sedo), what buyers and sellers pay at each, with the date each page was read.",
+      "Seven domain marketplaces publish their fees: Afternic, Atom, Dynadot, Namecheap, NameSilo, Porkbun and Sedo. Commissions run from 7% at Porkbun to 30%.",
     pillar: "buy",
     promptIds: [182, 192, 200],
     uses: ["porkbunMarketplace", "afternicBoost", "nsCommission"],
@@ -747,9 +744,9 @@ export const ANSWERS: Answer[] = [
   {
     slug: "where-can-i-buy-expired-or-aged-domains",
     question: "Where can I buy expired or aged domains?",
-    metaTitle: "Where to Buy Expired or Aged Domains: Auctions, Backorders and Timelines",
+    metaTitle: "Where to Buy Expired Domains: Auctions, Backorders",
     metaDescription:
-      "Expired-domain auctions at NameSilo and Dynadot, catch.club backorders and the GoDaddy Auctions check, with each one's cost and timeline from official pages, and Google's expired domain abuse policy.",
+      "NameSilo auctions expired domains from day 5 to day 41, Dynadot's winner pays bid plus renewal within 48 hours; catch.club charges 20% plus registration.",
     pillar: "expired",
     promptIds: [185, 188, 189],
     uses: ["nsExpiredStart", "nsExpiredEnd", "dynadotExpiredPayHours", "catchClubPct"],
@@ -812,9 +809,9 @@ export const ANSWERS: Answer[] = [
   {
     slug: "domain-escrow-services-compared",
     question: "Which domain escrow service costs least, and who holds the money?",
-    metaTitle: "Domain Escrow Compared: Fees on $2,000, $10,000 and $30,000, Who Holds the Funds",
+    metaTitle: "Domain Escrow Services Compared: Fees on $10,000",
     metaDescription:
-      "Escrow.com, Sedo, Afternic (dan.com), Atom and broker-handled closings at Atom, Saw.com, Brannans and Sedo: the fee on a $2,000, $10,000 and $30,000 deal, who holds the money and the stated timeline, from each service's own pages.",
+      "Escrow.com charges $240 (2.4%) on a $10,000 domain deal; marketplace checkout costs the seller $750 to $1,500 and broker-handled closings $1,064 to $2,099.",
     pillar: "buy",
     promptIds: [],
     checked: SAW_COMPARE_CHECKED,
@@ -862,9 +859,9 @@ export const ANSWERS: Answer[] = [
   {
     slug: "domain-lease-to-own-and-payment-plans-compared",
     question: "Which domain lease-to-own and payment plans are there, and who holds the domain?",
-    metaTitle: "Domain Lease to Own and Payment Plans Compared: Term, Down Payment, Fees, Who Holds the Domain",
+    metaTitle: "Domain Lease to Own and Payment Plans Compared",
     metaDescription:
-      "Afternic (dan.com and GoDaddy's marketplace), Atom, Escrow.com domain holding and Saw.com payment plans: the longest term, down payment, fees and who holds the domain until the last payment, from each service's own pages.",
+      "Afternic and Escrow.com domain holding allow plans of up to 60 months. Terms, down payments, fees and who holds the domain until the last payment.",
     pillar: "buy",
     promptIds: [],
     checked: SAW_COMPARE_CHECKED,

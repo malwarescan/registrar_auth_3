@@ -6,6 +6,22 @@
 export const SITE_NAME = "NameMog";
 export const SITE_SHORT_NAME = "NameMog";
 
+/** Search titles are at most this long, the " | NameMog" suffix included. */
+export const TITLE_MAX = 60;
+/** Meta descriptions run this many characters (owner rule, visibility audit 2026-12-21). */
+export const META_DESCRIPTION_RANGE = [135, 155] as const;
+
+/** The full search title for a page title: the layout's " | NameMog" suffix when it fits in TITLE_MAX, else the title alone. */
+export function fullSearchTitle(title: string): string {
+  const suffixed = `${title} | ${SITE_NAME}`;
+  return suffixed.length <= TITLE_MAX ? suffixed : title;
+}
+
+/** Metadata title for a page title: lets the layout template add the suffix only when the result fits in TITLE_MAX. */
+export function searchTitle(title: string): string | { absolute: string } {
+  return fullSearchTitle(title) === title ? { absolute: title } : title;
+}
+
 /**
  * Operator disclosure (owner-confirmed 2026-11-05). `url` is for JSON-LD (Organization url) only: no page
  * chrome links the namesilo.com homepage (scripts/qa-blog.tsx checks the footer).

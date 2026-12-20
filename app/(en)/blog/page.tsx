@@ -9,13 +9,17 @@ import { getSiteUrl, ogBase } from "@/lib/site";
 const DESCRIPTION =
   "Decision walkthroughs for domains someone else already owns: which route fits, what escrow and transfers cost, and when a trademark complaint applies. Every figure comes from an official page with its check date.";
 
+/** Meta description (135–155 characters); the page intro keeps DESCRIPTION. */
+const META_DESCRIPTION =
+  "Decision walkthroughs for domains someone else owns: which route fits, what escrow, brokers and transfers cost, and when a trademark complaint applies.";
+
 export function generateMetadata(): Metadata {
   const url = `${getSiteUrl()}/blog`;
   return {
     title: "Blog: taken-domain decisions",
-    description: DESCRIPTION,
+    description: META_DESCRIPTION,
     alternates: { canonical: url },
-    openGraph: { ...ogBase(), title: "Blog: taken-domain decisions", description: DESCRIPTION, type: "website", url },
+    openGraph: { ...ogBase(), title: "Blog: taken-domain decisions", description: META_DESCRIPTION, type: "website", url },
     ...(listPosts().every((post) => post.status === "draft") ? { robots: { index: false, follow: false } } : {}),
   };
 }

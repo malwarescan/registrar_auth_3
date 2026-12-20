@@ -9,7 +9,7 @@ const HISTORY = "how-to-check-a-used-domains-history-before-buying";
 export const OWNER_GUIDE: Guide = {
   slug: "how-to-find-out-who-owns-a-domain",
   question: "How to find out who owns a domain name (WHOIS, RDAP and .de)",
-  metaTitle: "Who Owns a Domain? WHOIS/RDAP Owner Lookup, .de Included",
+  metaTitle: "Who Owns a Domain? WHOIS/RDAP Lookup, .de Included",
   metaDescription:
     "Find a domain's owner with ICANN Lookup (RDAP) or DENIC's .de query. What each shows, why private owners are hidden, and how to reach or request the owner.",
   answer: [

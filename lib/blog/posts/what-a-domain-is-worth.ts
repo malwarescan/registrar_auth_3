@@ -14,6 +14,9 @@ export const whatADomainIsWorthPost: BlogPost = {
   title: "What is a domain worth: median prices from 5,358 reported 2026 sales by length, extension, word type and venue",
   description:
     "Medians and quartiles from 5,358 domain sales DNJournal reported between 22 December 2025 and 29 November 2026, by extension, .com length, word type, venue and quarter, with an appraisal-tool comparison, how to price-check a name against them, when an automated or paid appraisal helps, and the walk-away prices for buyers and sellers.",
+  seoTitle: "What Is a Domain Worth? 2026 Sale Medians",
+  metaDescription:
+    "The median .com sold for $4,888 in 5,358 sales reported in 2026, the median one-word .com for $110,000. Quartiles by extension, length, word type, venue.",
   archetype: "explainer_guide",
   primaryChannel: "seo_aeo",
   datePublished: "2026-12-05",

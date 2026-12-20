@@ -174,9 +174,9 @@ export const GUIDES: Guide[] = [
   {
     slug: "how-to-score-a-domain-name-for-branding",
     question: "How to score a domain name for branding",
-    metaTitle: "How to Score a Domain Name for Branding: Weighted Scorecard",
+    metaTitle: "Domain Branding Scorecard: How to Weight and Score",
     metaDescription:
-      "Build a weighted branding scorecard for domain names: set the weights from how customers will find you, score each name against fixed anchors, and read the result as a trade-off.",
+      "Score domain names for branding with a weighted scorecard: set the weights from how customers will find you, rate each name on fixed anchors, then compare.",
     answer:
       "Set the weights before you look at any names, based on how customers will find you, then score every name 0–100 on each row against fixed anchors. A business that grows by referrals should weight spoken recall far above keyword match; a search-led content site can reverse that. The scorecard exists to make the trade-off visible, so compare your top two names row by row instead of trusting the totals alone.",
     datePublished: PUBLISHED,
@@ -295,9 +295,9 @@ export const GUIDES: Guide[] = [
   {
     slug: "what-signals-make-a-domain-name-valuable",
     question: "What signals make a domain name valuable?",
-    metaTitle: "What Signals Make a Domain Name Valuable? (Use vs Resale)",
+    metaTitle: "What Makes a Domain Name Valuable: Use vs Resale",
     metaDescription:
-      "Use value vs resale value: which domain signals help your business, which drive what other buyers would pay, and why the same name can be worth a lot to you and little to the market.",
+      "A domain can be worth a lot to your business and little to resellers. Which signals drive use value, which drive resale price, and how to weigh the two.",
     answer:
       "Ask first who the value is for. To your business, a domain is valuable when customers can remember, type and trust it; to the resale market, it is valuable when many other buyers would want it, which favours very short .com names built from commercial words. Both kinds of value collapse if the domain has a bad history or a trademark conflict, and one name can score high on one kind and low on the other.",
     datePublished: PUBLISHED,
@@ -409,9 +409,9 @@ export const GUIDES: Guide[] = [
   {
     slug: "how-to-pick-a-domain-name-that-is-easy-to-say",
     question: "How to pick a domain name that is easy to say",
-    metaTitle: "How to Pick a Domain Name That Is Easy to Say and Spell",
+    metaTitle: "Easy-to-Say Domain Names: The Radio Test",
     metaDescription:
-      "A repeatable radio test for domain names, the spelling traps that break it (homophones, numbers, hyphens, word-boundary misreads), and how to fix a name that fails.",
+      "Run the radio test on a domain name: say it once, have someone type it. The spelling traps that fail it (homophones, numbers, hyphens) and how to fix them.",
     answer:
       "Pick a name that someone can type correctly after hearing it once: real words or plain phonetic spellings, no numbers or hyphens you'd have to explain, and no word boundary that reads two ways. Test it with the radio test: say it once to five people who haven't seen it written, ask them to type it, and drop or fix any name that anyone gets wrong.",
     datePublished: PUBLISHED,
@@ -525,9 +525,9 @@ export const GUIDES: Guide[] = [
   {
     slug: "how-to-shortlist-domain-names-for-a-new-company",
     question: "How to shortlist domain names for a new company",
-    metaTitle: "How to Shortlist Domain Names for a New Company (Step by Step)",
+    metaTitle: "How to Shortlist Domain Names for a New Company",
     metaDescription:
-      "The process from brainstorm to final domain: write a brief, generate widely, cut with hard filters before you score, keep three finalists of different styles and test them with people.",
+      "Write a brief, generate widely, cut with hard filters before scoring, then keep three finalists in different styles and test them on people.",
     answer:
       "Write a one-line brief, generate 30–50 names in several styles, and cut everything that fails a hard filter (budget, availability, trademark, radio test) before you score anything. Score only the survivors, keep three finalists that aren't all the same style, and test those with real people before you buy. The order matters: filtering first stops you falling for a name you can't get or can't use.",
     datePublished: PUBLISHED,
@@ -642,9 +642,9 @@ export const GUIDES: Guide[] = [
   {
     slug: "how-to-find-a-domain-name-similar-to-a-taken-one",
     question: "How to find a domain name similar to a taken one",
-    metaTitle: "How to Find a Domain Name Similar to a Taken One (6 Methods)",
+    metaTitle: "Find a Domain Name Similar to a Taken One: 6 Ways",
     metaDescription:
-      "Six ways to generate an available domain close to a taken one (extension swap, prefix, suffix, reorder, synonym, location), how to score the variants fairly, and which ones look like copies.",
+      "Six ways to find an available domain close to a taken one: swap the extension, add a prefix or suffix, reorder, use a synonym or a place. Then score them.",
     answer:
       "Keep the word that carries the meaning and generate variants with six methods: swap the extension, add a prefix, add a suffix or descriptor, reorder the words, swap in a synonym, or add a place. Make several of each, score every variant against the same query so the numbers are comparable, and drop any variant a customer could mistake for the original owner. Whether to use a variant at all is a separate question, answered by the owner's situation.",
     datePublished: PUBLISHED,
@@ -754,9 +754,9 @@ export const GUIDES: Guide[] = [
   {
     slug: "how-do-ai-assistants-choose-which-brand-to-recommend",
     question: "How do AI assistants choose which brand to recommend, and does your domain name matter?",
-    metaTitle: "Does Your Domain Name Affect AI Assistant Brand Recommendations?",
+    metaTitle: "Does Your Domain Name Affect AI Recommendations?",
     metaDescription:
-      "What shapes AI assistant brand recommendations (training data, retrieved pages, clear entity signals), what you can control, and how small a part your domain name plays.",
+      "Your domain name plays a small part. AI assistants pick brands from training data, retrieved pages and clear entity signals; this is what you can control.",
     answer:
       "There is no published ranking formula. Assistants generate answers from what their model learned in training and, when they search the web, from the pages they retrieve, so brands that are described consistently across many independent sources, and whose own pages state clearly what they are and who they serve, are easier to name with confidence. Your domain name plays a small part: a distinct, unambiguous name makes it easier to tie mentions back to you, but it won't earn recommendations on its own.",
     datePublished: PUBLISHED,
@@ -850,9 +850,9 @@ export const GUIDES: Guide[] = [
   {
     slug: HISTORY_SLUG,
     question: "How to check a used domain's history before you buy it",
-    metaTitle: "How to Check a Used or Expired Domain's History Before You Buy",
+    metaTitle: "Check a Used Domain's History Before You Buy",
     metaDescription:
-      "A six-check audit for a previously used or expired domain: Wayback Machine snapshots, registration data, backlinks, blocklists, Google manual actions and trademarks, with a worked example.",
+      "Six checks before you buy a used or expired domain: Wayback snapshots, registration data, backlinks, blocklists, Google manual actions and trademarks.",
     answer:
       "Run six checks before you pay: read what the domain hosted in the Wayback Machine, look up its registration record in ICANN Lookup, review who links to it, test it against Google Safe Browsing and the Spamhaus Domain Blocklist, search the trademark register for the name, and check Search Console for manual actions as soon as you can verify it. A used domain is worth buying when its past content and links fit what you'll do with it and none of the checks turns up spam, malware or a brand that is still active.",
     datePublished: PUBLISHED,

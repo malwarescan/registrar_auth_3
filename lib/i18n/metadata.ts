@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getSiteUrl } from "@/lib/site";
+import { fullSearchTitle, getSiteUrl } from "@/lib/site";
 import { LOCALES, LOCALE_INFO, enabledLocales, hreflangMap, localizedPath, markdownPathFor, type Locale } from "./config";
 import { translatePlain } from "./catalog";
 import { SEO } from "./seo";
@@ -89,13 +89,9 @@ export function localizeMetadata(meta: Metadata, locale: Locale, path: string): 
       : images;
 
   // Edited search title and description (lib/i18n/seo.ts) when the page has one; else the translated English.
+  // The " | NameMog" suffix only when the whole title fits in TITLE_MAX (60 characters, suffix included).
   const seo = SEO[locale][path];
-  const seoTitle = seo ? (seo.title.endsWith(" | NameMog") ? seo.title : `${seo.title} | NameMog`) : undefined;
-  if (seo) {
-    // Keep the English fields from leaking into og/twitter: the localized versions replace them below.
-    tr(meta.description, "meta:description");
-    translateTitle(meta.title, locale, path);
-  }
+  const seoTitle = seo ? (seo.title.endsWith(" | NameMog") ? seo.title : fullSearchTitle(seo.title)) : undefined;
   return {
     ...meta,
     title: seoTitle ? { absolute: seoTitle } : translateTitle(meta.title, locale, path),

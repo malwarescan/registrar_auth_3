@@ -23,4 +23,4 @@ export const blankCell = (cell: string): string => (CELL_FILLER.test(cell) ? "" 
  * is a policy fact and stays allowed.
  */
 export const LACK_WORDING =
-  /.{0,60}(not verified|refuses? automated|refused the (plain )?(request|GET)|\bHTTP 403\b|returned (a )?(HTTP )?403|bot challenge|could not (verify|confirm|read|check|be read|re-?fetch)|we could not|does not say|doesn't say|without saying|not stated|pages? we could read).{0,30}/i;
+  /.{0,60}(not verified|refuses? automated|refused the (plain )?(request|GET)|\bHTTP 403\b|returned (a )?(HTTP )?403|bot challenge|could not (verify|confirm|read|check|be read|re-?fetch)|we could not|does not say|doesn't say|without saying|not stated|pages? we could read|could be reached|we could reach|page loaded|no recourse|states? no separate|doesn't publish|does not publish|states? no rate).{0,30}/i;
