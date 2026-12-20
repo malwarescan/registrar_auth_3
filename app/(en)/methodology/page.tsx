@@ -7,7 +7,7 @@ import { getSiteUrl, jsonLdString, ogBase, ORG_ID, SITE_NAME, WEBSITE_ID } from 
 
 const TITLE = "How the Domain Scores Are Calculated";
 const DESCRIPTION =
-  "Exactly how each domain name score is computed (Brand Strength, Marketing Clarity, Search Relevance, AI/Entity Clarity, Trust, Resale Potential, Value) and what each one does not measure.";
+  "How each domain score is computed (Brand Strength, Marketing Clarity, Search Relevance, AI/Entity Clarity, Trust, Resale, Value) and what each measures.";
 
 export const metadata: Metadata = {
   title: TITLE,

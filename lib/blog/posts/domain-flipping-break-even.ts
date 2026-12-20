@@ -14,6 +14,9 @@ export const domainFlippingPost: BlogPost = {
   title: "Domain flipping: the sell-through rate your renewals and commission require, at $500, $2,000 and $10,000 sale prices",
   description:
     "The break-even formula for a domain resale portfolio: yearly renewal per name divided by what one sale nets after commission, computed for .com at NameSilo's renewal and at the registry-plus-ICANN cost, across 7.5% to 25% marketplace commissions, with the effect of the extension and of what each name cost to buy.",
+  seoTitle: "Domain Flipping Break-Even: Sell-Through Rates",
+  metaDescription:
+    "At a $19.99 .com renewal, a portfolio breaks even selling 5.33% of names a year at $500, 1.18% at $2,000 and 0.22% at $10,000, after the commission.",
   archetype: "explainer_guide",
   primaryChannel: "seo_aeo",
   datePublished: "2026-12-04",

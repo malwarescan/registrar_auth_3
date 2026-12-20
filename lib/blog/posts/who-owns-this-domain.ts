@@ -50,6 +50,9 @@ export const whoOwnsThisDomainPost: BlogPost = {
   title: "Who owns this domain: what a lookup shows across 2,000 .com sites, and the contact route each result leaves",
   description:
     "An RDAP lookup of 2,000 .com sites from the Tranco top-million list on 5 December 2026: how often the record names the owner, a privacy or proxy service, or nothing but a relay; how that varies by registrar and site size; and which contact route each result leaves.",
+  seoTitle: "Who Owns This Domain? What 2,000 Lookups Show",
+  metaDescription:
+    "Of top-million .com sites, 13.8% name the owner, 52.1% show a privacy or proxy service and 34.1% a redaction. The contact route each lookup result leaves.",
   archetype: "explainer_guide",
   primaryChannel: "seo_aeo",
   datePublished: "2026-12-05",

@@ -8,10 +8,8 @@ const d = (s: Source) => fmtDate(s.checked);
 
 const HISTORY = "how-to-check-a-used-domains-history-before-buying";
 
-/** Sister site's checklist for a taken domain (same operator; linked as a reader resource). */
+/** Sister site's checklist for a taken domain (same operator): the guide's one link there, as a deeper resource. This guide owns the "buy a domain that is taken" intent (visibility audit 2026-12-21). */
 const NAT_TAKEN = "https://namealreadytaken.com/what-to-do-when-a-domain-is-taken";
-/** Sister site's route-by-route cost comparison; owns the "buy a domain that is taken" query (GSC overlap 2026-12-16). */
-const NAT_ROUTES = "https://namealreadytaken.com/buy-a-domain-someone-owns-routes-compared";
 
 /* Buyer-side costs, from data/blog-facts.json (broker pages captured 8 December 2026; escrow tiers; catch.club). */
 const BR = BLOG_FACTS.brokers;
@@ -31,12 +29,12 @@ const money = (n: number) => `$${n.toLocaleString("en-US", { minimumFractionDigi
 export const ALTERNATIVES_GUIDE: Guide = {
   slug: "alternatives-when-the-domain-name-you-want-is-taken",
   question: "How to buy a domain that's already taken (and what to do if the owner won't sell)",
-  metaTitle: "How to Buy a Domain That's Already Taken: Routes and Costs",
+  metaTitle: "Buy a Domain That Is Taken: Routes, Costs, Timing",
   metaDescription:
     "Buy a taken domain: check if it is listed, use the marketplace or a broker, contact the owner via WHOIS/RDAP, or backorder it. Cost and timeline per route.",
   answer: [
     `To buy a domain that's already taken, check whether it is listed for sale and buy it through that marketplace; if it isn't listed, contact the owner through the address in its ${a("WHOIS/RDAP record", SRC.icannLookup)} or hire a buyer broker, agree a price and pay through escrow; if it is close to expiry, backorder it. You can only buy it if the owner agrees to sell, so set a walk-away price first and keep an available alternative ready.`,
-    `What each route adds to the price: nothing for the buyer on a listing where the seller pays the commission (${NS_SELLER_PCT}% at NameSilo Marketplace; Sedo also charges the seller), ${ESCROW_T1.ratePct}% (${money(ESCROW_T1.minFee)} minimum) at ${a("Escrow.com", bs("escrowFees"))} on a private deal up to ${money(ESCROW_T1.upTo)}, ${BROKER_LOW}% to ${BROKER_HIGH}% at ${BUYER_BROKERS.length} buyer brokers, or catch.club's ${CATCH_PCT}% plus registration if a backorder succeeds. [Every route to buy a domain someone owns, with costs](${NAT_ROUTES}) compares the same routes side by side.`,
+    `What each route adds to the price: nothing for the buyer on a listing where the seller pays the commission (${NS_SELLER_PCT}% at NameSilo Marketplace; Sedo also charges the seller), ${ESCROW_T1.ratePct}% (${money(ESCROW_T1.minFee)} minimum) at ${a("Escrow.com", bs("escrowFees"))} on a private deal up to ${money(ESCROW_T1.upTo)}, ${BROKER_LOW}% to ${BROKER_HIGH}% at ${BUYER_BROKERS.length} buyer brokers, or catch.club's ${CATCH_PCT}% plus registration if a backorder succeeds.`,
     `If the owner won't sell, register the same name in another extension or modify the name; a UDRP complaint is only for trademark owners facing a bad-faith registration. Under ICANN rules an expired .com, .net or .org can take up to about 80 days to be released, and the owner can renew for most of that time (${a("ICANN registrant FAQ", SRC.icannRenewalFaq)}); [namealreadytaken's checklist for a taken domain](${NAT_TAKEN}) walks through reading what the domain is used for.`,
   ],
   datePublished: "2026-11-04",
@@ -342,7 +340,7 @@ export const ALTERNATIVES_GUIDE: Guide = {
       faq: true,
       paragraphs: [
         `When several people backorder the same expiring domain at catch.club and catch.club catches it, those users enter a private auction, which typically runs three to seven days, and the bidding decides who registers the domain. If only one person backordered it, that person gets it for a ${P.catchClubFee.value}, and nobody pays if the catch fails (${a("NameSilo blog, 15 January 2026", SRC.nsBlogBackorders)}).`,
-        "A backorder is not a guarantee. Other services run their own catches for the same drop, and if one of them gets the domain, catch.club users have no recourse. Keep an available alternative ready while you wait.",
+        "A backorder is not a guarantee. Other services run their own catches for the same drop and may register the domain first. Keep an available alternative ready while you wait.",
       ],
     },
     {

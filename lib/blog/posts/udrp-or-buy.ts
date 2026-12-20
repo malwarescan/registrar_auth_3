@@ -11,6 +11,9 @@ export const udrpOrBuyPost: BlogPost = {
   title: "UDRP or buy it: when a trademark complaint is the right route to a taken domain",
   description:
     "The three things a UDRP complainant must prove, what WIPO charges and how long a case takes, the asking price below which buying costs less than the filing fee, and the reverse domain name hijacking finding a panel can make against a complaint brought in bad faith.",
+  seoTitle: "UDRP or Buy the Domain: Cost and Timeline",
+  metaDescription:
+    "A one-panelist WIPO case costs $1,500 and normally ends within 2 months. If the owner sells for $1,450.00 or less, buying through escrow costs no more.",
   archetype: "explainer_guide",
   primaryChannel: "seo_aeo",
   datePublished: "2026-12-03",

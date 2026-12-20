@@ -13,6 +13,9 @@ export const hostVsRegistrarPost: BlogPost = {
   title: "Who hosts a website vs who registered its domain: three lookups and whom each one lets you contact",
   description:
     "The registrar, the DNS provider and the web host can be three different companies. Three lookups (domain RDAP, the NS and A records, and RDAP on the IP address) name each one, shown on example.com and python.org on 4 December 2026, with what the registrar must do with an abuse report under section 3.18 of ICANN's Registrar Accreditation Agreement and what a CDN in front of a site changes.",
+  seoTitle: "Who Hosts a Website vs Who Registered Its Domain",
+  metaDescription:
+    "Registrar, DNS provider and web host can be three companies. Three lookups name each: RDAP on the domain, its NS and A records, and RDAP on the IP.",
   archetype: "explainer_guide",
   primaryChannel: "seo_aeo",
   datePublished: "2026-12-04",

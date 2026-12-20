@@ -21,7 +21,7 @@ import { SOURCES_HEADING, inlineLinks, linkedUrls, plainText, postJsonLd, postTo
 import { isOwnerHomepage, isOwnerUrl, source } from "../lib/blog/facts";
 import type { BlogBlock, RenderedPost } from "../lib/blog/types";
 import { buildLlmsTxt } from "../lib/llms";
-import { PAGE_TOPICS, POST_TOPICS, RELATED_MAX, RELATED_MIN, relatedArticles } from "../lib/blog/related";
+import { PAGE_TOPICS, POST_TOPICS, RELATED_MAX, RELATED_MIN, relatedArticles, sharesRealTopic } from "../lib/blog/related";
 import { RelatedArticles } from "../components/blog/RelatedArticles";
 import { ANSWER_POSTS, PAGE_ANSWERS, answersForPage, postsForAnswer } from "../lib/answers/cross-links";
 import { ANSWERS, getAnswer } from "../lib/answers/answers";
@@ -29,6 +29,7 @@ import { SiteFooter } from "../components/layout/SiteFooter";
 import { GUIDES } from "../lib/guides/guides";
 import sitemap from "../app/sitemap";
 import { readFileSync } from "node:fs";
+import { META_DESCRIPTION_RANGE, TITLE_MAX, fullSearchTitle } from "../lib/site";
 
 let passed = 0;
 let failed = 0;
@@ -239,6 +240,11 @@ for (const post of posts) {
   }
 }
 
+/** Numbers as written in a search title or meta description ("$1,019.99", "5.33%", "2"), trailing punctuation dropped. */
+function metaNumbers(text: string): string[] {
+  return (text.match(/\d[\d,.]*/g) ?? []).map((n) => n.replace(/[.,]+$/, ""));
+}
+
 /* ------------------------------------------------ delivery shell */
 for (const post of posts) {
   const html = renderToStaticMarkup(<BlogPostView post={post} />);
@@ -251,6 +257,12 @@ for (const post of posts) {
   // Owner rule (2026-12-14): no disclosure line on posts; ownership stays in the footer, on /about and in the Organization schema.
   assert(`${post.slug}: no disclosure line`, !/Disclosure:|Ownership disclosure|NameMog is run by NameSilo/.test(html));
   assert(`${post.slug}: .md link`, html.includes(`href="${post.path}.md"`));
+  // Search title and meta description (visibility audit 2026-12-21): lengths, and every number in them is on the page.
+  const src = getPost(post.slug)!;
+  assert(`${post.slug}: search title ≤ ${TITLE_MAX} characters with any suffix`, fullSearchTitle(src.seoTitle).length <= TITLE_MAX, fullSearchTitle(src.seoTitle));
+  assert(`${post.slug}: meta description ${META_DESCRIPTION_RANGE.join("–")} characters`, src.metaDescription.length >= META_DESCRIPTION_RANGE[0] && src.metaDescription.length <= META_DESCRIPTION_RANGE[1], String(src.metaDescription.length));
+  const pageText = html.replace(/<[^>]+>/g, " ").replace(/&#x27;/g, "'").replace(/&amp;/g, "&");
+  for (const n of metaNumbers(`${src.seoTitle} ${src.metaDescription}`)) assert(`${post.slug}: meta number ${n} is on the page`, pageText.includes(n));
   for (const h of h2s(post)) assert(`${post.slug}: anchor ${h.id}`, html.includes(`id="${h.id}"`));
   for (const s of post.sources)
     if (s.linked) assert(`${post.slug}: source listed ${s.id}`, html.includes(`href="${s.url.replace(/&/g, "&amp;")}"`));
@@ -427,6 +439,35 @@ assert("llms.txt preview lists every post", BLOG_POSTS.every((p) => buildLlmsTxt
         ].map((s) => `/blog/${s}`).sort()
       )
   );
+  // Every related link shares the page's real topic (visibility audit 2026-12-21, gate 2.4: 11 off-topic links).
+  for (const page of [...Object.keys(PAGE_TOPICS), ...BLOG_POSTS.map((p) => `/blog/${p.slug}`)]) {
+    const isPost = page.startsWith("/blog/");
+    const topics = PAGE_TOPICS[page] ?? POST_TOPICS[page.slice("/blog/".length)];
+    for (const l of relatedArticles(page)) {
+      const own = POST_TOPICS[l.href.slice("/blog/".length)];
+      assert(`related: ${page} -> ${l.href} shares the page's real topic`, sharesRealTopic(topics, own, isPost), `${topics.join(",")} vs ${own.join(",")}`);
+    }
+  }
+  const offTopic: [string, string][] = [
+    ["/guides/how-do-ai-assistants-choose-which-brand-to-recommend", "why-premium-domains-are-so-expensive"],
+    ["/guides/how-do-ai-assistants-choose-which-brand-to-recommend", "premium-domain-brokers-compared"],
+    ["/guides/how-do-ai-assistants-choose-which-brand-to-recommend", "premium-domain-price-renewal-10-year-cost"],
+    ["/guides/how-to-check-a-used-domains-history-before-buying", "domain-broker-fees-buyer-and-seller"],
+    ["/guides/how-to-pick-a-domain-name-that-is-easy-to-say", "udrp-or-buy-the-domain"],
+    ["/guides/how-to-pick-a-domain-name-that-is-easy-to-say", "buy-listed-domain-buy-now-lease-to-own-or-broker"],
+    ["/guides/how-to-score-a-domain-name-for-branding", "premium-domain-price-renewal-10-year-cost"],
+    ["/guides/how-to-shortlist-domain-names-for-a-new-company", "premium-domain-price-renewal-10-year-cost"],
+    ["/blog/paying-for-a-domain-through-escrow", "premium-domain-price-renewal-10-year-cost"],
+    ["/blog/domain-broker-fees-buyer-and-seller", "premium-domain-price-renewal-10-year-cost"],
+    ["/blog/premium-domain-brokers-compared", "parked-domain-meaning-for-sale-parking-revenue"],
+  ];
+  for (const [page, slug] of offTopic) assert(`related: ${page} does not link off-topic ${slug}`, !relatedArticles(page).some((l) => l.href === `/blog/${slug}`));
+  for (const g of GUIDES) {
+    assert(`guide ${g.slug}: search title ≤ ${TITLE_MAX} characters with any suffix`, fullSearchTitle(g.metaTitle).length <= TITLE_MAX, fullSearchTitle(g.metaTitle));
+    assert(`guide ${g.slug}: meta description ${META_DESCRIPTION_RANGE.join("–")} characters`, g.metaDescription.length >= META_DESCRIPTION_RANGE[0] && g.metaDescription.length <= META_DESCRIPTION_RANGE[1], String(g.metaDescription.length));
+    const body = JSON.stringify({ ...g, metaTitle: "", metaDescription: "" });
+    for (const n of metaNumbers(`${g.metaTitle} ${g.metaDescription}`)) assert(`guide ${g.slug}: meta number ${n} is on the page`, body.includes(n));
+  }
   assert("related: guide page renders RelatedArticles", readFileSync("app/(en)/guides/[slug]/page.tsx", "utf8").includes("<RelatedArticles path={`/guides/${guide.slug}`}"));
   const home = readFileSync("app/(en)/page.tsx", "utf8");
   assert("related: homepage renders RelatedArticles and links /blog", home.includes('<RelatedArticles path="/"') && home.includes('href="/blog"'));

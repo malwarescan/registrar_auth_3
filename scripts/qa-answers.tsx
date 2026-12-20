@@ -16,6 +16,7 @@ import { ANSWERS, PILLARS, SKIPPED, answerPath, answerSources, answersForPillar,
 import { ANSWERS_CHECKED, N, NOT_VERIFIED, SRC, T, fmtDate, type SrcId } from "../lib/answers/facts";
 import { answerJsonLd, answerToMarkdown } from "../lib/answers/render";
 import { LACK_WORDING } from "../lib/blank-cell";
+import { META_DESCRIPTION_RANGE, TITLE_MAX, fullSearchTitle } from "../lib/site";
 import { buildLlmsTxt } from "../lib/llms";
 import sitemap from "../app/sitemap";
 
@@ -143,6 +144,14 @@ for (const a of ANSWERS) {
   const prose = [a.question, a.metaTitle, a.metaDescription, a.answer, a.tableHeading, a.tableCaption, ...a.notes, ...(a.steps?.items ?? []), ...a.faqs.flatMap((f) => [f.q, f.a])].join(" ");
   assert(`${id}: no lack phrase in the answer, notes, meta or FAQs`, !/not verified|not stated|not published|no record|not checked/i.test(prose), prose.match(/.{0,60}(not verified|not stated|not published|no record|not checked)/i)?.[0]);
   assert(`${id}: no fetch-block or lack wording in the prose`, !LACK_WORDING.test(prose), prose.match(LACK_WORDING)?.[0]);
+  // Search title and meta description (visibility audit 2026-12-21): lengths, and every number in them is on the page.
+  assert(`${id}: search title ≤ ${TITLE_MAX} characters with any suffix`, fullSearchTitle(a.metaTitle).length <= TITLE_MAX, fullSearchTitle(a.metaTitle));
+  assert(`${id}: meta description ${META_DESCRIPTION_RANGE.join("–")} characters`, a.metaDescription.length >= META_DESCRIPTION_RANGE[0] && a.metaDescription.length <= META_DESCRIPTION_RANGE[1], String(a.metaDescription.length));
+  const body = text.replace(a.metaTitle, "").replace(a.metaDescription, "");
+  for (const n of (`${a.metaTitle} ${a.metaDescription}`.match(/\d[\d,.]*/g) ?? []).map((x) => x.replace(/[.,]+$/, "")))
+    assert(`${id}: meta number ${n} is on the page`, body.includes(n));
+  // Owner rule 2026-12-14: the ownership line lives in the footer, /about and schema, never in a page body.
+  assert(`${id}: no ownership/disclosure line in the body`, !/runs NameMog|NameMog is run by|independent of NameSilo/i.test(prose), prose.match(/.{0,40}(runs NameMog|NameMog is run by|independent of NameSilo).{0,20}/i)?.[0]);
   assert(`${id}: no first-person sales copy`, !/that's us|we're biased|NameSilo is #1|choose NameSilo|sign up/i.test(text));
   assert(`${id}: other marketplaces on the page`, a.rows.filter((r) => !/NameSilo|catch\.club/.test(r.name)).length >= 2);
 

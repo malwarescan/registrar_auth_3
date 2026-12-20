@@ -6,7 +6,7 @@ import { RelatedArticles } from "@/components/blog/RelatedArticles";
 import { PageShell } from "@/components/layout/PageShell";
 import { blogPostPath, getPost, listPosts } from "@/lib/blog/posts";
 import { postJsonLd } from "@/lib/blog/render";
-import { getSiteUrl, jsonLdString, ogBase } from "@/lib/site";
+import { getSiteUrl, jsonLdString, ogBase, searchTitle } from "@/lib/site";
 import { withLanguageAlternates } from "@/lib/i18n/metadata";
 import { addWorkTranslations } from "@/lib/i18n/jsonld";
 
@@ -24,10 +24,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!post) return {};
   const url = `${getSiteUrl()}${blogPostPath(slug)}`;
   return withLanguageAlternates(blogPostPath(slug), {
-    title: post.title,
-    description: post.description,
+    title: searchTitle(post.seoTitle),
+    description: post.metaDescription,
     alternates: { canonical: url, types: { "text/markdown": `${url}.md` } },
-    openGraph: { ...ogBase(), title: post.title, description: post.description, type: "article", url, publishedTime: post.datePublished, modifiedTime: post.dateModified },
+    openGraph: { ...ogBase(), title: post.seoTitle, description: post.metaDescription, type: "article", url, publishedTime: post.datePublished, modifiedTime: post.dateModified },
     ...(post.status === "draft" ? { robots: { index: false, follow: false } } : {}),
   });
 }

@@ -10,6 +10,7 @@ import { join } from "node:path";
 import { isOwnerHomepage } from "../lib/blog/facts";
 import { listPosts } from "../lib/blog/posts";
 import { LACK_WORDING } from "../lib/blank-cell";
+import { datasetCsv } from "../lib/blog/valuation";
 
 let passed = 0;
 let failed = 0;
@@ -71,7 +72,7 @@ for (const post of served.filter((p) => p.dataset)) {
     if (ext === "json") {
       const data = JSON.parse(text);
       assert(`${post.slug}: built JSON matches the post's dataset`, JSON.stringify(data) === JSON.stringify(post.dataset!.build(post.slug)));
-    } else assert(`${post.slug}: built CSV has a header and rows`, text.trim().split("\n").length > 2 && text.startsWith("group,segment,n,"));
+    } else assert(`${post.slug}: built CSV has a header and rows and matches the post's dataset`, text.trim().split("\n").length > 2 && text === datasetCsv(post.dataset!.build(post.slug)));
   }
 }
 

@@ -24,12 +24,15 @@ export const premiumDomainBrokersPost: BlogPost = {
   title: "Domain name brokers compared: premium domain broker fees, minimums, confidentiality and escrow",
   description:
     "What domain brokerage services cost at sixteen domain name brokers, including Saw.com, GoDaddy, MediaOptions, Grit Brokerage, Brannans, Hilco Digital Assets, Sedo, Atom, Dynadot, DomainAgents, VPN.com, Westmore and DiscreetBroker: commission, minimum, retainer, timeline, exclusivity and escrow, from each broker's own page with the date it was read.",
+  seoTitle: "Domain Name Brokers Compared: Fees and Minimums",
+  metaDescription:
+    "Buyer-side domain brokers charge 10% to 35%, seller-side 10% to 15%. Sixteen brokers compared on commission, minimum, retainer, exclusivity and escrow.",
   archetype: "explainer_guide",
   primaryChannel: "seo_aeo",
   datePublished: "2026-12-11",
   status: "approved",
   approval: { by: "site owner (build, merge, deploy and IndexNow approved for this post in the task brief)", date: "2026-12-11" },
-  critic: { date: "2026-12-11", passes: 3, result: "clean after pass 3 fixes (independent skeptical-reader agent: pass 1, 14 findings, 9 fixed, 5 declined by site rule: owner-link quota, sitewide no-escrow rule and disclosure, minimum wording verified, badge placement by spec; pass 2, 3 findings fixed: VPN.com term source labelled, DomainAgents exclusion stated, marketplace rates linked)" },
+  critic: { date: "2026-12-21", passes: 4, result: "clean after pass 3 fixes (independent skeptical-reader agent: pass 1, 14 findings, 9 fixed, 5 declined by site rule: owner-link quota, sitewide no-escrow rule and disclosure, minimum wording verified, badge placement by spec; pass 2, 3 findings fixed: VPN.com term source labelled, DomainAgents exclusion stated, marketplace rates linked); 21 Dec visibility audit W1: table caption states which brokers the table lists (lack wording removed), pass 4 clean" },
   // Saw.com's fee schedule is named in plain text here: the owner-link quota (25-35% of approved posts) is full,
   // and the broker-fees post already links it.
   linkOwner: false,
@@ -313,7 +316,7 @@ export const premiumDomainBrokersPost: BlogPost = {
         { type: "h2", id: "buyer-cost", text: `What a buyer-side broker adds at ${usd(small)}, ${usd(mid)} and ${usd(large)}` },
         {
           type: "table",
-          caption: `Upfront fee plus commission on top of the agreed price, from each broker's own terms. VPN.com's rate is ${pct(P.vpn.pctLow)} to ${pct(P.vpn.pctHigh)}, so its ${usd(P.vpn.minFee)} minimum is the whole fee at the two smaller prices and a range at ${usd(large)}. Brokers whose pages state no rate have no row.`,
+          caption: `Upfront fee plus commission on top of the agreed price, from each broker's own terms. VPN.com's rate is ${pct(P.vpn.pctLow)} to ${pct(P.vpn.pctHigh)}, so its ${usd(P.vpn.minFee)} minimum is the whole fee at the two smaller prices and a range at ${usd(large)}. The table lists the brokers whose pages state a rate.`,
           columns: ["Broker", "Terms", ...sizes.map((p) => usd(p))],
           rows: buyerCostRows.map((r) => [r.name, r.terms, ...sizes.map((p) => (typeof r.f(p) === "number" ? usd(r.f(p) as number) : (r.f(p) as string)))]),
         },

@@ -66,9 +66,13 @@ export type PostDataset = {
 
 export type BlogPost = {
   slug: string;
-  /** Sentence case; states the decision. */
+  /** Sentence case; states the decision. The on-page H1 and the related-article link text. */
   title: string;
   description: string;
+  /** Search <title>: main entity first, ≤ 60 characters with the " | NameMog" suffix if it fits (lib/site.ts searchTitle). */
+  seoTitle: string;
+  /** Meta description: 135–155 characters, the figure or verdict first; every number in it appears on the page. */
+  metaDescription: string;
   archetype: Archetype;
   primaryChannel: "seo_aeo";
   /** YYYY-MM-DD. Planned date for drafts; the real one once approved. */

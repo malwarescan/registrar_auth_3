@@ -12,7 +12,7 @@ import { hasMarkdown } from "@/lib/guides/markdown";
 import { CopyPageButton } from "@/components/ui/CopyPageButton";
 import { RelatedArticles } from "@/components/blog/RelatedArticles";
 import { AnswersBlock } from "@/components/answers/AnswersBlock";
-import { getSiteUrl, jsonLdString, ogBase, SITE_NAME } from "@/lib/site";
+import { getSiteUrl, jsonLdString, ogBase, searchTitle, SITE_NAME } from "@/lib/site";
 import { withLanguageAlternates } from "@/lib/i18n/metadata";
 import { addWorkTranslations } from "@/lib/i18n/jsonld";
 
@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!guide) return {};
   const url = `${getSiteUrl()}/guides/${guide.slug}`;
   return withLanguageAlternates(`/guides/${guide.slug}`, {
-    title: guide.metaTitle,
+    title: searchTitle(guide.metaTitle),
     description: guide.metaDescription,
     alternates: {
       canonical: url,

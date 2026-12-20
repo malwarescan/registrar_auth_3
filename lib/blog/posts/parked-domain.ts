@@ -17,6 +17,9 @@ export const parkedDomainPost: BlogPost = {
   title: "A parked domain: what it means when you see one, whether it's for sale, and what parking earns its owner",
   description:
     "What a parked page is, how to check whether a domain is parked and whether it is for sale, why networks block sites categorized as parked, and NameSilo's parking terms and what Sedo publishes, with what an AdSense publisher keeps per $100 of ad spend.",
+  seoTitle: "Parked Domain: What It Means and If It's for Sale",
+  metaDescription:
+    "A parked domain is registered but shows ads or a for-sale notice instead of a site. How to tell if it's for sale, why it gets blocked, what parking earns.",
   archetype: "explainer_guide",
   primaryChannel: "seo_aeo",
   datePublished: "2026-12-04",

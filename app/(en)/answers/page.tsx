@@ -6,7 +6,7 @@ import { answersIndexJsonLd } from "@/lib/answers/render";
 import { getSiteUrl, jsonLdString, ogBase } from "@/lib/site";
 
 const DESCRIPTION =
-  "Short, sourced answers to domain marketplace questions: where to sell a domain, which marketplace charges the lowest commission, how to buy a registered or expired domain. Every fee is from the marketplace's own page, with the date we checked.";
+  "Short, sourced answers to domain marketplace questions: where to sell, which marketplace charges the lowest commission, and how to buy a registered domain.";
 
 export function generateMetadata(): Metadata {
   const url = `${getSiteUrl()}${ANSWERS_PATH}`;

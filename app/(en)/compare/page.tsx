@@ -7,7 +7,7 @@ import { getSiteUrl, ogBase } from "@/lib/site";
 
 const TITLE = "Compare Domain Names Side by Side";
 const DESCRIPTION =
-  "Put two or three domain names next to each other and see which one wins on brand strength, search relevance, AI/entity clarity, trust, resale and value for money, and what each choice costs you.";
+  "Put two or three domain names side by side and see which wins on brand strength, search relevance, AI clarity, trust, resale, value and what each costs.";
 
 export const metadata: Metadata = {
   title: TITLE,

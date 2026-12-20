@@ -14,6 +14,9 @@ export const takenDomainRoutePost: BlogPost = {
   title: "The domain you want is taken: which route to take, decided by its status, listing and trademark",
   description:
     "A decision path for a taken domain, keyed on three things anyone can check: the RDAP status and expiry date, whether the name is listed for sale, and whether a trademark is involved. Each route with its sourced cost and wait.",
+  seoTitle: "Domain Name Taken: Which Route to Take",
+  metaDescription:
+    "Check the RDAP status and expiry date, whether the name is listed for sale, and any trademark. Then backorder, buy, use a broker or file a UDRP complaint.",
   archetype: "explainer_guide",
   primaryChannel: "seo_aeo",
   datePublished: "2026-12-03",

@@ -10,7 +10,7 @@ import { guidesIndexJsonLd } from "@/lib/guides/schema";
 import { getSiteUrl, jsonLdString, ogBase } from "@/lib/site";
 
 const DESCRIPTION =
-  "Decision guides for choosing a domain name: how to score names for branding, what makes a domain valuable, what to do when your name is taken, and how to audit a used domain's history, and where AI assistants fit in.";
+  "Guides to choosing a domain name: score names for branding, judge what makes a domain valuable, buy one that is taken, and audit a used domain's history.";
 
 export function generateMetadata(): Metadata {
   const url = `${getSiteUrl()}/guides`;

@@ -15,6 +15,9 @@ export const domainBrokerFeesPost: BlogPost = {
   title: "Domain broker fees: what a buyer or a seller pays at $2,500, $10,000 and $50,000",
   description:
     "Buyer-side and seller-side brokerage fees at Saw.com, Sedo, Atom, Dynadot, MediaOptions and Brannans, from each broker's own fee page: the upfront fee, the commission, the minimum, the total at three deal sizes and the prices where the order changes.",
+  seoTitle: "Domain Broker Fees for Buyers and Sellers",
+  metaDescription:
+    "A buyer-side broker adds $1,019.99 to $2,500 to a $10,000 purchase at six brokers; seller-side brokers take 10% to 15%. Totals at three deal sizes.",
   archetype: "explainer_guide",
   primaryChannel: "seo_aeo",
   datePublished: "2026-12-09",
