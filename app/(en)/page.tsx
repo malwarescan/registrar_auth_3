@@ -45,6 +45,12 @@ const link = "font-medium text-[var(--theme-primary)] underline";
 
 /** Maps the common naming situations to the guide that answers them. */
 const DECISION_GUIDES = [
+  // First: the guide with the most search demand ("buy a domain that is taken", consolidation 2026-12-23).
+  {
+    situation: "Your first choice is taken",
+    href: "/guides/alternatives-when-the-domain-name-you-want-is-taken",
+    label: "Buy a domain that is taken, backorder it or pick an alternative",
+  },
   {
     situation: "Naming a new company",
     href: "/guides/how-to-shortlist-domain-names-for-a-new-company",
@@ -66,11 +72,6 @@ const DECISION_GUIDES = [
     label: "Audit its history, links and blocklist status",
   },
   {
-    situation: "Your first choice is taken",
-    href: "/guides/alternatives-when-the-domain-name-you-want-is-taken",
-    label: "Buy it, backorder it or pick an alternative",
-  },
-  {
     situation: "Wanting AI assistants to name you",
     href: "/guides/how-do-ai-assistants-choose-which-brand-to-recommend",
     label: "See how small a part the domain plays, and what matters more",
@@ -84,7 +85,6 @@ const DECISION_GUIDES = [
  */
 const MARKET_LINKS = [
   { situation: "Selling a domain you own", href: "/answers/where-can-i-sell-my-domain-name", label: "Where can I sell my domain name?" },
-  { situation: "Comparing seller fees", href: "/answers/which-marketplace-has-the-lowest-commission-for-selling-domains", label: "Which marketplace has the lowest commission for selling domains?" },
   { situation: "Choosing between the large marketplaces", href: "/answers/sedo-vs-dynadot-vs-afternic", label: "Sedo vs Dynadot vs Afternic: where should I sell?" },
   { situation: "Selling at $500, $5,000 or $50,000", href: "/blog/where-to-sell-a-domain-commissions-and-payouts", label: "Where to sell a domain: commissions and what you keep" },
   { situation: "Hiring a broker", href: "/blog/premium-domain-brokers-compared", label: "Premium domain brokers compared: fees, minimums and escrow" },

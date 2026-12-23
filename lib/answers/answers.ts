@@ -1008,6 +1008,14 @@ export const SKIPPED: { id: number; prompt: string; reason: string }[] = [
   },
 ];
 
+/**
+ * Pruned answers (consolidation 2026-12-23, citations/consolidation-2026-12-23/RULES.md): under 10 impressions, no
+ * clicks in 90 days and under 50% unique text. They keep serving 200 with robots "noindex, follow", stay linked from
+ * /answers and related lists, and leave the sitemap, llms.txt and the home page. Listed in public/pruned-recrawl.xml.
+ */
+export const PRUNED_ANSWERS: ReadonlySet<string> = new Set(["is-the-namesilo-marketplace-any-good", "which-marketplace-has-the-lowest-commission-for-selling-domains"]);
+export const isPrunedAnswer = (slug: string) => PRUNED_ANSWERS.has(slug);
+
 export function getAnswer(slug: string): Answer | undefined {
   return ANSWERS.find((a) => a.slug === slug);
 }

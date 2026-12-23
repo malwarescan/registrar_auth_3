@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { listPosts, renderPost } from "@/lib/blog/posts";
 import { GUIDES } from "@/lib/guides/guides";
-import { ANSWERS, ANSWERS_PATH, answerPath } from "@/lib/answers/answers";
+import { ANSWERS, ANSWERS_PATH, answerPath, isPrunedAnswer } from "@/lib/answers/answers";
 import { getSiteUrl } from "@/lib/site";
 import { absoluteLanguages } from "@/lib/i18n/metadata";
 
@@ -44,7 +44,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const answerRoutes: MetadataRoute.Sitemap = [
     { url: `${siteUrl}${ANSWERS_PATH}`, lastModified: ANSWERS.map((a) => a.dateModified).sort().at(-1), changeFrequency: "weekly", priority: 0.7 },
-    ...ANSWERS.map((a) => ({ url: `${siteUrl}${answerPath(a.slug)}`, lastModified: a.dateModified, changeFrequency: "monthly" as const, priority: 0.7 })),
+    // Pruned answers (noindex, follow) are left out; they are listed in /pruned-recrawl.xml instead.
+    ...ANSWERS.filter((a) => !isPrunedAnswer(a.slug)).map((a) => ({ url: `${siteUrl}${answerPath(a.slug)}`, lastModified: a.dateModified, changeFrequency: "monthly" as const, priority: 0.7 })),
   ];
 
   // English pages with translations list the full hreflang set (the localized URLs are in /sitemaps/<locale>.xml).

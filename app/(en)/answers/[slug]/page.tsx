@@ -6,7 +6,7 @@ import { PageShell } from "@/components/layout/PageShell";
 import { CopyPageButton } from "@/components/ui/CopyPageButton";
 import { TagBadges, tagRowAttrs } from "@/components/tags/TagBadges";
 import { TAG_PLACEMENT_NOTE, cellBadge, tagDef } from "@/lib/tags/tags";
-import { ANSWERS, ANSWERS_PATH, answerBadges, answerPath, answerRowTags, answerSources, answerTagSummaries, getAnswer, pillar } from "@/lib/answers/answers";
+import { ANSWERS, ANSWERS_PATH, isPrunedAnswer, answerBadges, answerPath, answerRowTags, answerSources, answerTagSummaries, getAnswer, pillar } from "@/lib/answers/answers";
 import { SRC, fmtDate } from "@/lib/answers/facts";
 import { postsForAnswer } from "@/lib/answers/cross-links";
 import { CHECKED_TEXT, answerJsonLd, answerTagMethod, relatedAnswers, rowChecked } from "@/lib/answers/render";
@@ -29,6 +29,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     title: searchTitle(a.metaTitle),
     description: a.metaDescription,
     alternates: { canonical: url, types: { "text/markdown": `${url}.md` } },
+    ...(isPrunedAnswer(a.slug) ? { robots: { index: false, follow: true } } : {}),
     openGraph: { ...ogBase(), title: a.metaTitle, description: a.metaDescription, type: "article", url, publishedTime: a.datePublished, modifiedTime: a.dateModified },
   };
 }

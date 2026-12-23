@@ -1,7 +1,7 @@
 import { blogPostPath, listPosts } from "@/lib/blog/posts";
 import { GUIDES } from "@/lib/guides/guides";
 import { hasMarkdown } from "@/lib/guides/markdown";
-import { ANSWERS, answerPath } from "@/lib/answers/answers";
+import { ANSWERS, answerPath, isPrunedAnswer } from "@/lib/answers/answers";
 import { OPERATOR_DISCLOSURE, SITE_DESCRIPTION, SITE_NAME, getSiteUrl } from "@/lib/site";
 import { LOCALES, LOCALE_INFO, localizedPath } from "@/lib/i18n/config";
 
@@ -21,7 +21,7 @@ export function buildLlmsTxt(includeDrafts?: boolean): string {
   if (posts.length) {
     lines.push("", "## Blog", "", ...posts.map((p) => `- [${p.title}](${site}${blogPostPath(p.slug)}.md): ${p.description}`));
   }
-  lines.push("", "## Answers", "", ...ANSWERS.map((a) => `- [${a.question}](${site}${answerPath(a.slug)}.md): ${a.metaDescription}`));
+  lines.push("", "## Answers", "", ...ANSWERS.filter((a) => !isPrunedAnswer(a.slug)).map((a) => `- [${a.question}](${site}${answerPath(a.slug)}.md): ${a.metaDescription}`));
   // One line per language root (Wave B: home, three selling posts and two guides are translated).
   lines.push("", "## Other languages", "", ...LOCALES.map((locale) => `- [${LOCALE_INFO[locale].name}](${site}${localizedPath("/", locale)})`));
   return lines.join("\n") + "\n";

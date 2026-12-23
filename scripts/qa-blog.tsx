@@ -24,7 +24,7 @@ import { buildLlmsTxt } from "../lib/llms";
 import { PAGE_TOPICS, POST_TOPICS, RELATED_MAX, RELATED_MIN, relatedArticles, sharesRealTopic } from "../lib/blog/related";
 import { RelatedArticles } from "../components/blog/RelatedArticles";
 import { ANSWER_POSTS, PAGE_ANSWERS, answersForPage, postsForAnswer } from "../lib/answers/cross-links";
-import { ANSWERS, getAnswer } from "../lib/answers/answers";
+import { ANSWERS, PRUNED_ANSWERS, getAnswer, isPrunedAnswer } from "../lib/answers/answers";
 import { SiteFooter } from "../components/layout/SiteFooter";
 import { GUIDES } from "../lib/guides/guides";
 import sitemap from "../app/sitemap";
@@ -513,15 +513,19 @@ assert("llms.txt preview lists every post", BLOG_POSTS.every((p) => buildLlmsTxt
   }
   assert("blog post page renders RelatedArticles", readFileSync("app/(en)/blog/[slug]/page.tsx", "utf8").includes("<RelatedArticles path={blogPostPath(post.slug)}"));
   assert("answer page renders related posts", readFileSync("app/(en)/answers/[slug]/page.tsx", "utf8").includes("postsForAnswer(a)"));
-  // the home page links /answers and every answer except the operator's own marketplace review
+  // the home page links /answers and every answer except the operator's own marketplace review and pruned answers
   const home = readFileSync("app/(en)/page.tsx", "utf8");
   assert("home: links /answers", home.includes('href="/answers"'));
-  for (const a of ANSWERS.filter((x) => x.slug !== "is-the-namesilo-marketplace-any-good")) assert(`home: links /answers/${a.slug}`, home.includes(`href: "/answers/${a.slug}"`));
+  for (const a of ANSWERS.filter((x) => x.slug !== "is-the-namesilo-marketplace-any-good" && !isPrunedAnswer(x.slug))) assert(`home: links /answers/${a.slug}`, home.includes(`href: "/answers/${a.slug}"`));
+  for (const a of ANSWERS.filter((x) => isPrunedAnswer(x.slug))) assert(`home: pruned /answers/${a.slug} not featured`, !home.includes(`href: "/answers/${a.slug}"`));
   for (const s of ["where-to-sell-a-domain-commissions-and-payouts", "premium-domain-brokers-compared", "domain-broker-fees-buyer-and-seller", "reach-a-domain-owner-when-whois-is-redacted", "parked-domain-meaning-for-sale-parking-revenue"])
     assert(`home: links /blog/${s}`, home.includes(`href: "/blog/${s}"`));
   assert("footer: links /answers", renderToStaticMarkup(<SiteFooter />).includes('href="/answers"'));
   const urls = sitemap().map((e) => e.url);
-  for (const a of ANSWERS) assert(`sitemap: /answers/${a.slug}`, urls.some((u) => u.endsWith(`/answers/${a.slug}`)));
+  for (const a of ANSWERS) assert(`sitemap: /answers/${a.slug} ${isPrunedAnswer(a.slug) ? "left out (pruned)" : "listed"}`, urls.some((u) => u.endsWith(`/answers/${a.slug}`)) === !isPrunedAnswer(a.slug));
+  const recrawl = readFileSync("public/pruned-recrawl.xml", "utf8");
+  for (const s of PRUNED_ANSWERS) assert(`pruned-recrawl.xml lists /answers/${s}`, recrawl.includes(`<loc>https://namemog.com/answers/${s}</loc>`));
+  assert("answer page: pruned answers get robots noindex, follow", /isPrunedAnswer\(a\.slug\) \? \{ robots: \{ index: false, follow: true \} \}/.test(readFileSync("app/(en)/answers/[slug]/page.tsx", "utf8")));
   for (const p of live) assert(`sitemap: /blog/${p.slug}`, urls.some((u) => u.endsWith(`/blog/${p.slug}`)));
 }
 

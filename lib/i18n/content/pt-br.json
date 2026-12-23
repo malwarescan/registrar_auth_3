@@ -323,7 +323,7 @@
  "Buy": "Comprar",
  "Buy at the listing; a broker adds a commission on top. Cost: the price, plus escrow on a private sale ({pc0} with a {p0} minimum up to {p1}).": "Compre pelo preço anunciado; um corretor acrescenta uma comissão ao preço. Custo: o preço, mais a custódia numa venda privada ({pc0} com mínimo de {p0} até {p1}).",
  "Buy it from the owner": "Comprar do dono",
- "Buy it, backorder it or pick an alternative": "Compre, faça um backorder ou escolha uma alternativa",
+ "Buy a domain that is taken, backorder it or pick an alternative": "Compre um domínio já registrado, faça um backorder ou escolha uma alternativa",
  "Buy the domain from its owner": "Comprar o domínio do dono",
  "Buyer fee": "Taxa do comprador",
  "Buyer-side (acquisition) brokers: confidentiality, fees, minimums, retainers and timelines": "Corretores do comprador (aquisição): sigilo, taxas, mínimos, adiantamentos e prazos",
