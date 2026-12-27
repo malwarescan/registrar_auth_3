@@ -47,6 +47,7 @@ export function SiteFooter({ locale = "en" }: { locale?: AnyLocale }) {
           <ul className="space-y-1">
             <li>{L("/", en ? "Search and score domain names" : t(locale, "footer.searchTool"))}</li>
             <li>{L("/compare", en ? "Compare domains side by side" : t(locale, "footer.compareTool"))}</li>
+            {en && <li>{L("/appraisal", "Free domain appraisal")}</li>}
             <li>{L("/methodology", en ? "How the scores are calculated" : t(locale, "footer.method"))}</li>
           </ul>
         </nav>

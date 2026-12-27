@@ -14,6 +14,7 @@
     "prices:namesilo": "npx tsx scripts/refresh-namesilo-prices.ts",
     "qa:namesilo-prices": "npx tsx scripts/qa-namesilo-prices.tsx",
     "qa:noindex": "npx tsx scripts/qa-noindex.ts",
+    "qa:appraisal": "npx tsx scripts/qa-appraisal.ts",
     "qa:blog": "npx tsx scripts/qa-blog.tsx",
     "qa:blog-built": "npx tsx scripts/qa-blog-built.ts",
     "build:pdfs": "npx tsx scripts/build-pdfs.ts",

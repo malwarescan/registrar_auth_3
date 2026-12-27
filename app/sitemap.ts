@@ -21,6 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${siteUrl}/compare`, lastModified: STATIC_PAGES_UPDATED, changeFrequency: "monthly", priority: 0.8 },
     { url: `${siteUrl}/about`, lastModified: STATIC_PAGES_UPDATED, changeFrequency: "yearly", priority: 0.4 },
     { url: `${siteUrl}/methodology`, lastModified: STATIC_PAGES_UPDATED, changeFrequency: "monthly", priority: 0.6 },
+    { url: `${siteUrl}/appraisal`, lastModified: "2026-12-27", changeFrequency: "monthly", priority: 0.8 },
   ];
 
   const guideRoutes: MetadataRoute.Sitemap = [
