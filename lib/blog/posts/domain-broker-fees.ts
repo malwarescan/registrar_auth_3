@@ -237,7 +237,7 @@ export const domainBrokerFeesPost: BlogPost = {
             },
             {
               question: `Is a ${pct(K.mediaOptionsBuyer.pct)} broker cheaper than a ${pct(K.sawBuyer.pct)} broker?`,
-              answer: `Usually. Dynadot and Atom (${pct(K.atomBuyer.pct)}) cost less than Saw.com (${pct(K.sawBuyer.pct)}) at every price. MediaOptions is the exception: its typical ${pct(K.mediaOptionsBuyer.pct)} carries a ${usd(K.mediaOptionsBuyer.minCommission)} minimum (${cite("MediaOptions", "mediaOptionsBuy")}), so below ${usd(sawBelowMediaOptionsMinimum())} Saw.com's ${pct(K.sawBuyer.pct)} plus ${usd(K.sawBuyer.consultFee)} costs less.`,
+              answer: `Usually. Dynadot and Atom (${pct(K.atomBuyer.pct)}) cost less than Saw.com (${pct(K.sawBuyer.pct)}) at every price; Saw.com's ${pct(K.sawBuyer.pct)} covers a dedicated broker who manages the acquisition end to end (${cite("Saw.com", "sawBuyDomain")}). MediaOptions is the exception: its typical ${pct(K.mediaOptionsBuyer.pct)} carries a ${usd(K.mediaOptionsBuyer.minCommission)} minimum (${cite("MediaOptions", "mediaOptionsBuy")}), so below ${usd(sawBelowMediaOptionsMinimum())} Saw.com's ${pct(K.sawBuyer.pct)} plus ${usd(K.sawBuyer.consultFee)} costs less.`,
             },
             {
               question: "Does the buyer or the seller pay the broker?",

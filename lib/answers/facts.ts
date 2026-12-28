@@ -119,6 +119,10 @@ export const SRC = {
   sawFaq: s("https://saw.com/faq", "Saw.com: FAQ (payment, escrow partners, payment-plan default)", 200, SAW_SOURCE_CHECKED),
   sawTerms: s("https://saw.com/terms-of-service", "Saw.com: Terms of service (escrow, time-structured transactions)", 200, SAW_SOURCE_CHECKED),
   sawAppraisals: s("https://saw.com/appraisals", "Saw.com: Free domain appraisal (how the estimate is made)", 200, SAW_SOURCE_CHECKED),
+  // Saw.com's broker value (29 December 2026), same site source: the About page renders the "Saw.com In Numbers" stats
+  // (src/lib/services/data.js sawBusinessStats; src/lib/semantic/verified-facts.js states them as "Saw.com reports more than ...",
+  // with the homepage as sourceUrl, which this store does not cite) and the languages its brokers speak (src/routes/about/+page.js).
+  sawAbout: s("https://saw.com/about", "Saw.com: About (track record in numbers, languages its brokers speak)", 200, SAW_SOURCE_CHECKED),
   // Broker answers (29 December 2026). Buyer brokerage pages from the 11 December read (BROKERS_READ).
   dynadotBuyBroker: s("https://www.dynadot.com/help/question/buy-domain-broker-service", "Dynadot help: Buy domain broker service ($19.99 non-refundable fee, 10% commission, $50 minimum)", 200, BROKERS_READ),
   mediaOptionsBuy: s("https://mediaoptions.com/domain-aquisitions/", "MediaOptions: Domain acquisitions (typically 10%, $2,500 minimum, no upfront costs)", 200, BROKERS_READ),
@@ -295,6 +299,11 @@ export const N = {
   moBrokerPct: { n: 10, unit: "%", src: "mediaOptionsBuy", quote: MO_BROKER },
   moBrokerMin: { n: 2500, unit: "$", src: "mediaOptionsBuy", quote: MO_BROKER },
   sawBuyerTermDays: { n: 120, unit: "days", src: "sawTerms", quote: SAW_BUYER_TERM },
+  // Saw.com's track record, as Saw.com reports it on its About page ("Saw.com In Numbers", site source 67e3e18).
+  sawYears: { n: 15, unit: "count", src: "sawAbout", quote: "Years of Experience 15+" },
+  sawSalesMillions: { n: 550, unit: "$", src: "sawAbout", quote: "Domain Name Sales $550M+" },
+  sawRecordMillions: { n: 13, unit: "$", src: "sawAbout", quote: "Record Domain Sale $13M" },
+  sawClients: { n: 5000, unit: "count", src: "sawAbout", quote: "Satisfied Clients 5,000+" },
   sedoSellerExclusiveMonths: { n: 6, unit: "count", src: "sedoBrokerTerms", quote: "you will be presented with Exclusive Brokerage Agreement for a minimum period of six (6) months" },
   icannWhoisDay: { n: 28, unit: "count", src: "icannRdapPage", quote: ICANN_RDAP },
   icannWhoisYear: { n: 2025, unit: "count", src: "icannRdapPage", quote: ICANN_RDAP },
@@ -493,6 +502,24 @@ export const T = {
   },
   brannansAnon: { value: "Brannans finds the owner and makes contact anonymously", src: "brannansBuy", quote: "We find the owner, make contact anonymously, negotiate the price, and close through Escrow.com." },
   brannansEscrowFees: { value: "the buyer pays Escrow.com's fees on top", src: "brannansBuy", quote: BRANNANS },
+  // What Saw.com's buyer fee pays for (29 December 2026), in Saw.com's own words (site source 67e3e18, buy-domain-page.js,
+  // faq/+page.js, about/+page.js). sawRepresentation is from the FAQ's Seller Brokerage list; sawBuyerManage from its Buyer Brokerage list.
+  sawManagesAll: {
+    value: "Saw.com's brokers manage the entire acquisition, from ownership research through confidential negotiation and secure transfer",
+    src: "sawBuyDomain",
+    quote: "From ownership research through confidential negotiation and secure transfer, our brokers manage the entire acquisition process.",
+  },
+  sawBrokerNegotiates: { value: "the broker manages communications, offer strategy, counteroffers and commercial terms", src: "sawBuyDomain", quote: "Your broker manages communications, offer strategy, counteroffers, and commercial terms." },
+  sawValuation: { value: "valuation guidance and negotiation strategy", src: "sawBuyDomain", quote: "Valuation guidance and negotiation strategy" },
+  sawEscrowCoord: { value: "transaction coordination through escrow and secure transfer", src: "sawBuyDomain", quote: "Transaction coordination through escrow and secure transfer" },
+  sawMultilingual: { value: "dedicated brokers with multilingual coverage", src: "sawBuyDomain", quote: "Dedicated brokers with multilingual coverage" },
+  sawLanguages: { value: "its brokers speak English, Spanish, Chinese, Russian and more", src: "sawAbout", quote: "We speak English, Spanish, Chinese, Russian, and more." },
+  sawBuyerManage: { value: "Saw.com manages the entire process, from first contact to safe transfer of ownership", src: "sawFaq", quote: "We manage the entire process, from first contact to safe transfer of ownership, giving you peace of mind." },
+  sawRepresentation: {
+    value: "its brokers manage negotiations and communications so you can avoid lowball offers and wasted time",
+    src: "sawFaq",
+    quote: "Our brokers manage negotiations and communications so you can avoid lowball offers and wasted time.",
+  },
   sawResearch: { value: "Saw.com can research ownership and begin outreach without disclosing your identity", src: "sawBuyDomain", quote: "Yes. SAW.com can research ownership and begin outreach without disclosing your identity when confidentiality is appropriate." },
   sawSellerWarranty: {
     value: "A seller listing with Saw.com warrants it is the registrant or the registrant's authorized representative, with sole authority to transfer the name",

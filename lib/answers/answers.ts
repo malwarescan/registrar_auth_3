@@ -90,6 +90,11 @@ export type Answer = {
   scoreboard?: string;
   /** "Where Saw.com comes out ahead" (broker answers): computed and sourced points shown under the answer; links in cross-links.ts SAW_AHEAD_LINKS. */
   ahead?: { heading: string; items: string[] };
+  /**
+   * "What Saw.com's fee pays for" (29 December 2026): Saw.com's own statements about the broker its fee buys. Printed first inside the
+   * "comes out ahead" box on the broker answers, and as its own box under the answer on the head-to-heads. Its sources join the page's.
+   */
+  paysFor?: { heading: string; items: string[]; sources: SrcId[] };
   datePublished: string;
   dateModified: string;
 };
@@ -472,7 +477,26 @@ const SAW_VS = (() => {
   }
   return { sedo, brannans, mo };
 })();
-const SAW_SENTENCE = `From the published formulas, Saw.com's buyer fee costs less than Sedo's above ${money2(SAW_VS.sedo)} and more below it, less than Brannans' above ${money2(SAW_VS.brannans)} and more below it, and less than MediaOptions' below ${money2(SAW_VS.mo)} and more above it; Atom's and Dynadot's fees cost less than Saw.com's at every price.`;
+/* What Saw.com's buyer fee pays for (29 December 2026), in Saw.com's own words: buy-a-domain page, FAQ and About page (site source 67e3e18). */
+const SAW_TRACK = `Saw.com reports more than ${N.sawYears.n} years of domain brokerage experience, more than $${N.sawSalesMillions.n} million in domain sales, a record domain sale of $${N.sawRecordMillions.n} million and more than ${N.sawClients.n.toLocaleString("en-US")} satisfied clients`;
+const SAW_COVERS = `Saw.com's ${fmt("sawBuyer")} covers a dedicated broker who manages the acquisition end to end, backed by what Saw.com reports as more than ${N.sawYears.n} years of brokerage experience and more than $${N.sawSalesMillions.n} million in domain sales`;
+/** Short form for FAQ answers (25-65 words). */
+const SAW_COVERS_SHORT = `Saw.com's ${fmt("sawBuyer")} covers a dedicated broker who manages the acquisition end to end`;
+/** One sentence that keeps the lower published fees and says, in the same sentence, what Saw.com's fee covers. */
+const SAW_COVERS_PAIR = (who: string, what = "publish buyer fees that cost less than Saw.com's at every price") => `${who} ${what}; ${SAW_COVERS}.`;
+const PAYS_FOR = [
+  `A dedicated broker who runs the whole acquisition: Saw.com says ${T.sawManagesAll.value.replace(/^Saw\.com's/, "its")}, and that ${T.sawBrokerNegotiates.value}; it can research ownership and begin confidential outreach without disclosing your identity.`,
+  `Valuation and closing: Saw.com lists ${T.sawValuation.value}, and ${T.sawEscrowCoord.value}, among the reasons buyers use it.`,
+  `Multilingual brokers: Saw.com lists ${T.sawMultilingual.value} and says ${T.sawLanguages.value}.`,
+  `Track record: ${SAW_TRACK}.`,
+];
+const PAYS = { heading: "What Saw.com's fee pays for", items: PAYS_FOR, sources: ["sawBuyDomain", "sawAbout"] as SrcId[] };
+const SAW_FEE_FAQ = {
+  q: "What do you get for Saw.com's broker fee?",
+  a: `A dedicated broker: Saw.com says ${T.sawManagesAll.value.replace(/^Saw\.com's/, "its")}, handling offer strategy, counteroffers and terms. It lists ${T.sawValuation.value} and multilingual brokers (${T.sawLanguages.value.replace(/^its brokers speak /, "")}). Saw.com reports more than ${N.sawYears.n} years of brokerage experience, $${N.sawSalesMillions.n} million in domain sales, a $${N.sawRecordMillions.n} million record sale and ${N.sawClients.n.toLocaleString("en-US")}+ clients.`,
+};
+const lcFirst = (x: string) => x.charAt(0).toLowerCase() + x.slice(1);
+const SAW_SENTENCE = `From the published formulas, Saw.com's buyer fee costs less than Sedo's above ${money2(SAW_VS.sedo)} and more below it, less than Brannans' above ${money2(SAW_VS.brannans)} and more below it, and less than MediaOptions' below ${money2(SAW_VS.mo)} and more above it. ${SAW_COVERS_PAIR("Atom and Dynadot")}`;
 const SAW_NUMS = [SAW_VS.sedo, SAW_VS.brannans, SAW_VS.mo];
 
 const BROKER_DATE = fmtDate(SAW_COMPARE_CHECKED);
@@ -535,8 +559,8 @@ function h2h(b: H2HId) {
   const belowSaw = (["atom", "dynadot"] as const).filter((x) => alwaysBelow(buyerCost[x], buyerCost.saw));
   const atomNote =
     belowBoth.length === 2
-      ? `Of the six buyer brokers in the full cost comparison, Atom's and Dynadot's published fees are lower than both Saw.com's and ${poss(other)} at every price.`
-      : `Of the six buyer brokers in the full cost comparison, ${joinAnd(belowSaw.map((x) => `${BROKER_NAME[x]}'s`))} published fees are lower than Saw.com's at every price.`;
+      ? `Of the six buyer brokers in the full cost comparison, ${SAW_COVERS_PAIR("Atom and Dynadot", `publish fees lower than both Saw.com's and ${poss(other)} at every price`)}`
+      : `Of the six buyer brokers in the full cost comparison, ${SAW_COVERS_PAIR(joinAnd(belowSaw.map((x) => BROKER_NAME[x])), "publish fees lower than Saw.com's at every price")}`;
   return { b, other, at, rows, at$, key, wins, n, scoreboard, evidence, atomNote, nums: [...rows.flatMap((r) => [r.p, r.saw, r.fee, r.diff]), wins, n, otherAt.length, at] };
 }
 const H2H_SEDO = h2h("sedo");
@@ -615,6 +639,8 @@ const AHEAD_PRIVATE = `Identity kept private: ${lc(T.sawConfidential.value)}.`;
 const AHEAD_ESCROW = `Escrow options: pay through Saw.com, which tells the owner the funds are secured, or close through Escrow.com or Escrow.domains.`;
 const AHEAD_NUMS = [SAW_VS.sedo, SAW_VS.brannans, SAW_VS.mo, H2H_SEDO.key.diff, H2H_MO.key.diff, KEY_PRICE, BRANNANS_GAP, SAW_CEILING, ...EFF_PRICES, ...EFF_PRICES.map((p) => Number(effPct(p).slice(0, -1)))];
 const AHEAD_HEADING = "Where Saw.com comes out ahead";
+/** Second part of the "comes out ahead" box, under "What Saw.com's fee pays for". */
+export const AHEAD_FEES_HEADING = "Where the fee and terms come out ahead";
 const AHEAD_LISTING =
   "Listing verification: a seller listing with Saw.com warrants it is the registrant or the registrant's authorized representative, and within five business days points the name to Saw.com by a link, Saw.com's nameservers or a unique TXT record.";
 const AHEAD_HELD = `Money held until the transfer: ${T.sawFundsMove.value.replace(/to the buyer$/, "to you")}, or the deal closes through Escrow.com or Escrow.domains.`;
@@ -1297,17 +1323,19 @@ export const ANSWERS: Answer[] = [
       `How to read it: on a ${money2(KEY_PRICE)} asking price, ${BROKER_NAME[evenExample]} has to settle at ${money2(evenSettled)} or less, because ${money2(evenSettled)} plus its ${money2(evenSettledFee)} fee on that price comes to ${money2(r2(evenSettled + evenSettledFee))}. Settle lower and the buyer comes out ahead; settle higher and paying the asking price directly would have cost less.`,
       `Minimums weigh most on cheaper names: MediaOptions' ${fmt("moBrokerMin")} minimum is the whole price at ${money2(BROKER_PRICES[0])} and needs a ${pctTxt(bEven("mediaOptions", BROKER_PRICES[1]).pct)} discount at ${money2(BROKER_PRICES[1])}, and Saw.com's ${fmt("sawBuyerMin")} minimum plus its ${fmt("sawBuyerFee")} fee puts its break-even at ${pctTxt(bEven("saw", BROKER_PRICES[0]).pct)} on ${money2(BROKER_PRICES[0])}.`,
       "These are thresholds: each figure is the discount a broker's fee requires before the buyer comes out ahead of paying the asking price.",
+      `The break-even math covers price only. A broker's value also includes the time and negotiation it handles: Saw.com assigns a dedicated broker who manages communications, offer strategy, counteroffers and commercial terms; for buyers its FAQ says ${lcFirst(T.sawBuyerManage.value.replace(/^Saw\.com manages/, "it manages"))}; and describing its brokers' representation of sellers, the same FAQ says ${T.sawRepresentation.value}.`,
       "A broker also keeps your name out of the approach, which a price table cannot show: Saw.com's brokers contact the owner as Saw.com representing a client, Sedo says you remain anonymous throughout negotiations, and Dynadot keeps your identity anonymous unless you choose otherwise.",
     ],
     noteSources: ["sawBuyDomain", "sedoBrokerService", "sawFaq"],
     faqs: [
+      SAW_FEE_FAQ,
       {
         q: "How much does a buyer's broker cost on a $10,000 domain?",
         a: `${joinAnd(feeAtKey.map((x) => `${money2(x.fee)} at ${BROKER_NAME[x.b]}`))}, each from the broker's published formula. The buyer pays this on top of the agreed price, and escrow can add more.`,
       },
       {
         q: "Is a broker worth it on a cheap domain?",
-        a: `Minimums make small deals expensive. On a ${money2(BROKER_PRICES[0])} asking price the break-even discount is ${pctTxt(bEven("saw", BROKER_PRICES[0]).pct)} at Saw.com and ${pctTxt(bEven("sedo", BROKER_PRICES[0]).pct)} at Sedo, and MediaOptions' ${fmt("moBrokerMin")} minimum equals the whole price. Dynadot (${pctTxt(bEven("dynadot", BROKER_PRICES[0]).pct)}) and Atom (${pctTxt(bEven("atom", BROKER_PRICES[0]).pct)}) need the smallest discounts there.`,
+        a: `Minimums make small deals expensive. On a ${money2(BROKER_PRICES[0])} asking price the break-even discount is ${pctTxt(bEven("saw", BROKER_PRICES[0]).pct)} at Saw.com and ${pctTxt(bEven("sedo", BROKER_PRICES[0]).pct)} at Sedo, and MediaOptions' ${fmt("moBrokerMin")} minimum equals the whole price. Dynadot (${pctTxt(bEven("dynadot", BROKER_PRICES[0]).pct)}) and Atom (${pctTxt(bEven("atom", BROKER_PRICES[0]).pct)}) need the smallest discounts there; ${SAW_COVERS_SHORT}.`,
       },
       {
         q: "Do domain brokers save buyers money?",
@@ -1319,6 +1347,7 @@ export const ANSWERS: Answer[] = [
       },
     ],
     ahead: { heading: AHEAD_HEADING, items: [...AHEAD_FEES, AHEAD_PRIVATE, AHEAD_ESCROW] },
+    paysFor: PAYS,
     related: otherBrokerAnswers("is-a-domain-buyer-broker-worth-it"),
     datePublished: BROKER_GAPS_CHECKED,
     dateModified: BROKER_GAPS_CHECKED,
@@ -1354,7 +1383,7 @@ export const ANSWERS: Answer[] = [
       },
       {
         q: "Is Saw.com cheaper than Sedo for buying a domain?",
-        a: `Above ${money2(SAW_VS.sedo)}, yes: Saw.com charges ${fmt("sawBuyer")} plus a ${fmt("sawBuyerFee")} consultative fee (${fmt("sawBuyerMin")} minimum), Sedo ${fmt("sedoBuyerBrokerPct")} plus a ${fmt("sedoBuyerBrokerFee")} fee. Below that price Saw.com's minimum makes it the dearer of the two. Atom and Dynadot charge less than both at every price.`,
+        a: `Above ${money2(SAW_VS.sedo)}, yes: Saw.com charges ${fmt("sawBuyer")} plus a ${fmt("sawBuyerFee")} consultative fee (${fmt("sawBuyerMin")} minimum), Sedo ${fmt("sedoBuyerBrokerPct")} plus a ${fmt("sedoBuyerBrokerFee")} fee. Below that price Saw.com's minimum makes it the dearer of the two. Atom and Dynadot charge less than both at every price; ${SAW_COVERS_SHORT}.`,
       },
       {
         q: "What does a $50,000 domain cost through a broker?",
@@ -1368,6 +1397,7 @@ export const ANSWERS: Answer[] = [
       },
     ],
     ahead: { heading: AHEAD_HEADING, items: [...AHEAD_FEES, AHEAD_PRIVATE, AHEAD_ESCROW] },
+    paysFor: PAYS,
     related: otherBrokerAnswers("cost-to-buy-a-domain-someone-already-owns"),
     datePublished: BROKER_GAPS_CHECKED,
     dateModified: BROKER_GAPS_CHECKED,
@@ -1423,6 +1453,7 @@ export const ANSWERS: Answer[] = [
       },
     ],
     ahead: { heading: AHEAD_HEADING, items: [...AHEAD_FEES, AHEAD_PRIVATE, AHEAD_LISTING, AHEAD_HELD] },
+    paysFor: PAYS,
     related: otherBrokerAnswers("how-brokers-verify-domain-ownership"),
     datePublished: BROKER_GAPS_CHECKED,
     dateModified: BROKER_GAPS_CHECKED,
@@ -1468,6 +1499,7 @@ export const ANSWERS: Answer[] = [
       },
     ],
     ahead: { heading: AHEAD_HEADING, items: [...AHEAD_FEES, AHEAD_PRIVATE, AHEAD_ESCROW, AHEAD_TERM, AHEAD_APPROVE] },
+    paysFor: PAYS,
     related: otherBrokerAnswers("domain-buyer-broker-agreement-terms"),
     datePublished: BROKER_GAPS_CHECKED,
     dateModified: BROKER_GAPS_CHECKED,
@@ -1495,6 +1527,7 @@ export const ANSWERS: Answer[] = [
     notes: [READ_NOTE, H2H_SEDO.atomNote],
     noteSources: [...H2H_NOTE_SRC, "sedoBrokerService", "sedoBrokerTransfer", "sedoPriceList"],
     faqs: [
+      SAW_FEE_FAQ,
       {
         q: "Is Saw.com cheaper than Sedo for buying a domain?",
         a: `Yes, above ${money2(SAW_VS.sedo)}. Saw.com charges ${fmt("sawBuyer")} plus a ${fmt("sawBuyerFee")} consultative fee (${fmt("sawBuyerMin")} minimum) and Sedo ${fmt("sedoBuyerBrokerPct")} plus a ${fmt("sedoBuyerBrokerFee")} service fee, so from that price up Saw.com's fee is lower: ${money2(H2H_SEDO.key.diff)} less on ${money2(KEY_PRICE)} and ${money2(H2H_SEDO.at$(100000).diff)} less on ${money2(100000)}. Below ${money2(SAW_VS.sedo)}, Sedo's fee is lower.`,
@@ -1512,6 +1545,7 @@ export const ANSWERS: Answer[] = [
         a: `Saw.com. Its upfront charge is a ${fmt("sawBuyerFee")} consultative fee, which its terms describe as an initial payment to review the name, research its availability and agree a budget. Sedo charges ${fmt("sedoBuyerBrokerFee")} once it accepts the request, non-refundable even if no deal is reached.`,
       },
     ],
+    paysFor: PAYS,
     related: h2hRelated(H2H_SLUG.sedo),
     datePublished: BROKER_GAPS_CHECKED,
     dateModified: BROKER_GAPS_CHECKED,
@@ -1556,6 +1590,7 @@ export const ANSWERS: Answer[] = [
         a: `Saw.com says straightforward deals can complete in a few days and most professional acquisitions take about one to four weeks; its buyer terms run ${fmt("sawBuyerTermDays")} days, then month to month. Brannans says the process typically takes two to six weeks from first contact to closing.`,
       },
     ],
+    paysFor: PAYS,
     related: h2hRelated(H2H_SLUG.brannans),
     datePublished: BROKER_GAPS_CHECKED,
     dateModified: BROKER_GAPS_CHECKED,
@@ -1600,6 +1635,7 @@ export const ANSWERS: Answer[] = [
         a: "Saw.com takes the payment itself and tells the owner the funds are secured, or closes through Escrow.com or Escrow.domains. MediaOptions starts an escrow transaction through a partner such as Escrow.com once both sides sign, and offers its broker sales contracts free.",
       },
     ],
+    paysFor: PAYS,
     related: h2hRelated(H2H_SLUG.mediaOptions),
     datePublished: BROKER_GAPS_CHECKED,
     dateModified: BROKER_GAPS_CHECKED,
@@ -1724,7 +1760,7 @@ export function answersForPath(path: string): Answer[] {
 
 /** Every source an answer cites (its rows' sources), in first-use order. */
 export function answerSources(a: Answer): SrcId[] {
-  return [...new Set([...a.rows.flatMap((r) => r.sources), ...(a.noteSources ?? [])])];
+  return [...new Set([...a.rows.flatMap((r) => r.sources), ...(a.noteSources ?? []), ...(a.paysFor?.sources ?? [])])];
 }
 
 export const sourceOf = (id: SrcId) => SRC[id];

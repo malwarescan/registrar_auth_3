@@ -1,7 +1,7 @@
 import { blankCell } from "../blank-cell";
 import { mentionsIn } from "@/lib/entities";
 import { getSiteUrl, ORG_ID, WEBSITE_ID, OG_IMAGE } from "@/lib/site";
-import { ANSWERS, ANSWERS_PATH, PILLARS, answerBadges, answerPath, answerRowTags, answerSources, answerTagSummaries, answersForPillar, getAnswer, pillar, type Answer } from "./answers";
+import { AHEAD_FEES_HEADING, ANSWERS, ANSWERS_PATH, PILLARS, answerBadges, answerPath, answerRowTags, answerSources, answerTagSummaries, answersForPillar, getAnswer, pillar, type Answer } from "./answers";
 import { SRC, fmtDate, type SrcId } from "./facts";
 import { aheadLinks } from "./cross-links";
 import { LOWEST_LISTING_PCT } from "@/lib/tags/marketplace";
@@ -152,11 +152,12 @@ export function answerToMarkdown(a: Answer): string {
     ...(a.seeAlso ? [`Broker comparison: [${a.seeAlso.label}](${site}${a.seeAlso.href})`] : []),
     ...(a.ahead
       ? [
-          `## ${a.ahead.heading}\n\n${a.ahead.items.map((t) => `- ${t}`).join("\n")}${
+          `## ${a.ahead.heading}\n\n${a.paysFor ? `### ${a.paysFor.heading}\n\n${a.paysFor.items.map((t) => `- ${t}`).join("\n")}\n\n### ${AHEAD_FEES_HEADING}\n\n` : ""}${a.ahead.items.map((t) => `- ${t}`).join("\n")}${
             aheadLinks(a).length ? `\n\nHead to head: ${aheadLinks(a).map((x) => `[${x.question}](${site}${answerPath(x.slug)}.md)`).join(" · ")}` : ""
           }`,
         ]
       : []),
+    ...(a.paysFor && !a.ahead ? [`## ${a.paysFor.heading}\n\n${a.paysFor.items.map((t) => `- ${t}`).join("\n")}`] : []),
     `## ${a.tableHeading}`,
     `*${a.tableCaption}*`,
     [
