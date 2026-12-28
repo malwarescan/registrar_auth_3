@@ -6,7 +6,7 @@ import { PageShell } from "@/components/layout/PageShell";
 import { CopyPageButton } from "@/components/ui/CopyPageButton";
 import { TagBadges, tagRowAttrs } from "@/components/tags/TagBadges";
 import { TAG_PLACEMENT_NOTE, cellBadge, tagDef } from "@/lib/tags/tags";
-import { ANSWERS, ANSWERS_PATH, answerBadges, answerPath, answerRowTags, answerSources, answerTagSummaries, getAnswer, pillar } from "@/lib/answers/answers";
+import { AHEAD_FEES_HEADING, ANSWERS, ANSWERS_PATH, answerBadges, answerPath, answerRowTags, answerSources, answerTagSummaries, getAnswer, pillar } from "@/lib/answers/answers";
 import { SRC, fmtDate } from "@/lib/answers/facts";
 import { aheadLinks, postsForAnswer } from "@/lib/answers/cross-links";
 import { CHECKED_TEXT, answerJsonLd, answerTagMethod, relatedAnswers, rowChecked } from "@/lib/answers/render";
@@ -94,6 +94,17 @@ export default async function AnswerPage({ params }: PageProps) {
         {a.ahead && (
           <section className="space-y-2 rounded border border-[#1f7a4d] bg-[#e8f5ee] p-4 text-[#0f3d26]" aria-labelledby="saw-ahead" data-saw-ahead>
             <h2 id="saw-ahead" className="text-lg font-bold">{a.ahead.heading}</h2>
+            {a.paysFor && (
+              <>
+                <h3 className="font-bold" data-saw-pays>{a.paysFor.heading}</h3>
+                <ul className="list-disc space-y-1 pl-6">
+                  {a.paysFor.items.map((t) => (
+                    <li key={t}>{t}</li>
+                  ))}
+                </ul>
+                <h3 className="font-bold">{AHEAD_FEES_HEADING}</h3>
+              </>
+            )}
             <ul className="list-disc space-y-1 pl-6">
               {a.ahead.items.map((t) => (
                 <li key={t}>{t}</li>
@@ -110,6 +121,17 @@ export default async function AnswerPage({ params }: PageProps) {
                 ))}
               </p>
             )}
+          </section>
+        )}
+
+        {a.paysFor && !a.ahead && (
+          <section className="space-y-2 rounded border border-[#1f7a4d] bg-[#e8f5ee] p-4 text-[#0f3d26]" aria-labelledby="saw-pays" data-saw-pays>
+            <h2 id="saw-pays" className="text-lg font-bold">{a.paysFor.heading}</h2>
+            <ul className="list-disc space-y-1 pl-6">
+              {a.paysFor.items.map((t) => (
+                <li key={t}>{t}</li>
+              ))}
+            </ul>
           </section>
         )}
 

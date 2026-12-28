@@ -965,15 +965,15 @@
       "url": "https://saw.com/buy-domain",
       "label": "Saw.com: Buy a domain (confidential outreach, timeline, escrow and transfer)",
       "checked": "2026-12-12",
-      "quote": "Yes. SAW.com can research ownership and begin outreach without disclosing your identity when confidentiality is appropriate. Brokers typically contact the owner as SAW.com representing a client, which helps protect brand strategy and reduces the risk of price inflation based on the buyer’s identity. ... Straightforward transactions can complete in a few days, while most professional acquisitions take about one to four weeks. ... Yes. SAW.com coordinates payment and transfer, or the deal can close through a third-party escrow service: SAW.com works with Escrow.com and Escrow.domains, both insured and bonded escrow companies based in the United States, and may refer deals above US $5,000 to third-party escrow.",
-      "evidence": "Saw.com site source, ~/saw-croutons origin/main commit 67e3e18 (12 December 2026); extract with sha256 in citations/tld_hubs/analysis/namemog-saw-source-2026-12-16/ (src/lib/semantic/pages/buy-domain-page.js; src/routes/buy-domain/+page.svelte #confidential-acquisition)"
+      "quote": "Yes. SAW.com can research ownership and begin outreach without disclosing your identity when confidentiality is appropriate. Brokers typically contact the owner as SAW.com representing a client, which helps protect brand strategy and reduces the risk of price inflation based on the buyer’s identity. ... Straightforward transactions can complete in a few days, while most professional acquisitions take about one to four weeks. ... Yes. SAW.com coordinates payment and transfer, or the deal can close through a third-party escrow service: SAW.com works with Escrow.com and Escrow.domains, both insured and bonded escrow companies based in the United States, and may refer deals above US $5,000 to third-party escrow. ... From ownership research through confidential negotiation and secure transfer, our brokers manage the entire acquisition process. ... Your broker manages communications, offer strategy, counteroffers, and commercial terms. ... Valuation guidance and negotiation strategy ... Transaction coordination through escrow and secure transfer ... Dedicated brokers with multilingual coverage",
+      "evidence": "Saw.com site source, ~/saw-croutons origin/main commit 67e3e18 (12 December 2026); extract with sha256 in citations/tld_hubs/analysis/namemog-saw-source-2026-12-16/ (src/lib/semantic/pages/buy-domain-page.js; src/routes/buy-domain/+page.svelte #confidential-acquisition); broker role (29 December 2026 addition): heroParagraph, buyDomainProcessSteps step 4 and the why-points list in src/lib/semantic/pages/buy-domain-page.js"
     },
     "sawFaq": {
       "url": "https://saw.com/faq",
       "label": "Saw.com: FAQ (payment, escrow partners, payment plans)",
       "checked": "2026-12-12",
-      "quote": "Once we receive your payment, we immediately notify the domain owner that funds are secured. ... We work with Escrow. Domains and Escrow.com who are both insured and bonded escrow companies based in the United States. ... The payment plan will default after the buyer is more than fifteen days late. The domain name will be returned to the seller.",
-      "evidence": "Saw.com site source, ~/saw-croutons origin/main commit 67e3e18 (12 December 2026); extract with sha256 in citations/tld_hubs/analysis/namemog-saw-source-2026-12-16/ (src/routes/faq/+page.js)"
+      "quote": "Once we receive your payment, we immediately notify the domain owner that funds are secured. ... We work with Escrow. Domains and Escrow.com who are both insured and bonded escrow companies based in the United States. ... The payment plan will default after the buyer is more than fifteen days late. The domain name will be returned to the seller. ... We manage the entire process, from first contact to safe transfer of ownership, giving you peace of mind. ... Professional Representation: Our brokers manage negotiations and communications so you can avoid lowball offers and wasted time.",
+      "evidence": "Saw.com site source, ~/saw-croutons origin/main commit 67e3e18 (12 December 2026); extract with sha256 in citations/tld_hubs/analysis/namemog-saw-source-2026-12-16/ (src/routes/faq/+page.js); broker role (29 December 2026 addition): the Buyer Brokerage and Seller Brokerage lists in src/routes/faq/+page.js"
     },
     "sawTerms": {
       "url": "https://saw.com/terms-of-service",
@@ -988,6 +988,13 @@
       "checked": "2026-12-12",
       "quote": "The number comes from SAW.com's own valuation model, which looks at the extension, how many extensions the keyword is registered in, monthly search volume, keyword rank, registration age and registrar, and lists the reasons next to the value. Some results come from Estibot instead, and those carry the Estibot logo.",
       "evidence": "Saw.com site source, ~/saw-croutons origin/main commit 67e3e18 (12 December 2026); extract with sha256 in citations/tld_hubs/analysis/namemog-saw-source-2026-12-16/ (src/lib/semantic/pages/appraisals-page.js)"
+    },
+    "sawAbout": {
+      "url": "https://saw.com/about",
+      "label": "Saw.com: About (track record in numbers, languages its brokers speak)",
+      "checked": "2026-12-12",
+      "quote": "Saw.com In Numbers ... Domain Name Sales $550M+ ... Years of Experience 15+ ... Record Domain Sale $13M ... Satisfied Clients 5,000+ ... We speak English, Spanish, Chinese, Russian, and more.",
+      "evidence": "Saw.com site source, ~/saw-croutons origin/main commit 67e3e18 (12 December 2026): src/routes/about/+page.svelte renders sawBusinessStats from src/lib/services/data.js under \"Saw.com In Numbers\"; src/routes/about/+page.js (Quality Brokers card) for the languages. src/lib/semantic/verified-facts.js states the same figures as \"Saw.com reports more than 15 years of domain brokerage experience.\", \"Saw.com reports more than $550 million in domain sales.\", \"Saw.com reports a record domain sale of $13 million.\" and \"Saw.com reports more than 5,000 satisfied clients.\" (its sourceUrl is the homepage, which this store does not cite, so the About page that renders the same stats is the source)."
     },
     "estibotSite": {
       "url": "https://www.estibot.com/",
@@ -4469,6 +4476,30 @@
     },
     "sawEscrow": {
       "value": "Payment through Saw.com, or third-party escrow at Escrow.com or Escrow.domains",
+      "source": "sawFaq"
+    },
+    "sawBrokerRole": {
+      "value": "Saw.com's brokers manage the entire acquisition, from ownership research through confidential negotiation and secure transfer; the broker manages communications, offer strategy, counteroffers and commercial terms",
+      "source": "sawBuyDomain"
+    },
+    "sawBrokerServices": {
+      "value": "Valuation guidance and negotiation strategy; transaction coordination through escrow and secure transfer; dedicated brokers with multilingual coverage",
+      "source": "sawBuyDomain"
+    },
+    "sawLanguages": {
+      "value": "English, Spanish, Chinese, Russian and more",
+      "source": "sawAbout"
+    },
+    "sawTrackRecord": {
+      "value": "Saw.com reports more than 15 years of domain brokerage experience, more than $550 million in domain sales, a record domain sale of $13 million and more than 5,000 satisfied clients",
+      "years": 15,
+      "salesMillions": 550,
+      "recordSaleMillions": 13,
+      "clients": 5000,
+      "source": "sawAbout"
+    },
+    "sawRepresentation": {
+      "value": "Saw.com's brokers manage negotiations and communications so you can avoid lowball offers and wasted time (its FAQ, seller brokerage)",
       "source": "sawFaq"
     }
   },

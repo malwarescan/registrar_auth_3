@@ -46,7 +46,7 @@ const allNums = new Set<number>(Object.values(N).map((x) => x.n));
 const textNums = new Set<number>(Object.values(T).flatMap((f) => numbers(f.value)));
 const has = (set: Set<number>, n: number) => set.has(n);
 const pageText = (a: Answer) =>
-  [a.question, a.metaTitle, a.metaDescription, a.answer, a.tableHeading, a.tableCaption, ...a.columns, ...a.rows.flatMap((r) => [r.name, ...r.cells]), ...(a.extraTables ?? []).flatMap((x) => [x.heading, x.caption, ...x.columns, ...x.rows.flatMap((r) => [r.name, ...r.cells])]), ...a.notes, ...(a.steps?.items ?? []), ...a.faqs.flatMap((f) => [f.q, f.a]), a.scoreboard ?? "", ...(a.ahead?.items ?? [])].join("\n");
+  [a.question, a.metaTitle, a.metaDescription, a.answer, a.tableHeading, a.tableCaption, ...a.columns, ...a.rows.flatMap((r) => [r.name, ...r.cells]), ...(a.extraTables ?? []).flatMap((x) => [x.heading, x.caption, ...x.columns, ...x.rows.flatMap((r) => [r.name, ...r.cells])]), ...a.notes, ...(a.steps?.items ?? []), ...a.faqs.flatMap((f) => [f.q, f.a]), a.scoreboard ?? "", ...(a.ahead?.items ?? []), ...(a.paysFor?.items ?? [])].join("\n");
 const BEST = /\bbest\b/i;
 const noBest = (s: string) => !BEST.test(s.replace(/\.best\b/gi, ""));
 
@@ -98,7 +98,7 @@ for (const a of ANSWERS) {
   const anyNum = new Set<number>([...allNums, ...textNums, ...(a.derived ?? []), ...(a.tableDerived ?? [])]);
   // Computed tables (broker answers, 29 December 2026): every number is a computed value or a stored fact; one cell per column.
   for (const x of a.extraTables ?? []) for (const r of x.rows) assert(`${id}/${x.heading}/${r.name}: one cell per column`, r.cells.length === x.columns.length);
-  for (const s of [...a.notes, ...a.faqs.map((f) => f.a), ...a.rows.flatMap((r) => r.cells), a.scoreboard ?? "", ...(a.ahead?.items ?? []), ...(a.steps?.items ?? []), ...(a.extraTables ?? []).flatMap((x) => [...x.columns, ...x.rows.flatMap((r) => r.cells)])])
+  for (const s of [...a.notes, ...a.faqs.map((f) => f.a), ...a.rows.flatMap((r) => r.cells), a.scoreboard ?? "", ...(a.ahead?.items ?? []), ...(a.paysFor?.items ?? []), ...(a.steps?.items ?? []), ...(a.extraTables ?? []).flatMap((x) => [...x.columns, ...x.rows.flatMap((r) => r.cells)])])
     for (const n of numbers(s, pageDate)) assert(`${id}: number ${n} in prose/cells is in the data store`, has(anyNum, n), s.slice(0, 90));
   // Review 2026-12-13: a commission range or "who publishes" list in prose starts at the lowest listing commission in the data.
   const lowestPct = Math.min(N.porkbunMarketplace.n, N.nsCommission.n, N.dynadotListing.n, N.sedoStandard.n, N.namecheapBuyNow.n, N.sawSelf.n);
@@ -144,7 +144,7 @@ for (const a of ANSWERS) {
     assert(`${id}: NameSilo auction cost cell is the quoted FAQ fact`, auction.cells[1] === T.nsExpiredCost.value && Boolean(T.nsExpiredCost.quote) && T.nsExpiredCost.src === "nsExpiredAuctions");
   } else if (ns) assert(`${id}: a NameSilo row keeps a Not-verified cell`, nsRows.some((r) => r.cells.some((c) => c.includes(NOT_VERIFIED))));
   // Prose never disclaims what a company (NameSilo included) lacks; a missing fact is a blank cell (qa-blank-cells).
-  const prose = [a.question, a.metaTitle, a.metaDescription, a.answer, a.tableHeading, a.tableCaption, a.scoreboard ?? "", ...(a.ahead?.items ?? []), ...a.notes, ...(a.steps?.items ?? []), ...a.faqs.flatMap((f) => [f.q, f.a])].join(" ");
+  const prose = [a.question, a.metaTitle, a.metaDescription, a.answer, a.tableHeading, a.tableCaption, a.scoreboard ?? "", ...(a.ahead?.items ?? []), ...(a.paysFor?.items ?? []), ...a.notes, ...(a.steps?.items ?? []), ...a.faqs.flatMap((f) => [f.q, f.a])].join(" ");
   assert(`${id}: no lack phrase in the answer, notes, meta or FAQs`, !/not verified|not stated|not published|no record|not checked/i.test(prose), prose.match(/.{0,60}(not verified|not stated|not published|no record|not checked)/i)?.[0]);
   assert(`${id}: no fetch-block or lack wording in the prose`, !LACK_WORDING.test(prose), prose.match(LACK_WORDING)?.[0]);
   // Search title and meta description (visibility audit 2026-12-21): lengths, and every number in them is on the page.
@@ -204,7 +204,20 @@ for (const a of ANSWERS) {
     assert(`${id}: "comes out ahead" block links the head-to-heads`, aheadLinks(a).length === (SAW_AHEAD_LINKS[a.slug] ?? []).length && aheadLinks(a).length > 0);
     assert(`${id}: markdown has the "comes out ahead" block`, md.includes(`## ${a.ahead.heading}`) && a.ahead.items.every((t) => md.includes(t)));
     assert(`${id}: "comes out ahead" never says cheapest or lowest`, !/\b(cheapest|lowest)\b/i.test(a.ahead.items.join(" ")));
+    assert(`${id}: "comes out ahead" leads with what Saw.com's fee pays for`, Boolean(a.paysFor));
   }
+  // What Saw.com's fee pays for (29 December 2026): every point is attributed to Saw.com, its sources are on the page, no puffery.
+  if (a.paysFor) {
+    assert(`${id}: "pays for" points are attributed to Saw.com`, a.paysFor.items.every((t) => /Saw\.com (says|lists|reports|assigns)/.test(t)), a.paysFor.items.find((t) => !/Saw\.com (says|lists|reports|assigns)/.test(t)));
+    assert(`${id}: "pays for" sources are in the page's sources`, a.paysFor.sources.every((x) => answerSources(a).includes(x)));
+    assert(`${id}: markdown has "pays for"`, md.includes(`${a.paysFor.heading}`) && a.paysFor.items.every((t) => md.includes(t)));
+    assert(`${id}: no puffery`, !/stone-cold|brightest minds|killers/i.test(text));
+    assert(`${id}: "pays for" never says cheapest or lowest`, !/\b(cheapest|lowest)\b/i.test(a.paysFor.items.join(" ")));
+  }
+  // Every sentence that says Atom's or Dynadot's fee is lower than Saw.com's also says what Saw.com's fee covers.
+  for (const sentence of text.split(/(?<=\.)\s+(?=[A-Z])/))
+    if (/(Atom|Dynadot)/.test(sentence) && /(less than (Saw\.com's|both)|lower than (both )?Saw\.com's)/.test(sentence))
+      assert(`${id}: lower Atom/Dynadot fee is paired with what Saw.com's fee covers`, /Saw\.com's 15% covers a dedicated broker/.test(sentence), sentence.slice(0, 120));
 }
 
 /* ------------------------------------------------------------------ disclosure, index, pillars, sitemap, llms */
@@ -266,6 +279,7 @@ if (existsSync(join(ROOT, "answers.html"))) {
     assert(`built ${a.slug}: no disclosure line`, !html.includes("Disclosure:"));
     if (a.rows.some((r) => r.lower)) assert(`built ${a.slug}: lower fees highlighted (data-lower) and the scoreboard printed`, html.includes("data-lower") && html.includes("data-scoreboard"));
     if (a.ahead) assert(`built ${a.slug}: "comes out ahead" block with links to the head-to-heads`, html.includes("data-saw-ahead") && aheadLinks(a).every((x) => html.includes(`href="${answerPath(x.slug)}"`)));
+    if (a.paysFor) assert(`built ${a.slug}: "What Saw.com's fee pays for" printed`, html.includes("data-saw-pays") && html.includes(esc(a.paysFor.heading)));
     assert(`built ${a.slug}: pillar link`, html.includes(`href="${PILLARS.find((p) => p.id === a.pillar)!.href}"`));
     assert(`built ${a.slug}: markdown alternate`, html.includes(`type="text/markdown"`) && html.includes(`${answerPath(a.slug)}.md`));
     const body = html.slice(html.indexOf("<article"), html.indexOf("</article>")).replace(/<[^>]+>/g, " ");
