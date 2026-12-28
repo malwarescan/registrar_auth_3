@@ -70,7 +70,7 @@ export default async function AnswerPage({ params }: PageProps) {
           <h1 className="text-2xl font-bold md:text-3xl">{a.question}</h1>
           <p className="text-lg leading-relaxed" data-answer>{a.answer}</p>
           <p className={`text-xs ${muted}`}>
-            Checked <time dateTime={a.dateModified}>{fmtDate(a.dateModified)}</time> · {SITE_NAME}
+            Checked <time dateTime={a.checked ?? a.dateModified}>{fmtDate(a.checked ?? a.dateModified)}</time> · {SITE_NAME}
           </p>
           <div className="flex flex-wrap items-center gap-3 text-xs">
             <CopyPageButton mdHref={`${answerPath(a.slug)}.md`} />
@@ -133,6 +133,34 @@ export default async function AnswerPage({ params }: PageProps) {
               </tbody>
             </table>
           </div>
+          {a.extraTables?.map((x) => (
+            <div key={x.heading} className="space-y-2 pt-2">
+              <h3 className="font-semibold">{x.heading}</h3>
+              <div className="overflow-x-auto">
+                <table className="w-full border-collapse text-sm">
+                  <caption className={`mb-2 text-left text-xs ${muted}`}>{x.caption}</caption>
+                  <thead>
+                    <tr className="border-b border-[var(--outline-variant)] text-left align-bottom">
+                      <th scope="col" className="py-2 pr-3 font-semibold">{x.rowHeader}</th>
+                      {x.columns.map((c) => (
+                        <th key={c} scope="col" className="py-2 pr-3 font-semibold">{c}</th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {x.rows.map((r) => (
+                      <tr key={r.name} className="border-b border-[var(--outline-variant)] align-top">
+                        <th scope="row" className="py-2 pr-3 text-left font-medium">{r.name}</th>
+                        {r.cells.map((c, i) => (
+                          <td key={i} className="break-words py-2 pr-3">{blankCell(c)}</td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          ))}
           {tagSummary.length > 0 && (
             <p className="leading-relaxed" data-tag-summary>{tagSummary.join(" ")}</p>
           )}

@@ -158,6 +158,13 @@ export function answerToMarkdown(a: Answer): string {
           `| ${[r.name + tagsAsText(cellBadge(answerBadges(a), i, -1)), ...r.cells.map((c, j) => blankCell(c) + tagsAsText(cellBadge(answerBadges(a), i, j))), fmtDate(rowChecked(r.sources)), r.sources.map((s) => `[${SRC[s].label}](${SRC[s].url})`).join("; ")].map(cell).join(" | ")} |`,
       ),
     ].join("\n"),
+    ...(a.extraTables ?? []).map((x) =>
+      [
+        `### ${x.heading}`,
+        `*${x.caption}*`,
+        [`| ${[x.rowHeader, ...x.columns].join(" | ")} |`, `| ${[x.rowHeader, ...x.columns].map(() => "---").join(" | ")} |`, ...x.rows.map((r) => `| ${[r.name, ...r.cells.map(blankCell)].map(cell).join(" | ")} |`)].join("\n"),
+      ].join("\n\n"),
+    ),
     ...(answerTagSummaries(a).length ? [answerTagSummaries(a).join(" ")] : []),
     ...a.notes,
   ];

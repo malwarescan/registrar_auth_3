@@ -45,7 +45,7 @@ const allNums = new Set<number>(Object.values(N).map((x) => x.n));
 const textNums = new Set<number>(Object.values(T).flatMap((f) => numbers(f.value)));
 const has = (set: Set<number>, n: number) => set.has(n);
 const pageText = (a: Answer) =>
-  [a.question, a.metaTitle, a.metaDescription, a.answer, a.tableHeading, a.tableCaption, ...a.columns, ...a.rows.flatMap((r) => [r.name, ...r.cells]), ...a.notes, ...(a.steps?.items ?? []), ...a.faqs.flatMap((f) => [f.q, f.a])].join("\n");
+  [a.question, a.metaTitle, a.metaDescription, a.answer, a.tableHeading, a.tableCaption, ...a.columns, ...a.rows.flatMap((r) => [r.name, ...r.cells]), ...(a.extraTables ?? []).flatMap((x) => [x.heading, x.caption, ...x.columns, ...x.rows.flatMap((r) => [r.name, ...r.cells])]), ...a.notes, ...(a.steps?.items ?? []), ...a.faqs.flatMap((f) => [f.q, f.a])].join("\n");
 const BEST = /\bbest\b/i;
 const noBest = (s: string) => !BEST.test(s.replace(/\.best\b/gi, ""));
 
@@ -62,7 +62,7 @@ const PROMPT_IDS = [182, 183, 184, 185, 188, 189, 192, 194, 195, 196, 197, 198, 
 
 /* ------------------------------------------------------------------ data store */
 const OFFICIAL_HOSTS =
-  /(^|\.)(afternic\.com|brannans\.com|dan\.com|sedo\.com|porkbun\.com|saw\.com|namecheap\.com|atom\.com|squadhelp\.com|dynadot\.com|namesilo\.com|escrow\.com|flippa\.com|godaddy\.com|google\.com|icann\.org)$/;
+  /(^|\.)(afternic\.com|brannans\.com|dan\.com|sedo\.com|porkbun\.com|saw\.com|namecheap\.com|atom\.com|squadhelp\.com|dynadot\.com|namesilo\.com|escrow\.com|flippa\.com|godaddy\.com|google\.com|icann\.org|mediaoptions\.com)$/;
 const ageDays = (iso: string) => (Date.now() - Date.parse(`${iso}T00:00:00+08:00`)) / 86400000;
 for (const [id, s] of Object.entries(SRC)) {
   assert(`source ${id}: official host`, OFFICIAL_HOSTS.test(new URL(s.url).hostname), s.url);
@@ -95,7 +95,9 @@ for (const a of ANSWERS) {
   for (const k of a.uses) assert(`${id}: answer prints ${k}`, numbers(a.answer, pageDate).includes(N[k].n));
   for (const d of a.derived ?? []) assert(`${id}: derived ${d} is printed`, numbers(a.answer, pageDate).includes(d));
   const anyNum = new Set<number>([...allNums, ...textNums, ...(a.derived ?? []), ...(a.tableDerived ?? [])]);
-  for (const s of [...a.notes, ...a.faqs.map((f) => f.a), ...a.rows.flatMap((r) => r.cells), ...(a.steps?.items ?? [])])
+  // Computed tables (broker answers, 29 December 2026): every number is a computed value or a stored fact; one cell per column.
+  for (const x of a.extraTables ?? []) for (const r of x.rows) assert(`${id}/${x.heading}/${r.name}: one cell per column`, r.cells.length === x.columns.length);
+  for (const s of [...a.notes, ...a.faqs.map((f) => f.a), ...a.rows.flatMap((r) => r.cells), ...(a.steps?.items ?? []), ...(a.extraTables ?? []).flatMap((x) => [...x.columns, ...x.rows.flatMap((r) => r.cells)])])
     for (const n of numbers(s, pageDate)) assert(`${id}: number ${n} in prose/cells is in the data store`, has(anyNum, n), s.slice(0, 90));
   // Review 2026-12-13: a commission range or "who publishes" list in prose starts at the lowest listing commission in the data.
   const lowestPct = Math.min(N.porkbunMarketplace.n, N.nsCommission.n, N.dynadotListing.n, N.sedoStandard.n, N.namecheapBuyNow.n, N.sawSelf.n);

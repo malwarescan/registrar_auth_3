@@ -9,8 +9,8 @@ import { BLOG_POSTS, blogPostPath, listPosts } from "@/lib/blog/posts";
 
 /** Page path (blog post or guide) -> answers that answer a question the page raises, most relevant first. */
 export const PAGE_ANSWERS: Record<string, string[]> = {
-  "/blog/premium-domain-brokers-compared": ["where-can-i-sell-my-domain-name", "how-do-i-buy-a-domain-that-is-already-registered", "domain-escrow-services-compared", "which-marketplace-has-the-lowest-commission-for-selling-domains"],
-  "/blog/domain-broker-fees-buyer-and-seller": ["how-do-i-buy-a-domain-that-is-already-registered", "which-marketplace-has-the-lowest-commission-for-selling-domains", "where-can-i-sell-my-domain-name", "which-marketplaces-sell-domain-names"],
+  "/blog/premium-domain-brokers-compared": ["where-can-i-sell-my-domain-name", "how-do-i-buy-a-domain-that-is-already-registered", "domain-escrow-services-compared", "which-marketplace-has-the-lowest-commission-for-selling-domains", "domain-buyer-broker-agreement-terms", "how-brokers-verify-domain-ownership"],
+  "/blog/domain-broker-fees-buyer-and-seller": ["how-do-i-buy-a-domain-that-is-already-registered", "which-marketplace-has-the-lowest-commission-for-selling-domains", "where-can-i-sell-my-domain-name", "which-marketplaces-sell-domain-names", "is-a-domain-buyer-broker-worth-it", "cost-to-buy-a-domain-someone-already-owns"],
   "/blog/domain-flipping-sell-through-break-even": ["which-marketplace-has-the-lowest-commission-for-selling-domains", "sedo-vs-dynadot-vs-afternic", "where-can-i-sell-my-domain-name"],
   "/blog/what-a-domain-is-worth-2026-reported-sales": ["where-can-i-sell-my-domain-name", "sedo-vs-dynadot-vs-afternic", "which-marketplaces-sell-domain-names"],
   "/blog/premium-domain-price-renewal-10-year-cost": ["which-marketplaces-sell-domain-names", "how-do-i-buy-a-domain-that-is-already-registered"],
@@ -38,6 +38,11 @@ export const ANSWER_POSTS: Record<string, string[]> = {
   "where-can-i-buy-expired-or-aged-domains": ["domain-taken-which-route-to-take", "parked-domain-meaning-for-sale-parking-revenue"],
   "domain-escrow-services-compared": ["paying-for-a-domain-through-escrow", "domain-broker-fees-buyer-and-seller", "premium-domain-brokers-compared"],
   "domain-lease-to-own-and-payment-plans-compared": ["buy-listed-domain-buy-now-lease-to-own-or-broker", "paying-for-a-domain-through-escrow"],
+  // Buyer-broker answers (29 December 2026).
+  "is-a-domain-buyer-broker-worth-it": ["domain-broker-fees-buyer-and-seller", "premium-domain-brokers-compared"],
+  "cost-to-buy-a-domain-someone-already-owns": ["domain-broker-fees-buyer-and-seller", "paying-for-a-domain-through-escrow"],
+  "how-brokers-verify-domain-ownership": ["who-owns-this-domain-what-a-lookup-shows", "reach-a-domain-owner-when-whois-is-redacted", "paying-for-a-domain-through-escrow"],
+  "domain-buyer-broker-agreement-terms": ["premium-domain-brokers-compared", "domain-broker-fees-buyer-and-seller"],
 };
 
 /** Answers linked from a blog post or guide: the pillar's own answers first, then PAGE_ANSWERS, each once. */

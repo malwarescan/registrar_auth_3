@@ -5,7 +5,10 @@
  * sentence may only use the numbers its `uses` list names (plus `derived` values computed here from them).
  * Rows are alphabetical. NameSilo (the operator) gets the same rule as everyone else, Not-verified cells included.
  */
-import { N, NOT_VERIFIED, SRC, T, ANSWERS_CHECKED, ANSWERS_PUBLISHED, SAW_COMPARE_CHECKED, fmt, fmtDate, type NumKey, type SrcId } from "./facts";
+import { N, NOT_VERIFIED, SRC, T, ANSWERS_CHECKED, ANSWERS_PUBLISHED, BROKER_GAPS_CHECKED, SAW_COMPARE_CHECKED, fmt, fmtDate, type NumKey, type SrcId } from "./facts";
+import { alwaysBelow, assertBrokerInputsAgree, breakEven, crossings } from "./broker-math";
+import { buyerCost, cheaperThanSawBelow, sawBelowMediaOptionsMinimum } from "@/lib/blog/brokers";
+import { FACTS } from "@/lib/blog/facts";
 import { LOWEST_LISTING_PCT, MARKETPLACES as MP, combined } from "@/lib/tags/marketplace";
 import { computeTags, planBadges, tagSummaries, type BadgePlan, type TagCols, type TagInput, type TagSlug } from "@/lib/tags/tags";
 import { BLOG_POSTS, blogPostPath } from "@/lib/blog/posts";
@@ -33,6 +36,7 @@ export const pillar = (id: PillarId) => PILLARS.find((p) => p.id === id)!;
 /** `sortValue`: the computed number the row is ordered by on pages with `rowOrder` (ascending; ties alphabetical). */
 export type EvidenceRow = { name: string; cells: string[]; sources: SrcId[]; tag?: TagInput; sortValue?: number };
 export type AnswerFaq = { q: string; a: string };
+export type AnswerTable = { heading: string; caption: string; rowHeader: string; columns: string[]; rows: { name: string; cells: string[] }[] };
 
 export type Answer = {
   slug: string;
@@ -73,6 +77,11 @@ export type Answer = {
   related: string[];
   /** Optional link to a deeper comparison on the site (rendered under "Full comparison"). */
   seeAlso?: { href: string; label: string };
+  /**
+   * Computed tables under the evidence table (broker answers, 29 December 2026): each row is computed from the evidence
+   * rows' sources, so they carry no Checked/Source columns. Few columns, so they never scroll sideways.
+   */
+  extraTables?: AnswerTable[];
   datePublished: string;
   dateModified: string;
 };
@@ -299,6 +308,220 @@ const CMP = {
   saw: routeCost("Saw.com buyer brokerage"),
   brannans: routeCost("Brannans (closes through Escrow.com)"),
 };
+
+/* ------------------------------------------------------------------ buyer-broker answers (29 December 2026) */
+
+// Fees come from lib/blog/brokers.ts (buyerCost, built from data/blog-facts.json); the answers store must agree with it.
+assertBrokerInputsAgree();
+/** Illustrative asking prices for the broker answers (inputs, not valuations). */
+export const BROKER_PRICES = [2500, 5000, 10000, 25000, 50000] as const;
+const KEY_PRICE = 10000;
+type BrokerId = keyof typeof buyerCost;
+const BROKER_NAME: Record<BrokerId, string> = { atom: "Atom", brannans: "Brannans", dynadot: "Dynadot", mediaOptions: "MediaOptions", saw: "Saw.com", sedo: "Sedo" };
+const BROKER_IDS = Object.keys(BROKER_NAME) as BrokerId[];
+const BROKER_TERMS: Record<BrokerId, string> = {
+  atom: `${fmt("atomBrokerFee")} to start, plus ${fmt("atomBrokerPct")} if Atom lands the domain`,
+  brannans: `${fmt("brannansDeposit")} deposit, plus ${fmt("brannansPct")} commission`,
+  dynadot: `${fmt("dynadotBrokerFee")} non-refundable fee, plus ${fmt("dynadotBrokerPct")} of a successful sale (${fmt("dynadotBrokerMin")} minimum)`,
+  mediaOptions: `Typically ${fmt("moBrokerPct")} of the final price, ${fmt("moBrokerMin")} minimum`,
+  saw: `${fmt("sawBuyer")} plus a ${fmt("sawBuyerFee")} consultative fee, or ${fmt("sawBuyerMin")} plus that fee if higher`,
+  sedo: `${fmt("sedoBuyerBrokerFee")} non-refundable service fee, plus ${fmt("sedoBuyerBrokerPct")} on a deal`,
+};
+const BROKER_SRC: Record<BrokerId, SrcId[]> = {
+  atom: ["atomBroker"],
+  brannans: ["brannansBuy"],
+  dynadot: ["dynadotBuyBroker"],
+  mediaOptions: ["mediaOptionsBuy"],
+  saw: ["sawFeeSchedule"],
+  sedo: ["sedoBuyerCost"],
+};
+const bFee = (b: BrokerId, p: number) => buyerCost[b](p);
+const bEven = (b: BrokerId, p: number) => breakEven(buyerCost[b], p);
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+const pctTxt = (n: number) => `${n.toLocaleString("en-US", { maximumFractionDigits: 1 })}%`;
+/** 100% means the fee alone equals the asking price (MediaOptions' minimum at $2,500; the notes say so). */
+const evenText = (b: BrokerId, p: number) => pctTxt(bEven(b, p).pct);
+/** Brokers by break-even discount on KEY_PRICE, smallest first (ties alphabetical). */
+const BY_EVEN = [...BROKER_IDS].sort((a, b) => bEven(a, KEY_PRICE).pct - bEven(b, KEY_PRICE).pct || BROKER_NAME[a].localeCompare(BROKER_NAME[b]));
+const EVEN_NUMS = [
+  ...BROKER_PRICES,
+  ...BROKER_IDS.flatMap((b) => BROKER_PRICES.flatMap((p) => [bFee(b, p), bEven(b, p).pct, bEven(b, p).settled])),
+];
+const evenExample = BY_EVEN[0];
+const evenSettled = bEven(evenExample, KEY_PRICE).settled;
+const evenSettledFee = bFee(evenExample, evenSettled);
+const WORTH_ROWS: EvidenceRow[] = BY_EVEN.map((b) => ({
+  name: BROKER_NAME[b],
+  cells: [BROKER_TERMS[b], money2(bFee(b, KEY_PRICE)), evenText(b, KEY_PRICE)],
+  sources: BROKER_SRC[b],
+  sortValue: bEven(b, KEY_PRICE).pct,
+}));
+const priceCols = BROKER_PRICES.map((p) => money2(p));
+const WORTH_TABLES: AnswerTable[] = [
+  {
+    heading: "Break-even discount at each asking price",
+    caption: "How far below the asking price the broker must settle for the settled price plus its fee to equal the asking price. Brokers in the same order as the table above.",
+    rowHeader: "Broker",
+    columns: priceCols,
+    rows: BY_EVEN.map((b) => ({ name: BROKER_NAME[b], cells: BROKER_PRICES.map((p) => evenText(b, p)) })),
+  },
+  {
+    heading: "Broker fee at each price",
+    caption: "What the buyer pays the broker on top of the agreed price, from each broker's published formula.",
+    rowHeader: "Broker",
+    columns: priceCols,
+    rows: BY_EVEN.map((b) => ({ name: BROKER_NAME[b], cells: BROKER_PRICES.map((p) => money2(bFee(b, p))) })),
+  },
+];
+
+/** Total cost routes: price + broker fee + the escrow or closing fee each route states (null = the route states none we can price). */
+type Route = { name: string; broker?: BrokerId; terms: string; escrow: (p: number) => number | null; escrowText: (p: number) => string; extra?: string; sources: SrcId[] };
+const escrowCell = (p: number) => `Escrow.com's fee: ${money2(escrowComFee(p))}`;
+const ROUTES: Route[] = [
+  { name: "Atom", broker: "atom", terms: BROKER_TERMS.atom, escrow: () => 0, escrowText: () => T.atomBrokerFunds.value, sources: ["atomBroker"] },
+  { name: "Brannans", broker: "brannans", terms: BROKER_TERMS.brannans, escrow: escrowComFee, escrowText: escrowCell, sources: ["brannansBuy", "escrowFees"] },
+  { name: "Dynadot", broker: "dynadot", terms: BROKER_TERMS.dynadot, escrow: () => null, escrowText: () => NOT_VERIFIED, extra: "plus any closing fee", sources: ["dynadotBuyBroker"] },
+  {
+    name: "MediaOptions",
+    broker: "mediaOptions",
+    terms: BROKER_TERMS.mediaOptions,
+    escrow: escrowComFee,
+    escrowText: (p) => `${T.moEscrow.value}; Escrow.com's fee: ${money2(escrowComFee(p))}`,
+    sources: ["mediaOptionsBuy", "escrowFees"],
+  },
+  { name: "No broker (Escrow.com)", terms: "None: you find and negotiate with the owner yourself", escrow: escrowComFee, escrowText: escrowCell, sources: ["escrowFees", "escrowWhoPays"] },
+  {
+    name: "Saw.com (paid through Saw.com)",
+    broker: "saw",
+    terms: BROKER_TERMS.saw,
+    escrow: () => null,
+    escrowText: () => `${T.sawFundsHeld.value}. ${T.sawTxFees.value}`,
+    extra: "plus bank or processing fees",
+    sources: ["sawFeeSchedule", "sawFaq"],
+  },
+  { name: "Saw.com (through Escrow.com)", broker: "saw", terms: BROKER_TERMS.saw, escrow: escrowComFee, escrowText: escrowCell, sources: ["sawFeeSchedule", "sawFaq", "escrowFees"] },
+  {
+    name: "Sedo",
+    broker: "sedo",
+    terms: BROKER_TERMS.sedo,
+    escrow: () => 0,
+    escrowText: () => `${T.sedoBrokerFunds.value}; ${T.sedoTransferIncluded.value}`,
+    sources: ["sedoBuyerCost", "sedoBrokerTransfer", "sedoPriceList"],
+  },
+];
+const routeFee = (r: Route, p: number) => (r.broker ? bFee(r.broker, p) : 0);
+const routeTotal = (r: Route, p: number) => r2(p + routeFee(r, p) + (r.escrow(p) ?? 0));
+const totalText = (r: Route, p: number) => `${money2(routeTotal(r, p))}${r.extra ? ` ${r.extra}` : ""}`;
+const COST_ROWS: EvidenceRow[] = ROUTES.map((r) => ({ name: r.name, cells: [r.terms, r.escrowText(KEY_PRICE), totalText(r, KEY_PRICE)], sources: r.sources }));
+const COST_TABLES: AnswerTable[] = BROKER_PRICES.map((p) => ({
+  heading: `Total on a ${money2(p)} domain`,
+  caption: `Price + broker fee + escrow or closing fee, with the buyer paying the whole escrow fee.`,
+  rowHeader: "Route",
+  columns: ["Broker fee", "Escrow or closing fee", "Total"],
+  rows: ROUTES.map((r) => {
+    const e = r.escrow(p);
+    const escrowShown = e === null ? (r.broker === "saw" ? "Bank or processing fees" : NOT_VERIFIED) : e === 0 ? "Included in the broker's service" : money2(e);
+    return { name: r.name, cells: [r.broker ? money2(routeFee(r, p)) : "None", escrowShown, totalText(r, p)] };
+  }),
+}));
+const COST_NUMS = [...BROKER_PRICES, ...ROUTES.flatMap((r) => BROKER_PRICES.flatMap((p) => [routeFee(r, p), routeTotal(r, p), r.escrow(p) ?? 0]))];
+const known = ROUTES.filter((r) => r.escrow(KEY_PRICE) !== null);
+const maxRoute = known.reduce((a, b) => (routeTotal(b, KEY_PRICE) > routeTotal(a, KEY_PRICE) ? b : a));
+const feeAtKey = BROKER_IDS.map((b) => ({ b, fee: bFee(b, KEY_PRICE) })).sort((a, b) => a.fee - b.fee);
+const COST = {
+  minFee: feeAtKey[0],
+  maxFee: feeAtKey.at(-1)!,
+  saw: bFee("saw", KEY_PRICE),
+  escrow: escrowComFee(KEY_PRICE),
+  noBroker: r2(KEY_PRICE + escrowComFee(KEY_PRICE)),
+  max: { name: maxRoute.name, total: routeTotal(maxRoute, KEY_PRICE) },
+};
+
+/**
+ * Where Saw.com's buyer fee costs less and where it does not, from the formulas: the crossing prices come from
+ * lib/blog/brokers.ts and are confirmed by scanning every whole-dollar price to $100,000 (then every $100 to $1,000,000).
+ */
+const SAW_VS = (() => {
+  const B = FACTS.brokers;
+  const sedo = cheaperThanSawBelow(B.sedoBuyer.serviceFee, B.sedoBuyer.pct);
+  const brannans = cheaperThanSawBelow(B.brannansBuyer.deposit, B.brannansBuyer.pct);
+  const mo = sawBelowMediaOptionsMinimum();
+  const one = (b: BrokerId, at: number) => {
+    const x = crossings(buyerCost.saw, buyerCost[b]);
+    if (x.length !== 1 || Math.abs(x[0] - at) > 0.05) throw new Error(`Saw.com vs ${b}: expected one crossing at ${at}, scan found ${x.join(", ")}`);
+  };
+  one("sedo", sedo);
+  one("brannans", brannans);
+  one("mediaOptions", mo);
+  // Direction on each side of each crossing.
+  const lower = (b: BrokerId, p: number) => buyerCost.saw(p) < buyerCost[b](p);
+  if (!(lower("sedo", sedo + 1) && !lower("sedo", sedo - 1))) throw new Error("Saw.com vs Sedo direction changed");
+  if (!(lower("brannans", brannans + 1) && !lower("brannans", brannans - 1))) throw new Error("Saw.com vs Brannans direction changed");
+  if (!(lower("mediaOptions", mo - 1) && !lower("mediaOptions", mo + 1))) throw new Error("Saw.com vs MediaOptions direction changed");
+  for (const b of ["atom", "dynadot"] as const) {
+    if (!alwaysBelow(buyerCost[b], buyerCost.saw)) throw new Error(`${b} is no longer below Saw.com at every price`);
+    if (!alwaysBelow(buyerCost[b], buyerCost.sedo)) throw new Error(`${b} is no longer below Sedo at every price`);
+  }
+  return { sedo, brannans, mo };
+})();
+const SAW_SENTENCE = `From the published formulas, Saw.com's buyer fee costs less than Sedo's above ${money2(SAW_VS.sedo)} and more below it, less than Brannans' above ${money2(SAW_VS.brannans)} and more below it, and less than MediaOptions' below ${money2(SAW_VS.mo)} and more above it; Atom's and Dynadot's fees cost less than Saw.com's at every price.`;
+const SAW_NUMS = [SAW_VS.sedo, SAW_VS.brannans, SAW_VS.mo];
+
+const BROKER_DATE = fmtDate(SAW_COMPARE_CHECKED);
+const VERIFY_DATE = fmtDate(BROKER_GAPS_CHECKED);
+const BROKER_ANSWERS = ["is-a-domain-buyer-broker-worth-it", "cost-to-buy-a-domain-someone-already-owns", "how-brokers-verify-domain-ownership", "domain-buyer-broker-agreement-terms"];
+const otherBrokerAnswers = (slug: string) => [...BROKER_ANSWERS.filter((s) => s !== slug), "how-do-i-buy-a-domain-that-is-already-registered"];
+const at50 = (name: string) => ROUTES.find((r) => r.name === name)!;
+const BIG = 50000;
+
+/** Ownership checklist, in the order a purchase runs; each row is one sourced statement. */
+const VERIFY_ROWS: EvidenceRow[] = ([
+  { name: "1. Registration record (RDAP)", cells: [`${T.icannPublished.value}. ${T.icannRdapRequired.value}`, "Before the owner is contacted"], sources: ["icannRegDataPolicy", "icannRdapPage"] },
+  { name: "2. Registrant details", cells: [`${T.icannRedacted.value}. ${T.sawResearch.value}`, "Before the owner is contacted"], sources: ["icannRegDataPolicy", "sawBuyDomain"] },
+  { name: "3. Seller's statement of ownership", cells: [T.sawSellerWarranty.value, "When the seller lists the name"], sources: ["sawTerms"] },
+  { name: "4. Proof of control in DNS", cells: [T.sawSellerControl.value, "Within five business days of listing"], sources: ["sawTerms"] },
+  { name: "5. Ownership, lien and trademark checks", cells: [T.escrowConfirmOwner.value, "Before the transfer"], sources: ["escrowConsiderations"] },
+  { name: "6. Transfer lock and AuthInfo code", cells: [`${T.icannTransferLock.value}. ${T.icannAuthInfo.value}`, "At the transfer"], sources: ["icannEppCodes", "icannTransferPolicy"] },
+  { name: "7. Money held until the transfer", cells: [`${T.escrowFundsHeld.value}. ${T.escrowVerifyAfter.value}. ${T.sawFundsMove.value}`, "Until the domain reaches the buyer"], sources: ["escrowHowItWorks", "escrowConsiderations", "sawFaq"] },
+] as EvidenceRow[]).map((r, i) => ({ ...r, sortValue: i + 1 }));
+
+/** Buyer-broker agreement terms, in each broker's own words (alphabetical). */
+const TERMS_ROWS: EvidenceRow[] = [
+  {
+    name: "Atom",
+    cells: [`${fmt("atomBrokerPct")} on top if Atom lands the domain; ${T.atomNothingMore.value}`, `${fmt("atomBrokerFee")} one-time fee to start, covering research and broker time`, `${T.atomBrokerTimeline.value}. ${T.atomBrokerFunds.value}`],
+    sources: ["atomBroker"],
+  },
+  {
+    name: "Brannans",
+    cells: [`${fmt("brannansPct")} of the negotiated price if the seller agrees to sell, plus Escrow.com's fees`, `${fmt("brannansDeposit")} ${T.brannansDeposit.value}`, T.brannansTimeline.value],
+    sources: ["brannansBuy"],
+  },
+  {
+    name: "Dynadot",
+    cells: [`${fmt("dynadotBrokerPct")} of a successful sale, ${fmt("dynadotBrokerMin")} minimum`, `${fmt("dynadotBrokerFee")} brokerage fee, non-refundable`, T.dynadotAnon.value],
+    sources: ["dynadotBuyBroker"],
+  },
+  {
+    name: "MediaOptions",
+    cells: [`Typically ${fmt("moBrokerPct")} of the final price on a successful acquisition, ${fmt("moBrokerMin")} minimum; ${T.moFeesVary.value}`, T.moNoUpfront.value, `${T.moTimeline.value}; ${T.moContract.value}`],
+    sources: ["mediaOptionsBuy"],
+  },
+  {
+    name: "Saw.com",
+    cells: [
+      `${fmt("sawBuyer")} of the price, or ${fmt("sawBuyerMin")} if higher, plus the consultative fee; ${T.sawBuyerAuthorized.value}; ${T.sawBuyerTail.value}`,
+      `${fmt("sawBuyerFee")} consultative fee; ${T.sawBuyerInitial.value}`,
+      `Term: ${T.sawBuyerTerm.value}. ${cap(T.sawBuyerApprove.value)}; ${T.sawBuyerPlan.value}. ${T.sawBuyerConflict.value}`,
+    ],
+    sources: ["sawFeeSchedule", "sawTerms"],
+  },
+  {
+    name: "Sedo",
+    cells: [`${fmt("sedoBuyerBrokerPct")} on top of the agreed price, only on a successful brokerage`, T.sedoBrokerFee.value, `${T.sedoAnon.value}; ${T.sedoTransferIncluded.value}`],
+    sources: ["sedoBuyerCost", "sedoBrokerService", "sedoPriceList"],
+  },
+];
 
 /* ------------------------------------------------------------------ pages */
 
@@ -663,7 +886,7 @@ export const ANSWERS: Answer[] = [
         a: `A broker helps when the owner is unknown or not answering, and it hides your identity. It costs more than a listing: Sedo's buyer-side brokerage is ${fmt("sedoBuyerBrokerPct")} on top of the price plus a ${fmt("sedoBuyerBrokerFee")} fee you lose if no deal is reached.`,
       },
     ],
-    related: ["domain-escrow-services-compared", "domain-lease-to-own-and-payment-plans-compared", "which-marketplaces-sell-domain-names", "where-can-i-buy-expired-or-aged-domains"],
+    related: ["domain-escrow-services-compared", "domain-lease-to-own-and-payment-plans-compared", "which-marketplaces-sell-domain-names", "cost-to-buy-a-domain-someone-already-owns"],
     datePublished: ANSWERS_PUBLISHED,
     dateModified: ANSWERS_CHECKED,
   },
@@ -903,6 +1126,199 @@ export const ANSWERS: Answer[] = [
     related: ["domain-escrow-services-compared", "which-marketplaces-sell-domain-names", "how-do-i-buy-a-domain-that-is-already-registered"],
     datePublished: SAW_COMPARE_CHECKED,
     dateModified: SAW_COMPARE_CHECKED,
+  },
+  {
+    slug: "is-a-domain-buyer-broker-worth-it",
+    question: "Is a domain buyer broker worth it?",
+    metaTitle: "Is a Domain Buyer Broker Worth It? Break-Even Math",
+    metaDescription: `On a $10,000 domain a buyer broker must cut the price by ${pctTxt(bEven(BY_EVEN[0], KEY_PRICE).pct)} (${BROKER_NAME[BY_EVEN[0]]}) to ${pctTxt(bEven(BY_EVEN.at(-1)!, KEY_PRICE).pct)} (${BROKER_NAME[BY_EVEN.at(-1)!]}) to cover its fee. Six brokers at five prices.`,
+    pillar: "buy",
+    promptIds: [],
+    checked: SAW_COMPARE_CHECKED,
+    uses: [],
+    derived: [KEY_PRICE, ...BY_EVEN.map((b) => bEven(b, KEY_PRICE).pct)],
+    tableDerived: [...EVEN_NUMS, evenSettled, evenSettledFee, r2(evenSettled + evenSettledFee)],
+    answer: `A buyer broker is worth it only if it cuts the price by more than its fee. Checked ${BROKER_DATE}, on a ${money2(KEY_PRICE)} asking price it must cut at least ${joinAnd(BY_EVEN.map((b) => `${pctTxt(bEven(b, KEY_PRICE).pct)} at ${BROKER_NAME[b]}`))} to come out ahead. No source measures actual broker savings.`,
+    tableHeading: `Buyer broker fees and break-even discounts on a ${money2(KEY_PRICE)} asking price`,
+    tableCaption: `Fees from each broker's own page, checked ${BROKER_DATE} (Saw.com: fee schedule read 9 December 2026; Dynadot and MediaOptions: read 11 December 2026). Sorted by the break-even discount on ${money2(KEY_PRICE)}, smallest first.`,
+    rowHeader: "Broker",
+    rowOrder: `Sorted by the break-even discount on a ${money2(KEY_PRICE)} asking price, smallest first.`,
+    columns: ["Buyer fee, as the broker publishes it", `Fee on ${money2(KEY_PRICE)}`, `Break-even discount on ${money2(KEY_PRICE)}`],
+    rows: WORTH_ROWS,
+    extraTables: WORTH_TABLES,
+    notes: [
+      `How to read it: on a ${money2(KEY_PRICE)} asking price, ${BROKER_NAME[evenExample]} has to settle at ${money2(evenSettled)} or less, because ${money2(evenSettled)} plus its ${money2(evenSettledFee)} fee on that price comes to ${money2(r2(evenSettled + evenSettledFee))}. Settle lower and the buyer comes out ahead; settle higher and paying the asking price directly would have cost less.`,
+      `Minimums weigh most on cheaper names: MediaOptions' ${fmt("moBrokerMin")} minimum is the whole price at ${money2(BROKER_PRICES[0])} and needs a ${pctTxt(bEven("mediaOptions", BROKER_PRICES[1]).pct)} discount at ${money2(BROKER_PRICES[1])}, and Saw.com's ${fmt("sawBuyerMin")} minimum plus its ${fmt("sawBuyerFee")} fee puts its break-even at ${pctTxt(bEven("saw", BROKER_PRICES[0]).pct)} on ${money2(BROKER_PRICES[0])}.`,
+      "These are thresholds, not results: no source measures how far brokers actually bring prices down, so the tables show the discount each fee requires, not a discount any broker achieves.",
+      "A broker also keeps your name out of the approach, which a price table cannot show: Saw.com's brokers contact the owner as Saw.com representing a client, Sedo says you remain anonymous throughout negotiations, and Dynadot keeps your identity anonymous unless you choose otherwise.",
+    ],
+    noteSources: ["sawBuyDomain", "sedoBrokerService"],
+    faqs: [
+      {
+        q: "How much does a buyer's broker cost on a $10,000 domain?",
+        a: `${joinAnd(feeAtKey.map((x) => `${money2(x.fee)} at ${BROKER_NAME[x.b]}`))}, each from the broker's published formula. The buyer pays this on top of the agreed price, and escrow can add more.`,
+      },
+      {
+        q: "Is a broker worth it on a cheap domain?",
+        a: `Minimums make small deals expensive. On a ${money2(BROKER_PRICES[0])} asking price the break-even discount is ${pctTxt(bEven("saw", BROKER_PRICES[0]).pct)} at Saw.com and ${pctTxt(bEven("sedo", BROKER_PRICES[0]).pct)} at Sedo, and MediaOptions' ${fmt("moBrokerMin")} minimum equals the whole price. Dynadot (${pctTxt(bEven("dynadot", BROKER_PRICES[0]).pct)}) and Atom (${pctTxt(bEven("atom", BROKER_PRICES[0]).pct)}) need the smallest discounts there.`,
+      },
+      {
+        q: "Do domain brokers save buyers money?",
+        a: "No source measures it. Brokers publish their fees, not the discounts they win, so this page shows the discount each fee requires. Saw.com says contacting the owner without the buyer's name reduces the risk of price inflation based on the buyer's identity.",
+      },
+      {
+        q: "What is a break-even discount?",
+        a: `The cut below the asking price at which the settled price plus the broker's fee equals the asking price. On ${money2(KEY_PRICE)}, ${BROKER_NAME[evenExample]} must settle at ${money2(evenSettled)} or less, a ${pctTxt(bEven(evenExample, KEY_PRICE).pct)} discount. Any deeper cut leaves the buyer ahead of paying the asking price.`,
+      },
+    ],
+    related: otherBrokerAnswers("is-a-domain-buyer-broker-worth-it"),
+    datePublished: BROKER_GAPS_CHECKED,
+    dateModified: BROKER_GAPS_CHECKED,
+  },
+  {
+    slug: "cost-to-buy-a-domain-someone-already-owns",
+    question: "What does it cost to buy a domain someone already owns?",
+    metaTitle: "Cost to Buy a Domain Someone Owns: Fees Added Up",
+    metaDescription: `A $10,000 domain costs ${money2(COST.noBroker)} through Escrow.com without a broker and up to ${money2(COST.max.total)} with one. Broker fees plus escrow at five price points.`,
+    pillar: "buy",
+    promptIds: [],
+    checked: SAW_COMPARE_CHECKED,
+    uses: [],
+    derived: [KEY_PRICE, COST.minFee.fee, COST.maxFee.fee, COST.saw, COST.escrow, COST.noBroker, COST.max.total],
+    tableDerived: [...COST_NUMS, ...SAW_NUMS, BIG],
+    answer: `You pay the price, the buyer broker's fee and any escrow fee. Checked ${BROKER_DATE}, on a ${money2(KEY_PRICE)} domain the broker fee runs from ${money2(COST.minFee.fee)} at ${BROKER_NAME[COST.minFee.b]} to ${money2(COST.maxFee.fee)} at ${BROKER_NAME[COST.maxFee.b]} (Saw.com ${money2(COST.saw)}), and Escrow.com adds ${money2(COST.escrow)} if the buyer pays it all, so totals run from ${money2(COST.noBroker)} without a broker to ${money2(COST.max.total)}.`,
+    tableHeading: `What a ${money2(KEY_PRICE)} domain costs, by route`,
+    tableCaption: `Price + broker fee + the escrow or closing fee each route states, checked ${BROKER_DATE} (Saw.com: fee schedule read 9 December 2026; Dynadot and MediaOptions: read 11 December 2026). The buyer pays the whole Escrow.com fee here; Escrow.com lets the two sides split it.`,
+    rowHeader: "Route",
+    columns: ["Broker fee", "Escrow or closing", `Total on ${money2(KEY_PRICE)}`],
+    rows: COST_ROWS,
+    extraTables: COST_TABLES,
+    notes: [
+      SAW_SENTENCE,
+      `Escrow.com's standard fee is ${fmt("escrowT1Pct")} (minimum ${fmt("escrowT1Min")}) up to ${fmt("escrowT1Max")} and ${fmt("escrowT2Pct")} (minimum ${fmt("escrowT2Min")}) up to ${fmt("escrowT2Max")}; ${T.escrowWhoPays.value.charAt(0).toLowerCase()}${T.escrowWhoPays.value.slice(1)}. Atom handles escrow itself and Sedo includes its Transfer Service, so their totals add nothing for escrow.`,
+      `Which Saw.com row applies: Saw.com takes the payment itself or closes through Escrow.com or Escrow.domains, and may refer deals above ${fmt("escrowT1Max")} to third-party escrow.`,
+    ],
+    noteSources: ["sawBuyDomain"],
+    faqs: [
+      {
+        q: "Who pays the escrow fee when buying a domain?",
+        a: `The buyer and seller agree: Escrow.com lets the buyer pay all, the seller pay all, or each pay half. Its fee is ${fmt("escrowT1Pct")} (minimum ${fmt("escrowT1Min")}) up to ${fmt("escrowT1Max")} and ${fmt("escrowT2Pct")} (minimum ${fmt("escrowT2Min")}) up to ${fmt("escrowT2Max")}, so ${money2(COST.escrow)} on a ${money2(KEY_PRICE)} domain.`,
+      },
+      {
+        q: "Is Saw.com cheaper than Sedo for buying a domain?",
+        a: `Above ${money2(SAW_VS.sedo)}, yes: Saw.com charges ${fmt("sawBuyer")} plus a ${fmt("sawBuyerFee")} consultative fee (${fmt("sawBuyerMin")} minimum), Sedo ${fmt("sedoBuyerBrokerPct")} plus a ${fmt("sedoBuyerBrokerFee")} fee. Below that price Saw.com's minimum makes it the dearer of the two. Atom and Dynadot charge less than both at every price.`,
+      },
+      {
+        q: "What does a $50,000 domain cost through a broker?",
+        a: `With Escrow.com's ${money2(escrowComFee(BIG))} fee where the route uses it: ${joinAnd(
+          ["Atom", "MediaOptions", "Saw.com (through Escrow.com)", "Brannans", "Sedo"].map((n) => `${money2(routeTotal(at50(n), BIG))} through ${n.replace(" (through Escrow.com)", " with Escrow.com")}`),
+        )}. Dynadot's fee is ${money2(bFee("dynadot", BIG))} before any closing fee.`,
+      },
+      {
+        q: "Does the broker fee include escrow?",
+        a: "At some brokers. Atom says it handles negotiation, escrow, payment and transfer, and Sedo's Transfer Service is included at no charge. Brannans' buyer pays Escrow.com's fees on top, MediaOptions closes through a partner such as Escrow.com, and Saw.com takes payment itself or closes through Escrow.com or Escrow.domains.",
+      },
+    ],
+    related: otherBrokerAnswers("cost-to-buy-a-domain-someone-already-owns"),
+    datePublished: BROKER_GAPS_CHECKED,
+    dateModified: BROKER_GAPS_CHECKED,
+  },
+  {
+    slug: "how-brokers-verify-domain-ownership",
+    question: "How does a domain broker check that the seller owns the domain?",
+    metaTitle: "How Brokers Check a Seller Owns the Domain",
+    metaDescription: `Seven ownership checks from ICANN, Escrow.com and Saw.com: the RDAP record, redacted registrant data, a DNS TXT record, the AuthInfo code and escrow.`,
+    pillar: "buy",
+    promptIds: [],
+    checked: BROKER_GAPS_CHECKED,
+    uses: ["icannWhoisDay", "icannWhoisYear"],
+    answer: `Ownership is checked in layers, from the public record to proof of control. Checked ${VERIFY_DATE}: the RDAP record, which registrars must provide (WHOIS has not been required since ${fmt("icannWhoisDay")} January ${N.icannWhoisYear.n}, except for .com, .name and .post), shows the registrar, dates and status but may redact the registrant; only the registered holder gets the AuthInfo code.`,
+    tableHeading: "Ownership checks, in the order a purchase runs",
+    tableCaption: `Each check from ICANN's policies (read ${VERIFY_DATE}), Escrow.com's domain FAQ (read 3 December 2026) and Saw.com's own pages (site source, 12 December 2026). Sorted by step, in the order a purchase runs.`,
+    rowHeader: "Check",
+    rowOrder: "Sorted by step, in the order a purchase runs.",
+    columns: ["What it shows", "When"],
+    rows: VERIFY_ROWS,
+    steps: {
+      heading: "Checklist",
+      items: [
+        "Read the registration record (RDAP). ICANN requires it to show the registrar, the creation and expiry dates and the status codes; a clientTransferProhibited status makes the registry reject transfers until the registrar removes it.",
+        "Expect the owner's name to be hidden. Where redaction applies, the registrant's name, street, postal code and phone are left out and marked as redacted, so the broker researches the owner; Saw.com says it can do this without disclosing the buyer's identity.",
+        "Get the seller's word in writing. Saw.com's terms make a listing seller warrant that it is the registrant or the registrant's authorized representative, with sole authority to transfer the name.",
+        "Ask for proof of control. For a listing, Saw.com's terms have the seller point the name to Saw.com within five business days, by a link, Saw.com's nameservers or a unique TXT record in the domain's DNS.",
+        "Run your own checks before the transfer. Escrow.com recommends confirming that the seller owns the domain and running lien and trademark searches, and leaves both to the buyer.",
+        "Close so the money waits for the domain. Escrow.com releases the payment once the transfer is verified or the inspection period ends, and the buyer first checks that the registrant data shows them as the owner. Only the registered name holder receives the AuthInfo code.",
+      ],
+    },
+    notes: [
+      `At transfer time the AuthInfo code goes from the registrar to the registered name holder: ICANN's Transfer Policy has the registrar provide it within ${fmt("icannAuthInfoDays")} calendar days of the holder's request where there is no self-service.`,
+      "Escrow.com's domain FAQ puts the ownership check on the buyer, before the transfer, and the registrant check after it, before the payment is released.",
+    ],
+    faqs: [
+      {
+        q: "Can a broker see who owns a domain?",
+        a: "Often not from the public record. ICANN's Registration Data Policy has the registrant's name, street, postal code and phone left out and marked as redacted where redaction applies, while the registrar, dates and status stay visible. Saw.com says its brokers research ownership and contact the owner as Saw.com representing a client.",
+      },
+      {
+        q: "Does escrow check that the seller owns the domain?",
+        a: "Escrow.com recommends that the buyer confirm the seller owns the domain and run lien and trademark searches before the transfer, and says these are services it leaves to the buyer, though some registrars offer them. After the transfer, the buyer checks the registrant data before releasing payment.",
+      },
+      {
+        q: "How does a seller prove they control a domain?",
+        a: "By making a change only the controller can make. Saw.com's terms have a listing seller point the name to Saw.com within five business days, through a link, Saw.com's nameservers or a unique TXT record in the domain's DNS. At transfer, only the registered name holder receives the AuthInfo code.",
+      },
+      {
+        q: "When did RDAP replace WHOIS?",
+        a: `ICANN says all gTLD registries and registrars must provide RDAP, and that as of ${fmt("icannWhoisDay")} January ${N.icannWhoisYear.n} they are no longer required to provide WHOIS, except for .com, .name and .post. RDAP shows the registrar, the creation and expiry dates and the status codes.`,
+      },
+    ],
+    related: otherBrokerAnswers("how-brokers-verify-domain-ownership"),
+    datePublished: BROKER_GAPS_CHECKED,
+    dateModified: BROKER_GAPS_CHECKED,
+  },
+  {
+    slug: "domain-buyer-broker-agreement-terms",
+    question: "What's in a domain buyer-broker agreement?",
+    metaTitle: "Domain Buyer-Broker Agreements: Fees and Terms",
+    metaDescription: `Commission, upfront fee, refund and term at six buyer brokers: Sedo's $99 and Dynadot's $19.99 fees are non-refundable; Saw.com's term runs 120 days.`,
+    pillar: "buy",
+    promptIds: [],
+    checked: SAW_COMPARE_CHECKED,
+    uses: ["sedoBuyerBrokerFee", "dynadotBrokerFee", "sawBuyerTermDays"],
+    answer: `It sets the commission, any upfront fee, how long the broker acts for you and when the fee is owed. Checked ${BROKER_DATE}: Sedo's ${fmt("sedoBuyerBrokerFee")} and Dynadot's ${fmt("dynadotBrokerFee")} upfront fees are non-refundable; Saw.com's terms run ${fmt("sawBuyerTermDays")} days, then month to month, and its commission stays owed for six months after its last contact for you.`,
+    tableHeading: "Buyer-broker terms, in each broker's own words",
+    tableCaption: `Checked ${BROKER_DATE} (Saw.com: fee schedule read 9 December 2026 and terms from its site source, 12 December 2026; Dynadot, MediaOptions and Sedo's broker page: read 11 December 2026). Alphabetical.`,
+    rowHeader: "Broker",
+    columns: ["Commission and when it is owed", "Upfront fee and refund", "Term and other terms"],
+    tableDerived: [KEY_PRICE, bFee("saw", KEY_PRICE)],
+    rows: TERMS_ROWS,
+    notes: [
+      "What to compare before signing: when the commission becomes owed (on a successful sale at Dynadot, MediaOptions and Sedo; at Saw.com, once a seller agrees at a price you authorized), whether the upfront fee comes back if no deal closes (Sedo's and Dynadot's do not), and how long the broker can still claim a commission after the work ends (six months at Saw.com).",
+      `Exclusive terms appear on the seller side: Sedo's seller brokerage uses an exclusive agreement of at least ${fmt("sedoSellerExclusiveMonths")} months.`,
+      `Upfront fees: none at MediaOptions, ${fmt("dynadotBrokerFee")} at Dynadot and at Saw.com (its consultative fee), ${fmt("atomBrokerFee")} at Atom, ${fmt("brannansDeposit")} at Brannans and ${fmt("sedoBuyerBrokerFee")} at Sedo.`,
+    ],
+    noteSources: ["sedoBrokerTerms"],
+    faqs: [
+      {
+        q: "Is a domain broker's upfront fee refundable?",
+        a: `Sedo's ${fmt("sedoBuyerBrokerFee")} service fee and Dynadot's ${fmt("dynadotBrokerFee")} brokerage fee are non-refundable, Sedo's even if no deal is reached. MediaOptions charges no upfront costs. Atom charges a ${fmt("atomBrokerFee")} start fee and says nothing more is owed if it does not land the domain; Brannans takes a ${fmt("brannansDeposit")} deposit.`,
+      },
+      {
+        q: "How long does a buyer-broker agreement last?",
+        a: `Saw.com's buyer broker service runs ${fmt("sawBuyerTermDays")} days or until you have the domain, then renews month to month; you can stop after the ${fmt("sawBuyerTermDays")} days or in any holdover month. Others give typical lengths: two to eight weeks at Atom, two to six at Brannans, 2-8 weeks possible at MediaOptions.`,
+      },
+      {
+        q: "Do I owe the broker's commission if I walk away?",
+        a: `At Saw.com, yes, if a seller agrees at a price you authorized: the commission is owed whether or not you go ahead, and stays owed for six months after Saw.com's last communication for you. Sedo charges its ${fmt("sedoBuyerBrokerPct")} only on a successful brokerage; Dynadot's ${fmt("dynadotBrokerPct")} applies to a successful sale.`,
+      },
+      {
+        q: "What does Saw.com's buyer brokerage cost?",
+        a: `${fmt("sawBuyer")} of the price plus a ${fmt("sawBuyerFee")} consultative fee, or ${fmt("sawBuyerMin")} plus that fee if higher, from its fee schedule: ${money2(bFee("saw", KEY_PRICE))} on ${money2(KEY_PRICE)}. Its terms add that you approve any final purchase agreement and that it tells you if it already represents the owner.`,
+      },
+    ],
+    related: otherBrokerAnswers("domain-buyer-broker-agreement-terms"),
+    datePublished: BROKER_GAPS_CHECKED,
+    dateModified: BROKER_GAPS_CHECKED,
   },
 ];
 
