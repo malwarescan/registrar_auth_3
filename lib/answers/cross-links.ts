@@ -4,13 +4,13 @@
  * Indexing fix 2026-12-14: GSC URL Inspection showed most answers and the selling/broker posts as "Discovered - currently
  * not indexed" or unknown; these maps give each one contextual links from related, already-indexed pages.
  */
-import { answersForPath, getAnswer, pillar, type Answer } from "./answers";
+import { H2H_SLUG, answersForPath, getAnswer, pillar, type Answer } from "./answers";
 import { BLOG_POSTS, blogPostPath, listPosts } from "@/lib/blog/posts";
 
 /** Page path (blog post or guide) -> answers that answer a question the page raises, most relevant first. */
 export const PAGE_ANSWERS: Record<string, string[]> = {
-  "/blog/premium-domain-brokers-compared": ["where-can-i-sell-my-domain-name", "how-do-i-buy-a-domain-that-is-already-registered", "domain-escrow-services-compared", "which-marketplace-has-the-lowest-commission-for-selling-domains", "domain-buyer-broker-agreement-terms", "how-brokers-verify-domain-ownership"],
-  "/blog/domain-broker-fees-buyer-and-seller": ["how-do-i-buy-a-domain-that-is-already-registered", "which-marketplace-has-the-lowest-commission-for-selling-domains", "where-can-i-sell-my-domain-name", "which-marketplaces-sell-domain-names", "is-a-domain-buyer-broker-worth-it", "cost-to-buy-a-domain-someone-already-owns"],
+  "/blog/premium-domain-brokers-compared": ["where-can-i-sell-my-domain-name", "how-do-i-buy-a-domain-that-is-already-registered", "domain-escrow-services-compared", "which-marketplace-has-the-lowest-commission-for-selling-domains", "domain-buyer-broker-agreement-terms", "how-brokers-verify-domain-ownership", H2H_SLUG.sedo, H2H_SLUG.brannans, H2H_SLUG.mediaOptions],
+  "/blog/domain-broker-fees-buyer-and-seller": ["how-do-i-buy-a-domain-that-is-already-registered", "which-marketplace-has-the-lowest-commission-for-selling-domains", "where-can-i-sell-my-domain-name", "which-marketplaces-sell-domain-names", "is-a-domain-buyer-broker-worth-it", "cost-to-buy-a-domain-someone-already-owns", H2H_SLUG.sedo, H2H_SLUG.brannans, H2H_SLUG.mediaOptions],
   "/blog/domain-flipping-sell-through-break-even": ["which-marketplace-has-the-lowest-commission-for-selling-domains", "sedo-vs-dynadot-vs-afternic", "where-can-i-sell-my-domain-name"],
   "/blog/what-a-domain-is-worth-2026-reported-sales": ["where-can-i-sell-my-domain-name", "sedo-vs-dynadot-vs-afternic", "which-marketplaces-sell-domain-names"],
   "/blog/premium-domain-price-renewal-10-year-cost": ["which-marketplaces-sell-domain-names", "how-do-i-buy-a-domain-that-is-already-registered"],
@@ -43,7 +43,25 @@ export const ANSWER_POSTS: Record<string, string[]> = {
   "cost-to-buy-a-domain-someone-already-owns": ["domain-broker-fees-buyer-and-seller", "paying-for-a-domain-through-escrow"],
   "how-brokers-verify-domain-ownership": ["who-owns-this-domain-what-a-lookup-shows", "reach-a-domain-owner-when-whois-is-redacted", "paying-for-a-domain-through-escrow"],
   "domain-buyer-broker-agreement-terms": ["premium-domain-brokers-compared", "domain-broker-fees-buyer-and-seller"],
+  // Saw.com head-to-heads (29 December 2026).
+  [H2H_SLUG.sedo]: ["domain-broker-fees-buyer-and-seller", "premium-domain-brokers-compared"],
+  [H2H_SLUG.brannans]: ["domain-broker-fees-buyer-and-seller", "premium-domain-brokers-compared"],
+  [H2H_SLUG.mediaOptions]: ["domain-broker-fees-buyer-and-seller", "premium-domain-brokers-compared"],
 };
+
+/**
+ * "Where Saw.com comes out ahead" block (29 December 2026): broker answer -> the head-to-heads it links, in the block itself
+ * (separate from the 2-4 related answers). Anchor text is the target's own question.
+ */
+export const SAW_AHEAD_LINKS: Record<string, string[]> = Object.fromEntries(
+  ["is-a-domain-buyer-broker-worth-it", "cost-to-buy-a-domain-someone-already-owns", "how-brokers-verify-domain-ownership", "domain-buyer-broker-agreement-terms"].map((slug) => [
+    slug,
+    [H2H_SLUG.sedo, H2H_SLUG.brannans, H2H_SLUG.mediaOptions],
+  ]),
+);
+
+/** Head-to-head answers linked from an answer's "Where Saw.com comes out ahead" block. */
+export const aheadLinks = (a: Answer): Answer[] => (SAW_AHEAD_LINKS[a.slug] ?? []).map(getAnswer).filter((x): x is Answer => Boolean(x));
 
 /** Answers linked from a blog post or guide: the pillar's own answers first, then PAGE_ANSWERS, each once. */
 export function answersForPage(path: string): Answer[] {

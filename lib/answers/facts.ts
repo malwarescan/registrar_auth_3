@@ -54,7 +54,9 @@ export const BROKERS_READ = "2026-12-11";
 /**
  * Broker answers (29 December 2026): ICANN pages read with a plain curl GET on this date (one redirect followed where
  * icann.org answered 301), raw HTML in citations/tld_hubs/analysis/namemog-broker-gaps-2026-12-29/raw/ (manifest.jsonl,
- * sha256). Escrow.com's domain FAQ comes from the 3 December 2026 capture (namemog-blog-2026-12-03/manifest.jsonl).
+ * sha256). Escrow.com's domain FAQ (escrowConsiderations) was first read on 3 December 2026 (namemog-blog-2026-12-03/manifest.jsonl)
+ * and re-read with one plain curl GET on 29 December 2026: HTTP 200, the quote still matches word for word
+ * (citations/tld_hubs/analysis/namemog-escrow-refresh-2026-12-29/manifest.jsonl, sha256).
  * GoDaddy's broker page answered HTTP 403 to one plain GET on this date and supports no value (not retried).
  */
 export const BROKER_GAPS_CHECKED = "2026-12-29";
@@ -116,6 +118,7 @@ export const SRC = {
   sawBuyDomain: s("https://saw.com/buy-domain", "Saw.com: Buy a domain (confidential acquisition, timeline, escrow and transfer)", 200, SAW_SOURCE_CHECKED),
   sawFaq: s("https://saw.com/faq", "Saw.com: FAQ (payment, escrow partners, payment-plan default)", 200, SAW_SOURCE_CHECKED),
   sawTerms: s("https://saw.com/terms-of-service", "Saw.com: Terms of service (escrow, time-structured transactions)", 200, SAW_SOURCE_CHECKED),
+  sawAppraisals: s("https://saw.com/appraisals", "Saw.com: Free domain appraisal (how the estimate is made)", 200, SAW_SOURCE_CHECKED),
   // Broker answers (29 December 2026). Buyer brokerage pages from the 11 December read (BROKERS_READ).
   dynadotBuyBroker: s("https://www.dynadot.com/help/question/buy-domain-broker-service", "Dynadot help: Buy domain broker service ($19.99 non-refundable fee, 10% commission, $50 minimum)", 200, BROKERS_READ),
   mediaOptionsBuy: s("https://mediaoptions.com/domain-aquisitions/", "MediaOptions: Domain acquisitions (typically 10%, $2,500 minimum, no upfront costs)", 200, BROKERS_READ),
@@ -123,7 +126,7 @@ export const SRC = {
   sedoBrokerTerms: s("https://sedo.com/us/about-us/policies/domain-brokerage-services-terms-and-conditions/", "Sedo: Domain brokerage services terms and conditions (seller exclusivity)", 200, BROKERS_READ),
   escrowConsiderations: s(
     "https://www.escrow.com/support/faqs/are-there-special-escrow-considerations-when-dealing-with-domain-names",
-    "Escrow.com FAQ: Special escrow considerations for domain names (confirm the seller owns the domain)", 200, "2026-12-03"),
+    "Escrow.com FAQ: Special escrow considerations for domain names (confirm the seller owns the domain)", 200, BROKER_GAPS_CHECKED),
   icannRdapPage: s(
     "https://www.icann.org/en/contracted-parties/registry-operators/resources/registration-data-access-protocol",
     "ICANN: Registration Data Access Protocol (RDAP required; WHOIS no longer required from 28 January 2025, except .com, .name and .post)", 200, BROKER_GAPS_CHECKED),
@@ -481,6 +484,15 @@ export const T = {
   sawBuyerApprove: { value: "you approve any final purchase agreement", src: "sawTerms", quote: "You will have the right to approve any final agreement to purchase the domain name on such terms as we have negotiated with the seller." },
   sawBuyerPlan: { value: "on a payment plan the whole commission can be due in the first payment", src: "sawTerms", quote: "and in its entirety in initial payment of any time-structured transaction." },
   sawBuyerConflict: { value: "Saw.com tells you if it already represents the owner or has an interest in the name", src: "sawTerms", quote: "In the event that your selected domain name is one for which we already represent the owner or in which we have any interest, we will inform you of those facts." },
+  // Saw.com head-to-heads (29 December 2026): Saw.com's free appraisal (site source, as data/blog-facts.json sources.sawAppraisals) and
+  // Brannans' anonymous contact and escrow fees, from the brannansBuy page already in the store.
+  sawAppraisal: {
+    value: "Free appraisal from Saw.com's own valuation model, with the reasons listed next to the value",
+    src: "sawAppraisals",
+    quote: "The number comes from SAW.com's own valuation model, which looks at the extension, how many extensions the keyword is registered in, monthly search volume, keyword rank, registration age and registrar, and lists the reasons next to the value.",
+  },
+  brannansAnon: { value: "Brannans finds the owner and makes contact anonymously", src: "brannansBuy", quote: "We find the owner, make contact anonymously, negotiate the price, and close through Escrow.com." },
+  brannansEscrowFees: { value: "the buyer pays Escrow.com's fees on top", src: "brannansBuy", quote: BRANNANS },
   sawResearch: { value: "Saw.com can research ownership and begin outreach without disclosing your identity", src: "sawBuyDomain", quote: "Yes. SAW.com can research ownership and begin outreach without disclosing your identity when confidentiality is appropriate." },
   sawSellerWarranty: {
     value: "A seller listing with Saw.com warrants it is the registrant or the registrant's authorized representative, with sole authority to transfer the name",

@@ -8,7 +8,7 @@ import { TagBadges, tagRowAttrs } from "@/components/tags/TagBadges";
 import { TAG_PLACEMENT_NOTE, cellBadge, tagDef } from "@/lib/tags/tags";
 import { ANSWERS, ANSWERS_PATH, answerBadges, answerPath, answerRowTags, answerSources, answerTagSummaries, getAnswer, pillar } from "@/lib/answers/answers";
 import { SRC, fmtDate } from "@/lib/answers/facts";
-import { postsForAnswer } from "@/lib/answers/cross-links";
+import { aheadLinks, postsForAnswer } from "@/lib/answers/cross-links";
 import { CHECKED_TEXT, answerJsonLd, answerTagMethod, relatedAnswers, rowChecked } from "@/lib/answers/render";
 import { getSiteUrl, jsonLdString, ogBase, searchTitle, SITE_NAME } from "@/lib/site";
 
@@ -44,6 +44,7 @@ export default async function AnswerPage({ params }: PageProps) {
   const up = pillar(a.pillar);
   const related = relatedAnswers(a);
   const posts = postsForAnswer(a);
+  const ahead = aheadLinks(a);
   const rowTags = answerRowTags(a);
   const badges = answerBadges(a);
   const tagSummary = answerTagSummaries(a);
@@ -69,6 +70,9 @@ export default async function AnswerPage({ params }: PageProps) {
         <header className="space-y-3">
           <h1 className="text-2xl font-bold md:text-3xl">{a.question}</h1>
           <p className="text-lg leading-relaxed" data-answer>{a.answer}</p>
+          {a.scoreboard && (
+            <p className="text-base font-semibold" data-scoreboard>{a.scoreboard}</p>
+          )}
           <p className={`text-xs ${muted}`}>
             Checked <time dateTime={a.checked ?? a.dateModified}>{fmtDate(a.checked ?? a.dateModified)}</time> · {SITE_NAME}
           </p>
@@ -87,6 +91,28 @@ export default async function AnswerPage({ params }: PageProps) {
           )}
         </header>
 
+        {a.ahead && (
+          <section className="space-y-2 rounded border border-[#1f7a4d] bg-[#e8f5ee] p-4 text-[#0f3d26]" aria-labelledby="saw-ahead" data-saw-ahead>
+            <h2 id="saw-ahead" className="text-lg font-bold">{a.ahead.heading}</h2>
+            <ul className="list-disc space-y-1 pl-6">
+              {a.ahead.items.map((t) => (
+                <li key={t}>{t}</li>
+              ))}
+            </ul>
+            {ahead.length > 0 && (
+              <p className="text-sm">
+                Head to head:{" "}
+                {ahead.map((x, i) => (
+                  <span key={x.slug}>
+                    {i > 0 && " · "}
+                    <Link href={answerPath(x.slug)} className="font-medium underline">{x.question}</Link>
+                  </span>
+                ))}
+              </p>
+            )}
+          </section>
+        )}
+
         <section className="space-y-3" aria-labelledby="evidence">
           <h2 id="evidence" className={h2}>{a.tableHeading}</h2>
           <div className="overflow-x-auto">
@@ -104,13 +130,13 @@ export default async function AnswerPage({ params }: PageProps) {
               </thead>
               <tbody>
                 {a.rows.map((r, ri) => (
-                  <tr key={r.name} className="border-b border-[var(--outline-variant)] align-top" {...tagRowAttrs(rowTags[ri])}>
+                  <tr key={r.name} className="border-b border-[var(--outline-variant)] align-top" {...tagRowAttrs(rowTags[ri])} {...(r.lower ? { "data-lower-fee": r.lower.name } : {})}>
                     <th scope="row" className="py-2 pr-3 text-left font-medium">
                       {r.name}
                       <TagBadges tags={cellBadge(badges, ri, -1)} />
                     </th>
                     {r.cells.map((c, i) => (
-                      <td key={i} className="break-words py-2 pr-3">
+                      <td key={i} className="break-words py-2 pr-3" {...(r.lower?.cells.includes(i) ? { "data-lower": "" } : {})}>
                         {blankCell(c)}
                         <TagBadges tags={cellBadge(badges, ri, i)} />
                       </td>
