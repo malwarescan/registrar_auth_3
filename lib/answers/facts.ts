@@ -45,6 +45,19 @@ export const SAW_COMPARE_CHECKED = "2026-12-14";
  * (fee:self-brokerage, fee:premium-brokerage). Text extracts with sha256: citations/tld_hubs/analysis/namemog-saw-source-2026-12-16/.
  */
 export const SAW_SOURCE_CHECKED = "2026-12-12";
+/**
+ * Broker pages read with a plain GET on 11 December 2026 for the premium-brokers post (citations/tld_hubs/analysis/
+ * namemog-brokers-2026-12-11/manifest.jsonl, raw HTML + sha256): Dynadot's and MediaOptions' buyer brokerage, Sedo's broker
+ * page (it answered HTTP 503 on 14 December, so its 11 December read is the one used) and Sedo's brokerage terms.
+ */
+export const BROKERS_READ = "2026-12-11";
+/**
+ * Broker answers (29 December 2026): ICANN pages read with a plain curl GET on this date (one redirect followed where
+ * icann.org answered 301), raw HTML in citations/tld_hubs/analysis/namemog-broker-gaps-2026-12-29/raw/ (manifest.jsonl,
+ * sha256). Escrow.com's domain FAQ comes from the 3 December 2026 capture (namemog-blog-2026-12-03/manifest.jsonl).
+ * GoDaddy's broker page answered HTTP 403 to one plain GET on this date and supports no value (not retried).
+ */
+export const BROKER_GAPS_CHECKED = "2026-12-29";
 
 export const SRC = {
   afternicSell: s("https://www.afternic.com/sell-domains", "Afternic: Sell your domains (commission rates, $15 minimum)"),
@@ -103,6 +116,20 @@ export const SRC = {
   sawBuyDomain: s("https://saw.com/buy-domain", "Saw.com: Buy a domain (confidential acquisition, timeline, escrow and transfer)", 200, SAW_SOURCE_CHECKED),
   sawFaq: s("https://saw.com/faq", "Saw.com: FAQ (payment, escrow partners, payment-plan default)", 200, SAW_SOURCE_CHECKED),
   sawTerms: s("https://saw.com/terms-of-service", "Saw.com: Terms of service (escrow, time-structured transactions)", 200, SAW_SOURCE_CHECKED),
+  // Broker answers (29 December 2026). Buyer brokerage pages from the 11 December read (BROKERS_READ).
+  dynadotBuyBroker: s("https://www.dynadot.com/help/question/buy-domain-broker-service", "Dynadot help: Buy domain broker service ($19.99 non-refundable fee, 10% commission, $50 minimum)", 200, BROKERS_READ),
+  mediaOptionsBuy: s("https://mediaoptions.com/domain-aquisitions/", "MediaOptions: Domain acquisitions (typically 10%, $2,500 minimum, no upfront costs)", 200, BROKERS_READ),
+  sedoBrokerService: s("https://sedo.com/us/services/broker-service/", "Sedo: Domain broker service ($99 non-refundable on acceptance, 20% on success)", 200, BROKERS_READ),
+  sedoBrokerTerms: s("https://sedo.com/us/about-us/policies/domain-brokerage-services-terms-and-conditions/", "Sedo: Domain brokerage services terms and conditions (seller exclusivity)", 200, BROKERS_READ),
+  escrowConsiderations: s(
+    "https://www.escrow.com/support/faqs/are-there-special-escrow-considerations-when-dealing-with-domain-names",
+    "Escrow.com FAQ: Special escrow considerations for domain names (confirm the seller owns the domain)", 200, "2026-12-03"),
+  icannRdapPage: s(
+    "https://www.icann.org/en/contracted-parties/registry-operators/resources/registration-data-access-protocol",
+    "ICANN: Registration Data Access Protocol (RDAP required; WHOIS no longer required from 28 January 2025, except .com, .name and .post)", 200, BROKER_GAPS_CHECKED),
+  icannRegDataPolicy: s("https://www.icann.org/en/contracted-parties/consensus-policies/registration-data-policy", "ICANN: Registration Data Policy (sections 9.1 and 9.2: what registration data shows and what may be redacted)", 200, BROKER_GAPS_CHECKED),
+  icannTransferPolicy: s("https://www.icann.org/en/contracted-parties/accredited-registrars/transfer-policy-01-06-2016-en", "ICANN: Transfer Policy (section I.A.5.2: the AuthInfo code goes to the Registered Name Holder)", 200, BROKER_GAPS_CHECKED),
+  icannEppCodes: s("https://www.icann.org/resources/pages/epp-status-codes-2014-06-16-en", "ICANN: EPP status codes, what do they mean and why should I know?", 200, BROKER_GAPS_CHECKED),
 } as const satisfies Record<string, AnswerSource>;
 
 export type SrcId = keyof typeof SRC;
@@ -140,6 +167,16 @@ const SAW_TIMELINE = "Straightforward transactions can complete in a few days, w
 const ATOM_BROKER = "A one-time $64 fee to get started — that covers research and broker time. If we land the domain, we charge 10% on top.";
 const BRANNANS = "If the seller agrees to sell the domain, you pay the negotiated sale price plus a 15% commission and fees at Escrow.com to securely transfer the domain to you.";
 const SEDO_BROKER_TRANSFER = "Once an agreement has been reached through the use of Sedo’s brokerage services , Sedo will automatically help facilitate the transfer of funds and the transfer of the domain name; a 20% commission fee applies.";
+const DD_BROKER = "The $19.99 brokerage fee is non-refundable. Dynadot's commission fee is 10% of a successful sale (with a $50 minimum regardless of the final sale price).";
+const MO_BROKER = "Our fee for a successful sale is typically 10% of the final acquisition price, with a minimum of $2,500.";
+const SAW_BUYER_TERM =
+  "The term of our Buyer Broker service shall continue for an initial period of 120 days or until you have possession and control of the domain name, whichever occurs first. These terms shall extend into a holdover period beyond the initial period which shall automatically renew for successive holdover periods of one month. You may discontinue using our services at the conclusion of the initial period or at any time during the holdover period by notifying us that you no longer desire our services.";
+const ICANN_RDAP =
+  "All gTLD registries and registrars are required to provide RDAP services using the gTLD RDAP Profile , but as of 28 January 2025 they are no longer required to provide WHOIS services (except for .com, .name, and .post).";
+const ICANN_AUTHINFO =
+  "5.2 Registrars must provide the Registered Name Holder with the unique \"AuthInfo\" code and remove the \"ClientTransferProhibited\" within five (5) calendar days of the Registered Name Holder's initial request if the Registrar does not provide facilities for the Registered Name Holder to generate and manage their own unique \"AuthInfo\" code";
+const ESCROW_CONSIDERATIONS =
+  "After the Seller transfers the domain(s), the Buyer should verify the domain registrant information is reflecting their ownership correctly before authorizing the release of the payment. It is also recommended that, prior to transfer, the Buyer confirms that the Seller actually owns the domain(s) as well as performs lien and trademark searches; these are services that Escrow.com does not provide (but some Registrars do).";
 const ICANN_RGP =
   "If deleted, the domain name will enter into a redemption period for 30 days, under which it remains available to restore. If it is not restored, the domain name will enter into PendingDelete status for 5 days.";
 
@@ -248,6 +285,17 @@ export const N = {
   brannansDeposit: { n: 69.99, unit: "$", src: "brannansBuy", quote: "Your $69.99 deposit secures a dedicated domain broker." },
   brannansPct: { n: 15, unit: "%", src: "brannansBuy", quote: BRANNANS },
   sedoBrokerTransferPct: { n: 20, unit: "%", src: "sedoBrokerTransfer", quote: SEDO_BROKER_TRANSFER },
+  // Broker answers (29 December 2026).
+  dynadotBrokerFee: { n: 19.99, unit: "$", src: "dynadotBuyBroker", quote: DD_BROKER },
+  dynadotBrokerPct: { n: 10, unit: "%", src: "dynadotBuyBroker", quote: DD_BROKER },
+  dynadotBrokerMin: { n: 50, unit: "$", src: "dynadotBuyBroker", quote: DD_BROKER },
+  moBrokerPct: { n: 10, unit: "%", src: "mediaOptionsBuy", quote: MO_BROKER },
+  moBrokerMin: { n: 2500, unit: "$", src: "mediaOptionsBuy", quote: MO_BROKER },
+  sawBuyerTermDays: { n: 120, unit: "days", src: "sawTerms", quote: SAW_BUYER_TERM },
+  sedoSellerExclusiveMonths: { n: 6, unit: "count", src: "sedoBrokerTerms", quote: "you will be presented with Exclusive Brokerage Agreement for a minimum period of six (6) months" },
+  icannWhoisDay: { n: 28, unit: "count", src: "icannRdapPage", quote: ICANN_RDAP },
+  icannWhoisYear: { n: 2025, unit: "count", src: "icannRdapPage", quote: ICANN_RDAP },
+  icannAuthInfoDays: { n: 5, unit: "days", src: "icannTransferPolicy", quote: ICANN_AUTHINFO },
 } as const satisfies Record<string, Num>;
 
 export type NumKey = keyof typeof N;
@@ -399,6 +447,87 @@ export const T = {
   atomBrokerTimeline: { value: "Most deals take two to eight weeks", src: "atomBroker", quote: "Most deals take two to eight weeks." },
   brannansFunds: { value: "Escrow.com: Brannans closes through Escrow.com", src: "brannansBuy", quote: "We find the owner, make contact anonymously, negotiate the price, and close through Escrow.com." },
   brannansTimeline: { value: "Typically two to six weeks from first contact to closing", src: "brannansBuy", quote: "The process typically takes two to six weeks from first contact to closing." },
+  // Broker answers (29 December 2026): buyer-broker terms, each in the broker's own words.
+  atomNothingMore: { value: "if Atom does not land the domain, nothing more is owed", src: "atomBroker", quote: "If we land the domain, we charge 10% on top. If we don't land it, you don't pay anything more." },
+  brannansDeposit: { value: "deposit to begin the acquisition, which assigns a dedicated domain name advisor", src: "brannansBuy", quote: "I understand this is a $69.99 deposit to begin the acquisition process. We will assign a dedicated domain name advisor" },
+  dynadotAnon: { value: "Your identity stays anonymous unless you choose otherwise", src: "dynadotBuyBroker", quote: "Your identity will remain anonymous unless you specify otherwise." },
+  moNoUpfront: { value: "None: no upfront costs, and you pay only if the acquisition succeeds", src: "mediaOptionsBuy", quote: "Zero risk, no upfront costs, and only pay for success!" },
+  moFeesVary: { value: "fees may vary, and MediaOptions tailors its service and commission structure to each client", src: "mediaOptionsBuy", quote: "Every acquisition is unique; while fees may vary, we always put forth 110% effort. Our fee for a successful sale is typically 10% of the final acquisition price, with a minimum of $2,500. Often clients request a more incentivized approach to domain buying, and we also have several options for this type of service. Every client has a different set of needs; we will custom-tailor our service and commission structure" },
+  moTimeline: { value: "Acquiring the domain within 2-8 weeks is possible", src: "mediaOptionsBuy", quote: "Acquiring the desired domain name within 2-8 weeks is possible." },
+  moContract: { value: "its domain broker sales contracts are free to use", src: "mediaOptionsBuy", quote: "Protect yourself by leveraging our domain broker sales contracts for free." },
+  moEscrow: { value: "Escrow transaction through a partner such as Escrow.com", src: "mediaOptionsBuy", quote: "Once both parties have signed the agreement, we will initiate an Escrow transaction using a trusted partner, such as Escrow.com" },
+  sedoBrokerFee: {
+    value: "$99 one-time fee when Sedo accepts the request, non-refundable even if no deal is reached; submitting a request is free",
+    src: "sedoBrokerService",
+    quote: "$99: One-time, non-refundable fee upon acceptance of your request 20% commission: Only upon successful domain brokerage Submitting a request is free. Fees only apply once we accept your request.",
+  },
+  sedoAnon: { value: "You remain anonymous throughout negotiations", src: "sedoBrokerService", quote: "You remain anonymous throughout negotiations." },
+  sawBuyerInitial: {
+    value: "the terms describe an initial payment to review the name, research its availability and agree a budget",
+    src: "sawTerms",
+    quote: "we charge an initial payment to review your requested domain name, research its availability, and to consult with you on what we believe may be an appropriate budget for purchasing the domain name.",
+  },
+  sawBuyerTerm: { value: "120 days or until you have the domain, then monthly holdover periods; you can stop after the 120 days or at any time in a holdover month", src: "sawTerms", quote: SAW_BUYER_TERM },
+  sawBuyerTail: {
+    value: "commission stays owed for six months after Saw.com's last communication on your behalf",
+    src: "sawTerms",
+    quote: "Your obligation to pay our commission shall last for six months from the date of our last communication made on your behalf to purchase the domain name(s)",
+  },
+  sawBuyerAuthorized: {
+    value: "owed if a seller agrees at a price you authorized, whether or not you go ahead",
+    src: "sawTerms",
+    quote: "In the event we reach agreement with a seller at a price you have authorized us to accept or advance on your behalf, you will pay us a commission stated in our Fee Schedule, or as we have otherwise agreed, whether or not you proceed with the purchase.",
+  },
+  sawBuyerApprove: { value: "you approve any final purchase agreement", src: "sawTerms", quote: "You will have the right to approve any final agreement to purchase the domain name on such terms as we have negotiated with the seller." },
+  sawBuyerPlan: { value: "on a payment plan the whole commission can be due in the first payment", src: "sawTerms", quote: "and in its entirety in initial payment of any time-structured transaction." },
+  sawBuyerConflict: { value: "Saw.com tells you if it already represents the owner or has an interest in the name", src: "sawTerms", quote: "In the event that your selected domain name is one for which we already represent the owner or in which we have any interest, we will inform you of those facts." },
+  sawResearch: { value: "Saw.com can research ownership and begin outreach without disclosing your identity", src: "sawBuyDomain", quote: "Yes. SAW.com can research ownership and begin outreach without disclosing your identity when confidentiality is appropriate." },
+  sawSellerWarranty: {
+    value: "A seller listing with Saw.com warrants it is the registrant or the registrant's authorized representative, with sole authority to transfer the name",
+    src: "sawTerms",
+    quote: "you represent and warrant to Saw.com and to the buyer (a) you are the registrant of the domain name or an authorized representative of the registrant, in good standing with no liens, obligations, or renewal payments outstanding in relation to the domain name, (b) you have sole and unencumbered authority to transfer the domain name",
+  },
+  sawSellerControl: {
+    value: "Within five business days of listing, the seller points the name to Saw.com by a link, by setting Saw.com's nameservers or by adding a unique TXT record to its DNS; a name that loses these verification mechanisms may be de-listed",
+    src: "sawTerms",
+    quote: "You shall point your listed domain name(s) to our landing page within five business days after adding it to your account by (a) using a specified link to be placed on a parked or third party page upon approval of Saw.com, (b) setting the nameservers to ns1.sawsells.com and ns2.sawsells.com, or (c) adding your unique TXT Files found within your account to the DNS settings for the domain name(s). Failure to maintain these verification mechanisms may result in de-listing of your domain(s).",
+  },
+  sawFundsMove: {
+    value: "Saw.com tells the owner the funds are secured, the domain moves into Saw.com's account, then Saw.com transfers it to the buyer",
+    src: "sawFaq",
+    quote: "Once we receive your payment, we immediately notify the domain owner that funds are secured. After the domain has safely moved into our account, we transfer it to you as quickly as possible.",
+  },
+  escrowConfirmOwner: {
+    value: "Before the transfer, the buyer confirms the seller owns the domain and runs lien and trademark searches; Escrow.com leaves these to the buyer (some registrars offer them)",
+    src: "escrowConsiderations",
+    quote: ESCROW_CONSIDERATIONS,
+  },
+  escrowVerifyAfter: { value: "After the transfer, the buyer checks the registrant data shows them as the owner before releasing payment", src: "escrowConsiderations", quote: ESCROW_CONSIDERATIONS },
+  icannRdapRequired: {
+    value: "Every gTLD registry and registrar must provide RDAP; WHOIS has not been required since 28 January 2025, except for .com, .name and .post",
+    src: "icannRdapPage",
+    quote: ICANN_RDAP,
+  },
+  icannPublished: {
+    value: "The record must show the registrar, the creation and expiry dates and the domain status codes",
+    src: "icannRegDataPolicy",
+    quote: "In responses to RDDS queries, Registrar and Registry Operator MUST Publish the following data elements: 9.1.1.1. Domain Name 9.1.1.2. Registrar URL 9.1.1.3. Creation Date 9.1.1.4. Registry Expiry Date (exception: Registrar MAY Publish) 9.1.1.5. Registrar Registration Expiration Date (exception: Registry Operator MAY Publish) 9.1.1.6. Registrar 9.1.1.7. Registrar IANA ID 9.1.1.8. Registrar Abuse Contact Email 9.1.1.9. Registrar Abuse Contact Phone 9.1.1.10. Domain Status(es)",
+  },
+  icannRedacted: {
+    value: "Where redaction applies, the registrant's name, street, postal code and phone are left out of the record and marked as redacted",
+    src: "icannRegDataPolicy",
+    quote: "Registry Operator and Registrar (a) MUST NOT include the value of the data element in the RDDS output and (b) MUST indicate that the value is redacted. 9.2.2.1. Where Registry Operator or Registrar applies the requirements in Section 9.2.1, it MUST Redact the values for the following data elements subject to the exceptions outlined in the following subsections: 9.2.2.1.1. Registry Domain ID 9.2.2.1.2. Registry Registrant ID 9.2.2.1.3. Registrant Name 9.2.2.1.4. Registrant Street 9.2.2.1.5. Registrant Postal Code 9.2.2.1.6. Registrant Phone",
+  },
+  icannTransferLock: {
+    value: "The clientTransferProhibited status makes the registry reject transfer requests until the registrar removes it",
+    src: "icannEppCodes",
+    quote: "This status code tells your domain's registry to reject requests to transfer the domain from your current registrar to another. This status indicates that it is not possible to transfer the domain name registration, which will help prevent unauthorized transfers resulting from hijacking and/or fraud. If you do want to transfer your domain, you must first contact your registrar and request that they remove this status code.",
+  },
+  icannAuthInfo: {
+    value: "The registrar gives the unique AuthInfo code to the registered name holder, within 5 calendar days of the request where there is no self-service",
+    src: "icannTransferPolicy",
+    quote: ICANN_AUTHINFO,
+  },
   googleExpiredAbuse: {
     value: "Buying an expired domain mainly to rank low-value content on its old reputation is expired domain abuse",
     src: "googleSpam",
