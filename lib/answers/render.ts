@@ -3,6 +3,7 @@ import { mentionsIn } from "@/lib/entities";
 import { getSiteUrl, ORG_ID, WEBSITE_ID, OG_IMAGE } from "@/lib/site";
 import { ANSWERS, ANSWERS_PATH, PILLARS, answerBadges, answerPath, answerRowTags, answerSources, answerTagSummaries, answersForPillar, getAnswer, pillar, type Answer } from "./answers";
 import { SRC, fmtDate, type SrcId } from "./facts";
+import { aheadLinks } from "./cross-links";
 import { LOWEST_LISTING_PCT } from "@/lib/tags/marketplace";
 import { TAG_DEFS, TAG_PLACEMENT_NOTE, cellBadge, tagsAsText, type TagSlug } from "@/lib/tags/tags";
 
@@ -146,8 +147,16 @@ export function answerToMarkdown(a: Answer): string {
     `# ${a.question}`,
     `Source: ${site}${answerPath(a.slug)} · Updated ${fmtDate(a.dateModified)}`,
     a.answer,
+    ...(a.scoreboard ? [`**${a.scoreboard}**`] : []),
     `Full comparison: [${up.title}](${site}${up.href})`,
     ...(a.seeAlso ? [`Broker comparison: [${a.seeAlso.label}](${site}${a.seeAlso.href})`] : []),
+    ...(a.ahead
+      ? [
+          `## ${a.ahead.heading}\n\n${a.ahead.items.map((t) => `- ${t}`).join("\n")}${
+            aheadLinks(a).length ? `\n\nHead to head: ${aheadLinks(a).map((x) => `[${x.question}](${site}${answerPath(x.slug)}.md)`).join(" · ")}` : ""
+          }`,
+        ]
+      : []),
     `## ${a.tableHeading}`,
     `*${a.tableCaption}*`,
     [
@@ -155,7 +164,7 @@ export function answerToMarkdown(a: Answer): string {
       `| ${cols.map(() => "---").join(" | ")} |`,
       ...a.rows.map(
         (r, i) =>
-          `| ${[r.name + tagsAsText(cellBadge(answerBadges(a), i, -1)), ...r.cells.map((c, j) => blankCell(c) + tagsAsText(cellBadge(answerBadges(a), i, j))), fmtDate(rowChecked(r.sources)), r.sources.map((s) => `[${SRC[s].label}](${SRC[s].url})`).join("; ")].map(cell).join(" | ")} |`,
+          `| ${[r.name + tagsAsText(cellBadge(answerBadges(a), i, -1)), ...r.cells.map((c, j) => (r.lower?.cells.includes(j) ? `**${blankCell(c)}**` : blankCell(c)) + tagsAsText(cellBadge(answerBadges(a), i, j))), fmtDate(rowChecked(r.sources)), r.sources.map((s) => `[${SRC[s].label}](${SRC[s].url})`).join("; ")].map(cell).join(" | ")} |`,
       ),
     ].join("\n"),
     ...(a.extraTables ?? []).map((x) =>

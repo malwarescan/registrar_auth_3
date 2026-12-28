@@ -1398,5 +1398,7 @@
  "Is a domain buyer broker worth it?": "Vale a pena contratar um corretor de compra de domínios?",
  "What does it cost to buy a domain someone already owns?": "Quanto custa comprar um domínio que já pertence a outra pessoa?",
  "How does a domain broker check that the seller owns the domain?": "Como um corretor de domínios confirma que o vendedor é o dono do domínio?",
- "What's in a domain buyer-broker agreement?": "O que contém um contrato com um corretor de compra de domínios?"
+ "What's in a domain buyer-broker agreement?": "O que contém um contrato com um corretor de compra de domínios?",
+ "Comparing {n0} with {n1}": "Comparar {n0} com {n1}",
+ "{n0} vs {n1}: buyer broker fees compared": "{n0} vs {n1}: taxas de corretor de compra comparadas"
 }
