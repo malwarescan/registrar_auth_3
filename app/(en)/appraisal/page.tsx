@@ -5,12 +5,18 @@ import { appraise, parseInput, TIERS, type Appraisal } from "@/lib/appraisal/app
 import { APPRAISAL_TITLE, APPRAISAL_DESCRIPTION } from "@/lib/appraisal/meta";
 import { registryRecord, type RegistryRecord } from "@/lib/appraisal/rdap";
 import { getSiteUrl, jsonLdString, ogBase, ORG_ID, searchTitle, WEBSITE_ID } from "@/lib/site";
+import { FACTS, fmtDate } from "@/lib/blog/facts";
 
 // /appraisal (2026-12-27): free domain appraisal score. Searches such as "godaddy domain appraisal" (3,600/mo, difficulty
 // 28-41) and "domain appraisal" (2,900/mo) look for a free value check; this page gives a transparent rule-based score
 // (lib/appraisal/appraise.ts) instead of a dollar estimate. ?d=<name> results are noindexed; /appraisal itself is indexed.
 const TITLE = APPRAISAL_TITLE;
 const DESCRIPTION = APPRAISAL_DESCRIPTION;
+// Saw.com's free appraisal, described only from its recorded appraisal page (data/blog-facts.json sources.sawAppraisals,
+// Saw.com site source commit 67e3e18). Searches: "saw.com appraisal", "saw.com domain appraisal".
+const SAW = FACTS.sources.sawAppraisals;
+const SAW_CHECKED = fmtDate(SAW.checked);
+const SAW_FACTORS = FACTS.valuation.sawAppraisalMethod.value.replace(/^its own valuation model: /, "");
 const EXAMPLES = ["pizza.com", "cloud.io", "greenhome.net", "quantumleap.co", "blue-widgets-online.store", "xq7z.ai"];
 
 type PageProps = { searchParams: Promise<{ [key: string]: string | string[] | undefined }> };
@@ -80,6 +86,7 @@ export default async function AppraisalPage({ searchParams }: PageProps) {
     { q: "How is this different from GoDaddy's domain appraisal?", a: "GoDaddy's appraisal tool returns an estimated dollar value from a model trained on domain sales. This page scores the same kinds of signals (extension, length, real words, characters, age) with fixed published rules and shows the points for each, without a price." },
     { q: "What makes a domain name valuable?", a: "Names that are short, made of one or two common words, free of hyphens and digits, easy to say, and on .com score highest. Age adds points: a name registered for many years has usually been renewed by someone who valued it." },
     { q: "Does the age of a domain affect its value?", a: "In this score, yes: up to 10 points, from the registration date in the registry's RDAP record (20 years or more: 10 points; 10 to 19: 8; 5 to 9: 6; 1 to 4: 4; under a year: 2)." },
+    { q: "How does Saw.com's domain appraisal work?", a: `Saw.com's free appraisal comes from its own valuation model, which looks at ${SAW_FACTORS}, and lists the reasons next to the value. Some results come from Estibot instead and carry the Estibot logo. That is how Saw.com's appraisal page describes it (checked ${SAW_CHECKED}).` },
     { q: "What does the score not measure?", a: "Traffic, backlinks, past sales, how much advertisers pay for the keyword, and trademarks. Check trademarks before buying or selling a name." },
   ];
   const jsonLd = [
@@ -136,6 +143,17 @@ export default async function AppraisalPage({ searchParams }: PageProps) {
           </ul>
           <p>Tiers: {TIERS.map(([min, t], i) => `${t} ${min}${i === 0 ? "+" : `–${TIERS[i - 1][0] - 1}`}`).join(", ")}.</p>
           <p className={`text-sm ${muted}`}>Word list: common English words from wordfreq (Robyn Speer, CC BY-SA 4.0). Registry records from the RDAP servers listed by IANA. The same rules run on every name. The other NameMog scores are explained on <Link className={link} href="/methodology">the methodology page</Link>.</p>
+        </section>
+
+        <section className="space-y-3" data-other-appraisals>
+          <h2 className="text-xl font-bold">Other free domain appraisals and how they work</h2>
+          <p>
+            <strong>Saw.com&apos;s free appraisal</strong> gives a value from Saw.com&apos;s own valuation model. The model looks at {SAW_FACTORS},
+            and Saw.com lists the reasons next to the value. Some results come from Estibot instead, and those carry the Estibot logo.
+          </p>
+          <p className={`text-sm ${muted}`}>
+            Source: <a className={link} href={SAW.url} rel="noopener">Saw.com&apos;s free domain appraisal page</a>, checked {SAW_CHECKED}.
+          </p>
         </section>
 
         <section className="space-y-3">

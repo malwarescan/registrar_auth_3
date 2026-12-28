@@ -5,6 +5,8 @@ import { appraise, segment, parseInput, lengthPoints, agePoints, tldPoints, tier
 import { APPRAISAL_DESCRIPTION as DESCRIPTION, APPRAISAL_TITLE } from "@/lib/appraisal/meta";
 import { fullSearchTitle, META_DESCRIPTION_RANGE, TITLE_MAX } from "@/lib/site";
 import rdap from "@/data/rdap-dns.json";
+import { FACTS } from "@/lib/blog/facts";
+import { readFileSync } from "node:fs";
 
 const now = new Date("2026-12-27T00:00:00Z");
 for (const d of ["pizza.com", "cloud.io", "greenhome.net", "blue-widgets-online.store", "xq7z.ai", "123.com", "ibm.com"]) {
@@ -37,4 +39,14 @@ for (const u of Object.values((rdap as { servers: Record<string, string> }).serv
 assert.ok(fullSearchTitle(APPRAISAL_TITLE).length <= TITLE_MAX);
 assert.ok(DESCRIPTION.length >= META_DESCRIPTION_RANGE[0] && DESCRIPTION.length <= META_DESCRIPTION_RANGE[1], `description ${DESCRIPTION.length}`);
 assert.doesNotMatch(DESCRIPTION, /\bbest\b/i);
+// Saw.com appraisal section and FAQ (2026-12-28): every claim is in the recorded saw.com/appraisals quote.
+const sawQuote = FACTS.sources.sawAppraisals.quote;
+assert.equal(FACTS.sources.sawAppraisals.url, "https://saw.com/appraisals");
+const factors = FACTS.valuation.sawAppraisalMethod.value.replace(/^its own valuation model: /, "");
+assert.ok(sawQuote.includes(`looks at ${factors}`), "factors match the quote");
+for (const claim of ["own valuation model", "lists the reasons next to the value", "Some results come from Estibot instead", "carry the Estibot logo"]) assert.ok(sawQuote.includes(claim), claim);
+const page = readFileSync("app/(en)/appraisal/page.tsx", "utf8");
+assert.match(page, /How does Saw\.com's domain appraisal work\?/);
+assert.match(page, /Other free domain appraisals and how they work/);
+assert.doesNotMatch(page, /\bbest\b/i);
 console.log("qa:appraisal OK");

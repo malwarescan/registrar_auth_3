@@ -620,7 +620,7 @@ export const ANSWERS: Answer[] = [
       {
         name: "Saw.com buyer-side brokerage",
         cells: [`${fmt("sawBuyer")} of the price plus a ${fmt("sawBuyerFee")} consultative fee, or ${fmt("sawBuyerMin")} plus that fee if higher`, "Buyer"],
-        sources: ["sawFeeSchedule"],
+        sources: ["sawFeeSchedule", "sawBuyDomain", "sawFaq"],
       },
       {
         name: "Sedo buyer-side brokerage",
@@ -646,6 +646,8 @@ export const ANSWERS: Answer[] = [
     notes: [
       `If the domain is listed, buy through that marketplace: on Sedo's standard marketplace the buyer pays the agreed price and nothing more, apart from a ${fmt("sedoExpressPct")} express payment fee over ${fmt("sedoExpressOver")} USD/EUR/GBP by card, PayPal or Alipay.`,
       `If it is not listed, a private deal through Escrow.com costs ${fmt("escrowT1Pct")} (minimum ${fmt("escrowT1Min")}) up to ${fmt("escrowT1Max")}, and the two sides choose who pays. A broker approach costs more: Sedo's is ${fmt("sedoBuyerBrokerPct")} plus ${fmt("sedoBuyerBrokerFee")}.`,
+      // Saw.com's buyer-side brokerage, from its own site source (sawBuyDomain, sawFaq; commit 67e3e18, checked 12 December 2026).
+      `What a buyer's broker does, as Saw.com describes its service: it can research ownership and begin outreach without disclosing your identity, and its brokers typically contact the owner as Saw.com representing a client. Straightforward deals can complete in a few days; most professional acquisitions take about one to four weeks. Payment goes through Saw.com, or the deal closes through Escrow.com or Escrow.domains, which Saw.com describes as insured and bonded escrow companies based in the United States (Saw.com's buy-a-domain page and FAQ, in the Saw.com row's sources with the date checked).`,
     ],
     faqs: [
       {
