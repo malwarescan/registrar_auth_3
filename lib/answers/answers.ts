@@ -1138,7 +1138,7 @@ export const ANSWERS: Answer[] = [
     uses: [],
     derived: [KEY_PRICE, ...BY_EVEN.map((b) => bEven(b, KEY_PRICE).pct)],
     tableDerived: [...EVEN_NUMS, evenSettled, evenSettledFee, r2(evenSettled + evenSettledFee)],
-    answer: `A buyer broker is worth it only if it cuts the price by more than its fee. Checked ${BROKER_DATE}, on a ${money2(KEY_PRICE)} asking price it must cut at least ${joinAnd(BY_EVEN.map((b) => `${pctTxt(bEven(b, KEY_PRICE).pct)} at ${BROKER_NAME[b]}`))} to come out ahead. No source measures actual broker savings.`,
+    answer: `A buyer broker is worth it only if it cuts the price by more than its fee. Checked ${BROKER_DATE}, on a ${money2(KEY_PRICE)} asking price it must cut at least ${joinAnd(BY_EVEN.map((b) => `${pctTxt(bEven(b, KEY_PRICE).pct)} at ${BROKER_NAME[b]}`))} to come out ahead.`,
     tableHeading: `Buyer broker fees and break-even discounts on a ${money2(KEY_PRICE)} asking price`,
     tableCaption: `Fees from each broker's own page, checked ${BROKER_DATE} (Saw.com: fee schedule read 9 December 2026; Dynadot and MediaOptions: read 11 December 2026). Sorted by the break-even discount on ${money2(KEY_PRICE)}, smallest first.`,
     rowHeader: "Broker",
@@ -1149,7 +1149,7 @@ export const ANSWERS: Answer[] = [
     notes: [
       `How to read it: on a ${money2(KEY_PRICE)} asking price, ${BROKER_NAME[evenExample]} has to settle at ${money2(evenSettled)} or less, because ${money2(evenSettled)} plus its ${money2(evenSettledFee)} fee on that price comes to ${money2(r2(evenSettled + evenSettledFee))}. Settle lower and the buyer comes out ahead; settle higher and paying the asking price directly would have cost less.`,
       `Minimums weigh most on cheaper names: MediaOptions' ${fmt("moBrokerMin")} minimum is the whole price at ${money2(BROKER_PRICES[0])} and needs a ${pctTxt(bEven("mediaOptions", BROKER_PRICES[1]).pct)} discount at ${money2(BROKER_PRICES[1])}, and Saw.com's ${fmt("sawBuyerMin")} minimum plus its ${fmt("sawBuyerFee")} fee puts its break-even at ${pctTxt(bEven("saw", BROKER_PRICES[0]).pct)} on ${money2(BROKER_PRICES[0])}.`,
-      "These are thresholds, not results: no source measures how far brokers actually bring prices down, so the tables show the discount each fee requires, not a discount any broker achieves.",
+      "These are thresholds: each figure is the discount a broker's fee requires before the buyer comes out ahead of paying the asking price.",
       "A broker also keeps your name out of the approach, which a price table cannot show: Saw.com's brokers contact the owner as Saw.com representing a client, Sedo says you remain anonymous throughout negotiations, and Dynadot keeps your identity anonymous unless you choose otherwise.",
     ],
     noteSources: ["sawBuyDomain", "sedoBrokerService"],
@@ -1164,7 +1164,7 @@ export const ANSWERS: Answer[] = [
       },
       {
         q: "Do domain brokers save buyers money?",
-        a: "No source measures it. Brokers publish their fees, not the discounts they win, so this page shows the discount each fee requires. Saw.com says contacting the owner without the buyer's name reduces the risk of price inflation based on the buyer's identity.",
+        a: "A broker saves the buyer money when it settles the price further below the asking price than the break-even discount in the tables above. Saw.com says contacting the owner without the buyer's name reduces the risk of price inflation based on the buyer's identity.",
       },
       {
         q: "What is a break-even discount?",
