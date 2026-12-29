@@ -58,6 +58,8 @@ export const MARKET_LINKS: Situation[] = [
   { situation: "Comparing Saw.com with Sedo", href: "/answers/saw-com-vs-sedo-buyer-broker-fees", label: "Saw.com vs Sedo: buyer broker fees compared" },
   { situation: "Comparing Saw.com with Brannans", href: "/answers/saw-com-vs-brannans-buyer-broker-fees", label: "Saw.com vs Brannans: buyer broker fees compared" },
   { situation: "Comparing Saw.com with MediaOptions", href: "/answers/saw-com-vs-mediaoptions-buyer-broker-fees", label: "Saw.com vs MediaOptions: buyer broker fees compared" },
+  { situation: "Comparing Saw.com with GoDaddy", href: "/answers/saw-com-vs-godaddy-domain-broker-fees", label: "Saw.com vs GoDaddy: buyer broker fees compared" },
+  { situation: "Comparing broker and marketplace fees", href: "/answers/domain-broker-and-marketplace-fees-compared", label: "How do domain broker and marketplace fees compare?" },
   { situation: "Shopping listed names", href: "/answers/which-marketplaces-sell-domain-names", label: "Which marketplaces sell domain names?" },
   { situation: "Buying an expired or aged name", href: "/answers/where-can-i-buy-expired-or-aged-domains", label: "Where can I buy expired or aged domains?" },
   { situation: "The owner is hidden in WHOIS", href: "/blog/reach-a-domain-owner-when-whois-is-redacted", label: "How to reach a domain owner when WHOIS is redacted" },

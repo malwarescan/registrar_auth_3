@@ -13,6 +13,13 @@ export const buyerCost = {
   brannans: (p: number) => round2(K.brannansBuyer.deposit + (p * K.brannansBuyer.pct) / 100),
 };
 
+/**
+ * GoDaddy's Domain Broker Service (rendered-page capture, 29 December 2026): $99.99 per domain plus 20% of the sale price.
+ * Kept out of buyerCost so the six-broker tables on the broker post and answers keep their rows; used by the Saw.com vs GoDaddy
+ * head-to-head and the broker and marketplace fee comparison.
+ */
+export const godaddyBuyerCost = (p: number) => round2(K.godaddyBuyer.fee + (p * K.godaddyBuyer.pct) / 100);
+
 /** What a seller pays a broker out of the sale price. */
 export const sellerCost = {
   saw: (p: number) => round2(Math.max((p * K.sawSeller.pct) / 100, K.sawSeller.minCommission)),

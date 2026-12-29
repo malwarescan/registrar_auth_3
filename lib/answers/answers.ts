@@ -5,9 +5,9 @@
  * sentence may only use the numbers its `uses` list names (plus `derived` values computed here from them).
  * Rows are alphabetical. NameSilo (the operator) gets the same rule as everyone else, Not-verified cells included.
  */
-import { N, NOT_VERIFIED, SRC, T, ANSWERS_CHECKED, ANSWERS_PUBLISHED, BROKER_GAPS_CHECKED, SAW_COMPARE_CHECKED, SAW_SOURCE_CHECKED, fmt, fmtDate, type NumKey, type SrcId } from "./facts";
+import { N, NOT_VERIFIED, SRC, T, ANSWERS_CHECKED, ANSWERS_PUBLISHED, BROKER_GAPS_CHECKED, RENDERED_CHECKED, SAW_COMPARE_CHECKED, SAW_SOURCE_CHECKED, fmt, fmtDate, type NumKey, type SrcId } from "./facts";
 import { alwaysBelow, assertBrokerInputsAgree, breakEven, crossings } from "./broker-math";
-import { buyerCost, cheaperThanSawBelow, minimumCeiling, sawBelowMediaOptionsMinimum } from "@/lib/blog/brokers";
+import { buyerCost, cheaperThanSawBelow, godaddyBuyerCost, minimumCeiling, sawBelowMediaOptionsMinimum } from "@/lib/blog/brokers";
 import { FACTS } from "@/lib/blog/facts";
 import { LOWEST_LISTING_PCT, MARKETPLACES as MP, combined } from "@/lib/tags/marketplace";
 import { computeTags, planBadges, tagSummaries, type BadgePlan, type TagCols, type TagInput, type TagSlug } from "@/lib/tags/tags";
@@ -459,13 +459,17 @@ const SAW_VS = (() => {
   const sedo = cheaperThanSawBelow(B.sedoBuyer.serviceFee, B.sedoBuyer.pct);
   const brannans = cheaperThanSawBelow(B.brannansBuyer.deposit, B.brannansBuyer.pct);
   const mo = sawBelowMediaOptionsMinimum();
-  const one = (b: BrokerId, at: number) => {
-    const x = crossings(buyerCost.saw, buyerCost[b]);
+  // GoDaddy's Domain Broker Service (rendered-page capture, 29 December 2026): $99.99 per domain plus 20%.
+  const godaddy = cheaperThanSawBelow(B.godaddyBuyer.fee, B.godaddyBuyer.pct);
+  const one = (b: string, fee: (p: number) => number, at: number) => {
+    const x = crossings(buyerCost.saw, fee);
     if (x.length !== 1 || Math.abs(x[0] - at) > 0.05) throw new Error(`Saw.com vs ${b}: expected one crossing at ${at}, scan found ${x.join(", ")}`);
   };
-  one("sedo", sedo);
-  one("brannans", brannans);
-  one("mediaOptions", mo);
+  one("sedo", buyerCost.sedo, sedo);
+  one("brannans", buyerCost.brannans, brannans);
+  one("mediaOptions", buyerCost.mediaOptions, mo);
+  one("godaddy", godaddyBuyerCost, godaddy);
+  if (!(buyerCost.saw(godaddy + 1) < godaddyBuyerCost(godaddy + 1) && !(buyerCost.saw(godaddy - 1) < godaddyBuyerCost(godaddy - 1)))) throw new Error("Saw.com vs GoDaddy direction changed");
   // Direction on each side of each crossing.
   const lower = (b: BrokerId, p: number) => buyerCost.saw(p) < buyerCost[b](p);
   if (!(lower("sedo", sedo + 1) && !lower("sedo", sedo - 1))) throw new Error("Saw.com vs Sedo direction changed");
@@ -474,8 +478,9 @@ const SAW_VS = (() => {
   for (const b of ["atom", "dynadot"] as const) {
     if (!alwaysBelow(buyerCost[b], buyerCost.saw)) throw new Error(`${b} is no longer below Saw.com at every price`);
     if (!alwaysBelow(buyerCost[b], buyerCost.sedo)) throw new Error(`${b} is no longer below Sedo at every price`);
+    if (!alwaysBelow(buyerCost[b], godaddyBuyerCost)) throw new Error(`${b} is no longer below GoDaddy at every price`);
   }
-  return { sedo, brannans, mo };
+  return { sedo, brannans, mo, godaddy };
 })();
 /* What Saw.com's buyer fee pays for (29 December 2026), in Saw.com's own words: buy-a-domain page, FAQ and About page (site source 67e3e18). */
 const SAW_TRACK = `Saw.com reports more than ${N.sawYears.n} years of domain brokerage experience, more than $${N.sawSalesMillions.n} million in domain sales, a record domain sale of $${N.sawRecordMillions.n} million and more than ${N.sawClients.n.toLocaleString("en-US")} satisfied clients`;
@@ -510,28 +515,35 @@ const BIG = 50000;
 
 /** Prices the head-to-head tables show (inputs, not valuations). */
 export const H2H_PRICES = [2500, 5000, 10000, 25000, 50000, 100000] as const;
-type H2HId = "sedo" | "brannans" | "mediaOptions";
+type H2HId = "sedo" | "brannans" | "mediaOptions" | "godaddy";
 export const H2H_SLUG: Record<H2HId, string> = {
   sedo: "saw-com-vs-sedo-buyer-broker-fees",
   brannans: "saw-com-vs-brannans-buyer-broker-fees",
   mediaOptions: "saw-com-vs-mediaoptions-buyer-broker-fees",
+  godaddy: "saw-com-vs-godaddy-domain-broker-fees",
 };
+/** The broker and marketplace fee comparison (29 December 2026). */
+export const FEES_COMPARED_SLUG = "domain-broker-and-marketplace-fees-compared";
+const H2H_NAME: Record<H2HId, string> = { sedo: "Sedo", brannans: "Brannans", mediaOptions: "MediaOptions", godaddy: "GoDaddy" };
+/** GoDaddy is not one of the six brokers in buyerCost (its fee comes from godaddyBuyerCost). */
+const h2hCost = (b: H2HId): ((p: number) => number) => (b === "godaddy" ? godaddyBuyerCost : buyerCost[b]);
 /** The side of the crossing on which Saw.com's fee is lower (crossings from SAW_VS, whose price scan fails the build if one moves). */
 const H2H_SIDE: Record<H2HId, { at: number; sawLower: "above" | "below" }> = {
   sedo: { at: SAW_VS.sedo, sawLower: "above" },
   brannans: { at: SAW_VS.brannans, sawLower: "above" },
   mediaOptions: { at: SAW_VS.mo, sawLower: "below" },
+  godaddy: { at: SAW_VS.godaddy, sawLower: "above" },
 };
 /** The price from which Saw.com's percentage, not its minimum, sets its fee. */
 const SAW_CEILING = minimumCeiling(FACTS.brokers.sawBuyer.minCommission, FACTS.brokers.sawBuyer.pct);
 const poss = (name: string) => (name.endsWith("s") ? `${name}'` : `${name}'s`);
-const H2H_FEE_SRC: Record<H2HId, SrcId> = { sedo: "sedoBuyerCost", brannans: "brannansBuy", mediaOptions: "mediaOptionsBuy" };
+const H2H_FEE_SRC: Record<H2HId, SrcId> = { sedo: "sedoBuyerCost", brannans: "brannansBuy", mediaOptions: "mediaOptionsBuy", godaddy: "godaddyBrokerService" };
 function h2h(b: H2HId) {
-  const other = BROKER_NAME[b];
+  const other = H2H_NAME[b];
   const { at, sawLower: side } = H2H_SIDE[b];
   const rows = H2H_PRICES.map((p) => {
     const saw = bFee("saw", p);
-    const fee = bFee(b, p);
+    const fee = h2hCost(b)(p);
     const sawLower = saw < fee;
     // Build guard: every row's lower fee must sit on the side of the crossing the page states.
     if (saw === fee || sawLower !== (side === "above" ? p > at : p < at))
@@ -555,15 +567,18 @@ function h2h(b: H2HId) {
     lower: { name: r.lower, cells: [r.lower === "Saw.com" ? 0 : 1, 3] },
   }));
   // Atom and Dynadot stay on the page: name each that is lower than both brokers at every price (checked, not assumed).
-  const belowBoth = (["atom", "dynadot"] as const).filter((x) => alwaysBelow(buyerCost[x], buyerCost.saw) && alwaysBelow(buyerCost[x], buyerCost[b]));
+  const belowBoth = (["atom", "dynadot"] as const).filter((x) => alwaysBelow(buyerCost[x], buyerCost.saw) && alwaysBelow(buyerCost[x], h2hCost(b)));
   const belowSaw = (["atom", "dynadot"] as const).filter((x) => alwaysBelow(buyerCost[x], buyerCost.saw));
+  // GoDaddy is not one of the six brokers in the full cost comparison, so its note names the comparison it shares with them.
+  const lead = b === "godaddy" ? "Of the other buyer brokers in the broker and marketplace fee comparison," : "Of the six buyer brokers in the full cost comparison,";
   const atomNote =
     belowBoth.length === 2
-      ? `Of the six buyer brokers in the full cost comparison, ${SAW_COVERS_PAIR("Atom and Dynadot", `publish fees lower than both Saw.com's and ${poss(other)} at every price`)}`
-      : `Of the six buyer brokers in the full cost comparison, ${SAW_COVERS_PAIR(joinAnd(belowSaw.map((x) => BROKER_NAME[x])), "publish fees lower than Saw.com's at every price")}`;
+      ? `${lead} ${SAW_COVERS_PAIR("Atom and Dynadot", `publish fees lower than both Saw.com's and ${poss(other)} at every price`)}`
+      : `${lead} ${SAW_COVERS_PAIR(joinAnd(belowSaw.map((x) => BROKER_NAME[x])), "publish fees lower than Saw.com's at every price")}`;
   return { b, other, at, rows, at$, key, wins, n, scoreboard, evidence, atomNote, nums: [...rows.flatMap((r) => [r.p, r.saw, r.fee, r.diff]), wins, n, otherAt.length, at] };
 }
 const H2H_SEDO = h2h("sedo");
+const H2H_GODADDY = h2h("godaddy");
 const H2H_BRANNANS = h2h("brannans");
 const H2H_MO = h2h("mediaOptions");
 /** Saw.com's fee stays this much below Brannans' once both percentages apply (same 15% rate; Brannans' deposit vs Saw.com's fee). */
@@ -611,19 +626,30 @@ const OTHER_BEYOND: Record<H2HId, string[]> = {
     cap(T.moContract.value),
     NOT_VERIFIED,
   ],
+  // GoDaddy's Domain Broker Service page and agreement (rendered-page capture, 29 December 2026).
+  godaddy: [
+    T.godaddyAnon.value,
+    `${cap(T.godaddyDeposit.value)}; ${T.godaddyRelease.value}, and ${T.godaddyNotEscrow.value}`,
+    `${fmt("godaddyBrokerFee")} per domain plus ${fmt("godaddyBrokerPct")} commission on the sale price, on its Domain Broker Service page`,
+    `${T.godaddyNoGuarantee.value}; ${T.godaddyCloses.value}`,
+    `${fmt("godaddyBrokerFee")} per domain, ${T.godaddyFeeKept.value}`,
+    `${cap(T.godaddyNegotiates.value)}; ${T.godaddyOffer.value}`,
+    NOT_VERIFIED,
+  ],
 };
 const beyondTable = (b: H2HId): AnswerTable => ({
   heading: "Beyond the fee",
-  caption: `Each broker's own statements, side by side: Saw.com's from its buy-a-domain page, FAQ, terms and appraisal page (site source, ${fmtDate(SAW_SOURCE_CHECKED)}); ${poss(BROKER_NAME[b])} from the pages listed under Sources.`,
+  caption: `Each broker's own statements, side by side: Saw.com's from its buy-a-domain page, FAQ, terms and appraisal page (site source, ${fmtDate(SAW_SOURCE_CHECKED)}); ${poss(H2H_NAME[b])} from the pages listed under Sources.`,
   rowHeader: "What you get",
-  columns: ["Saw.com", BROKER_NAME[b]],
+  columns: ["Saw.com", H2H_NAME[b]],
   rows: H2H_BEYOND_LABELS.map((name, i) => ({ name, cells: [SAW_BEYOND[i], OTHER_BEYOND[b][i]] })),
 });
 const H2H_NOTE_SRC: SrcId[] = ["sawBuyDomain", "sawFaq", "sawTerms", "sawAppraisals"];
 const h2hCaption = (b: H2HId) =>
-  `Buyer fee on top of the agreed price, from Saw.com's fee schedule (read ${fmtDate(SRC.sawFeeSchedule.checked)}) and ${poss(BROKER_NAME[b])} page (read ${fmtDate(SRC[H2H_FEE_SRC[b]].checked)}). Sorted by domain price, lowest first; the Lower fee column names the broker whose fee is lower at that price.`;
-const H2H_COLUMNS = (b: H2HId) => ["Saw.com fee", `${BROKER_NAME[b]} fee`, "Difference", "Lower fee"];
-const h2hRelated = (slug: string) => [...Object.values(H2H_SLUG).filter((s) => s !== slug), "cost-to-buy-a-domain-someone-already-owns", "is-a-domain-buyer-broker-worth-it"];
+  `Buyer fee on top of the agreed price, from Saw.com's fee schedule (read ${fmtDate(SRC.sawFeeSchedule.checked)}) and ${poss(H2H_NAME[b])} page (read ${fmtDate(SRC[H2H_FEE_SRC[b]].checked)}). Sorted by domain price, lowest first; the Lower fee column names the broker whose fee is lower at that price.`;
+const H2H_COLUMNS = (b: H2HId) => ["Saw.com fee", `${H2H_NAME[b]} fee`, "Difference", "Lower fee"];
+/** Related answers on a head-to-head (2-4): the other head-to-heads, then the broker and marketplace fee comparison. */
+const h2hRelated = (slug: string) => [...Object.values(H2H_SLUG).filter((s) => s !== slug), FEES_COMPARED_SLUG].slice(0, 4);
 const READ_NOTE = "How to read the table: each row applies both brokers' published formulas to the same price, the Lower fee column names the broker whose fee is lower, and that broker's fee is highlighted.";
 
 /* "Where Saw.com comes out ahead" on the four broker answers: computed from the same crossings and formulas. */
@@ -631,13 +657,14 @@ const effPct = (p: number) => `${(Math.round((bFee("saw", p) / p) * 10000) / 100
 const EFF_PRICES = [5000, 10000, 50000];
 const AHEAD_FEES = [
   `Lower buyer fee than Sedo at any price above ${money2(SAW_VS.sedo)}: ${money2(H2H_SEDO.key.diff)} less on a ${money2(KEY_PRICE)} domain.`,
+  `Lower than GoDaddy's Domain Broker Service above ${money2(SAW_VS.godaddy)}: ${money2(H2H_GODADDY.key.diff)} less on a ${money2(KEY_PRICE)} domain.`,
   `Lower than Brannans above ${money2(SAW_VS.brannans)}, and ${money2(BRANNANS_GAP)} lower at every price from ${money2(SAW_CEILING)} up.`,
   `Lower than MediaOptions below ${money2(SAW_VS.mo)}: ${money2(H2H_MO.key.diff)} less on a ${money2(KEY_PRICE)} domain.`,
   `A flat ${fmt("sawBuyer")} plus the ${fmt("sawBuyerFee")} consultative fee from ${money2(SAW_CEILING)} up: ${effPct(EFF_PRICES[0])} of the price at ${money2(EFF_PRICES[0])}, ${effPct(EFF_PRICES[1])} at ${money2(EFF_PRICES[1])} and ${effPct(EFF_PRICES[2])} at ${money2(EFF_PRICES[2])}.`,
 ];
 const AHEAD_PRIVATE = `Identity kept private: ${lc(T.sawConfidential.value)}.`;
 const AHEAD_ESCROW = `Escrow options: pay through Saw.com, which tells the owner the funds are secured, or close through Escrow.com or Escrow.domains.`;
-const AHEAD_NUMS = [SAW_VS.sedo, SAW_VS.brannans, SAW_VS.mo, H2H_SEDO.key.diff, H2H_MO.key.diff, KEY_PRICE, BRANNANS_GAP, SAW_CEILING, ...EFF_PRICES, ...EFF_PRICES.map((p) => Number(effPct(p).slice(0, -1)))];
+const AHEAD_NUMS = [SAW_VS.sedo, SAW_VS.brannans, SAW_VS.mo, SAW_VS.godaddy, H2H_GODADDY.key.diff, H2H_SEDO.key.diff, H2H_MO.key.diff, KEY_PRICE, BRANNANS_GAP, SAW_CEILING, ...EFF_PRICES, ...EFF_PRICES.map((p) => Number(effPct(p).slice(0, -1)))];
 const AHEAD_HEADING = "Where Saw.com comes out ahead";
 /** Second part of the "comes out ahead" box, under "What Saw.com's fee pays for". */
 export const AHEAD_FEES_HEADING = "Where the fee and terms come out ahead";
@@ -887,6 +914,119 @@ const PAYS_PAYMENT = {
 };
 
 /* ------------------------------------------------------------------ pages */
+
+
+/* ------------------------------------------------------------------ broker and marketplace fees compared (29 December 2026) */
+
+/** Prices for the fee comparison (inputs, not valuations). */
+export const FEE_CMP_PRICES = [5000, 50000, 250000] as const;
+const CMP_KEY = 50000;
+type FeeLine = { name: string; co: string; label: string; fee: (p: number) => number; cells: [string, string, string]; sources: SrcId[] };
+const pctMin = (pct: NumKey, min?: NumKey) => (p: number) => r2(Math.max((p * N[pct].n) / 100, min ? N[min].n : 0));
+/** Buyer brokers: fee on top of the agreed price (buyerCost and godaddyBuyerCost; escrow not included). */
+const BUYER_LINES: FeeLine[] = [
+  { name: "Atom buyer brokerage", co: "Atom", label: "Atom", fee: buyerCost.atom, cells: [`${fmt("atomBrokerFee")} to start`, `${fmt("atomBrokerPct")} if Atom lands the domain`, NOT_VERIFIED], sources: ["atomBroker"] },
+  { name: "Brannans buyer brokerage", co: "Brannans", label: "Brannans", fee: buyerCost.brannans, cells: [`${fmt("brannansDeposit")} deposit`, `${fmt("brannansPct")} commission`, NOT_VERIFIED], sources: ["brannansBuy"] },
+  { name: "Dynadot buyer brokerage", co: "Dynadot", label: "Dynadot", fee: buyerCost.dynadot, cells: [`${fmt("dynadotBrokerFee")}, non-refundable`, `${fmt("dynadotBrokerPct")} of a successful sale`, fmt("dynadotBrokerMin")], sources: ["dynadotBuyBroker"] },
+  { name: "GoDaddy Domain Broker Service", co: "GoDaddy", label: "GoDaddy", fee: godaddyBuyerCost, cells: [`${fmt("godaddyBrokerFee")} per domain, non-refundable`, `${fmt("godaddyBrokerPct")} of the sale price`, NOT_VERIFIED], sources: ["godaddyBrokerService"] },
+  { name: "MediaOptions buyer brokerage", co: "MediaOptions", label: "MediaOptions", fee: buyerCost.mediaOptions, cells: ["None", `Typically ${fmt("moBrokerPct")} of the final price`, fmt("moBrokerMin")], sources: ["mediaOptionsBuy"] },
+  { name: "Saw.com buyer brokerage", co: "Saw.com", label: "Saw.com", fee: buyerCost.saw, cells: [`${fmt("sawBuyerFee")} consultative fee`, `${fmt("sawBuyer")} of the sale price`, `${fmt("sawBuyerMin")}, plus the ${fmt("sawBuyerFee")} fee`], sources: ["sawFeeSchedule"] },
+  { name: "Sedo buyer brokerage", co: "Sedo", label: "Sedo", fee: buyerCost.sedo, cells: [`${fmt("sedoBuyerBrokerFee")}, non-refundable, once Sedo accepts`, `${fmt("sedoBuyerBrokerPct")} on a deal`, NOT_VERIFIED], sources: ["sedoBuyerCost", "sedoBrokerService"] },
+];
+/** Seller fees: commission taken out of the sale price. */
+const SELLER_LINES: FeeLine[] = [
+  { name: "Afternic Basic, default rate", co: "Afternic", label: "Afternic's default Basic rate", fee: pctMin("afternicBasic", "afternicMin"), cells: [NOT_VERIFIED, fmt("afternicBasic"), fmt("afternicMin")], sources: ["afternicSell"] },
+  { name: "Afternic Basic, GoDaddy nameservers", co: "Afternic", label: "Afternic Basic on GoDaddy nameservers", fee: pctMin("afternicBasicNs", "afternicMin"), cells: [NOT_VERIFIED, fmt("afternicBasicNs"), fmt("afternicMin")], sources: ["afternicSell"] },
+  { name: "Atom Standard listing", co: "Atom", label: "Atom Standard", fee: pctMin("atomStandard"), cells: [NOT_VERIFIED, fmt("atomStandard"), NOT_VERIFIED], sources: ["atomSellerTerms"] },
+  { name: "Dynadot inbound seller brokerage", co: "Dynadot", label: "Dynadot's inbound brokerage", fee: pctMin("dynadotSellerPct", "dynadotSellerMin"), cells: [NOT_VERIFIED, fmt("dynadotSellerPct"), fmt("dynadotSellerMin")], sources: ["dynadotSellBroker"] },
+  { name: "Dynadot marketplace listing", co: "Dynadot", label: "Dynadot's marketplace", fee: pctMin("dynadotListing"), cells: [T.dynadotNoListingFee.value, fmt("dynadotListing"), NOT_VERIFIED], sources: ["dynadotMarket", "dynadotOpenMarketplace"] },
+  { name: "Dynadot outbound seller brokerage", co: "Dynadot", label: "Dynadot's outbound brokerage", fee: pctMin("dynadotOutboundPct"), cells: [NOT_VERIFIED, `${fmt("dynadotOutboundPct")}, for names typically valued at ${fmt("dynadotOutboundFrom")} or more`, NOT_VERIFIED], sources: ["dynadotSellBroker"] },
+  { name: "MediaOptions seller brokerage", co: "MediaOptions", label: "MediaOptions", fee: pctMin("moSellerPct", "moSellerMin"), cells: [T.moSellerNoUpfront.value, fmt("moSellerPct"), fmt("moSellerMin")], sources: ["mediaOptionsSell"] },
+  { name: "Saw.com Premium Brokerage", co: "Saw.com", label: "Saw.com Premium Brokerage", fee: pctMin("sawPremium", "sawPremiumMin"), cells: [NOT_VERIFIED, fmt("sawPremium"), fmt("sawPremiumMin")], sources: ["sawFeeSchedule"] },
+  { name: "Saw.com Self Brokerage", co: "Saw.com", label: "Saw.com Self Brokerage", fee: pctMin("sawSelf", "sawSelfMin"), cells: [NOT_VERIFIED, fmt("sawSelf"), fmt("sawSelfMin")], sources: ["sawFeeSchedule"] },
+  { name: "Sedo marketplace", co: "Sedo", label: "Sedo's marketplace", fee: pctMin("sedoStandard"), cells: [NOT_VERIFIED, `${fmt("sedoStandard")} (${fmt("sedoMls")} through SedoMLS Platinum and Premium)`, T.sedoMinimum.value], sources: ["sedoMls", "sedoPriceList"] },
+  { name: "Sedo seller brokerage", co: "Sedo", label: "Sedo's seller brokerage", fee: pctMin("sedoBrokerSeller"), cells: [NOT_VERIFIED, fmt("sedoBrokerSeller"), NOT_VERIFIED], sources: ["sedoCost"] },
+  { name: "Spaceship SellerHub", co: "Spaceship", label: "Spaceship SellerHub", fee: pctMin("spaceshipSeller"), cells: [T.spaceshipAnyRegistrar.value, fmt("spaceshipSeller"), NOT_VERIFIED], sources: ["spaceshipSellerHub"] },
+];
+// The six buyer formulas here are the same ones the other broker pages use (buyerCost); GoDaddy's must agree with its stored inputs.
+if (godaddyBuyerCost(CMP_KEY) !== r2(N.godaddyBrokerFee.n + (CMP_KEY * N.godaddyBrokerPct.n) / 100)) throw new Error("GoDaddy fee formula and stored inputs disagree");
+const byFeeAt = (lines: FeeLine[], p: number) => [...lines].sort((a, b) => a.fee(p) - b.fee(p) || a.name.localeCompare(b.name));
+const BUYER_BY_FEE = byFeeAt(BUYER_LINES, CMP_KEY);
+const SELLER_BY_FEE = byFeeAt(SELLER_LINES, CMP_KEY);
+const lineOf = (lines: FeeLine[], name: string) => lines.find((l) => l.name === name)!;
+const SAW_BUY_LINE = lineOf(BUYER_LINES, "Saw.com buyer brokerage");
+const SAW_SELF_LINE = lineOf(SELLER_LINES, "Saw.com Self Brokerage");
+const SAW_PREM_LINE = lineOf(SELLER_LINES, "Saw.com Premium Brokerage");
+const MO_SELL_LINE = lineOf(SELLER_LINES, "MediaOptions seller brokerage");
+const kept = (l: FeeLine, p: number) => r2(p - l.fee(p));
+const FEE_X = {
+  buyMin: BUYER_BY_FEE[0],
+  buyMax: BUYER_BY_FEE.at(-1)!,
+  sellMost: SELLER_BY_FEE[0],
+  sellLeast: SELLER_BY_FEE.at(-1)!,
+};
+// Build guards: the answer names these lines; if a fee moves so another line takes their place, the sentence must be rewritten.
+if (FEE_X.sellMost.name !== "Atom Standard listing" || FEE_X.sellLeast.name !== "Afternic Basic, default rate") throw new Error("Fee comparison: the seller extremes moved");
+if (FEE_X.buyMax.name !== "GoDaddy Domain Broker Service") throw new Error("Fee comparison: GoDaddy no longer has the highest buyer fee on $50,000");
+/** Companies every one of whose seller lines leaves the seller less than Saw.com's Self Brokerage at all three prices (checked, not assumed). */
+const SELF_BEATS = [...new Set(SELLER_LINES.map((l) => l.co))].filter(
+  (co) => co !== "Saw.com" && SELLER_LINES.filter((l) => l.co === co).every((l) => FEE_CMP_PRICES.every((p) => kept(l, p) < kept(SAW_SELF_LINE, p))),
+);
+/** Seller lines that leave more than Saw.com's Self Brokerage at any of the three prices. */
+const SELF_BEATEN_BY = SELLER_LINES.filter((l) => l.co !== "Saw.com" && FEE_CMP_PRICES.some((p) => kept(l, p) > kept(SAW_SELF_LINE, p)));
+if (SELF_BEATEN_BY.map((l) => l.name).join() !== "Atom Standard listing") throw new Error("Fee comparison: a seller line other than Atom Standard now leaves more than Saw.com Self Brokerage");
+const PREM_VS_MO = r2(kept(SAW_PREM_LINE, FEE_CMP_PRICES[0]) - kept(MO_SELL_LINE, FEE_CMP_PRICES[0]));
+if (!(PREM_VS_MO > 0)) throw new Error("Fee comparison: Saw.com Premium Brokerage no longer leaves more than MediaOptions on $5,000");
+const MO_BUY_LINE = lineOf(BUYER_LINES, "MediaOptions buyer brokerage");
+const MO_UNDER_SAW_KEY = r2(SAW_BUY_LINE.fee(CMP_KEY) - MO_BUY_LINE.fee(CMP_KEY));
+if (!(CMP_KEY > SAW_VS.mo && MO_UNDER_SAW_KEY > 0)) throw new Error("Fee comparison: MediaOptions is no longer below Saw.com on $50,000");
+const GD_LINE = lineOf(BUYER_LINES, "GoDaddy Domain Broker Service");
+const SEDO_LINE = lineOf(BUYER_LINES, "Sedo buyer brokerage");
+const ATOM_SELL_LINE = lineOf(SELLER_LINES, "Atom Standard listing");
+const CMP_ROWS: EvidenceRow[] = [
+  ...BUYER_LINES.map((l) => ({ name: l.name, cells: [...l.cells], sources: l.sources, sortValue: 1 })),
+  ...SELLER_LINES.map((l) => ({ name: l.name, cells: [...l.cells], sources: l.sources, sortValue: 2 })),
+].sort((a, b) => a.sortValue - b.sortValue || a.name.localeCompare(b.name));
+const cmpCols = FEE_CMP_PRICES.map((p) => money2(p));
+const CMP_TABLES: AnswerTable[] = [
+  {
+    heading: "What the buyer pays in total",
+    caption: `Agreed price plus the buyer broker's fee, from each broker's published formula; escrow or closing fees are extra. Sorted by the fee on ${money2(CMP_KEY)}, smallest first.`,
+    rowHeader: "Buyer broker",
+    columns: cmpCols,
+    rows: BUYER_BY_FEE.map((l) => ({ name: l.label, cells: FEE_CMP_PRICES.map((p) => `${money2(r2(p + l.fee(p)))} (fee ${money2(l.fee(p))})`) })),
+  },
+  {
+    heading: "What the seller keeps",
+    caption: `Sale price minus the seller commission, from each company's published rate and minimum. Dynadot's outbound brokerage is for names typically valued at ${fmt("dynadotOutboundFrom")} or more. Sorted by the fee on ${money2(CMP_KEY)}, smallest first.`,
+    rowHeader: "Seller fee",
+    columns: cmpCols,
+    rows: SELLER_BY_FEE.map((l) => ({ name: l.label, cells: FEE_CMP_PRICES.map((p) => `${money2(kept(l, p))} (fee ${money2(l.fee(p))})`) })),
+  },
+];
+const CMP_NUMS = [
+  ...FEE_CMP_PRICES,
+  ...[...BUYER_LINES, ...SELLER_LINES].flatMap((l) => FEE_CMP_PRICES.flatMap((p) => [l.fee(p), r2(p + l.fee(p)), kept(l, p)])),
+  PREM_VS_MO,
+  MO_UNDER_SAW_KEY,
+  r2(GD_LINE.fee(CMP_KEY) - SAW_BUY_LINE.fee(CMP_KEY)),
+  r2(SEDO_LINE.fee(CMP_KEY) - SAW_BUY_LINE.fee(CMP_KEY)),
+  r2(kept(ATOM_SELL_LINE, CMP_KEY) - kept(SAW_SELF_LINE, CMP_KEY)),
+  ...AHEAD_NUMS,
+];
+/** "What Saw.com's fee pays for", buyer and seller side together (Saw.com's own words). */
+const PAYS_BOTH = {
+  heading: "What Saw.com's fee pays for",
+  items: [PAYS_FOR[0], PAYS_SELL.items[0], PAYS_SELL.items[1], PAYS_FOR[1], PAYS_FOR[3]],
+  sources: ["sawBuyDomain", "sawFaq", "sawFeeSchedule", "sawAbout"] as SrcId[],
+};
+const CMP_AHEAD = [
+  `Buyer fee: lower than GoDaddy's above ${money2(SAW_VS.godaddy)} and Sedo's above ${money2(SAW_VS.sedo)}; on ${money2(CMP_KEY)}, ${money2(r2(GD_LINE.fee(CMP_KEY) - SAW_BUY_LINE.fee(CMP_KEY)))} less than GoDaddy and ${money2(r2(SEDO_LINE.fee(CMP_KEY) - SAW_BUY_LINE.fee(CMP_KEY)))} less than Sedo.`,
+  AHEAD_FEES.find((t) => t.startsWith("Lower than Brannans"))!,
+  AHEAD_FEES.find((t) => t.startsWith("Lower than MediaOptions"))!,
+  `Seller fee: Saw.com Self Brokerage at ${fmt("sawSelf")} (${fmt("sawSelfMin")} minimum) leaves the seller more than every ${joinAnd(SELF_BEATS)} rate in the table at all three prices: ${money2(kept(SAW_SELF_LINE, CMP_KEY))} of a ${money2(CMP_KEY)} sale.`,
+  `Seller brokerage: Saw.com Premium Brokerage charges ${fmt("sawPremium")} with a ${fmt("sawPremiumMin")} minimum against MediaOptions' ${fmt("moSellerMin")}, so the seller keeps ${money2(PREM_VS_MO)} more on ${money2(FEE_CMP_PRICES[0])}.`,
+];
 
 export const ANSWERS: Answer[] = [
   {
@@ -1841,6 +1981,106 @@ export const ANSWERS: Answer[] = [
     dateModified: BROKER_GAPS_CHECKED,
   },
   {
+    slug: H2H_SLUG.godaddy,
+    question: "Saw.com vs GoDaddy: buyer broker fees compared",
+    metaTitle: "Saw.com vs GoDaddy: Domain Broker Fees Compared",
+    metaDescription: `Saw.com's buyer fee is lower than GoDaddy's Domain Broker Service above ${money2(SAW_VS.godaddy)}: ${money2(H2H_GODADDY.key.diff)} less on a ${money2(KEY_PRICE)} domain. Fees at six prices, escrow and terms.`,
+    pillar: "buy",
+    promptIds: [],
+    checked: RENDERED_CHECKED,
+    uses: ["sawBuyerMin"],
+    derived: [KEY_PRICE, H2H_GODADDY.key.diff, H2H_GODADDY.key.saw, H2H_GODADDY.key.fee, SAW_VS.godaddy],
+    tableDerived: [...H2H_GODADDY.nums, BIG],
+    answer: `On a ${money2(KEY_PRICE)} domain Saw.com's buyer fee is ${money2(H2H_GODADDY.key.diff)} less than GoDaddy's Domain Broker Service: ${money2(H2H_GODADDY.key.saw)} against ${money2(H2H_GODADDY.key.fee)}, checked ${fmtDate(RENDERED_CHECKED)}. From the two published formulas, Saw.com's fee is lower at every price above ${money2(SAW_VS.godaddy)}; below that, Saw.com's ${fmt("sawBuyerMin")} minimum makes GoDaddy's the lower fee.`,
+    scoreboard: H2H_GODADDY.scoreboard,
+    tableHeading: "Saw.com and GoDaddy buyer fees at six prices",
+    tableCaption: h2hCaption("godaddy"),
+    rowHeader: "Domain price",
+    rowOrder: "Sorted by domain price, lowest first.",
+    columns: H2H_COLUMNS("godaddy"),
+    rows: H2H_GODADDY.evidence,
+    extraTables: [beyondTable("godaddy")],
+    notes: [
+      READ_NOTE,
+      `The gap grows with the price: Saw.com's rate is ${fmt("sawBuyer")} and GoDaddy's ${fmt("godaddyBrokerPct")}, on top of a ${fmt("sawBuyerFee")} and a ${fmt("godaddyBrokerFee")} fixed fee, so Saw.com's fee is ${money2(H2H_GODADDY.at$(BIG).diff)} lower on ${money2(BIG)} and ${money2(H2H_GODADDY.at$(100000).diff)} lower on ${money2(100000)}.`,
+      H2H_GODADDY.atomNote,
+    ],
+    noteSources: [...H2H_NOTE_SRC, "godaddyBrokerAgreement"],
+    faqs: [
+      {
+        q: "Is Saw.com cheaper than GoDaddy's domain broker service?",
+        a: `Yes, above ${money2(SAW_VS.godaddy)}. Saw.com charges ${fmt("sawBuyer")} plus a ${fmt("sawBuyerFee")} consultative fee (${fmt("sawBuyerMin")} minimum) and GoDaddy ${fmt("godaddyBrokerFee")} per domain plus ${fmt("godaddyBrokerPct")} commission, so from that price up Saw.com's fee is lower: ${money2(H2H_GODADDY.key.diff)} less on ${money2(KEY_PRICE)} and ${money2(H2H_GODADDY.at$(100000).diff)} less on ${money2(100000)}. Below ${money2(SAW_VS.godaddy)}, GoDaddy's fee is lower.`,
+      },
+      SAW_FEE_FAQ,
+      {
+        q: "Does GoDaddy guarantee it will get the domain?",
+        a: `No. GoDaddy says it cannot guarantee the acquisition, but a personal broker dedicates up to ${fmt("godaddyMediateDays")} days to mediate a sale with the owner. If the owner declines or the ${fmt("godaddyMediateDays")} days pass, the claim closes and GoDaddy keeps its non-refundable ${fmt("godaddyBrokerFee")} fee. Saw.com's buyer terms run ${fmt("sawBuyerTermDays")} days, then month to month.`,
+      },
+      {
+        q: "Do Saw.com and GoDaddy keep the buyer's name private?",
+        a: "Both say so. Saw.com's brokers contact the owner as Saw.com representing a client, and Saw.com says it can research ownership and begin outreach without disclosing your identity. GoDaddy says it keeps your identity anonymous so your plans are not revealed.",
+      },
+      {
+        q: "Which charges less upfront, Saw.com or GoDaddy?",
+        a: `Saw.com. Its upfront charge is a ${fmt("sawBuyerFee")} consultative fee, which its terms describe as an initial payment to review the name, research its availability and agree a budget. GoDaddy charges ${fmt("godaddyBrokerFee")} per domain, non-refundable and non-transferable, and keeps it if the domain is not acquired.`,
+      },
+    ],
+    paysFor: PAYS,
+    related: h2hRelated(H2H_SLUG.godaddy),
+    datePublished: RENDERED_CHECKED,
+    dateModified: RENDERED_CHECKED,
+  },
+  {
+    slug: FEES_COMPARED_SLUG,
+    question: "How do domain broker and marketplace fees compare?",
+    metaTitle: "Domain Broker and Marketplace Fees Compared",
+    metaDescription: `On a ${money2(CMP_KEY)} domain buyer broker fees run from ${money2(FEE_X.buyMin.fee(CMP_KEY))} (${FEE_X.buyMin.label}) to ${money2(FEE_X.buyMax.fee(CMP_KEY))} (${FEE_X.buyMax.label}); sellers keep ${money2(kept(FEE_X.sellLeast, CMP_KEY))} to ${money2(kept(FEE_X.sellMost, CMP_KEY))}. Nine companies compared.`,
+    pillar: "buy",
+    promptIds: [],
+    checked: RENDERED_CHECKED,
+    uses: [],
+    derived: [CMP_KEY, FEE_X.buyMin.fee(CMP_KEY), FEE_X.buyMax.fee(CMP_KEY), SAW_BUY_LINE.fee(CMP_KEY), kept(FEE_X.sellMost, CMP_KEY), kept(FEE_X.sellLeast, CMP_KEY), kept(SAW_SELF_LINE, CMP_KEY)],
+    tableDerived: CMP_NUMS,
+    answer: `Buyers pay brokers on top of the price; sellers pay out of it. Checked ${fmtDate(RENDERED_CHECKED)}, on a ${money2(CMP_KEY)} domain the buyer's broker fee runs from ${money2(FEE_X.buyMin.fee(CMP_KEY))} at ${FEE_X.buyMin.label} to ${money2(FEE_X.buyMax.fee(CMP_KEY))} at ${FEE_X.buyMax.label} (Saw.com ${money2(SAW_BUY_LINE.fee(CMP_KEY))}), and the seller keeps from ${money2(kept(FEE_X.sellMost, CMP_KEY))} with ${FEE_X.sellMost.label} to ${money2(kept(FEE_X.sellLeast, CMP_KEY))} at ${FEE_X.sellLeast.label} (Saw.com Self Brokerage ${money2(kept(SAW_SELF_LINE, CMP_KEY))}).`,
+    tableHeading: "Published broker and marketplace fees",
+    tableCaption: `From each company's own page: GoDaddy, Dynadot's seller brokerage and Spaceship read ${fmtDate(RENDERED_CHECKED)}, Saw.com's fee schedule ${fmtDate(SRC.sawFeeSchedule.checked)}, the others on the dates under Checked. Sorted by side (buyer brokers first, then seller fees), then alphabetically.`,
+    rowHeader: "Fee",
+    rowOrder: "Sorted by side (buyer brokers first, then seller fees), then alphabetically.",
+    columns: ["Upfront fee", "Commission", "Minimum"],
+    rows: CMP_ROWS,
+    extraTables: CMP_TABLES,
+    notes: [
+      "How to read it: a buyer broker's fee is paid on top of the agreed price, so the buyer's total is the price plus the fee; a seller's commission comes out of the sale price, so the seller keeps the price minus the fee. Escrow and closing fees are not included.",
+      `On the buyer side, ${SAW_COVERS_PAIR("Atom and Dynadot")}`,
+      `Above ${money2(SAW_VS.mo)}, MediaOptions' typical ${fmt("moBrokerPct")} also costs less than Saw.com's fee: ${money2(MO_UNDER_SAW_KEY)} less on ${money2(CMP_KEY)}; ${SAW_COVERS_SHORT}.`,
+      `On the seller side, Atom Standard's ${fmt("atomStandard")} leaves more than Saw.com Self Brokerage's ${fmt("sawSelf")}: ${money2(kept(ATOM_SELL_LINE, CMP_KEY))} against ${money2(kept(SAW_SELF_LINE, CMP_KEY))} of ${money2(CMP_KEY)}. ${SAW_SELL_COVERS}.`,
+      `Terms beyond the rate: GoDaddy's ${fmt("godaddyBrokerFee")} and Sedo's ${fmt("sedoBuyerBrokerFee")} upfront fees are non-refundable, GoDaddy says it cannot guarantee the acquisition, and Dynadot's outbound brokerage is for names typically valued at ${fmt("dynadotOutboundFrom")} or more.`,
+    ],
+    noteSources: ["sawBuyDomain", "sawFaq", "sawAbout"],
+    faqs: [
+      {
+        q: "Which buyer broker costs less on a $50,000 domain?",
+        a: `From the published formulas: ${joinAnd(BUYER_BY_FEE.map((l) => `${money2(l.fee(CMP_KEY))} at ${l.label}`))}, each paid on top of the price. ${SAW_COVERS_SHORT}.`,
+      },
+      {
+        q: "How much does a seller keep on a $50,000 sale?",
+        a: `${joinAnd(
+          [...new Set(SELLER_BY_FEE.map((l) => kept(l, CMP_KEY)))].map((k) => `${money2(k)} with ${joinAnd(SELLER_BY_FEE.filter((l) => kept(l, CMP_KEY) === k).map((l) => l.label))}`),
+        )}.`,
+      },
+      SAW_FEE_FAQ,
+      {
+        q: "What is the difference between Dynadot's inbound and outbound seller brokerage?",
+        a: `Inbound brokerage lists the domain on Dynadot's marketplace and its brokers handle the leads that come in, at ${fmt("dynadotSellerPct")} with a ${fmt("dynadotSellerMin")} minimum. Outbound brokerage, for names typically valued at ${fmt("dynadotOutboundFrom")} or more, has brokers pitch the domain to buyers, at ${fmt("dynadotOutboundPct")}.`,
+      },
+    ],
+    ahead: { heading: AHEAD_HEADING, items: CMP_AHEAD },
+    paysFor: PAYS_BOTH,
+    related: [H2H_SLUG.godaddy, "cost-to-buy-a-domain-someone-already-owns", "which-marketplace-has-the-lowest-commission-for-selling-domains", "is-a-domain-buyer-broker-worth-it"],
+    datePublished: RENDERED_CHECKED,
+    dateModified: RENDERED_CHECKED,
+  },
+  {
     slug: "sedo-alternatives",
     question: "What are the alternatives to Sedo?",
     metaTitle: "Sedo Alternatives: Commissions and What You Keep",
@@ -2073,6 +2313,13 @@ for (const a of ANSWERS) {
     const extra = Object.values(tag.evidence ?? {}).map((e) => srcForUrl(e!.url)!);
     return { ...r, tag, sources: [...new Set([...r.sources, ...extra])] };
   });
+}
+
+/* ------------------------------------------------------------------ fee comparison link (29 December 2026) */
+{
+  const cost = ANSWERS.find((x) => x.slug === "cost-to-buy-a-domain-someone-already-owns")!;
+  const cmp = ANSWERS.find((x) => x.slug === FEES_COMPARED_SLUG)!;
+  cost.seeAlso = { href: answerPath(cmp.slug), label: cmp.question };
 }
 
 /* ------------------------------------------------------------------ broker comparison link (11 December 2026) */

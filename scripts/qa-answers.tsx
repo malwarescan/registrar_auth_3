@@ -63,13 +63,19 @@ const PROMPT_IDS = [182, 183, 184, 185, 188, 189, 192, 194, 195, 196, 197, 198, 
 
 /* ------------------------------------------------------------------ data store */
 const OFFICIAL_HOSTS =
-  /(^|\.)(afternic\.com|brannans\.com|dan\.com|sedo\.com|porkbun\.com|saw\.com|namecheap\.com|atom\.com|squadhelp\.com|dynadot\.com|namesilo\.com|escrow\.com|flippa\.com|godaddy\.com|google\.com|icann\.org|mediaoptions\.com)$/;
+  /(^|\.)(afternic\.com|brannans\.com|dan\.com|sedo\.com|porkbun\.com|saw\.com|namecheap\.com|atom\.com|squadhelp\.com|dynadot\.com|namesilo\.com|escrow\.com|flippa\.com|godaddy\.com|google\.com|icann\.org|mediaoptions\.com|spaceship\.com)$/;
 const ageDays = (iso: string) => (Date.now() - Date.parse(`${iso}T00:00:00+08:00`)) / 86400000;
 for (const [id, s] of Object.entries(SRC)) {
   assert(`source ${id}: official host`, OFFICIAL_HOSTS.test(new URL(s.url).hostname), s.url);
   assert(`source ${id}: https`, s.url.startsWith("https://"));
   assert(`source ${id}: fetched within 30 days`, ageDays(s.checked) <= 30 && ageDays(s.checked) >= -1, s.checked);
   assert(`source ${id}: not a namesilo.com/saw.com homepage`, !/^https:\/\/(www\.)?(namesilo|saw)\.com\/?$/.test(s.url));
+  // Rendered-page captures (29 December 2026): the method says how the page was read; never a namesilo.com/saw.com page.
+  if ("method" in s && s.method) {
+    assert(`source ${id}: rendered capture method describes a rendered-page capture`, /rendered-page capture/i.test(s.method), s.method);
+    assert(`source ${id}: rendered capture is HTTP 200`, s.status === 200);
+    assert(`source ${id}: no rendered capture of namesilo.com or saw.com`, !/(^|\.)(namesilo|saw)\.com$/.test(new URL(s.url).hostname));
+  }
 }
 const ok = (id: SrcId) => SRC[id].status === 200;
 for (const [k, f] of Object.entries(N)) {

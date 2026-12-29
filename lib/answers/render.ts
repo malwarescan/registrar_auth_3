@@ -11,6 +11,16 @@ import { TAG_DEFS, TAG_PLACEMENT_NOTE, cellBadge, tagsAsText, type TagSlug } fro
 export const CHECKED_TEXT =
   "Each value comes from the marketplace's own page, fetched with a plain request on the date shown beside each source. NameSilo's Marketplace support page was read in a browser on 11 December 2026.";
 
+/** CHECKED_TEXT plus, on pages citing a rendered-page capture, which companies' pages were read that way and when. */
+export function checkedText(a: Answer): string {
+  const rendered = answerSources(a).filter((id) => (SRC[id] as { method?: string }).method);
+  if (!rendered.length) return CHECKED_TEXT;
+  const who = [...new Set(rendered.map((id) => SRC[id].label.split(":")[0].replace(/ help$/, "")))];
+  const list = who.length < 2 ? who.join("") : `${who.slice(0, -1).join(", ")} and ${who.at(-1)}`;
+  const dates = [...new Set(rendered.map((id) => fmtDate(SRC[id].checked)))].join(" and ");
+  return `${CHECKED_TEXT} The ${list} pages dated ${dates} were read from a rendered capture of the page on that date.`;
+}
+
 /** "How tags are assigned": one line per tag that the page's table uses (name, rule, data used). */
 export function answerTagMethod(a: Answer): { slug: TagSlug; label: string; rule: string; data: SrcId[] }[] {
   if (a.tagCols === undefined) return [];
@@ -182,7 +192,7 @@ export function answerToMarkdown(a: Answer): string {
   parts.push("## Frequently asked questions", ...a.faqs.map((f) => `### ${f.q}\n\n${f.a}`));
   parts.push(
     "## How this was checked",
-    CHECKED_TEXT,
+    checkedText(a),
     ...(answerTagMethod(a).length
       ? [
           `### How tags are assigned\n\nEach tag is the output of a rule over the sourced values, and the same rule runs on every row; a row gets a tag only from a value its own page states. ${TAG_PLACEMENT_NOTE}\n\n${answerTagMethod(a)

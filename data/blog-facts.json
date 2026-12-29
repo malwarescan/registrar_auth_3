@@ -1018,6 +1018,46 @@
       "kind": "neutral",
       "quote": "Registrar marketplaces include Dynadot's marketplace, Namecheap Marketplace, Spaceship's SellerHub and NameSilo Marketplace; check each one's fees and transfer process.",
       "note": "Plain curl GET 2026-12-20; capture citations/tld_hubs/analysis/namemog-dnblackbook-2026-12-20/"
+    },
+    "godaddyBrokerService": {
+      "url": "https://www.godaddy.com/domains/domain-broker",
+      "label": "GoDaddy: Domain Broker Service ($99.99 per domain, non-refundable, plus 20% commission)",
+      "checked": "2026-12-29",
+      "method": "Rendered-page capture (Firecrawl scrape, HTTP 200), 29 December 2026",
+      "quote": "We charge an initial $99.99 non-refundable fee per domain, plus 20% commission based on the price of the sale.",
+      "evidence": "citations/competitor-content-2026-12-29/raw/firecrawl/godaddy/www_godaddy_com_domains_domain_broker.md (sha256 d5ea4acb0cfe2809fe7b8836d22d41e26698c53a6ae52d637dfb6c99399851cf; log fc_log.json). Same page: \"We cannot guarantee the acquisition of a domain name, but Domain Broker Service guarantees that a personal domain broker will dedicate up to 30 days to mediate a sale with the domain name’s current owner.\""
+    },
+    "godaddyBrokerAgreement": {
+      "url": "https://www.godaddy.com/legal/agreements/domain-broker-service-agreement",
+      "label": "GoDaddy: Domain Broker Service Agreement (buyer deposit, funds verified before release, initial fee not refunded)",
+      "checked": "2026-12-29",
+      "method": "Rendered-page capture (Firecrawl scrape, HTTP 200), 29 December 2026",
+      "quote": "Buyer acknowledges and agrees that in no event shall GoDaddy refund the initial fee Buyer is required to pay to use the Services.",
+      "evidence": "citations/competitor-content-2026-12-29/raw/firecrawl/godaddy/www_godaddy_com_legal_agreements_domain_broker_service_agreement.md (sha256 7cd2d63d41e2bf17c0fa2a391f562bb8483837026ce19a2258bb04eac9a94d46)"
+    },
+    "dynadotSellBroker29": {
+      "url": "https://www.dynadot.com/help/question/sell-domain-broker-service",
+      "label": "Dynadot help: Sell domain broker service (inbound 10%, $50 minimum; outbound 15% for names typically $200,000+)",
+      "checked": "2026-12-29",
+      "method": "Rendered-page capture (Firecrawl scrape, HTTP 200), 29 December 2026",
+      "quote": "Our commission rate for inbound seller brokerage is 10%, with a minimum fee of $50, regardless of the final sale price. ... If your domain is considered ultra-premium, typically valued at $200,000 or more ... Our commission rate for outbound seller brokerage is 15%.",
+      "evidence": "citations/competitor-content-2026-12-29/raw/firecrawl/dynadot/www_dynadot_com_help_question_sell_domain_broker_service.md (sha256 31f98fa9ee485ce5c5e4190aa7d81e550c94993a27dfa591698c6534ab510d0d)"
+    },
+    "dynadotMarket29": {
+      "url": "https://www.dynadot.com/market",
+      "label": "Dynadot: Domain marketplace (10% on user listings and auctions, 5% Pay Link)",
+      "checked": "2026-12-29",
+      "method": "Rendered-page capture (Firecrawl scrape, HTTP 200), 29 December 2026",
+      "quote": "Dynadot charges a 10% fee for User Auctions and User Listings. If you already found a buyer outside the marketplace and only need to complete the transaction through a Pay Link, the fee is 5%.",
+      "evidence": "citations/competitor-content-2026-12-29/raw/firecrawl/dynadot/www_dynadot_com_market.md (sha256 45b6bfd08ffbdb6aa4cbe0bb80a721f178639141307a7f71a224bd024f7aa803)"
+    },
+    "spaceshipSellerHub": {
+      "url": "https://www.spaceship.com/sellerhub/",
+      "label": "Spaceship: SellerHub (10% seller commission)",
+      "checked": "2026-12-29",
+      "method": "Rendered-page capture (Firecrawl scrape, HTTP 200), 29 December 2026",
+      "quote": "The seller pays a 10% commission whenever they sell domain names. So, on payout, the seller will receive the domain’s selling price minus 10%, on premium domains for sale too.",
+      "evidence": "citations/competitor-content-2026-12-29/raw/firecrawl/spaceship/www_spaceship_com_sellerhub_.md (sha256 4910f764d6c2b55bd782f58b5f58c30041a89d5dd8f2e38ca8b2befc0aa83b36)"
     }
   },
   "escrow": {
@@ -4398,7 +4438,12 @@
       "outboundPct": 15,
       "source": "dynadotSellBroker",
       "inboundMeaning": "Inbound: the domain is listed on Dynadot's marketplace and its seller broker team handles incoming leads",
-      "outboundTypicalValue": 200000
+      "outboundTypicalValue": 200000,
+      "recheck": {
+        "checked": "2026-12-29",
+        "source": "dynadotSellBroker29",
+        "note": "Same 10% inbound ($50 minimum) and 15% outbound rates on the 29 December 2026 rendered-page capture"
+      }
     },
     "mediaOptionsBuyer": {
       "value": "No upfront costs; typically 10% of the final acquisition price, $2,500 minimum; 2-8 weeks possible",
@@ -4501,6 +4546,25 @@
     "sawRepresentation": {
       "value": "Saw.com's brokers manage negotiations and communications so you can avoid lowball offers and wasted time (its FAQ, seller brokerage)",
       "source": "sawFaq"
+    },
+    "godaddyBuyer": {
+      "value": "$99.99 non-refundable fee per domain, plus 20% commission based on the price of the sale; a personal broker dedicates up to 30 days to mediate a sale; acquisition not guaranteed",
+      "fee": 99.99,
+      "pct": 20,
+      "mediateDays": 30,
+      "source": "godaddyBrokerService",
+      "note": "Read from a rendered-page capture on 2026-12-29 (the plain GETs of 2026-12-08 and 2026-12-11 recorded under blocked returned HTTP 403)."
+    },
+    "spaceshipSeller": {
+      "value": "SellerHub: the seller pays a 10% commission when a domain sells",
+      "pct": 10,
+      "source": "spaceshipSellerHub"
+    },
+    "dynadotMarketplace": {
+      "value": "10% on User Auctions and User Listings; 5% through a Pay Link",
+      "pct": 10,
+      "payLinkPct": 5,
+      "source": "dynadotMarket29"
     }
   },
   "premiumBrokers": {
