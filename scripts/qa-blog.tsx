@@ -469,8 +469,9 @@ assert("llms.txt preview lists every post", BLOG_POSTS.every((p) => buildLlmsTxt
     for (const n of metaNumbers(`${g.metaTitle} ${g.metaDescription}`)) assert(`guide ${g.slug}: meta number ${n} is on the page`, body.includes(n));
   }
   assert("related: guide page renders RelatedArticles", readFileSync("app/(en)/guides/[slug]/page.tsx", "utf8").includes("<RelatedArticles path={`/guides/${guide.slug}`}"));
-  const home = readFileSync("app/(en)/page.tsx", "utf8");
-  assert("related: homepage renders RelatedArticles and links /blog", home.includes('<RelatedArticles path="/"') && home.includes('href="/blog"'));
+  // The home page's copy lives in lib/pages/copy.ts (shared with its Markdown copy, AI layer 2026-12-29).
+  const home = readFileSync("app/(en)/page.tsx", "utf8") + readFileSync("lib/pages/copy.ts", "utf8");
+  assert("related: homepage renders RelatedArticles and links /blog", home.includes('<RelatedArticles path="/"') && home.includes('href: "/blog"'));
   const footer = renderToStaticMarkup(<SiteFooter />);
   assert("related: footer links /blog", footer.includes('href="/blog"'));
   for (const m of footer.matchAll(/href="(https?:\/\/[^"]+)"/g)) {
@@ -514,8 +515,8 @@ assert("llms.txt preview lists every post", BLOG_POSTS.every((p) => buildLlmsTxt
   assert("blog post page renders RelatedArticles", readFileSync("app/(en)/blog/[slug]/page.tsx", "utf8").includes("<RelatedArticles path={blogPostPath(post.slug)}"));
   assert("answer page renders related posts", readFileSync("app/(en)/answers/[slug]/page.tsx", "utf8").includes("postsForAnswer(a)"));
   // the home page links /answers and every answer except the operator's own marketplace review
-  const home = readFileSync("app/(en)/page.tsx", "utf8");
-  assert("home: links /answers", home.includes('href="/answers"'));
+  const home = readFileSync("app/(en)/page.tsx", "utf8") + readFileSync("lib/pages/copy.ts", "utf8");
+  assert("home: links /answers", home.includes('href: "/answers"'));
   for (const a of ANSWERS.filter((x) => x.slug !== "is-the-namesilo-marketplace-any-good")) assert(`home: links /answers/${a.slug}`, home.includes(`href: "/answers/${a.slug}"`));
   for (const s of ["where-to-sell-a-domain-commissions-and-payouts", "premium-domain-brokers-compared", "domain-broker-fees-buyer-and-seller", "reach-a-domain-owner-when-whois-is-redacted", "parked-domain-meaning-for-sale-parking-revenue"])
     assert(`home: links /blog/${s}`, home.includes(`href: "/blog/${s}"`));

@@ -20,7 +20,7 @@ import { BLOG_POSTS, renderPost } from "../lib/blog/posts";
 import { postToMarkdown } from "../lib/blog/render";
 import { buildReportModel } from "../lib/blog/report";
 import { GUIDES } from "../lib/guides/guides";
-import { guideToMarkdown, hasMarkdown } from "../lib/guides/markdown";
+import { guideToMarkdown } from "../lib/guides/markdown";
 
 let passed = 0;
 let failed = 0;
@@ -142,7 +142,7 @@ for (const a of ANSWERS) {
   check(`answers ${a.slug} (.md)`, markdownCells(answerToMarkdown(a)));
   checkProse(`answers ${a.slug} (.md)`, textProse(answerToMarkdown(a)));
 }
-for (const g of GUIDES.filter(hasMarkdown)) {
+for (const g of GUIDES) {
   check(`guides ${g.slug} (.md)`, markdownCells(guideToMarkdown(g)));
   checkProse(`guides ${g.slug} (.md)`, textProse(guideToMarkdown(g)));
 }

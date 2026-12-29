@@ -13,8 +13,7 @@ import { slugToDomain } from "@/lib/shortlist/use-shortlist";
 import { getBuyUrl } from "@/lib/namesilo/urls";
 import { canPurchaseDomain } from "@/lib/domains/availability";
 
-export const EXAMPLE_HREF =
-  "/compare?domains=brightnest-com,smartecohome-com,ecohometech-net&q=smart%20eco%20home";
+import { EXAMPLE_HREF } from "@/lib/pages/copy";
 
 export function ComparePageClient() {
   const searchParams = useSearchParams();

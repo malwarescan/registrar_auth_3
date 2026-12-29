@@ -55,10 +55,16 @@ export const ENABLED_ROUTES: Record<Locale, readonly string[]> = {
   de: [...WAVE_B_ROUTES, "/blog/what-a-domain-is-worth-2026-reported-sales"],
 };
 
-/** Enabled pages that also have a Markdown mirror in English (and so get one per locale). */
+/** Enabled pages that also have a Markdown mirror in English (and so get one per locale): posts, guides and the home page (/index.md). */
 export function markdownPathFor(path: string): string | null {
+  if (path === "/") return "/index.md";
   if (/^\/(blog|guides)\/[^/]+$/.test(path)) return `${path}.md`;
   return null;
+}
+
+/** "/index.md" → "/", "/blog/x.md" → "/blog/x": the page a Markdown mirror URL stands for. */
+export function pageForMarkdownPath(mdPath: string): string {
+  return mdPath === "/index.md" ? "/" : mdPath.slice(0, -3);
 }
 
 function cleanPath(path: string): string {
@@ -88,7 +94,7 @@ export function localizeHref(href: string, locale: AnyLocale): string {
   if (locale === "en" || !href.startsWith("/") || href.startsWith("//")) return href;
   const bare = href.split(/[?#]/)[0];
   if (bare.endsWith(".md")) {
-    const page = bare.slice(0, -3);
+    const page = pageForMarkdownPath(bare);
     return isEnabled(page, locale) && markdownPathFor(page) === bare ? localizedPath(href, locale) : href;
   }
   return isEnabled(bare, locale) ? localizedPath(href, locale) : href;

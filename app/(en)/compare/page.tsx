@@ -2,17 +2,19 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageShell } from "@/components/layout/PageShell";
-import { ComparePageClient, EXAMPLE_HREF } from "@/components/compare/ComparePageClient";
+import { ComparePageClient } from "@/components/compare/ComparePageClient";
+import { InlineText } from "@/components/ui/InlineText";
+import { markdownUrlFor } from "@/lib/ai/paths";
+import { COMPARE_DESCRIPTION, COMPARE_EXAMPLE, COMPARE_H1, COMPARE_INTRO, COMPARE_NOTE, COMPARE_TITLE, COMPARE_VIEWS } from "@/lib/pages/copy";
 import { getSiteUrl, ogBase } from "@/lib/site";
 
-const TITLE = "Compare Domain Names Side by Side";
-const DESCRIPTION =
-  "Put two or three domain names side by side and see which wins on brand strength, search relevance, AI clarity, trust, resale, value and what each costs.";
+const TITLE = COMPARE_TITLE;
+const DESCRIPTION = COMPARE_DESCRIPTION;
 
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
-  alternates: { canonical: `${getSiteUrl()}/compare` },
+  alternates: { canonical: `${getSiteUrl()}/compare`, types: { "text/markdown": `${getSiteUrl()}${markdownUrlFor("/compare")}` } },
   openGraph: { ...ogBase(), title: TITLE, description: DESCRIPTION, type: "website", url: `${getSiteUrl()}/compare` },
 };
 
@@ -25,49 +27,22 @@ export default function ComparePage() {
       <div className="space-y-6">
         <header className="max-w-3xl space-y-3">
           <h1 className="text-2xl font-bold text-[var(--on-surface)] md:text-3xl">
-            Compare domain names side by side
+            {COMPARE_H1}
           </h1>
-          <p className={`leading-relaxed ${muted}`}>
-            A comparison answers one question: of the two or three names you are still considering, which is
-            the best trade-off for your business? Each name is scored against the same search words, so the
-            numbers are directly comparable. The page shows three views of the same data.
-          </p>
+          <p className={`leading-relaxed ${muted}`}>{COMPARE_INTRO}</p>
           <ul className={`list-disc space-y-1 pl-6 text-sm ${muted}`}>
-            <li>
-              <strong className="text-[var(--on-surface)]">Trade-off map</strong>: plots Brand Strength against
-              Search Relevance, so you can see whether each finalist is a brand-style name or a keyword-style one.
-            </li>
-            <li>
-              <strong className="text-[var(--on-surface)]">Comparison matrix</strong>: ranks the names 1–3 on
-              brand, SEO and AI/entity clarity, so a name that leads on one signal but trails on the others is easy
-              to spot.
-            </li>
-            <li>
-              <strong className="text-[var(--on-surface)]">Decision summary</strong>: three ways to choose (brand
-              focus, search and value focus, or the best balance) and which name wins under each, with a buy link
-              when the winner can be registered or bought now.
-            </li>
+            {COMPARE_VIEWS.map((v) => (
+              <li key={v}>
+                <InlineText text={v} strongClassName="text-[var(--on-surface)]" />
+              </li>
+            ))}
           </ul>
           <p className={`text-sm ${muted}`}>
-            Scores are heuristics computed from the name and your query, not traffic or appraisal data.{" "}
-            <Link href="/methodology" className={link}>Read how each score is calculated</Link>. Not sure which
-            names belong in the comparison yet? Start with{" "}
-            <Link href="/guides/how-to-shortlist-domain-names-for-a-new-company" className={link}>
-              how to shortlist domain names
-            </Link>
-            , set your priorities with the{" "}
-            <Link href="/guides/how-to-score-a-domain-name-for-branding" className={link}>
-              branding scorecard weights
-            </Link>
-            , or, if a finalist was used before, run the{" "}
-            <Link href="/guides/how-to-check-a-used-domains-history-before-buying" className={link}>
-              used-domain history audit
-            </Link>{" "}
-            before you buy.
+            <InlineText text={COMPARE_NOTE} />
           </p>
           <p className="text-sm">
-            <Link href={EXAMPLE_HREF} className={link}>
-              Open the example: brightnest.com vs smartecohome.com vs ecohometech.net
+            <Link href={COMPARE_EXAMPLE.href} className={link}>
+              {COMPARE_EXAMPLE.label}
             </Link>
           </p>
         </header>

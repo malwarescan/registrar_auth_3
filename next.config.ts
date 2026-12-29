@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 import withPWAInit from "@ducanh2912/next-pwa";
 import { reportHeaders } from "./lib/blog/report-path";
+import { PAGE_MD } from "./lib/ai/paths";
 
 const withPWA = withPWAInit({
   dest: "public",
@@ -15,8 +16,8 @@ const LOCALE_PREFIXES = ["es", "pt-br", "de"] as const;
 
 /**
  * Machine files (post datasets at /data/<slug>.json|csv, JSON API responses) stay crawlable and downloadable but carry
- * X-Robots-Tag: noindex so the article holds the search result (GSC deep analysis 2026-12-17). Markdown twins set the
- * header in their own routes; /llms.txt stays indexable.
+ * X-Robots-Tag: noindex so the article holds the search result (GSC deep analysis 2026-12-17). The AI layer (Markdown
+ * copies at <url>.md, /llms.txt, /llms-full.txt) sets "X-Robots-Tag: googlebot: noindex" in its own routes (lib/ai/headers.ts).
  */
 export const NOINDEX_SOURCES = ["/data/:path*", "/api/:path*"];
 
@@ -33,10 +34,13 @@ const nextConfig: NextConfig = {
         { source: "/guides/:slug.md", destination: "/guides-md/:slug" },
         { source: "/blog/:slug.md", destination: "/blog-md/:slug" },
         { source: "/answers/:slug.md", destination: "/answers-md/:slug" },
+        // Home (/index.md) and the other non-article pages (/about.md, /appraisal.md, ...): app/pages-md/[page]/route.ts.
+        ...PAGE_MD.map((page) => ({ source: `/${page}.md`, destination: `/pages-md/${page}` })),
         // Localized Markdown twins (lib/i18n/markdown.ts); only enabled pages answer, everything else 404s.
         ...LOCALE_PREFIXES.flatMap((locale) => [
           { source: `/${locale}/blog/:slug.md`, destination: `/i18n-md/${locale}/blog/:slug` },
           { source: `/${locale}/guides/:slug.md`, destination: `/i18n-md/${locale}/guides/:slug` },
+          { source: `/${locale}/index.md`, destination: `/i18n-md/${locale}/home` },
         ]),
       ],
       afterFiles: [],

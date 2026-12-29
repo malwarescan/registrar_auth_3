@@ -3,22 +3,30 @@ import Link from "next/link";
 import { PageShell } from "@/components/layout/PageShell";
 import { GUIDES } from "@/lib/guides/guides";
 import { BLOG_POSTS, blogPostPath } from "@/lib/blog/posts";
-
-/** The broker comparison is a blog post; the guides index links it under "Comparisons". */
-const BROKERS_POST = BLOG_POSTS.find((p) => p.slug === "premium-domain-brokers-compared")!;
 import { guidesIndexJsonLd } from "@/lib/guides/schema";
 import { getSiteUrl, jsonLdString, ogBase } from "@/lib/site";
+import { InlineText } from "@/components/ui/InlineText";
+import { markdownUrlFor } from "@/lib/ai/paths";
+import {
+  GUIDES_INDEX_BROKERS_SLUG,
+  GUIDES_INDEX_COMPARISONS,
+  GUIDES_INDEX_DESCRIPTION,
+  GUIDES_INDEX_H1,
+  GUIDES_INDEX_INTRO,
+  GUIDES_INDEX_OUTRO,
+  GUIDES_INDEX_TITLE,
+} from "@/lib/pages/copy";
 
-const DESCRIPTION =
-  "Guides to choosing a domain name: score names for branding, judge what makes a domain valuable, buy one that is taken, and audit a used domain's history.";
+const BROKERS_POST = BLOG_POSTS.find((p) => p.slug === GUIDES_INDEX_BROKERS_SLUG)!;
+const DESCRIPTION = GUIDES_INDEX_DESCRIPTION;
 
 export function generateMetadata(): Metadata {
   const url = `${getSiteUrl()}/guides`;
   return {
-    title: "Domain Name Decision Guides",
+    title: GUIDES_INDEX_TITLE,
     description: DESCRIPTION,
-    alternates: { canonical: url },
-    openGraph: { ...ogBase(), title: "Domain Name Decision Guides", description: DESCRIPTION, type: "website", url },
+    alternates: { canonical: url, types: { "text/markdown": `${getSiteUrl()}${markdownUrlFor("/guides")}` } },
+    openGraph: { ...ogBase(), title: GUIDES_INDEX_TITLE, description: DESCRIPTION, type: "website", url },
   };
 }
 
@@ -32,16 +40,10 @@ export default function GuidesIndexPage() {
       <div className="mx-auto max-w-3xl space-y-6">
         <header className="space-y-2">
           <h1 className="text-2xl font-bold text-[var(--on-surface)] md:text-3xl">
-            Domain name decision guides
+            {GUIDES_INDEX_H1}
           </h1>
           <p className="text-[var(--on-surface-variant)]">
-            Practical frameworks for choosing a domain: what to score, how to weigh trade-offs, and when
-            to walk away. Each guide answers one question and says which checks the scores can&apos;t do
-            for you. The formulas behind every score are on the{" "}
-            <Link href="/methodology" className="font-medium text-[var(--theme-primary)] underline">
-              methodology page
-            </Link>
-            .
+            <InlineText text={GUIDES_INDEX_INTRO} />
           </p>
         </header>
         <ul className="grid gap-3">
@@ -59,7 +61,7 @@ export default function GuidesIndexPage() {
         </ul>
         <section aria-labelledby="comparisons" className="space-y-2">
           <h2 id="comparisons" className="text-lg font-semibold text-[var(--on-surface)]">
-            Comparisons
+            {GUIDES_INDEX_COMPARISONS}
           </h2>
           <Link
             href={blogPostPath(BROKERS_POST.slug)}
@@ -70,15 +72,7 @@ export default function GuidesIndexPage() {
           </Link>
         </section>
         <p className="text-sm text-[var(--on-surface-variant)]">
-          Ready to try it?{" "}
-          <Link href="/" className="font-medium text-[var(--theme-primary)] underline">
-            Search and score domain names
-          </Link>{" "}
-          or{" "}
-          <Link href="/compare" className="font-medium text-[var(--theme-primary)] underline">
-            compare your shortlist
-          </Link>
-          .
+          <InlineText text={GUIDES_INDEX_OUTRO} />
         </p>
       </div>
     </PageShell>

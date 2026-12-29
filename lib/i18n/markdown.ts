@@ -1,9 +1,10 @@
 import { getPost } from "@/lib/blog/posts";
 import { postToMarkdown } from "@/lib/blog/render";
 import { getGuide } from "@/lib/guides/guides";
-import { guideToMarkdown, hasMarkdown } from "@/lib/guides/markdown";
+import { guideToMarkdown } from "@/lib/guides/markdown";
 import { getSiteUrl } from "@/lib/site";
-import { LOCALE_INFO, isEnabled, localizedPath, markdownPathFor, type Locale } from "./config";
+import { pageMarkdown } from "@/lib/pages/markdown";
+import { LOCALE_INFO, isEnabled, localizedPath, markdownPathFor, pageForMarkdownPath, type Locale } from "./config";
 import { lookup, quoteText, recordMiss } from "./catalog";
 import { buildSegment, formatArg, parseTemplate, tokenize, type Part, type TemplateNode } from "./segments";
 import { t } from "./messages";
@@ -16,6 +17,7 @@ import { t } from "./messages";
  */
 
 export function englishMarkdown(path: string): string | null {
+  if (path === "/") return pageMarkdown("index");
   const [kind, slug] = path.split("/").filter(Boolean);
   if (kind === "blog" && slug) {
     const post = getPost(slug);
@@ -23,7 +25,7 @@ export function englishMarkdown(path: string): string | null {
   }
   if (kind === "guides" && slug) {
     const guide = getGuide(slug);
-    return guide && hasMarkdown(guide) ? guideToMarkdown(guide) : null;
+    return guide ? guideToMarkdown(guide) : null;
   }
   return null;
 }
@@ -66,6 +68,10 @@ function translateInline(source: string, locale: Locale, path: string): string {
   const trailing = source.match(/\s*$/)![0];
   if (!segment.hasWords) return source;
   const template = lookup(locale, segment.key);
+  // A whole-line link ("[label](url)", as in the home page's Markdown lists): the page translates the label on its own.
+  const whole = template == null ? source.trim().match(/^\[([^\]]+)\]\(([^)\s]+)\)$/) : null;
+  if (whole && lookup(locale, buildSegment(inlineParts(whole[1], [])).key) != null)
+    return `${leading}[${translateInline(whole[1], locale, path)}](${whole[2]})${trailing}`;
   if (template == null) {
     recordMiss({ locale, key: segment.key, example: source.trim(), path, where: "md" });
     return source;
@@ -91,7 +97,7 @@ function localizeUrls(markdown: string, locale: Locale): string {
   return markdown.replace(new RegExp(`${site}(/[^\\s)#?|]*)?`, "g"), (url, rawPath: string | undefined) => {
     const path = rawPath || "/";
     if (isEnabled(path, locale)) return url.replace(path === "/" ? /\/?$/ : path, localizedPath(path, locale));
-    const md = path.endsWith(".md") ? path.slice(0, -3) : null;
+    const md = path.endsWith(".md") ? pageForMarkdownPath(path) : null;
     if (md && isEnabled(md, locale) && markdownPathFor(md) === path) return url.replace(path, localizedPath(path, locale));
     return url;
   });

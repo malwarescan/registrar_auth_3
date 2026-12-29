@@ -1,10 +1,14 @@
 import { blankCell } from "../blank-cell";
 import type { Guide, GuideSection, GuideTable, MicroTable } from "./guides";
 import { REGISTRARS, REGISTRAR_ORDER, fmtDate, registrarRows } from "./facts";
+import { SIGNAL_MODEL } from "./signal-model";
 import { getSiteUrl } from "@/lib/site";
 
-/** Guides that use the harness layout get a Markdown twin at /guides/<slug>.md and a "Copy page" button. */
-export function hasMarkdown(guide: Guide): boolean {
+/**
+ * Guides that use the harness layout show a "Copy page" button and a "View as Markdown" link. Every guide has a Markdown
+ * copy at /guides/<slug>.md (AI layer 2026-12-29); the button stays on the harness guides only, so no page gains visible content.
+ */
+export function hasCopyPageButton(guide: Guide): boolean {
   return Boolean(guide.shortVersion);
 }
 
@@ -87,6 +91,20 @@ export function guideToMarkdown(guide: Guide): string {
 
   if (guide.registrarTable?.placement === "afterOptions") registrar();
   for (const s of guide.sections ?? []) parts.push(section(s));
+  // Order follows the page (app/(en)/guides/[slug]/page.tsx): framework, steps and table come before the example.
+  if (guide.framework) {
+    parts.push(`## ${guide.framework.heading}`);
+    parts.push(guide.framework.intro);
+    parts.push(table(["Criterion", "What to check", "What the scores cover"], guide.framework.criteria.map((c) => [c.name, c.check, c.inApp])));
+  }
+  if (guide.steps) {
+    parts.push(`## ${guide.steps.heading}`);
+    parts.push(guide.steps.items.map((x, i) => `${i + 1}. ${x}`).join("\n"));
+  }
+  if (guide.table) {
+    parts.push(`## ${guide.table.heading}`);
+    parts.push(gtable(guide.table));
+  }
   if (guide.example) {
     parts.push(`## ${guide.example.heading}`);
     parts.push(guide.example.intro);
@@ -96,6 +114,24 @@ export function guideToMarkdown(guide: Guide): string {
   if (guide.registrarTable?.placement === "afterExample") registrar();
   for (const s of guide.closing ?? []) parts.push(section(s));
   if (guide.conditions) parts.push(section(guide.conditions));
+  if (guide.signalNotes?.length) {
+    parts.push(`## ${guide.signalsHeading}`);
+    parts.push(guide.signalNotes.map(({ key, note }) => `- [${SIGNAL_MODEL[key].label}](/methodology#${key}): ${note}`).join("\n"));
+    parts.push("Scores are 0–100 heuristics computed from the name and your search words, not traffic or ranking data. [Full definitions of every score](/methodology).");
+  }
+  if (guide.whenNot?.length) {
+    parts.push(`## ${guide.whenNotHeading}`);
+    parts.push(guide.whenNot.map((x) => `- ${x}`).join("\n"));
+  }
+  if (guide.mistakes?.length) {
+    parts.push(`## ${guide.mistakesHeading}`);
+    parts.push(guide.mistakes.map((x) => `- ${x}`).join("\n"));
+  }
+  if (!hasCopyPageButton(guide)) {
+    // The harness guides' Markdown has always ended at the sources; the other guides carry the page's next step and FAQ.
+    parts.push(`## Next step\n\n${guide.nextStep.text}\n\n${guide.nextStep.links.map((l) => `- [${l.label}](${l.href})`).join("\n")}`);
+    if (guide.faqs.length) parts.push(`## Frequently asked questions\n\n${guide.faqs.map((f) => `### ${f.q}\n\n${f.a}`).join("\n\n")}`);
+  }
   if (guide.sources.length) {
     parts.push(`## Sources\n\n${guide.sources.map((s) => `- [${s.label}](${s.href})`).join("\n")}`);
   }
