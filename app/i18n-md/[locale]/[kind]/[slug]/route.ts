@@ -1,6 +1,6 @@
 import { ENABLED_ROUTES, LOCALES, isLocale, localizedPath } from "@/lib/i18n/config";
 import { localizedMarkdown } from "@/lib/i18n/markdown";
-import { getSiteUrl } from "@/lib/site";
+import { markdownResponse, notFoundResponse } from "@/lib/ai/headers";
 
 /** Localized Markdown twins, served at /<locale>/(blog|guides)/<slug>.md via rewrites in next.config.ts. */
 export const dynamicParams = false;
@@ -18,13 +18,6 @@ export async function GET(_req: Request, { params }: { params: Promise<{ locale:
   const { locale, kind, slug } = await params;
   const path = `/${kind}/${slug}`;
   const md = isLocale(locale) ? localizedMarkdown(locale, path) : null;
-  if (!md || !isLocale(locale)) return new Response("Not found", { status: 404 });
-  return new Response(md, {
-    headers: {
-      "Content-Type": "text/markdown; charset=utf-8",
-      "Content-Language": locale === "pt-br" ? "pt-BR" : locale,
-      Link: `<${getSiteUrl()}${localizedPath(path, locale)}>; rel="canonical"`,
-      "X-Robots-Tag": "noindex",
-    },
-  });
+  if (!md || !isLocale(locale)) return notFoundResponse();
+  return markdownResponse(md, localizedPath(path, locale), locale === "pt-br" ? "pt-BR" : locale);
 }

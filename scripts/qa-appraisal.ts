@@ -45,7 +45,8 @@ assert.equal(FACTS.sources.sawAppraisals.url, "https://saw.com/appraisals");
 const factors = FACTS.valuation.sawAppraisalMethod.value.replace(/^its own valuation model: /, "");
 assert.ok(sawQuote.includes(`looks at ${factors}`), "factors match the quote");
 for (const claim of ["own valuation model", "lists the reasons next to the value", "Some results come from Estibot instead", "carry the Estibot logo"]) assert.ok(sawQuote.includes(claim), claim);
-const page = readFileSync("app/(en)/appraisal/page.tsx", "utf8");
+// The page copy lives in lib/appraisal/page-copy.ts (shared with /appraisal.md, AI layer 2026-12-29).
+const page = readFileSync("app/(en)/appraisal/page.tsx", "utf8") + readFileSync("lib/appraisal/page-copy.ts", "utf8");
 assert.match(page, /How does Saw\.com's domain appraisal work\?/);
 assert.match(page, /Other free domain appraisals and how they work/);
 assert.doesNotMatch(page, /\bbest\b/i);

@@ -5,21 +5,19 @@ import { PageShell } from "@/components/layout/PageShell";
 import { fmtDate } from "@/lib/blog/facts";
 import { blogPostPath, listPosts } from "@/lib/blog/posts";
 import { getSiteUrl, ogBase } from "@/lib/site";
+import { markdownUrlFor } from "@/lib/ai/paths";
+import { BLOG_INDEX_DESCRIPTION, BLOG_INDEX_H1, BLOG_INDEX_META_DESCRIPTION, BLOG_INDEX_TITLE } from "@/lib/pages/copy";
 
-const DESCRIPTION =
-  "Decision walkthroughs for domains someone else already owns: which route fits, what escrow and transfers cost, and when a trademark complaint applies. Every figure comes from an official page with its check date.";
-
-/** Meta description (135–155 characters); the page intro keeps DESCRIPTION. */
-const META_DESCRIPTION =
-  "Decision walkthroughs for domains someone else owns: which route fits, what escrow, brokers and transfers cost, and when a trademark complaint applies.";
+const DESCRIPTION = BLOG_INDEX_DESCRIPTION;
+const META_DESCRIPTION = BLOG_INDEX_META_DESCRIPTION;
 
 export function generateMetadata(): Metadata {
   const url = `${getSiteUrl()}/blog`;
   return {
-    title: "Blog: taken-domain decisions",
+    title: BLOG_INDEX_TITLE,
     description: META_DESCRIPTION,
-    alternates: { canonical: url },
-    openGraph: { ...ogBase(), title: "Blog: taken-domain decisions", description: META_DESCRIPTION, type: "website", url },
+    alternates: { canonical: url, types: { "text/markdown": `${getSiteUrl()}${markdownUrlFor("/blog")}` } },
+    openGraph: { ...ogBase(), title: BLOG_INDEX_TITLE, description: META_DESCRIPTION, type: "website", url },
     ...(listPosts().every((post) => post.status === "draft") ? { robots: { index: false, follow: false } } : {}),
   };
 }
@@ -32,7 +30,7 @@ export default function BlogIndexPage() {
     <PageShell headerTitle="Blog" showSearch={false}>
       <div className="mx-auto max-w-3xl space-y-6">
         <header className="space-y-2">
-          <h1 className="text-2xl font-bold text-[var(--on-surface)] md:text-3xl">Blog</h1>
+          <h1 className="text-2xl font-bold text-[var(--on-surface)] md:text-3xl">{BLOG_INDEX_H1}</h1>
           <p className="text-[var(--on-surface-variant)]">{DESCRIPTION}</p>
         </header>
         <ul className="grid gap-3">

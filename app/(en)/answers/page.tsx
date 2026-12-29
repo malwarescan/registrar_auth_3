@@ -4,17 +4,18 @@ import { PageShell } from "@/components/layout/PageShell";
 import { ANSWERS_PATH, PILLARS, answerPath, answersForPillar } from "@/lib/answers/answers";
 import { answersIndexJsonLd } from "@/lib/answers/render";
 import { getSiteUrl, jsonLdString, ogBase } from "@/lib/site";
+import { markdownUrlFor } from "@/lib/ai/paths";
+import { ANSWERS_INDEX_DESCRIPTION, ANSWERS_INDEX_FULL, ANSWERS_INDEX_H1, ANSWERS_INDEX_INTRO, ANSWERS_INDEX_TITLE } from "@/lib/pages/copy";
 
-const DESCRIPTION =
-  "Short, sourced answers to domain marketplace questions: where to sell, which marketplace charges the lowest commission, and how to buy a registered domain.";
+const DESCRIPTION = ANSWERS_INDEX_DESCRIPTION;
 
 export function generateMetadata(): Metadata {
   const url = `${getSiteUrl()}${ANSWERS_PATH}`;
   return {
-    title: "Domain Marketplace Answers",
+    title: ANSWERS_INDEX_TITLE,
     description: DESCRIPTION,
-    alternates: { canonical: url },
-    openGraph: { ...ogBase(), title: "Domain Marketplace Answers", description: DESCRIPTION, type: "website", url },
+    alternates: { canonical: url, types: { "text/markdown": `${getSiteUrl()}${markdownUrlFor(ANSWERS_PATH)}` } },
+    openGraph: { ...ogBase(), title: ANSWERS_INDEX_TITLE, description: DESCRIPTION, type: "website", url },
   };
 }
 
@@ -26,11 +27,8 @@ export default function AnswersIndexPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(answersIndexJsonLd()) }} />
       <div className="mx-auto max-w-3xl space-y-8 text-[var(--on-surface)]">
         <header className="space-y-2">
-          <h1 className="text-2xl font-bold md:text-3xl">Domain marketplace answers</h1>
-          <p className="text-[var(--on-surface-variant)]">
-            Each page answers one question in its first sentence, then shows the evidence: one row per marketplace, every value from
-            that marketplace&apos;s own page with the date we checked it.
-          </p>
+          <h1 className="text-2xl font-bold md:text-3xl">{ANSWERS_INDEX_H1}</h1>
+          <p className="text-[var(--on-surface-variant)]">{ANSWERS_INDEX_INTRO}</p>
         </header>
         {PILLARS.map((p) => (
           <section key={p.id} className="space-y-3" aria-labelledby={`pillar-${p.id}`}>
@@ -38,7 +36,7 @@ export default function AnswersIndexPage() {
               {p.heading}
             </h2>
             <p className="text-sm">
-              Full comparison:{" "}
+              {ANSWERS_INDEX_FULL}{" "}
               <Link href={p.href} className={link}>
                 {p.title}
               </Link>

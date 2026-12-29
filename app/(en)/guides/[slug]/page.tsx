@@ -8,7 +8,8 @@ import { SIGNAL_MODEL } from "@/lib/guides/signal-model";
 import { guideJsonLd } from "@/lib/guides/schema";
 import type { Guide, MicroTable } from "@/lib/guides/guides";
 import { REGISTRARS, REGISTRAR_ORDER, fmtDate, registrarRows } from "@/lib/guides/facts";
-import { hasMarkdown } from "@/lib/guides/markdown";
+import { hasCopyPageButton } from "@/lib/guides/markdown";
+import { markdownUrlFor } from "@/lib/ai/paths";
 import { CopyPageButton } from "@/components/ui/CopyPageButton";
 import { RelatedArticles } from "@/components/blog/RelatedArticles";
 import { AnswersBlock } from "@/components/answers/AnswersBlock";
@@ -36,7 +37,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     description: guide.metaDescription,
     alternates: {
       canonical: url,
-      ...(hasMarkdown(guide) ? { types: { "text/markdown": `${url}.md` } } : {}),
+      types: { "text/markdown": `${getSiteUrl()}${markdownUrlFor(`/guides/${guide.slug}`)}` },
     },
     openGraph: {
       ...ogBase(),
@@ -231,7 +232,7 @@ export default async function GuidePage({ params }: PageProps) {
           <p className={`text-xs ${muted}`}>
             Updated <time dateTime={guide.dateModified}>{guide.dateModified}</time> · {SITE_NAME}
           </p>
-          {hasMarkdown(guide) && (
+          {hasCopyPageButton(guide) && (
             <div className="flex flex-wrap items-center gap-3 text-xs">
               <CopyPageButton mdHref={`/guides/${guide.slug}.md`} />
               <a href={`/guides/${guide.slug}.md`} className={link}>View as Markdown</a>

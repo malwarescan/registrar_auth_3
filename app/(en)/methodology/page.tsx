@@ -1,24 +1,38 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { PageShell } from "@/components/layout/PageShell";
+import { InlineText } from "@/components/ui/InlineText";
 import { SIGNAL_MODEL, OVERALL_SCORE_NOTE } from "@/lib/guides/signal-model";
 import { BLANK_CELL_NOTE } from "@/lib/blank-cell";
-import { getSiteUrl, jsonLdString, ogBase, ORG_ID, SITE_NAME, WEBSITE_ID } from "@/lib/site";
+import { markdownUrlFor } from "@/lib/ai/paths";
+import {
+  METHODOLOGY_CHECKS,
+  METHODOLOGY_CHECKS_HEADING,
+  METHODOLOGY_DESCRIPTION,
+  METHODOLOGY_H1,
+  METHODOLOGY_INTRO,
+  METHODOLOGY_LIMITS_LABEL,
+  METHODOLOGY_MODIFIED,
+  METHODOLOGY_OVERALL_HEADING,
+  METHODOLOGY_SCORES_HEADING,
+  METHODOLOGY_TABLES_HEADING,
+  METHODOLOGY_TABLES_TEXT,
+  METHODOLOGY_TITLE,
+  METHODOLOGY_WEIGHTS_NOTE,
+} from "@/lib/pages/copy";
+import { getSiteUrl, jsonLdString, ogBase, ORG_ID, WEBSITE_ID } from "@/lib/site";
 
-const TITLE = "How the Domain Scores Are Calculated";
-const DESCRIPTION =
-  "How each domain score is computed (Brand Strength, Marketing Clarity, Search Relevance, AI/Entity Clarity, Trust, Resale, Value) and what each measures.";
+const TITLE = METHODOLOGY_TITLE;
+const DESCRIPTION = METHODOLOGY_DESCRIPTION;
 
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
-  alternates: { canonical: `${getSiteUrl()}/methodology` },
+  alternates: { canonical: `${getSiteUrl()}/methodology`, types: { "text/markdown": `${getSiteUrl()}${markdownUrlFor("/methodology")}` } },
   openGraph: { ...ogBase(), title: TITLE, description: DESCRIPTION, type: "article", url: `${getSiteUrl()}/methodology` },
 };
 
 const card = "rounded-[var(--radius-lg)] border border-[var(--outline-variant)] bg-white p-4";
 const muted = "text-[var(--on-surface-variant)]";
-const link = "font-medium text-[var(--theme-primary)] underline";
 
 export default function MethodologyPage() {
   const url = `${getSiteUrl()}/methodology`;
@@ -33,7 +47,7 @@ export default function MethodologyPage() {
     isPartOf: { "@id": WEBSITE_ID() },
     author: { "@id": ORG_ID() },
     publisher: { "@id": ORG_ID() },
-    dateModified: "2026-12-12",
+    dateModified: METHODOLOGY_MODIFIED,
     inLanguage: "en",
   };
   return (
@@ -41,23 +55,19 @@ export default function MethodologyPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(jsonLd) }} />
       <article className="mx-auto max-w-3xl space-y-6 text-[var(--on-surface)]">
         <header className="space-y-3">
-          <h1 className="text-2xl font-bold md:text-3xl">How the domain scores are calculated</h1>
-          <p className="text-lg leading-relaxed">
-            Every candidate gets seven 0–100 scores, computed from two inputs only: the domain name itself and
-            the words in your search. {SITE_NAME} doesn&apos;t use traffic, backlinks, search volume or sales
-            data, so read the scores as consistent rules applied to every name, not as predictions.
-          </p>
+          <h1 className="text-2xl font-bold md:text-3xl">{METHODOLOGY_H1}</h1>
+          <p className="text-lg leading-relaxed">{METHODOLOGY_INTRO}</p>
         </header>
 
         <section className="space-y-3">
-          <h2 className="text-xl font-bold">The seven scores</h2>
+          <h2 className="text-xl font-bold">{METHODOLOGY_SCORES_HEADING}</h2>
           <dl className="space-y-3">
             {Object.values(SIGNAL_MODEL).map((s) => (
               <div key={s.key} id={s.key} className={card}>
                 <dt className="font-semibold">{s.label}</dt>
                 <dd className="mt-1 text-sm">{s.computedFrom}</dd>
                 <dd className={`mt-1 text-sm ${muted}`}>
-                  <span className="font-medium">Doesn&apos;t measure:</span> {s.limits}
+                  <span className="font-medium">{METHODOLOGY_LIMITS_LABEL}</span> {s.limits}
                 </dd>
               </div>
             ))}
@@ -65,40 +75,28 @@ export default function MethodologyPage() {
         </section>
 
         <section className="space-y-2">
-          <h2 className="text-xl font-bold">The overall score and risk</h2>
+          <h2 className="text-xl font-bold">{METHODOLOGY_OVERALL_HEADING}</h2>
           <p>{OVERALL_SCORE_NOTE}</p>
           <p className={`text-sm ${muted}`}>
-            The starting weights for each buying intent are listed in the{" "}
-            <Link href="/guides/how-to-score-a-domain-name-for-branding" className={link}>
-              branding scorecard guide
-            </Link>
-            .
+            <InlineText text={METHODOLOGY_WEIGHTS_NOTE} />
           </p>
         </section>
 
         <section className="space-y-2">
-          <h2 className="text-xl font-bold">What you still have to check yourself</h2>
+          <h2 className="text-xl font-bold">{METHODOLOGY_CHECKS_HEADING}</h2>
           <ul className="list-disc space-y-1 pl-6">
-            <li>
-              How the name sounds: run the{" "}
-              <Link href="/guides/how-to-pick-a-domain-name-that-is-easy-to-say" className={link}>radio test</Link>.
-            </li>
-            <li>
-              A used domain&apos;s past content, links and blocklist status: follow the{" "}
-              <Link href="/guides/how-to-check-a-used-domains-history-before-buying" className={link}>
-                history audit
-              </Link>
-              .
-            </li>
-            <li>Trademark conflicts in your category: search your national trademark register.</li>
+            {METHODOLOGY_CHECKS.map((c) => (
+              <li key={c}>
+                <InlineText text={c} />
+              </li>
+            ))}
           </ul>
         </section>
 
         <section className="space-y-2" id="comparison-tables">
-          <h2 className="text-xl font-bold">Comparison tables</h2>
+          <h2 className="text-xl font-bold">{METHODOLOGY_TABLES_HEADING}</h2>
           <p>
-            Fees, terms and capabilities in the guide, answer and blog tables come from each company&apos;s own pages,
-            with the date we checked them. {BLANK_CELL_NOTE}
+            {METHODOLOGY_TABLES_TEXT} {BLANK_CELL_NOTE}
           </p>
         </section>
       </article>
