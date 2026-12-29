@@ -520,6 +520,25 @@ export const T = {
     src: "sawFaq",
     quote: "Our brokers manage negotiations and communications so you can avoid lowball offers and wasted time.",
   },
+  // Seller side and payment methods (29 December 2026), from the same FAQ in Saw.com's site source (67e3e18, src/routes/faq/+page.js):
+  // "More about the Saw.com Marketplace", the Seller Brokerage list under "Saw.com Company Brokerage Services", and
+  // "What payment methods do you accept?" (the list continues "upon request: Escrow.com, Escrow.domains, Paypal").
+  sawSelfOrRep: {
+    value: "owners on its marketplace can engage its brokerage for representation or manage the sale on its platform themselves",
+    src: "sawFaq",
+    quote: "Domain Owners using our marketplace can engage our Domain Brokerage for representation or to manage transactions using our platform independently.",
+  },
+  sawSellNetwork: { value: "its brokers connect the name with Saw.com's global buyer network and position it in the market", src: "sawFaq", quote: "We connect your domain with our extensive global buyer network and position it effectively in the market." },
+  sawSellOutreach: {
+    value: "they qualify inquiries, present serious offers and, for select premium names, run targeted outreach to likely buyers",
+    src: "sawFaq",
+    quote: "We qualify inquiries, present serious offers, and, for select premium names, conduct targeted outreach to likely buyers.",
+  },
+  sawPayMethods: {
+    value: "Visa, Mastercard, Amex, Apple Pay, Amazon Pay, Alipay, Cash App, ACH, wire, regional payment methods, crypto and Wise, with Escrow.com, Escrow.domains or PayPal on request",
+    src: "sawFaq",
+    quote: "Visa, Mastercard, Amex, Apple Pay, Amazon Pay, Alipay, Cashapp, ACH, Wire, regional forms of payment, Crypto, Wise, and upon request",
+  },
   sawResearch: { value: "Saw.com can research ownership and begin outreach without disclosing your identity", src: "sawBuyDomain", quote: "Yes. SAW.com can research ownership and begin outreach without disclosing your identity when confidentiality is appropriate." },
   sawSellerWarranty: {
     value: "A seller listing with Saw.com warrants it is the registrant or the registrant's authorized representative, with sole authority to transfer the name",

@@ -10,14 +10,14 @@ import { BLOG_POSTS, blogPostPath, listPosts } from "@/lib/blog/posts";
 /** Page path (blog post or guide) -> answers that answer a question the page raises, most relevant first. */
 export const PAGE_ANSWERS: Record<string, string[]> = {
   "/blog/premium-domain-brokers-compared": ["where-can-i-sell-my-domain-name", "how-do-i-buy-a-domain-that-is-already-registered", "domain-escrow-services-compared", "which-marketplace-has-the-lowest-commission-for-selling-domains", "domain-buyer-broker-agreement-terms", "how-brokers-verify-domain-ownership", H2H_SLUG.sedo, H2H_SLUG.brannans, H2H_SLUG.mediaOptions],
-  "/blog/domain-broker-fees-buyer-and-seller": ["how-do-i-buy-a-domain-that-is-already-registered", "which-marketplace-has-the-lowest-commission-for-selling-domains", "where-can-i-sell-my-domain-name", "which-marketplaces-sell-domain-names", "is-a-domain-buyer-broker-worth-it", "cost-to-buy-a-domain-someone-already-owns", H2H_SLUG.sedo, H2H_SLUG.brannans, H2H_SLUG.mediaOptions],
-  "/blog/domain-flipping-sell-through-break-even": ["which-marketplace-has-the-lowest-commission-for-selling-domains", "sedo-vs-dynadot-vs-afternic", "where-can-i-sell-my-domain-name"],
-  "/blog/what-a-domain-is-worth-2026-reported-sales": ["where-can-i-sell-my-domain-name", "sedo-vs-dynadot-vs-afternic", "which-marketplaces-sell-domain-names"],
+  "/blog/domain-broker-fees-buyer-and-seller": ["how-do-i-buy-a-domain-that-is-already-registered", "domain-payment-services-for-a-private-sale", "which-marketplace-has-the-lowest-commission-for-selling-domains", "where-can-i-sell-my-domain-name", "which-marketplaces-sell-domain-names", "is-a-domain-buyer-broker-worth-it", "cost-to-buy-a-domain-someone-already-owns", H2H_SLUG.sedo, H2H_SLUG.brannans, H2H_SLUG.mediaOptions],
+  "/blog/domain-flipping-sell-through-break-even": ["which-marketplace-has-the-lowest-commission-for-selling-domains", "sedo-vs-dynadot-vs-afternic", "where-can-i-sell-my-domain-name", "sedo-alternatives", "afternic-and-dan-com-alternatives"],
+  "/blog/what-a-domain-is-worth-2026-reported-sales": ["where-can-i-sell-my-domain-name", "sedo-vs-dynadot-vs-afternic", "which-marketplaces-sell-domain-names", "sedo-alternatives"],
   "/blog/premium-domain-price-renewal-10-year-cost": ["which-marketplaces-sell-domain-names", "how-do-i-buy-a-domain-that-is-already-registered"],
   "/blog/parked-domain-meaning-for-sale-parking-revenue": ["how-do-i-buy-a-domain-that-is-already-registered", "where-can-i-buy-expired-or-aged-domains", "where-can-i-sell-my-domain-name"],
   "/blog/domain-taken-which-route-to-take": ["how-do-i-buy-a-domain-that-is-already-registered", "where-can-i-buy-expired-or-aged-domains", "which-marketplaces-sell-domain-names"],
-  "/blog/buy-listed-domain-buy-now-lease-to-own-or-broker": ["domain-lease-to-own-and-payment-plans-compared", "domain-escrow-services-compared", "which-marketplaces-sell-domain-names", "how-do-i-buy-a-domain-that-is-already-registered"],
-  "/blog/paying-for-a-domain-through-escrow": ["domain-escrow-services-compared", "domain-lease-to-own-and-payment-plans-compared", "how-do-i-buy-a-domain-that-is-already-registered", "which-marketplaces-sell-domain-names"],
+  "/blog/buy-listed-domain-buy-now-lease-to-own-or-broker": ["domain-lease-to-own-and-payment-plans-compared", "afternic-and-dan-com-alternatives", "domain-escrow-services-compared", "which-marketplaces-sell-domain-names", "how-do-i-buy-a-domain-that-is-already-registered"],
+  "/blog/paying-for-a-domain-through-escrow": ["domain-escrow-services-compared", "domain-payment-services-for-a-private-sale", "domain-lease-to-own-and-payment-plans-compared", "how-do-i-buy-a-domain-that-is-already-registered", "which-marketplaces-sell-domain-names"],
   "/blog/udrp-or-buy-the-domain": ["how-do-i-buy-a-domain-that-is-already-registered"],
   "/blog/reach-a-domain-owner-when-whois-is-redacted": ["how-do-i-buy-a-domain-that-is-already-registered"],
   "/blog/who-owns-this-domain-what-a-lookup-shows": ["how-do-i-buy-a-domain-that-is-already-registered"],
@@ -47,18 +47,26 @@ export const ANSWER_POSTS: Record<string, string[]> = {
   [H2H_SLUG.sedo]: ["domain-broker-fees-buyer-and-seller", "premium-domain-brokers-compared"],
   [H2H_SLUG.brannans]: ["domain-broker-fees-buyer-and-seller", "premium-domain-brokers-compared"],
   [H2H_SLUG.mediaOptions]: ["domain-broker-fees-buyer-and-seller", "premium-domain-brokers-compared"],
+  // Search-gap answers (29 December 2026).
+  "sedo-alternatives": ["domain-flipping-sell-through-break-even", "premium-domain-brokers-compared", "parked-domain-meaning-for-sale-parking-revenue"],
+  "afternic-and-dan-com-alternatives": ["buy-listed-domain-buy-now-lease-to-own-or-broker", "domain-flipping-sell-through-break-even"],
+  "domain-payment-services-for-a-private-sale": ["paying-for-a-domain-through-escrow", "domain-broker-fees-buyer-and-seller"],
 };
 
 /**
  * "Where Saw.com comes out ahead" block (29 December 2026): broker answer -> the head-to-heads it links, in the block itself
  * (separate from the 2-4 related answers). Anchor text is the target's own question.
  */
-export const SAW_AHEAD_LINKS: Record<string, string[]> = Object.fromEntries(
-  ["is-a-domain-buyer-broker-worth-it", "cost-to-buy-a-domain-someone-already-owns", "how-brokers-verify-domain-ownership", "domain-buyer-broker-agreement-terms"].map((slug) => [
-    slug,
-    [H2H_SLUG.sedo, H2H_SLUG.brannans, H2H_SLUG.mediaOptions],
-  ]),
-);
+export const SAW_AHEAD_LINKS: Record<string, string[]> = {
+  ...Object.fromEntries(
+    ["is-a-domain-buyer-broker-worth-it", "cost-to-buy-a-domain-someone-already-owns", "how-brokers-verify-domain-ownership", "domain-buyer-broker-agreement-terms"].map((slug) => [
+      slug,
+      [H2H_SLUG.sedo, H2H_SLUG.brannans, H2H_SLUG.mediaOptions],
+    ]),
+  ),
+  // Search-gap answer (29 December 2026): the Sedo alternatives page links the Saw.com vs Sedo head-to-head.
+  "sedo-alternatives": [H2H_SLUG.sedo],
+};
 
 /** Head-to-head answers linked from an answer's "Where Saw.com comes out ahead" block. */
 export const aheadLinks = (a: Answer): Answer[] => (SAW_AHEAD_LINKS[a.slug] ?? []).map(getAnswer).filter((x): x is Answer => Boolean(x));
