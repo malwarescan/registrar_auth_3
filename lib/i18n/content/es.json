@@ -1409,5 +1409,7 @@
  "<g0>What are the alternatives to {l0}?</g0>": "<g0>¿Qué alternativas hay a {l0}?</g0>",
  "You already have a buyer": "Ya tienes comprador",
  "How do I take payment for a domain when I already have a buyer?": "¿Cómo cobro un dominio cuando ya tengo comprador?",
- "<g0>How do I take payment for a domain when I already have a buyer?</g0>": "<g0>¿Cómo cobro un dominio cuando ya tengo comprador?</g0>"
+ "<g0>How do I take payment for a domain when I already have a buyer?</g0>": "<g0>¿Cómo cobro un dominio cuando ya tengo comprador?</g0>",
+ "Comparing broker and marketplace fees": "Comparar comisiones de brókers y marketplaces",
+ "How do domain broker and marketplace fees compare?": "¿Cómo se comparan las comisiones de brókers y marketplaces de dominios?"
 }

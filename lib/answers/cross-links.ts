@@ -4,13 +4,13 @@
  * Indexing fix 2026-12-14: GSC URL Inspection showed most answers and the selling/broker posts as "Discovered - currently
  * not indexed" or unknown; these maps give each one contextual links from related, already-indexed pages.
  */
-import { H2H_SLUG, answersForPath, getAnswer, pillar, type Answer } from "./answers";
+import { FEES_COMPARED_SLUG, H2H_SLUG, answersForPath, getAnswer, pillar, type Answer } from "./answers";
 import { BLOG_POSTS, blogPostPath, listPosts } from "@/lib/blog/posts";
 
 /** Page path (blog post or guide) -> answers that answer a question the page raises, most relevant first. */
 export const PAGE_ANSWERS: Record<string, string[]> = {
-  "/blog/premium-domain-brokers-compared": ["where-can-i-sell-my-domain-name", "how-do-i-buy-a-domain-that-is-already-registered", "domain-escrow-services-compared", "which-marketplace-has-the-lowest-commission-for-selling-domains", "domain-buyer-broker-agreement-terms", "how-brokers-verify-domain-ownership", H2H_SLUG.sedo, H2H_SLUG.brannans, H2H_SLUG.mediaOptions],
-  "/blog/domain-broker-fees-buyer-and-seller": ["how-do-i-buy-a-domain-that-is-already-registered", "domain-payment-services-for-a-private-sale", "which-marketplace-has-the-lowest-commission-for-selling-domains", "where-can-i-sell-my-domain-name", "which-marketplaces-sell-domain-names", "is-a-domain-buyer-broker-worth-it", "cost-to-buy-a-domain-someone-already-owns", H2H_SLUG.sedo, H2H_SLUG.brannans, H2H_SLUG.mediaOptions],
+  "/blog/premium-domain-brokers-compared": ["where-can-i-sell-my-domain-name", "how-do-i-buy-a-domain-that-is-already-registered", "domain-escrow-services-compared", "which-marketplace-has-the-lowest-commission-for-selling-domains", "domain-buyer-broker-agreement-terms", "how-brokers-verify-domain-ownership", H2H_SLUG.sedo, H2H_SLUG.brannans, H2H_SLUG.mediaOptions, H2H_SLUG.godaddy, FEES_COMPARED_SLUG],
+  "/blog/domain-broker-fees-buyer-and-seller": ["how-do-i-buy-a-domain-that-is-already-registered", "domain-payment-services-for-a-private-sale", "which-marketplace-has-the-lowest-commission-for-selling-domains", "where-can-i-sell-my-domain-name", "which-marketplaces-sell-domain-names", "is-a-domain-buyer-broker-worth-it", "cost-to-buy-a-domain-someone-already-owns", H2H_SLUG.sedo, H2H_SLUG.brannans, H2H_SLUG.mediaOptions, H2H_SLUG.godaddy, FEES_COMPARED_SLUG],
   "/blog/domain-flipping-sell-through-break-even": ["which-marketplace-has-the-lowest-commission-for-selling-domains", "sedo-vs-dynadot-vs-afternic", "where-can-i-sell-my-domain-name", "sedo-alternatives", "afternic-and-dan-com-alternatives"],
   "/blog/what-a-domain-is-worth-2026-reported-sales": ["where-can-i-sell-my-domain-name", "sedo-vs-dynadot-vs-afternic", "which-marketplaces-sell-domain-names", "sedo-alternatives"],
   "/blog/premium-domain-price-renewal-10-year-cost": ["which-marketplaces-sell-domain-names", "how-do-i-buy-a-domain-that-is-already-registered"],
@@ -47,6 +47,9 @@ export const ANSWER_POSTS: Record<string, string[]> = {
   [H2H_SLUG.sedo]: ["domain-broker-fees-buyer-and-seller", "premium-domain-brokers-compared"],
   [H2H_SLUG.brannans]: ["domain-broker-fees-buyer-and-seller", "premium-domain-brokers-compared"],
   [H2H_SLUG.mediaOptions]: ["domain-broker-fees-buyer-and-seller", "premium-domain-brokers-compared"],
+  // Saw.com vs GoDaddy and the broker and marketplace fee comparison (29 December 2026).
+  [H2H_SLUG.godaddy]: ["domain-broker-fees-buyer-and-seller", "premium-domain-brokers-compared"],
+  [FEES_COMPARED_SLUG]: ["domain-broker-fees-buyer-and-seller", "premium-domain-brokers-compared", "where-to-sell-a-domain-commissions-and-payouts"],
   // Search-gap answers (29 December 2026).
   "sedo-alternatives": ["domain-flipping-sell-through-break-even", "premium-domain-brokers-compared", "parked-domain-meaning-for-sale-parking-revenue"],
   "afternic-and-dan-com-alternatives": ["buy-listed-domain-buy-now-lease-to-own-or-broker", "domain-flipping-sell-through-break-even"],
@@ -61,9 +64,11 @@ export const SAW_AHEAD_LINKS: Record<string, string[]> = {
   ...Object.fromEntries(
     ["is-a-domain-buyer-broker-worth-it", "cost-to-buy-a-domain-someone-already-owns", "how-brokers-verify-domain-ownership", "domain-buyer-broker-agreement-terms"].map((slug) => [
       slug,
-      [H2H_SLUG.sedo, H2H_SLUG.brannans, H2H_SLUG.mediaOptions],
+      [H2H_SLUG.sedo, H2H_SLUG.brannans, H2H_SLUG.mediaOptions, H2H_SLUG.godaddy],
     ]),
   ),
+  // The broker and marketplace fee comparison links all four Saw.com head-to-heads (29 December 2026).
+  [FEES_COMPARED_SLUG]: [H2H_SLUG.sedo, H2H_SLUG.godaddy, H2H_SLUG.brannans, H2H_SLUG.mediaOptions],
   // Search-gap answer (29 December 2026): the Sedo alternatives page links the Saw.com vs Sedo head-to-head.
   "sedo-alternatives": [H2H_SLUG.sedo],
 };

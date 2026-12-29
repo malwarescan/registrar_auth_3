@@ -9,7 +9,7 @@ import { TAG_PLACEMENT_NOTE, cellBadge, tagDef } from "@/lib/tags/tags";
 import { AHEAD_FEES_HEADING, ANSWERS, ANSWERS_PATH, answerBadges, answerPath, answerRowTags, answerSources, answerTagSummaries, getAnswer, pillar } from "@/lib/answers/answers";
 import { SRC, fmtDate } from "@/lib/answers/facts";
 import { aheadLinks, postsForAnswer } from "@/lib/answers/cross-links";
-import { CHECKED_TEXT, answerJsonLd, answerTagMethod, relatedAnswers, rowChecked } from "@/lib/answers/render";
+import { checkedText, answerJsonLd, answerTagMethod, relatedAnswers, rowChecked } from "@/lib/answers/render";
 import { getSiteUrl, jsonLdString, ogBase, searchTitle, SITE_NAME } from "@/lib/site";
 
 type PageProps = { params: Promise<{ slug: string }> };
@@ -243,7 +243,7 @@ export default async function AnswerPage({ params }: PageProps) {
         <section className="space-y-2">
           <h2 className={h2}>How this was checked</h2>
           <p className="text-sm leading-relaxed">
-            {CHECKED_TEXT}
+            {checkedText(a)}
           </p>
           {tagMethod.length > 0 && (
             <div className="space-y-2" id="how-tags-are-assigned">

@@ -75,6 +75,16 @@ export function assertBrokerInputsAgree() {
     ["MediaOptions minimum", N.moBrokerMin.n, B.mediaOptionsBuyer.minCommission],
     ["Brannans %", N.brannansPct.n, B.brannansBuyer.pct],
     ["Brannans deposit", N.brannansDeposit.n, B.brannansBuyer.deposit],
+    ["GoDaddy fee", N.godaddyBrokerFee.n, B.godaddyBuyer.fee],
+    ["GoDaddy %", N.godaddyBrokerPct.n, B.godaddyBuyer.pct],
+    ["Dynadot seller %", N.dynadotSellerPct.n, B.dynadotSeller.pct],
+    ["Dynadot seller minimum", N.dynadotSellerMin.n, B.dynadotSeller.minCommission],
+    ["Dynadot outbound %", N.dynadotOutboundPct.n, B.dynadotSeller.outboundPct],
+    ["MediaOptions seller %", N.moSellerPct.n, B.mediaOptionsSeller.pct],
+    ["MediaOptions seller minimum", N.moSellerMin.n, B.mediaOptionsSeller.minCommission],
+    ["Saw.com premium %", N.sawPremium.n, B.sawSeller.pct],
+    ["Saw.com premium minimum", N.sawPremiumMin.n, B.sawSeller.minCommission],
+    ["Spaceship SellerHub %", N.spaceshipSeller.n, B.spaceshipSeller.pct],
   ];
   for (const [what, a, b] of pairs) if (a !== b) throw new Error(`Broker input mismatch (${what}): answers ${a}, blog ${b}`);
 }

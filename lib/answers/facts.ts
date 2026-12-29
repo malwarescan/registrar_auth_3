@@ -26,8 +26,10 @@ export type AnswerSource = {
   label: string;
   /** Date the page was fetched for this store (YYYY-MM-DD). */
   checked: string;
-  /** HTTP status of the plain GET. Only 200 pages support values. */
+  /** HTTP status of the plain GET (or of the rendered capture). Only 200 pages support values. */
   status: number;
+  /** How the page was read when it was not a plain GET (e.g. a rendered-page capture). */
+  method?: string;
 };
 
 const s = (url: string, label: string, status = 200, checked = ANSWERS_CHECKED): AnswerSource => ({ url, label, checked, status });
@@ -57,9 +59,18 @@ export const BROKERS_READ = "2026-12-11";
  * sha256). Escrow.com's domain FAQ (escrowConsiderations) was first read on 3 December 2026 (namemog-blog-2026-12-03/manifest.jsonl)
  * and re-read with one plain curl GET on 29 December 2026: HTTP 200, the quote still matches word for word
  * (citations/tld_hubs/analysis/namemog-escrow-refresh-2026-12-29/manifest.jsonl, sha256).
- * GoDaddy's broker page answered HTTP 403 to one plain GET on this date and supports no value (not retried).
+ * GoDaddy's broker page answered HTTP 403 to one plain GET on this date; it is read from the rendered capture below instead.
  */
 export const BROKER_GAPS_CHECKED = "2026-12-29";
+/**
+ * Rendered-page captures (owner-approved source method, 29 December 2026): Firecrawl scrapes of GoDaddy's Domain Broker Service
+ * page and agreement, Dynadot's seller brokerage help page and marketplace page, and Spaceship's SellerHub page, each HTTP 200.
+ * Markdown, JSON metadata and the request log: citations/competitor-content-2026-12-29/raw/firecrawl/{godaddy,dynadot,spaceship}/
+ * and fc_log.json (sha256 per file in data/blog-facts.json sources.*.evidence). Every quote below is copied from the capture.
+ */
+export const RENDERED_CHECKED = "2026-12-29";
+export const RENDERED_METHOD = "Rendered-page capture (Firecrawl scrape, HTTP 200), 29 December 2026";
+const rc = (url: string, label: string): AnswerSource => ({ url, label, checked: RENDERED_CHECKED, status: 200, method: RENDERED_METHOD });
 
 export const SRC = {
   afternicSell: s("https://www.afternic.com/sell-domains", "Afternic: Sell your domains (commission rates, $15 minimum)"),
@@ -137,6 +148,13 @@ export const SRC = {
   icannRegDataPolicy: s("https://www.icann.org/en/contracted-parties/consensus-policies/registration-data-policy", "ICANN: Registration Data Policy (sections 9.1 and 9.2: what registration data shows and what may be redacted)", 200, BROKER_GAPS_CHECKED),
   icannTransferPolicy: s("https://www.icann.org/en/contracted-parties/accredited-registrars/transfer-policy-01-06-2016-en", "ICANN: Transfer Policy (section I.A.5.2: the AuthInfo code goes to the Registered Name Holder)", 200, BROKER_GAPS_CHECKED),
   icannEppCodes: s("https://www.icann.org/resources/pages/epp-status-codes-2014-06-16-en", "ICANN: EPP status codes, what do they mean and why should I know?", 200, BROKER_GAPS_CHECKED),
+  // Rendered-page captures (RENDERED_CHECKED, 29 December 2026).
+  godaddyBrokerService: rc("https://www.godaddy.com/domains/domain-broker", "GoDaddy: Domain Broker Service ($99.99 per domain, non-refundable, plus 20% commission)"),
+  godaddyBrokerAgreement: rc("https://www.godaddy.com/legal/agreements/domain-broker-service-agreement", "GoDaddy: Domain Broker Service Agreement (buyer deposit, funds verified before release)"),
+  dynadotSellBroker: rc("https://www.dynadot.com/help/question/sell-domain-broker-service", "Dynadot help: Sell domain broker service (inbound 10%, $50 minimum; outbound 15%)"),
+  spaceshipSellerHub: rc("https://www.spaceship.com/sellerhub/", "Spaceship: SellerHub (10% seller commission)"),
+  // MediaOptions' seller brokerage page, from the 11 December read (BROKERS_READ).
+  mediaOptionsSell: s("https://mediaoptions.com/domain-broker/", "MediaOptions: Domain broker (15% seller commission, $1,000 minimum)", 200, BROKERS_READ),
 } as const satisfies Record<string, AnswerSource>;
 
 export type SrcId = keyof typeof SRC;
@@ -184,6 +202,16 @@ const ICANN_AUTHINFO =
   "5.2 Registrars must provide the Registered Name Holder with the unique \"AuthInfo\" code and remove the \"ClientTransferProhibited\" within five (5) calendar days of the Registered Name Holder's initial request if the Registrar does not provide facilities for the Registered Name Holder to generate and manage their own unique \"AuthInfo\" code";
 const ESCROW_CONSIDERATIONS =
   "After the Seller transfers the domain(s), the Buyer should verify the domain registrant information is reflecting their ownership correctly before authorizing the release of the payment. It is also recommended that, prior to transfer, the Buyer confirms that the Seller actually owns the domain(s) as well as performs lien and trademark searches; these are services that Escrow.com does not provide (but some Registrars do).";
+const GD_FEE = "We charge an initial $99.99 non-refundable fee per domain, plus 20% commission based on the price of the sale.";
+const GD_GUARANTEE =
+  "We cannot guarantee the acquisition of a domain name, but Domain Broker Service guarantees that a personal domain broker will dedicate up to 30 days to mediate a sale with the domain name’s current owner.";
+const GD_OFFER = "Offers are valid for as many as 10 business days and cannot be canceled unless you want to accept a counteroffer presented by the seller.";
+const GD_CLOSE =
+  "If we are unable to acquire the domain, the domain broker will close your claim after 30 days or after the domain owner decides not to sell their domain name. The $99.99 fee stands, as it is non-refundable and non-transferrable.";
+const DD_SELL_IN = "Our commission rate for inbound seller brokerage is 10%, with a minimum fee of $50, regardless of the final sale price.";
+const DD_SELL_OUT_FOR = "If your domain is considered ultra-premium, typically valued at $200,000 or more, our expert brokers can help promote it to the most relevant, qualified buyers";
+const SPACESHIP_SELL = "The seller pays a 10% commission whenever they sell domain names. So, on payout, the seller will receive the domain’s selling price minus 10%, on premium domains for sale too.";
+const MO_SELL = "Our commission is 15% of the final sale price, with a $1,000 minimum.";
 const ICANN_RGP =
   "If deleted, the domain name will enter into a redemption period for 30 days, under which it remains available to restore. If it is not restored, the domain name will enter into PendingDelete status for 5 days.";
 
@@ -308,6 +336,18 @@ export const N = {
   icannWhoisDay: { n: 28, unit: "count", src: "icannRdapPage", quote: ICANN_RDAP },
   icannWhoisYear: { n: 2025, unit: "count", src: "icannRdapPage", quote: ICANN_RDAP },
   icannAuthInfoDays: { n: 5, unit: "days", src: "icannTransferPolicy", quote: ICANN_AUTHINFO },
+  // Rendered-page captures (29 December 2026).
+  godaddyBrokerFee: { n: 99.99, unit: "$", src: "godaddyBrokerService", quote: GD_FEE },
+  godaddyBrokerPct: { n: 20, unit: "%", src: "godaddyBrokerService", quote: GD_FEE },
+  godaddyMediateDays: { n: 30, unit: "days", src: "godaddyBrokerService", quote: GD_GUARANTEE },
+  godaddyOfferDays: { n: 10, unit: "days", src: "godaddyBrokerService", quote: GD_OFFER },
+  dynadotSellerPct: { n: 10, unit: "%", src: "dynadotSellBroker", quote: DD_SELL_IN },
+  dynadotSellerMin: { n: 50, unit: "$", src: "dynadotSellBroker", quote: DD_SELL_IN },
+  dynadotOutboundPct: { n: 15, unit: "%", src: "dynadotSellBroker", quote: "Our commission rate for outbound seller brokerage is 15%." },
+  dynadotOutboundFrom: { n: 200000, unit: "$", src: "dynadotSellBroker", quote: DD_SELL_OUT_FOR },
+  spaceshipSeller: { n: 10, unit: "%", src: "spaceshipSellerHub", quote: SPACESHIP_SELL },
+  moSellerPct: { n: 15, unit: "%", src: "mediaOptionsSell", quote: MO_SELL },
+  moSellerMin: { n: 1000, unit: "$", src: "mediaOptionsSell", quote: MO_SELL },
 } as const satisfies Record<string, Num>;
 
 export type NumKey = keyof typeof N;
@@ -591,6 +631,40 @@ export const T = {
     src: "googleSpam",
     quote: "Expired domain abuse is where an expired domain name is purchased and repurposed primarily to manipulate search rankings by hosting content that provides little to no value to users.",
   },
+  // GoDaddy's Domain Broker Service, in GoDaddy's own words (rendered-page capture, 29 December 2026).
+  godaddyAnon: {
+    value: "GoDaddy keeps your identity anonymous so your plans are not revealed, then transfers the domain discreetly once the deal is done",
+    src: "godaddyBrokerService",
+    quote: "We keep your identity anonymous ensuring you won’t overpay and your plans won’t be revealed. Once the deal is done, we discreetly and securely transfer the domain.",
+  },
+  godaddyDedicated: {
+    value: "a dedicated broker helps you set a strategy and budget to try to acquire the domain",
+    src: "godaddyBrokerService",
+    quote: "You get a dedicated domain broker. When you purchase the service, a dedicated broker will help you formulate a strategy and budget to try to acquire your domain.",
+  },
+  godaddyNegotiates: {
+    value: "the broker negotiates from the minimum price you choose up to your maximum offer",
+    src: "godaddyBrokerService",
+    quote: "your domain name broker will negotiate prices, starting with the minimum price you chose and working up to your maximum offer.",
+  },
+  godaddyOffer: { value: "an offer stays valid for up to 10 business days and cannot be cancelled unless you accept a counteroffer from the seller", src: "godaddyBrokerService", quote: GD_OFFER },
+  godaddyNoGuarantee: { value: "GoDaddy does not guarantee the acquisition; a personal broker dedicates up to 30 days to mediate a sale with the owner", src: "godaddyBrokerService", quote: GD_GUARANTEE },
+  godaddyCloses: { value: "the broker closes the claim after 30 days or once the owner decides not to sell", src: "godaddyBrokerService", quote: GD_CLOSE },
+  godaddyFeeKept: { value: "non-refundable and non-transferable, and kept if the domain is not acquired", src: "godaddyBrokerService", quote: GD_CLOSE },
+  godaddyDeposit: {
+    value: "the buyer deposits the agreed price and GoDaddy's broker premium within five business days of a committed sale",
+    src: "godaddyBrokerAgreement",
+    quote: "As a Buyer, You are required to deposit the mutually agreed-upon price and Buyer's broker premium, as established by GoDaddy, as soon as practical after you and the Seller reach an agreement, but in no event later than five (5) business days after a Committed Sale.",
+  },
+  godaddyRelease: { value: "GoDaddy releases the domain once the funds are verified", src: "godaddyBrokerAgreement", quote: "GoDaddy will not release the domain name to Buyer until receipt of confirmation that the funds have been verified." },
+  godaddyNotEscrow: { value: "its agreement says GoDaddy is not an escrow agent", src: "godaddyBrokerAgreement", quote: "GoDaddy is not an escrow agent." },
+  spaceshipAnyRegistrar: {
+    value: "Domains from any registrar can be sold on SellerHub with no additional fees",
+    src: "spaceshipSellerHub",
+    quote: "You can sell domains from any registrar on our domain selling platform, with no additional fees.",
+  },
+  moSellerNoUpfront: { value: "None: you pay nothing unless the sale succeeds", src: "mediaOptionsSell", quote: "That means you pay nothing unless we are successful." },
+  dynadotNoListingFee: { value: "No listing fee", src: "dynadotOpenMarketplace", quote: "Commission is 10% of the sale price; there's no listing fee." },
 } as const satisfies Record<string, TextFact>;
 
 /** "9 December 2026" from "2026-12-09". */
