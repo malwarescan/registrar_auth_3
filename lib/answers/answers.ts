@@ -696,6 +696,196 @@ const TERMS_ROWS: EvidenceRow[] = [
   },
 ];
 
+/* ------------------------------------------------------------------ search-gap answers (29 December 2026) */
+// Built for queries Google already shows NameMog for without a page that answers them (GSC 28 days to 29 December 2026):
+// "sedo alternative(s)", "afternic alternative", "dan.com broker", "domain payment service", "domain sale escrow".
+
+/** Publication date of the search-gap answers. */
+const GAP_PUBLISHED = "2026-12-29";
+/** Each marketplace's lowest standard listing rate and the minimum fee its page states (Sedo: none on .com). */
+type SellAlt = { name: string; pct: NumKey; min?: NumKey };
+const SELL_ALTS: SellAlt[] = [
+  { name: "Afternic", pct: "afternicBasicNs", min: "afternicMin" },
+  { name: "Atom", pct: "atomStandard" },
+  { name: "Dynadot", pct: "dynadotListing" },
+  { name: "Namecheap Market", pct: "namecheapBuyNow" },
+  { name: "NameSilo Marketplace", pct: "nsCommission" },
+  { name: "Porkbun", pct: "porkbunMarketplace" },
+  { name: "Saw.com", pct: "sawSelf", min: "sawSelfMin" },
+  { name: "Sedo", pct: "sedoStandard" },
+];
+const sellAlt = (name: string) => SELL_ALTS.find((x) => x.name === name)!;
+/** Seller fee at a sale price: the rate, or the stated minimum fee if higher. */
+const altFee = (name: string, p: number) => {
+  const x = sellAlt(name);
+  return r2(Math.max(pctOf(p, x.pct), x.min ? N[x.min].n : 0));
+};
+/** Whole-dollar scan to $100,000: is `a`'s fee below `b`'s at every price? */
+const sellAlwaysBelow = (a: string, b: string) => {
+  for (let p = 1; p <= 100000; p++) if (altFee(a, p) >= altFee(b, p)) return false;
+  return true;
+};
+/** The one price where `a`'s fee stops being higher than `b`'s (scan-confirmed); `a` is lower above it. */
+const sellCrossing = (a: string, b: string) => {
+  let last = 0;
+  for (let p = 1; p <= 100000; p++) if (altFee(a, p) >= altFee(b, p)) last = p;
+  for (let p = last + 1; p <= 100000; p++) if (altFee(a, p) >= altFee(b, p)) throw new Error(`${a} vs ${b}: more than one crossing`);
+  return last;
+};
+const SELL_PRICES = [500, 2000, 5000, 25000] as const;
+const SMALL_PRICES = [100, 500, 2000, 10000] as const;
+const feeTable = (heading: string, caption: string, names: string[], prices: readonly number[]): AnswerTable => ({
+  heading,
+  caption,
+  rowHeader: "Marketplace",
+  columns: prices.map((p) => money2(p)),
+  rows: names.map((n) => ({ name: n, cells: prices.map((p) => money2(altFee(n, p))) })),
+});
+const feeNums = (names: string[], prices: readonly number[]) => [...prices, ...names.flatMap((n) => prices.map((p) => altFee(n, p)))];
+
+/** Sedo alternatives: rows by the commission on EXAMPLE_SALE, lowest first (so the most kept first). */
+const SEDO_ALT_ORDER = SELL_ALTS.map((x) => x.name).sort((a, b) => altFee(a, EXAMPLE_SALE) - altFee(b, EXAMPLE_SALE) || a.localeCompare(b));
+/** Saw.com's self brokerage against Sedo's standard rate: lower above this price (Saw.com's minimum sets its fee below it). */
+const SAW_SEDO_SELL = sellCrossing("Saw.com", "Sedo");
+const SAW_AFTERNIC_SELL = sellCrossing("Saw.com", "Afternic");
+/** Marketplaces whose seller fee is below Saw.com's self brokerage at every price (scan, not assumed). */
+const UNDER_SAW = SELL_ALTS.map((x) => x.name).filter((n) => n !== "Saw.com" && sellAlwaysBelow(n, "Saw.com"));
+/** What Saw.com's seller fees cover, in Saw.com's own words (FAQ and About page, site source 67e3e18). */
+const SAW_SELL_COVERS = `Saw.com's ${fmt("sawSelf")} self brokerage lets an owner run the sale on Saw.com's platform, and its ${fmt("sawPremium")} premium brokerage adds brokers who qualify inquiries, present serious offers and manage negotiations, backed by what Saw.com reports as more than ${N.sawYears.n} years of brokerage experience and more than $${N.sawSalesMillions.n} million in domain sales`;
+const PAYS_SELL = {
+  heading: "What Saw.com's fee pays for",
+  items: [
+    `Two ways to sell: Saw.com says ${T.sawSelfOrRep.value}, at ${fmt("sawSelf")} for self brokerage (${fmt("sawSelfMin")} minimum) or ${fmt("sawPremium")} for premium brokerage (${fmt("sawPremiumMin")} minimum).`,
+    `Brokers who work the sale: Saw.com says ${T.sawSellNetwork.value}; ${T.sawSellOutreach.value}; and ${T.sawRepresentation.value}.`,
+    `Track record: ${SAW_TRACK}.`,
+  ],
+  sources: ["sawFaq", "sawFeeSchedule", "sawAbout"] as SrcId[],
+};
+const SEDO_ALT_AHEAD = [
+  `Seller commission: Saw.com's ${fmt("sawSelf")} self brokerage costs less than Sedo's ${fmt("sedoStandard")} standard rate on any sale above ${money2(SAW_SEDO_SELL)}: ${money2(altFee("Saw.com", EXAMPLE_SALE))} against ${money2(altFee("Sedo", EXAMPLE_SALE))} on ${money2(EXAMPLE_SALE)}.`,
+  `Buyer brokerage: ${lc(AHEAD_FEES[0])}`.replace(/^Buyer brokerage: lower/, "Buyer brokerage: a lower"),
+  AHEAD_LISTING,
+  AHEAD_ESCROW,
+];
+const SEDO_ALT_NUMS = [
+  EXAMPLE_SALE,
+  ...SELL_ALTS.map((x) => r2(EXAMPLE_SALE - altFee(x.name, EXAMPLE_SALE))),
+  keep("afternicBoost"),
+  keep("sedoMls"),
+  SAW_SEDO_SELL,
+  ...feeNums(SEDO_ALT_ORDER, SELL_PRICES),
+  ...AHEAD_NUMS,
+  bFee("sedo", KEY_PRICE),
+  bFee("saw", KEY_PRICE),
+  bFee("dynadot", KEY_PRICE),
+  bFee("atom", KEY_PRICE),
+];
+const sedoAltKeep = (name: string) =>
+  name === "Afternic"
+    ? `${usd(keep("afternicBasicNs"))} (Basic with GoDaddy nameservers) to ${usd(keep("afternicBoost"))} (Boost)`
+    : name === "Sedo"
+      ? `${usd(keep("sedoStandard"))} (${usd(keep("sedoMls"))} if sold through SedoMLS)`
+      : usd(r2(EXAMPLE_SALE - altFee(name, EXAMPLE_SALE)));
+const SEDO_ALT_CELLS: Record<string, { cells: [string, string]; sources: SrcId[] }> = {
+  Afternic: { cells: [`${fmt("afternicBasicNs")} (Basic, GoDaddy Aftermarket nameservers) to ${fmt("afternicBoost")} (Boost); ${fmt("afternicMin")} minimum per sale`, NOT_VERIFIED], sources: ["afternicSell", "afternicAbout"] },
+  Atom: { cells: [`${fmt("atomStandard")} Standard, ${fmt("atomPlus")} Plus, ${fmt("atomPremiumLow")} to ${fmt("atomPremiumHigh")} Premium`, BROKER_TERMS.atom], sources: ["atomSellerTerms", "atomBroker"] },
+  Dynadot: { cells: [`${fmt("dynadotListing")} on listings and auctions; ${fmt("dynadotPayLink")} through a Pay Link`, BROKER_TERMS.dynadot], sources: ["dynadotMarket", "dynadotBuyBroker"] },
+  "Namecheap Market": { cells: [`${fmt("namecheapBuyNow")} on Buy Now sales`, NOT_VERIFIED], sources: ["namecheapMarketCommission"] },
+  "NameSilo Marketplace": { cells: [`${fmt("nsCommission")}, no separate escrow fees, no minimums or listing fees`, NOT_VERIFIED], sources: ["nsBrokerBlog", "nsMarketplace"] },
+  Porkbun: { cells: [`${fmt("porkbunMarketplace")} on marketplace sales`, NOT_VERIFIED], sources: ["porkbunMarketplaceTerms"] },
+  "Saw.com": { cells: [`${fmt("sawSelf")} self brokerage (${fmt("sawSelfMin")} minimum); ${fmt("sawPremium")} premium brokerage (${fmt("sawPremiumMin")} minimum)`, BROKER_TERMS.saw], sources: ["sawFeeSchedule"] },
+  Sedo: { cells: [`${fmt("sedoStandard")} standard; ${fmt("sedoMls")} through SedoMLS; ${fmt("sedoParkedBuyNow")} on a parked Buy Now sale; no minimum fee on .com`, BROKER_TERMS.sedo], sources: ["sedoMls", "sedoParked", "sedoPriceList", "sedoBuyerCost"] },
+};
+const SEDO_ALT_ROWS: EvidenceRow[] = SEDO_ALT_ORDER.map((name) => ({
+  name,
+  cells: [SEDO_ALT_CELLS[name].cells[0], sedoAltKeep(name), SEDO_ALT_CELLS[name].cells[1]],
+  sources: SEDO_ALT_CELLS[name].sources,
+  sortValue: altFee(name, EXAMPLE_SALE),
+}));
+
+/** Afternic and Dan.com alternatives: payment plans and distribution, alphabetical. */
+const AFTERNIC_ALT_ROWS: EvidenceRow[] = [
+  {
+    name: "Afternic",
+    cells: [
+      `${fmt("afternicBasicNs")} (Basic, GoDaddy Aftermarket nameservers) to ${fmt("afternicBoost")} (Boost); ${fmt("afternicMin")} minimum per sale`,
+      `${T.afternicLtoTerm.value}. ${T.afternicLtoSeller.value}`,
+      `${fmt("afternicPartners")}+ distribution partners, including ${fmt("afternicTop")} of the top ${fmt("afternicTopOf")} registrars`,
+    ],
+    sources: ["afternicSell", "afternicLeaseToOwn", "afternicAbout"],
+  },
+  { name: "Atom", cells: [`${fmt("atomStandard")} Standard, ${fmt("atomPlus")} Plus, ${fmt("atomPremiumLow")} to ${fmt("atomPremiumHigh")} Premium`, `${T.atomPlanTerm.value}; ${lc(T.atomPlanFees.value)}`, NOT_VERIFIED], sources: ["atomSellerTerms", "atomPaymentPlan"] },
+  { name: "Dan.com", cells: ["Redirects to Afternic (HTTP 301); Afternic's rates apply", "See Afternic", "See Afternic"], sources: ["danCom"] },
+  { name: "Dynadot", cells: [`${fmt("dynadotListing")} on listings and auctions; ${fmt("dynadotPayLink")} through a Pay Link`, NOT_VERIFIED, NOT_VERIFIED], sources: ["dynadotMarket"] },
+  { name: "Namecheap Market", cells: [`${fmt("namecheapBuyNow")} on Buy Now sales`, NOT_VERIFIED, NOT_VERIFIED], sources: ["namecheapMarketCommission"] },
+  { name: "NameSilo Marketplace", cells: [`${fmt("nsCommission")}, no minimums or listing fees`, T.nsPaymentPlans.value, T.nsReach.value], sources: ["nsBrokerBlog", "nsMarketplace"] },
+  { name: "Porkbun", cells: [`${fmt("porkbunMarketplace")} on marketplace sales`, NOT_VERIFIED, NOT_VERIFIED], sources: ["porkbunMarketplaceTerms"] },
+  {
+    name: "Saw.com",
+    cells: [
+      `${fmt("sawSelf")} self brokerage (${fmt("sawSelfMin")} minimum); ${fmt("sawPremium")} premium brokerage (${fmt("sawPremiumMin")} minimum)`,
+      `Domain Management Service: ${lc(T.sawPlanHolds.value.replace(/^Saw\.com: /, ""))}; minimum plan commission ${fmt("sawPlanPct")} plus transfer cost or ${fmt("sawPlanMin")} plus that cost (self brokerage), ${fmt("sawPlanMinNote")} (premium)`,
+      `Premium brokerage: ${T.sawSellNetwork.value}`,
+    ],
+    sources: ["sawFeeSchedule", "sawTerms", "sawFaq"],
+  },
+  { name: "Sedo", cells: [`${fmt("sedoStandard")} standard, ${fmt("sedoMls")} through SedoMLS; no minimum fee on .com`, NOT_VERIFIED, `More than ${fmt("sedoPartners")} international partners (SedoMLS)`], sources: ["sedoMls", "sedoPriceList", "sedoSell"] },
+];
+const ALT_NAMES = SELL_ALTS.map((x) => x.name);
+const AFTERNIC_ALT_NUMS = [...feeNums(ALT_NAMES, SMALL_PRICES), SAW_AFTERNIC_SELL, (N.afternicMin.n / SMALL_SALE) * 100];
+
+/** Private-sale payment routes (a buyer the seller already found): fee at three prices, ordered by the fee on EXAMPLE_SALE. */
+const PAY_PRICES = [1000, 5000, 25000] as const;
+const PAY_ROUTES: { name: string; cost: (p: number) => number }[] = [
+  { name: "Escrow.com standard escrow", cost: escrowComFee },
+  { name: "AtomPay (Atom)", cost: (p) => pctOf(p, "atomPay") },
+  { name: "Dynadot Pay Link", cost: (p) => pctOf(p, "dynadotPayLink") },
+  { name: "Saw.com self brokerage", cost: (p) => altFee("Saw.com", p) },
+];
+const payCost = (name: string, p: number) => PAY_ROUTES.find((r) => r.name === name)!.cost(p);
+/** Highest whole-dollar price (to Escrow.com's $50,000 tier) at which a route costs less than Escrow.com; it must cost more at every price above. */
+const lastBelowEscrow = (name: string) => {
+  let last = 0;
+  for (let p = 1; p <= N.escrowT2Max.n; p++) if (payCost(name, p) < escrowComFee(p)) last = p;
+  for (let p = 1; p <= last; p++) if (payCost(name, p) >= escrowComFee(p)) throw new Error(`${name}: not below Escrow.com at every price up to ${last}`);
+  return last;
+};
+const ATOMPAY_BELOW = lastBelowEscrow("AtomPay (Atom)");
+const PAYLINK_BELOW = lastBelowEscrow("Dynadot Pay Link");
+if (lastBelowEscrow("Saw.com self brokerage") !== 0) throw new Error("Saw.com self brokerage now costs less than Escrow.com at some price");
+if (!PAY_PRICES.every((p) => PAY_ROUTES.every((r) => r.name === "Saw.com self brokerage" || r.cost(p) < payCost("Saw.com self brokerage", p))))
+  throw new Error("Saw.com self brokerage is no longer the highest fee at every price shown");
+const payAt = (name: string) => PAY_PRICES.map((p) => money2(payCost(name, p))).join(" / ");
+const PAY_ROWS: EvidenceRow[] = (
+  [
+    {
+      name: "Escrow.com standard escrow",
+      cells: [`${fmt("escrowT1Pct")} (minimum ${fmt("escrowT1Min")}) up to ${fmt("escrowT1Max")}; ${fmt("escrowT2Pct")} (minimum ${fmt("escrowT2Min")}) up to ${fmt("escrowT2Max")}. ${T.escrowWhoPays.value}`, T.escrowFundsHeld.value],
+      sources: ["escrowFees", "escrowWhoPays", "escrowHowItWorks"],
+    },
+    { name: "AtomPay (Atom)", cells: [`Seller: AtomPay ${fmt("atomPay")} in Atom's seller terms (the commission article says from ${fmt("atomPayFrom")})`, NOT_VERIFIED], sources: ["atomSellerTerms", "atomCommission"] },
+    { name: "Dynadot Pay Link", cells: [`Seller: ${fmt("dynadotPayLink")} when the buyer was found outside the marketplace`, NOT_VERIFIED], sources: ["dynadotMarket"] },
+    {
+      name: "Saw.com self brokerage",
+      cells: [`Seller: ${fmt("sawSelf")} of the price or ${fmt("sawSelfMin")} if higher, with the sale managed on Saw.com's marketplace. ${T.sawTxFees.value}`, `${T.sawFundsHeld.value}, ${T.sawEscrowPartners.value}`],
+      sources: ["sawFeeSchedule", "sawFaq"],
+    },
+  ] as { name: string; cells: [string, string]; sources: SrcId[] }[]
+)
+  .map((r) => ({ name: r.name, cells: [r.cells[0], payAt(r.name), r.cells[1]], sources: r.sources, sortValue: payCost(r.name, EXAMPLE_SALE) }))
+  .sort((a, b) => a.sortValue - b.sortValue || a.name.localeCompare(b.name));
+const PAY_NUMS = [...PAY_PRICES, ...PAY_ROUTES.flatMap((r) => PAY_PRICES.map((p) => r.cost(p))), ATOMPAY_BELOW, PAYLINK_BELOW, r2(escrowComFee(1000) / 2), r2(escrowComFee(EXAMPLE_SALE) / 2)];
+const PAYS_PAYMENT = {
+  heading: "What Saw.com's fee pays for",
+  items: [
+    `Payment collected for you: Saw.com says it notifies the owner that the funds are secured as soon as the buyer's payment arrives, and moves the domain on to the buyer once it reaches Saw.com's account.`,
+    `Payment methods: Saw.com lists ${T.sawPayMethods.value}.`,
+    `Escrow partners: Saw.com says it works with Escrow.com and Escrow.domains, both insured and bonded escrow companies based in the United States.`,
+    `Track record: ${SAW_TRACK}.`,
+  ],
+  sources: ["sawFaq", "sawAbout"] as SrcId[],
+};
+
 /* ------------------------------------------------------------------ pages */
 
 export const ANSWERS: Answer[] = [
@@ -746,7 +936,7 @@ export const ANSWERS: Answer[] = [
         a: `It states ${fmt("nsCommission")} with no minimum and no listing fee, above Porkbun's ${fmt("porkbunMarketplace")} and level with Atom Standard, and pays out by PayPal, account funds or wire, immediately or ${fmt("nsPayoutDays")} days after payment depending on the payment method. Afternic states ${fmt("afternicPartners")}+ distribution partners and Sedo ${fmt("sedoPartners")}+, so if reach matters more than rate, Afternic or Sedo may suit better.`,
       },
     ],
-    related: ["which-marketplace-has-the-lowest-commission-for-selling-domains", "sedo-vs-dynadot-vs-afternic", "is-the-namesilo-marketplace-any-good"],
+    related: ["which-marketplace-has-the-lowest-commission-for-selling-domains", "sedo-vs-dynadot-vs-afternic", "is-the-namesilo-marketplace-any-good", "domain-payment-services-for-a-private-sale"],
     datePublished: ANSWERS_PUBLISHED,
     dateModified: ANSWERS_CHECKED,
   },
@@ -903,7 +1093,7 @@ export const ANSWERS: Answer[] = [
         a: `Dan.com now answers with a permanent redirect (HTTP 301) to Afternic, and Afternic describes itself as a GoDaddy brand. Sellers who listed on Dan.com should check their listings and rates on Afternic, where the standard rates are ${fmt("afternicBasic")} Basic and ${fmt("afternicBoost")} Boost.`,
       },
     ],
-    related: ["where-can-i-sell-my-domain-name", "which-marketplace-has-the-lowest-commission-for-selling-domains", "is-the-namesilo-marketplace-any-good"],
+    related: ["where-can-i-sell-my-domain-name", "which-marketplace-has-the-lowest-commission-for-selling-domains", "sedo-alternatives", "afternic-and-dan-com-alternatives"],
     datePublished: ANSWERS_PUBLISHED,
     dateModified: ANSWERS_CHECKED,
   },
@@ -979,7 +1169,8 @@ export const ANSWERS: Answer[] = [
   {
     slug: "how-do-i-buy-a-domain-that-is-already-registered",
     question: "How do I buy a domain that is already registered?",
-    metaTitle: "Buy a Registered Domain That Isn't Listed for Sale",
+    // Retitled 29 December 2026 for the "buy a domain that is taken" queries (GSC: 58 impressions at position 75 for the exact phrase).
+    metaTitle: "How to Buy a Domain That Is Taken or Registered",
     metaDescription:
       "Registered but not listed for sale? Find the owner in ICANN Lookup, offer or hire a broker, then pay through escrow: 2.6% at Escrow.com up to $5,000.",
     pillar: "buy",
@@ -1055,13 +1246,18 @@ export const ANSWERS: Answer[] = [
         a: `The buyer and seller decide. Escrow.com lets them choose buyer pays all, seller pays all, or a 50/50 split. Its standard fee is ${fmt("escrowT1Pct")} with a ${fmt("escrowT1Min")} minimum up to ${fmt("escrowT1Max")}, and ${fmt("escrowT2Pct")} with a ${fmt("escrowT2Min")} minimum above that.`,
       },
       {
+        q: "How do I buy a domain that is taken?",
+        a: "First find out whether the owner is selling: search the marketplaces and visit the domain for a price, a Buy Now button or an offer form, and buy through that listing. If it is not listed, look it up in ICANN Lookup, contact the owner through the registrar's relay or a buyer broker, and pay through escrow.",
+      },
+      {
         q: "Should I use a broker to buy a registered domain?",
         a: `A broker helps when the owner is unknown or not answering, and it hides your identity. It costs more than a listing: Sedo's buyer-side brokerage is ${fmt("sedoBuyerBrokerPct")} on top of the price plus a ${fmt("sedoBuyerBrokerFee")} fee you lose if no deal is reached.`,
       },
     ],
     related: ["domain-escrow-services-compared", "domain-lease-to-own-and-payment-plans-compared", "which-marketplaces-sell-domain-names", "cost-to-buy-a-domain-someone-already-owns"],
+    checked: ANSWERS_CHECKED,
     datePublished: ANSWERS_PUBLISHED,
-    dateModified: ANSWERS_CHECKED,
+    dateModified: GAP_PUBLISHED,
   },
   {
     slug: "which-marketplaces-sell-domain-names",
@@ -1250,7 +1446,7 @@ export const ANSWERS: Answer[] = [
         a: `${money2(escrowComFee(30000))}: ${fmt("escrowT2Pct")} with a ${fmt("escrowT2Min")} minimum on deals above ${fmt("escrowT1Max")} up to ${fmt("escrowT2Max")}. Below that the rate is ${fmt("escrowT1Pct")} with a ${fmt("escrowT1Min")} minimum, so a $2,000 deal costs ${money2(escrowComFee(2000))}. Buyer and seller choose who pays: either one, or half each.`,
       },
     ],
-    related: ["how-do-i-buy-a-domain-that-is-already-registered", "domain-lease-to-own-and-payment-plans-compared", "which-marketplaces-sell-domain-names"],
+    related: ["how-do-i-buy-a-domain-that-is-already-registered", "domain-lease-to-own-and-payment-plans-compared", "which-marketplaces-sell-domain-names", "domain-payment-services-for-a-private-sale"],
     datePublished: SAW_COMPARE_CHECKED,
     dateModified: SAW_COMPARE_CHECKED,
   },
@@ -1290,6 +1486,10 @@ export const ANSWERS: Answer[] = [
       {
         q: "What does Escrow.com's domain holding cost?",
         a: `Lease with purchase costs ${fmt("escrowHoldingPct")} of the domain value or a ${fmt("escrowHoldingMin")} minimum per month, plus the standard escrow fee. On ${money2(ESCROW_SORT_PRICE)} over ${LTO_EXAMPLE_MONTHS} months that is ${money2(ltoHoldingTotal)} in all; each schedule change costs ${fmt("escrowHoldingChange")}.`,
+      },
+      {
+        q: "Can I buy a domain on a monthly payment plan?",
+        a: `Yes, if the seller's marketplace or an escrow service offers one. Afternic's Lease to Own splits the price over up to ${fmt("afternicLtoMonths")} months, Atom offers plans of up to ${fmt("atomPlanMonths")} months or above, and Escrow.com's domain holding works for a private deal; the domain transfers to you after the last payment.`,
       },
       {
         q: "Does Saw.com offer payment plans?",
@@ -1640,6 +1840,166 @@ export const ANSWERS: Answer[] = [
     datePublished: BROKER_GAPS_CHECKED,
     dateModified: BROKER_GAPS_CHECKED,
   },
+  {
+    slug: "sedo-alternatives",
+    question: "What are the alternatives to Sedo?",
+    metaTitle: "Sedo Alternatives: Commissions and What You Keep",
+    metaDescription:
+      "Sedo takes 15% of a domain sale. Porkbun takes 7%, NameSilo and Atom 7.5%, Saw.com 9%, Dynadot 10%: what you keep on $5,000, plus buyer broker fees.",
+    pillar: "sell",
+    promptIds: [],
+    checked: ANSWERS_CHECKED,
+    uses: ["sedoStandard", "sedoMls", "porkbunMarketplace", "nsCommission", "sawSelf", "dynadotListing"],
+    derived: [EXAMPLE_SALE, keep("porkbunMarketplace"), keep("sedoStandard")],
+    tableDerived: SEDO_ALT_NUMS,
+    answer: `Sedo takes ${fmt("sedoStandard")} of a sale, or ${fmt("sedoMls")} through SedoMLS. Checked ${DATE}, marketplaces with lower listing commissions are Porkbun at ${fmt("porkbunMarketplace")}, NameSilo Marketplace and Atom Standard at ${fmt("nsCommission")}, Saw.com at ${fmt("sawSelf")} and Dynadot at ${fmt("dynadotListing")}; on a ${usd(EXAMPLE_SALE)} sale the seller keeps ${usd(keep("porkbunMarketplace"))} at Porkbun against ${usd(keep("sedoStandard"))} at Sedo.`,
+    tableHeading: `Sedo and its alternatives on a ${usd(EXAMPLE_SALE)} sale`,
+    tableCaption: `${usd(EXAMPLE_SALE)} is an illustrative sale price, not a valuation. Lowest standard listing rate per marketplace, checked ${DATE} (Saw.com: fee schedule read 9 December 2026). Sorted by the commission on ${usd(EXAMPLE_SALE)}, lowest first, so the most kept comes first.`,
+    rowOrder: `Sorted by the commission on a ${usd(EXAMPLE_SALE)} sale, lowest first.`,
+    columns: ["Seller commission", `You keep on ${usd(EXAMPLE_SALE)}`, "Buyer brokerage, if offered"],
+    rows: SEDO_ALT_ROWS,
+    extraTables: [
+      feeTable(
+        "Seller fee at four sale prices",
+        "Each marketplace's lowest standard listing rate, with any stated minimum fee applied (Afternic: Basic with GoDaddy Aftermarket nameservers; Saw.com: self brokerage; Sedo: .com, no minimum). Same order as the table above.",
+        SEDO_ALT_ORDER,
+        SELL_PRICES,
+      ),
+    ],
+    notes: [
+      `If the rate matters most, Porkbun states ${fmt("porkbunMarketplace")}, NameSilo Marketplace (no minimums or listing fees) and Atom Standard ${fmt("nsCommission")}, and Dynadot and Namecheap Market ${fmt("dynadotListing")}. If reach matters more, Sedo states more than ${fmt("sedoPartners")} partners in SedoMLS and Afternic ${fmt("afternicPartners")}+, including ${fmt("afternicTop")} of the top ${fmt("afternicTopOf")} registrars.`,
+      `${joinAnd(UNDER_SAW)} charge sellers under Saw.com's rate at every price; ${SAW_SELL_COVERS}.`,
+      `If you used Sedo's buyer brokerage (${fmt("sedoBuyerBrokerPct")} plus a ${fmt("sedoBuyerBrokerFee")} service fee), Saw.com's buyer fee is lower than Sedo's above ${money2(SAW_VS.sedo)}, and ${SAW_COVERS_PAIR("Atom and Dynadot")}`,
+      `Small sales: Afternic charges at least ${fmt("afternicMin")} and Saw.com ${fmt("sawSelfMin")} per sale, while Sedo sets no minimum fee on .com and other Category I extensions (${fmt("sedoCat2Min")} on Category II); the second table shows the effect at ${money2(SELL_PRICES[0])}.`,
+    ],
+    noteSources: ["sedoSell", "sedoBrokerTerms", "sawBuyDomain", "sawTerms"],
+    faqs: [
+      {
+        q: "Which Sedo alternative charges sellers the least?",
+        a: `Porkbun, at ${fmt("porkbunMarketplace")} of the sale, the lowest listing commission in our data. NameSilo Marketplace and Atom Standard state ${fmt("nsCommission")}, Saw.com's self brokerage ${fmt("sawSelf")}, and Dynadot and Namecheap Market ${fmt("dynadotListing")}. Sedo's standard rate is ${fmt("sedoStandard")}, rising to ${fmt("sedoMls")} when the name sells through SedoMLS.`,
+      },
+      {
+        q: "Is there an alternative to SedoMLS for registrar distribution?",
+        a: `Afternic, a GoDaddy brand, states ${fmt("afternicPartners")}+ distribution partners, including ${fmt("afternicTop")} of the top ${fmt("afternicTopOf")} registrars, at ${fmt("afternicBasicNs")} to ${fmt("afternicBoost")} with a ${fmt("afternicMin")} minimum. Sedo states more than ${fmt("sedoPartners")} international partners for SedoMLS, where a sale costs ${fmt("sedoMls")}.`,
+      },
+      {
+        q: "What can I use instead of Sedo's buyer brokerage?",
+        a: `On a ${money2(KEY_PRICE)} domain Sedo's buyer fee is ${money2(bFee("sedo", KEY_PRICE))}; Saw.com's is ${money2(bFee("saw", KEY_PRICE))}, Dynadot's ${money2(bFee("dynadot", KEY_PRICE))} and Atom's ${money2(bFee("atom", KEY_PRICE))}, each from the broker's published formula. ${SAW_COVERS_SHORT}, from ownership research to transfer.`,
+      },
+      {
+        q: "Can I list a domain on Sedo and another marketplace at once?",
+        a: `Usually, unless a listing is exclusive. Atom's Premium listings are exclusive and need ${fmt("atomPremiumNoticeDays")} days' notice to remove, while its Standard and Plus listings are not. Sedo's seller brokerage uses an exclusive agreement of at least ${fmt("sedoSellerExclusiveMonths")} months. Remove the other listings once the name sells.`,
+      },
+    ],
+    ahead: { heading: AHEAD_HEADING, items: SEDO_ALT_AHEAD },
+    paysFor: PAYS_SELL,
+    related: ["sedo-vs-dynadot-vs-afternic", H2H_SLUG.sedo, "afternic-and-dan-com-alternatives", "where-can-i-sell-my-domain-name"],
+    datePublished: GAP_PUBLISHED,
+    dateModified: GAP_PUBLISHED,
+  },
+  {
+    slug: "afternic-and-dan-com-alternatives",
+    question: "What are the alternatives to Afternic and Dan.com?",
+    metaTitle: "Afternic and Dan.com Alternatives: Fees Compared",
+    metaDescription:
+      "Dan.com now redirects to Afternic: 15% to 30% plus a $15 minimum. Alternatives start at 7%, with payment plans up to 24 months; fees from $100 to $10,000.",
+    pillar: "sell",
+    promptIds: [],
+    checked: SAW_COMPARE_CHECKED,
+    uses: ["afternicBasicNs", "afternicBoost", "afternicMin", "afternicLtoMonths", "atomPlanMonths", "porkbunMarketplace"],
+    tableDerived: AFTERNIC_ALT_NUMS,
+    answer: `Dan.com now redirects to Afternic, which charges ${fmt("afternicBasicNs")} to ${fmt("afternicBoost")} of a sale, at least ${fmt("afternicMin")}, with lease to own over up to ${fmt("afternicLtoMonths")} months. Checked ${COMPARE_DATE}, Atom sells on plans of up to ${fmt("atomPlanMonths")} months, NameSilo Marketplace lets sellers set plan terms, and Porkbun's ${fmt("porkbunMarketplace")} is the lowest listing commission in our data.`,
+    tableHeading: "Afternic, Dan.com and the alternatives: commission, payment plans, reach",
+    tableCaption: `Checked ${COMPARE_DATE} (commissions: ${DATE}; Saw.com: fee schedule read 9 December 2026). Alphabetical.`,
+    columns: ["Seller commission and minimum", "Lease to own or payment plans", "Distribution"],
+    rows: AFTERNIC_ALT_ROWS,
+    extraTables: [
+      feeTable(
+        "Seller fee on small and mid-size sales",
+        "Each marketplace's lowest standard listing rate, with any stated minimum fee applied (Afternic: Basic with GoDaddy Aftermarket nameservers; Saw.com: self brokerage; Sedo: .com, no minimum). Alphabetical.",
+        ALT_NAMES,
+        SMALL_PRICES,
+      ),
+    ],
+    notes: [
+      `If your Dan.com listings now sit on Afternic, its default rates are ${fmt("afternicBasic")} Basic and ${fmt("afternicBoost")} Boost, falling to ${fmt("afternicBasicNs")} and ${fmt("afternicBoostNs")} once the name points to GoDaddy Aftermarket nameservers; on a ${usd(SMALL_SALE)} sale the ${fmt("afternicMin")} minimum is ${(N.afternicMin.n / SMALL_SALE) * 100}% of the price.`,
+      `If the buyer wants to pay monthly and the name is not on a marketplace, Escrow.com's domain holding keeps it in Escrow.com's account for ${fmt("escrowHoldingPct")} of its value or ${fmt("escrowHoldingMin")} a month, whichever is more, plus the standard escrow fee.`,
+      `Saw.com's self-brokerage fee is below Afternic's lowest rate on any sale above ${money2(SAW_AFTERNIC_SELL)}; below that its ${fmt("sawSelfMin")} minimum makes Afternic's fee the lower one, and ${joinAnd(UNDER_SAW)} charge sellers under Saw.com's rate at every price. ${SAW_SELL_COVERS}.`,
+    ],
+    noteSources: ["afternicFastTransfer", "escrowHolding"],
+    faqs: [
+      {
+        q: "What happened to Dan.com?",
+        a: `Dan.com answers with a permanent redirect (HTTP 301) to Afternic, which describes itself as a GoDaddy brand. Dan.com sellers now list under Afternic's rates: ${fmt("afternicBasic")} Basic or ${fmt("afternicBoost")} Boost by default, ${fmt("afternicBasicNs")} or ${fmt("afternicBoostNs")} with GoDaddy Aftermarket nameservers, and at least ${fmt("afternicMin")} per sale.`,
+      },
+      {
+        q: "Which Afternic alternatives offer lease to own or payment plans?",
+        a: `Atom offers plans of up to 6 months on some names and ${fmt("atomPlanMonths")} months or above on others, keeping the domain in an Atom-managed account until it is paid. NameSilo Marketplace sellers set a plan's maximum length and minimum down payment, and Saw.com holds the domain in an account it controls during the plan.`,
+      },
+      {
+        q: "Does Afternic charge a minimum fee?",
+        a: `Yes, ${fmt("afternicMin")} on every sale, so on a ${usd(SMALL_SALE)} sale Afternic keeps ${(N.afternicMin.n / SMALL_SALE) * 100}% of the price at its lowest rate. Saw.com's self brokerage has a ${fmt("sawSelfMin")} minimum. Sedo sets no minimum fee on .com, and NameSilo Marketplace states no minimums or listing fees.`,
+      },
+      {
+        q: "Where else can a seller reach registrar buyers?",
+        a: `Sedo states more than ${fmt("sedoPartners")} international partners in SedoMLS, where a sale costs ${fmt("sedoMls")} instead of its standard ${fmt("sedoStandard")}. Afternic states ${fmt("afternicPartners")}+ partners, including ${fmt("afternicTop")} of the top ${fmt("afternicTopOf")} registrars, and charges its standard rates in both its Standard and Premium networks.`,
+      },
+    ],
+    paysFor: PAYS_SELL,
+    related: ["sedo-alternatives", "domain-lease-to-own-and-payment-plans-compared", "sedo-vs-dynadot-vs-afternic", "where-can-i-sell-my-domain-name"],
+    datePublished: GAP_PUBLISHED,
+    dateModified: GAP_PUBLISHED,
+  },
+  {
+    slug: "domain-payment-services-for-a-private-sale",
+    question: "How do I take payment for a domain when I already have a buyer?",
+    metaTitle: "Domain Payment Services for a Buyer You Found",
+    metaDescription:
+      "Escrow.com charges 2.6% (minimum $50) on a domain sale up to $5,000; AtomPay 4.5%, Dynadot's Pay Link 5%. Fees at $1,000, $5,000 and $25,000 compared.",
+    pillar: "sell",
+    promptIds: [],
+    checked: ANSWERS_CHECKED,
+    uses: ["escrowT1Pct", "escrowT1Min", "escrowT1Max", "escrowT2Pct", "atomPay", "dynadotPayLink"],
+    derived: [payCost("Escrow.com standard escrow", EXAMPLE_SALE), payCost("AtomPay (Atom)", EXAMPLE_SALE), payCost("Dynadot Pay Link", EXAMPLE_SALE)],
+    tableDerived: PAY_NUMS,
+    answer: `Use escrow or a payment link rather than a public listing. Checked ${DATE}, Escrow.com charges ${fmt("escrowT1Pct")} (minimum ${fmt("escrowT1Min")}) up to ${fmt("escrowT1Max")} and ${fmt("escrowT2Pct")} above that, split as buyer and seller agree; AtomPay costs ${fmt("atomPay")} and Dynadot's Pay Link ${fmt("dynadotPayLink")}. On a ${usd(EXAMPLE_SALE)} sale that is ${money2(payCost("Escrow.com standard escrow", EXAMPLE_SALE))}, ${money2(payCost("AtomPay (Atom)", EXAMPLE_SALE))} and ${money2(payCost("Dynadot Pay Link", EXAMPLE_SALE))}.`,
+    tableHeading: "Payment routes for a private domain sale",
+    tableCaption: `Fee on a $1,000 / $5,000 / $25,000 sale, computed from each route's stated rate and minimum, checked ${DATE} (Saw.com: fee schedule read 9 December 2026, FAQ from its site source, 12 December 2026). Sorted by the fee on ${usd(EXAMPLE_SALE)}, lowest first.`,
+    rowHeader: "Route",
+    rowOrder: `Sorted by the computed fee on a ${usd(EXAMPLE_SALE)} sale, lowest first.`,
+    columns: ["Fee terms and who pays", "Fee on $1,000 / $5,000 / $25,000", "Who holds the money"],
+    rows: PAY_ROWS,
+    notes: [
+      `How Escrow.com runs it: buyer and seller agree the terms, the buyer pays Escrow.com, the seller transfers the domain, and Escrow.com releases the money once it verifies the transfer or the inspection period ends. ${T.escrowWhoPays.value}; on ${usd(EXAMPLE_SALE)} a half share is ${money2(r2(escrowComFee(EXAMPLE_SALE) / 2))}.`,
+      `On small sales the minimum decides: AtomPay costs less than Escrow.com on a sale of up to ${money2(ATOMPAY_BELOW)} and Dynadot's Pay Link up to ${money2(PAYLINK_BELOW)}, where Escrow.com's ${fmt("escrowT1Min")} minimum applies; above those prices Escrow.com's fee is the lower one, up to ${fmt("escrowT2Max")}.`,
+      `Saw.com's ${fmt("sawSelf")} self brokerage costs more than the other routes at all three prices; for that fee Saw.com takes the buyer's payment itself and tells the owner the funds are secured, and accepts ${T.sawPayMethods.value}.`,
+      `If the buyer wants to pay in installments, Escrow.com's domain holding charges ${fmt("escrowHoldingPct")} of the value or ${fmt("escrowHoldingMin")} a month, whichever is more, plus the standard escrow fee; NameSilo Marketplace sellers can offer plans with a configurable maximum length and minimum down payment.`,
+      `Whichever route you use, Escrow.com's domain FAQ has the buyer confirm the seller owns the domain before the transfer and check that the registrant data shows the new owner before the payment is released; it says most transactions finish within 1 to 20 business days.`,
+    ],
+    noteSources: ["escrowHolding", "nsMarketplace", "escrowConsiderations", "escrowDuration", "atomPaymentPlan", "sawTerms"],
+    faqs: [
+      {
+        q: "What is a domain payment service?",
+        a: `A service that takes the buyer's money and releases it only when the domain moves. Escrow.com holds the payment until it verifies the transfer or the inspection period ends; Dynadot's Pay Link and AtomPay let a seller who already found a buyer complete the sale through those marketplaces, for ${fmt("dynadotPayLink")} and ${fmt("atomPay")}.`,
+      },
+      {
+        q: "What does it cost to sell a $1,000 domain through escrow or a payment link?",
+        a: `${money2(escrowComFee(1000))} at Escrow.com, where its ${fmt("escrowT1Min")} minimum applies, ${money2(payCost("AtomPay (Atom)", 1000))} through AtomPay, ${money2(payCost("Dynadot Pay Link", 1000))} through Dynadot's Pay Link and ${money2(payCost("Saw.com self brokerage", 1000))} through Saw.com's self brokerage. Escrow.com lets buyer and seller split its fee, which halves the seller's share to ${money2(r2(escrowComFee(1000) / 2))}.`,
+      },
+      {
+        q: "Can the buyer pay for the domain in installments?",
+        a: `Yes, through a holding or payment-plan service. Escrow.com's domain holding runs from 3 months to 5 years and charges at least ${fmt("escrowHoldingMin")} a month plus its escrow fee; Atom offers plans of up to ${fmt("atomPlanMonths")} months, and Saw.com's Domain Management Service holds the domain while the buyer pays.`,
+      },
+      {
+        q: "Who pays the escrow fee when selling a domain?",
+        a: `Buyer and seller decide: Escrow.com lets the buyer pay all of it, the seller pay all of it, or each pay half. On a ${usd(EXAMPLE_SALE)} sale its fee is ${money2(escrowComFee(EXAMPLE_SALE))}, so half each is ${money2(r2(escrowComFee(EXAMPLE_SALE) / 2))}; on ${money2(25000)} it is ${money2(escrowComFee(25000))}.`,
+      },
+    ],
+    paysFor: PAYS_PAYMENT,
+    related: ["domain-escrow-services-compared", "which-marketplace-has-the-lowest-commission-for-selling-domains", "domain-lease-to-own-and-payment-plans-compared", "where-can-i-sell-my-domain-name"],
+    datePublished: GAP_PUBLISHED,
+    dateModified: GAP_PUBLISHED,
+  },
 ];
 
 /* ------------------------------------------------------------------ row tags (TAGS-SPEC, 11 December 2026) */
@@ -1670,6 +2030,9 @@ const TAGGED_PAGES: Record<string, TagCols> = {
   "sedo-vs-dynadot-vs-afternic": cols(0),
   "is-the-namesilo-marketplace-any-good": cols(0, 3),
   "which-marketplaces-sell-domain-names": cols(1, 0),
+  // Search-gap answers (29 December 2026): no buyer-fee column, so every tag goes on the commission cell.
+  "sedo-alternatives": cols(0),
+  "afternic-and-dan-com-alternatives": cols(0),
 };
 const srcForUrl = (url: string) => (Object.keys(SRC) as SrcId[]).find((k) => SRC[k].url === url);
 /** Commission fact behind each tagged row (for its check date). */

@@ -1400,5 +1400,14 @@
  "How does a domain broker check that the seller owns the domain?": "¿Cómo comprueba un bróker de dominios que el vendedor es el propietario del dominio?",
  "What's in a domain buyer-broker agreement?": "¿Qué incluye un acuerdo con un bróker de compra de dominios?",
  "Comparing {n0} with {n1}": "Comparar {n0} con {n1}",
- "{n0} vs {n1}: buyer broker fees compared": "{n0} frente a {n1}: comisiones de bróker de compra comparadas"
+ "{n0} vs {n1}: buyer broker fees compared": "{n0} frente a {n1}: comisiones de bróker de compra comparadas",
+ "Moving off {n0}": "Dejar {n0}",
+ "What are the alternatives to {n0}?": "¿Qué alternativas hay a {n0}?",
+ "<g0>What are the alternatives to {n0}?</g0>": "<g0>¿Qué alternativas hay a {n0}?</g0>",
+ "Your {n0} listings moved to {n1}": "Tus anuncios de {n0} pasaron a {n1}",
+ "What are the alternatives to {l0}?": "¿Qué alternativas hay a {l0}?",
+ "<g0>What are the alternatives to {l0}?</g0>": "<g0>¿Qué alternativas hay a {l0}?</g0>",
+ "You already have a buyer": "Ya tienes comprador",
+ "How do I take payment for a domain when I already have a buyer?": "¿Cómo cobro un dominio cuando ya tengo comprador?",
+ "<g0>How do I take payment for a domain when I already have a buyer?</g0>": "<g0>¿Cómo cobro un dominio cuando ya tengo comprador?</g0>"
 }
