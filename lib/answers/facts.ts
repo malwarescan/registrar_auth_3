@@ -71,6 +71,14 @@ export const BROKER_GAPS_CHECKED = "2026-12-29";
 export const RENDERED_CHECKED = "2026-12-29";
 export const RENDERED_METHOD = "Rendered-page capture (Firecrawl scrape, HTTP 200), 29 December 2026";
 const rc = (url: string, label: string): AnswerSource => ({ url, label, checked: RENDERED_CHECKED, status: 200, method: RENDERED_METHOD });
+/**
+ * Answers batch 3 (30 December 2026): one plain curl GET per page on this date, raw HTML + sha256 in
+ * citations/namemog-answers-3-2026-12-30/manifest.jsonl. Reported-sales pages (DNJournal, Domain Name Wire, DSAD) are the
+ * publishers of the sale prices they list; every name and price of the appraisal test was re-found on them. Afternic's, Atom's
+ * and Escrow.com's payment-plan pages were re-read and every quote used still matches word for word.
+ */
+export const BATCH3_CHECKED = "2026-12-30";
+const b3 = (url: string, label: string): AnswerSource => ({ url, label, checked: BATCH3_CHECKED, status: 200 });
 
 export const SRC = {
   afternicSell: s("https://www.afternic.com/sell-domains", "Afternic: Sell your domains (commission rates, $15 minimum)"),
@@ -155,6 +163,26 @@ export const SRC = {
   spaceshipSellerHub: rc("https://www.spaceship.com/sellerhub/", "Spaceship: SellerHub (10% seller commission)"),
   // MediaOptions' seller brokerage page, from the 11 December read (BROKERS_READ).
   mediaOptionsSell: s("https://mediaoptions.com/domain-broker/", "MediaOptions: Domain broker (15% seller commission, $1,000 minimum)", 200, BROKERS_READ),
+  // Answers batch 3 (BATCH3_CHECKED, 30 December 2026).
+  dnjArchive: b3("https://www.dnjournal.com/archive/domainsales-archive.htm", "DNJournal: Domain sales archive (the 2026 biweekly sales reports)"),
+  dnjReport1129: b3("https://www.dnjournal.com/archive/domainsales/2026/1216.htm", "DNJournal: Sales report for the two weeks ending 29 November 2026"),
+  dnjYtdChart: b3("https://www.dnjournal.com/ytd-sales-charts.htm", "DNJournal: 2026 year-to-date top sales charts"),
+  dnwSedo1104: b3("https://domainnamewire.com/2026/11/04/twenty-new-end-user-domain-sales/", "Domain Name Wire: Twenty new end user domain sales (4 November 2026)"),
+  dnwSedo1113: b3("https://domainnamewire.com/2026/11/13/end-user-domain-sales-up-to-600000/", "Domain Name Wire: End user domain sales up to $600,000 (13 November 2026)"),
+  dnwSedo1120: b3("https://domainnamewire.com/2026/11/20/eighteen-end-user-domain-name-sales-this-week/", "Domain Name Wire: Eighteen end user domain name sales this week (20 November 2026)"),
+  dnwSedo1124: b3("https://domainnamewire.com/2026/11/24/this-weeks-end-user-domain-sales-from-cannabis-directories-to-luxury-watches/", "Domain Name Wire: This week's end user domain sales (24 November 2026)"),
+  dnwSedo1202: b3("https://domainnamewire.com/2026/12/02/twenty-two-end-user-domain-sales-up-to-50000/", "Domain Name Wire: Twenty-two end user domain sales up to $50,000 (2 December 2026)"),
+  dnwSedo1209: b3("https://domainnamewire.com/2026/12/09/sixteen-end-user-domain-sales-up-to-190000/", "Domain Name Wire: Sixteen end user domain sales up to $190,000 (9 December 2026)"),
+  dnwAtom1211: b3("https://domainnamewire.com/2026/12/11/atom-end-user-nov/", "Domain Name Wire: Atom end user sales, November 2026 (11 December 2026)"),
+  dsadRecap1013: b3("https://dsad.com/auction-recap-of-october-13-2026/", "DSAD: Auction recap of October 13, 2026 (GoDaddy expired-auction closing prices)"),
+  dsadRecap1127: b3("https://dsad.com/auction-recap-of-november-27-2026/", "DSAD: Auction recap of November 27, 2026 (GoDaddy expired-auction closing prices)"),
+  afternicLto3: b3("https://www.afternic.com/lease-to-own", "Afternic: Lease to Own (terms up to 60 months, total cost plus applicable fees split over the months)"),
+  atomPlan3: b3("https://www.atom.com/help/article/buying-a-domain-on-a-payment-plan", "Atom help: Buying a domain on a payment plan (no additional charge in most cases)"),
+  atomPlanTerms3: b3("https://www.atom.com/help/article/purchasing-a-domain-on-payment-plan-terms-for-buyers", "Atom: Purchasing a domain on a payment plan, terms for buyers (10 days to fix a failed payment)"),
+  escrowHolding3: b3("https://www.escrow.com/domain-name-holding", "Escrow.com: Domain name holding (Lease with Purchase holding fee, 3 months to 5 years)"),
+  // Rendered-page capture (29 December 2026), citations/competitor-content-2026-12-29/raw/firecrawl/spaceship/www_spaceship_com_legal_domain_marketplace_.md
+  // (sha256 b57ad507775d81124a57361c1894a9cee364fd981a194b6789d5838b6a185076), section 10, Lease-to-Own Domain Purchases.
+  spaceshipLtoTerms: rc("https://www.spaceship.com/legal/domain-marketplace/", "Spaceship: Domain Marketplace Agreement (section 10, Lease-to-Own purchases)"),
 } as const satisfies Record<string, AnswerSource>;
 
 export type SrcId = keyof typeof SRC;
@@ -348,6 +376,8 @@ export const N = {
   spaceshipSeller: { n: 10, unit: "%", src: "spaceshipSellerHub", quote: SPACESHIP_SELL },
   moSellerPct: { n: 15, unit: "%", src: "mediaOptionsSell", quote: MO_SELL },
   moSellerMin: { n: 1000, unit: "$", src: "mediaOptionsSell", quote: MO_SELL },
+  // Answers batch 3 (30 December 2026).
+  spaceshipLtoGraceDays: { n: 7, unit: "days", src: "spaceshipLtoTerms", quote: "The Buyer shall have seven (7) days to cure the missed payment (“Grace Period”)." },
 } as const satisfies Record<string, Num>;
 
 export type NumKey = keyof typeof N;
@@ -665,6 +695,26 @@ export const T = {
   },
   moSellerNoUpfront: { value: "None: you pay nothing unless the sale succeeds", src: "mediaOptionsSell", quote: "That means you pay nothing unless we are successful." },
   dynadotNoListingFee: { value: "No listing fee", src: "dynadotOpenMarketplace", quote: "Commission is 10% of the sale price; there's no listing fee." },
+  // Answers batch 3 (30 December 2026): Spaceship's Lease-to-Own terms (rendered capture, section 10).
+  spaceshipLtoFees: {
+    value: "Installment pricing and any fees shown at checkout; no added administrative fees during the term",
+    src: "spaceshipLtoTerms",
+    quote: "All installment pricing, along with any applicable fees, must be fully disclosed to the Buyer upfront at checkout. No undisclosed or additional administrative fees may be applied during the Lease-to-Own term.",
+  },
+  spaceshipLtoEarly: { value: "Any time, with no additional fees", src: "spaceshipLtoTerms", quote: "Buyers may pay the remaining balance at any time with no additional fees." },
+  spaceshipLtoDefault: {
+    value: "7 days to cure; after that the buyer loses the domain and payments made are not refunded",
+    src: "spaceshipLtoTerms",
+    quote: "The Buyer shall have seven (7) days to cure the missed payment (“Grace Period”). ... Upon default, the Buyer will lose all rights and access to the LTO Domain. No refunds shall be issued for payments already made.",
+  },
+  spaceshipLtoSellerFees: { value: "The seller covers renewal and transfer fees during the plan", src: "spaceshipLtoTerms", quote: "The Seller is responsible for covering domain renewal and transfer fees related to Lease-to-Own domains." },
+  spaceshipLtoHolds: {
+    value: "Spaceship holds the domain in a custodial account; the buyer can manage DNS and gets ownership after the last payment or early payoff",
+    src: "spaceshipLtoTerms",
+    quote: "Spaceship Holding Account: A secure custodial account in which the LTO Domain is placed and safeguarded by Spaceship during the LTO Term. ... Configure and update DNS settings, including nameservers and records. ... Upon full completion of the LTO Term or early payoff, Spaceship shall transfer registrant ownership of the domain to the Buyer",
+  },
+  atomPlanEarly: { value: "Any time, with no early-payoff fee", src: "atomPaymentPlan", quote: "You may pay off your remaining balance at any time, with no additional fees for early payoff." },
+  atomPlanMissed: { value: "10 days to fix a failed payment; then the plan is cancelled and earlier payments are forfeited", src: "atomPaymentPlanTerms", quote: "If a payment fails you have 10 days to fix it, or the plan is cancelled and earlier payments are forfeited." },
 } as const satisfies Record<string, TextFact>;
 
 /** "9 December 2026" from "2026-12-09". */

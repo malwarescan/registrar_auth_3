@@ -1411,5 +1411,14 @@
  "How do I take payment for a domain when I already have a buyer?": "Wie nehme ich die Zahlung für eine Domain an, wenn ich schon einen Käufer habe?",
  "<g0>How do I take payment for a domain when I already have a buyer?</g0>": "<g0>Wie nehme ich die Zahlung für eine Domain an, wenn ich schon einen Käufer habe?</g0>",
  "Comparing broker and marketplace fees": "Gebühren von Brokern und Marktplätzen vergleichen",
- "How do domain broker and marketplace fees compare?": "Wie unterscheiden sich die Gebühren von Domain-Brokern und Marktplätzen?"
+ "How do domain broker and marketplace fees compare?": "Wie unterscheiden sich die Gebühren von Domain-Brokern und Marktplätzen?",
+ "Adding up a payment plan's cost": "Die Kosten eines Ratenplans zusammenrechnen",
+ "Pricing a taken name by its type": "Einen vergebenen Namen nach seinem Typ bepreisen",
+ "Checking an appraisal against real sales": "Eine Bewertung mit echten Verkäufen abgleichen",
+ "How accurate are domain appraisals? {x0} reported sales tested": "Wie genau sind Domain-Bewertungen? {x0} gemeldete Verkäufe im Test",
+ "<g0>How accurate are domain appraisals? {x0} reported sales tested</g0>": "<g0>Wie genau sind Domain-Bewertungen? {x0} gemeldete Verkäufe im Test</g0>",
+ "How do domain payment plans work, and what do they cost the buyer?": "Wie funktionieren Ratenpläne für Domains, und was kosten sie den Käufer?",
+ "<g0>How do domain payment plans work, and what do they cost the buyer?</g0>": "<g0>Wie funktionieren Ratenpläne für Domains, und was kosten sie den Käufer?</g0>",
+ "How much does a taken domain cost? Price ranges by name type": "Was kostet eine vergebene Domain? Preisspannen nach Namenstyp",
+ "<g0>How much does a taken domain cost? Price ranges by name type</g0>": "<g0>Was kostet eine vergebene Domain? Preisspannen nach Namenstyp</g0>"
 }

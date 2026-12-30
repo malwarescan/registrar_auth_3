@@ -5,7 +5,7 @@
  * sentence may only use the numbers its `uses` list names (plus `derived` values computed here from them).
  * Rows are alphabetical. NameSilo (the operator) gets the same rule as everyone else, Not-verified cells included.
  */
-import { N, NOT_VERIFIED, SRC, T, ANSWERS_CHECKED, ANSWERS_PUBLISHED, BROKER_GAPS_CHECKED, RENDERED_CHECKED, SAW_COMPARE_CHECKED, SAW_SOURCE_CHECKED, fmt, fmtDate, type NumKey, type SrcId } from "./facts";
+import { N, NOT_VERIFIED, SRC, T, ANSWERS_CHECKED, ANSWERS_PUBLISHED, BATCH3_CHECKED, BROKER_GAPS_CHECKED, RENDERED_CHECKED, SAW_COMPARE_CHECKED, SAW_SOURCE_CHECKED, fmt, fmtDate, type NumKey, type SrcId } from "./facts";
 import { alwaysBelow, assertBrokerInputsAgree, breakEven, crossings } from "./broker-math";
 import { buyerCost, cheaperThanSawBelow, godaddyBuyerCost, minimumCeiling, sawBelowMediaOptionsMinimum } from "@/lib/blog/brokers";
 import { FACTS } from "@/lib/blog/facts";
@@ -14,6 +14,7 @@ import { computeTags, planBadges, tagSummaries, type BadgePlan, type TagCols, ty
 import { BLOG_POSTS, blogPostPath } from "@/lib/blog/posts";
 import { ALTERNATIVES_GUIDE } from "@/lib/guides/content/alternatives";
 import { HISTORY_SLUG, GUIDES } from "@/lib/guides/guides";
+import { appraise } from "@/lib/appraisal/appraise";
 
 export const ANSWERS_PATH = "/answers";
 export const answerPath = (slug: string) => `${ANSWERS_PATH}/${slug}`;
@@ -65,6 +66,8 @@ export type Answer = {
   rowHeader?: string;
   /** Pages ordered by a computed number instead of alphabetically: the rule, as the caption states it. */
   rowOrder?: string;
+  /** "How this was checked" text for pages whose values are not marketplace pages (reported-sales data; batch 3, 30 December 2026). */
+  checkedNote?: string;
   /** Check date the answer sentence prints, when it differs from ANSWERS_CHECKED. */
   checked?: string;
   /** Columns between the row name and the Checked/Source columns. */
@@ -524,6 +527,10 @@ export const H2H_SLUG: Record<H2HId, string> = {
 };
 /** The broker and marketplace fee comparison (29 December 2026). */
 export const FEES_COMPARED_SLUG = "domain-broker-and-marketplace-fees-compared";
+/** Answers batch 3 (30 December 2026). */
+export const APPRAISAL_TEST_SLUG = "how-accurate-are-domain-appraisals";
+export const PLAN_COST_SLUG = "how-domain-payment-plans-work-and-what-they-cost";
+export const PRICE_RANGES_SLUG = "taken-domain-price-ranges-by-name-type";
 const H2H_NAME: Record<H2HId, string> = { sedo: "Sedo", brannans: "Brannans", mediaOptions: "MediaOptions", godaddy: "GoDaddy" };
 /** GoDaddy is not one of the six brokers in buyerCost (its fee comes from godaddyBuyerCost). */
 const h2hCost = (b: H2HId): ((p: number) => number) => (b === "godaddy" ? godaddyBuyerCost : buyerCost[b]);
@@ -1026,6 +1033,205 @@ const CMP_AHEAD = [
   AHEAD_FEES.find((t) => t.startsWith("Lower than MediaOptions"))!,
   `Seller fee: Saw.com Self Brokerage at ${fmt("sawSelf")} (${fmt("sawSelfMin")} minimum) leaves the seller more than every ${joinAnd(SELF_BEATS)} rate in the table at all three prices: ${money2(kept(SAW_SELF_LINE, CMP_KEY))} of a ${money2(CMP_KEY)} sale.`,
   `Seller brokerage: Saw.com Premium Brokerage charges ${fmt("sawPremium")} with a ${fmt("sawPremiumMin")} minimum against MediaOptions' ${fmt("moSellerMin")}, so the seller keeps ${money2(PREM_VS_MO)} more on ${money2(FEE_CMP_PRICES[0])}.`,
+];
+
+/* ------------------------------------------------------------------ answers batch 3 (30 December 2026) */
+
+const B3_DATE = fmtDate(BATCH3_CHECKED);
+const nf = (n: number) => n.toLocaleString("en-US");
+const usd0 = (n: number) => `$${nf(Math.round(n))}`;
+const median = (xs: number[]) => {
+  const s = [...xs].sort((a, b) => a - b);
+  const m = s.length >> 1;
+  return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+};
+const VAL = FACTS.valuation;
+type Seg = { n: number; p25: number; median: number; p75: number; share10kPlus: number };
+const NTS = VAL.nameTypeSegments as unknown as Record<"com2word" | "com3word" | "ioShort" | "ioLong" | "aiShort", Seg>;
+const EXT = VAL.byExtension as unknown as Record<string, Seg>;
+
+/* Appraisal test: 50 reported sales (data/blog-facts.json appraisalTest), estimates from the reported-sales medians. */
+type AtRow = { domain: string; usd: number; band: string; src: string; group: string; type: string; segUsed: boolean; segMedian: number; extMedian: number };
+const AT_ROWS = FACTS.appraisalTest.rows as AtRow[];
+const AT_BANDS = [
+  { key: "Under $2k", label: "Under $2,000" },
+  { key: "$2k-$20k", label: "$2,000 to $20,000" },
+  { key: "Over $20k", label: "Over $20,000" },
+] as const;
+const AT_TYPE: Record<string, string> = { "dictionary-1": "one-word", "dictionary-2": "multi-word", brandable: "brandable", acronym: "acronym", mixed: "mixed" };
+const AT_GROUP: Record<string, string> = { "other ccTLD": "other country-code", "other gTLD": "other generic" };
+const atGroup = (g: string) => AT_GROUP[g] ?? `.${g}`;
+const r2x = (n: number) => Math.round(n * 100) / 100;
+const atScore = (d: string) => appraise(d)!.score;
+type AtEst = (r: AtRow) => number;
+const segEst: AtEst = (r) => r.segMedian;
+const extEst: AtEst = (r) => r.extMedian;
+function atStats(rows: AtRow[], est: AtEst) {
+  const errs = rows.map((r) => Math.abs(est(r) - r.usd) / r.usd);
+  return {
+    n: rows.length,
+    ratio: r2x(median(rows.map((r) => est(r) / r.usd))),
+    miss: Math.round(median(errs) * 100),
+    within: errs.filter((e) => e <= 0.5).length,
+    over: rows.filter((r) => est(r) > r.usd).length,
+    under: rows.filter((r) => est(r) < r.usd).length,
+  };
+}
+const inBand = (key: string) => AT_ROWS.filter((r) => r.band === key);
+const AT_SEG = atStats(AT_ROWS, segEst);
+const AT_SEG_BAND = AT_BANDS.map((b) => atStats(inBand(b.key), segEst));
+const AT_EXT = atStats(AT_ROWS, extEst);
+const AT_EXT_BAND = AT_BANDS.map((b) => atStats(inBand(b.key), extEst));
+const AT_SCORE_BAND = AT_BANDS.map((b) => median(inBand(b.key).map((r) => atScore(r.domain))));
+const AT_SCORE_ALL = median(AT_ROWS.map((r) => atScore(r.domain)));
+/** Spearman rank correlation (average ranks for ties), two decimals. */
+function spearman(a: number[], b: number[]): number {
+  const rank = (xs: number[]) => {
+    const idx = xs.map((x, i) => [x, i]).sort((p, q) => p[0] - q[0]);
+    const out = Array<number>(xs.length);
+    for (let i = 0; i < idx.length; ) {
+      let j = i;
+      while (j + 1 < idx.length && idx[j + 1][0] === idx[i][0]) j++;
+      for (let k = i; k <= j; k++) out[idx[k][1]] = (i + j) / 2 + 1;
+      i = j + 1;
+    }
+    return out;
+  };
+  const ra = rank(a), rb = rank(b), n = a.length;
+  const ma = ra.reduce((s, x) => s + x, 0) / n, mb = rb.reduce((s, x) => s + x, 0) / n;
+  let c = 0, va = 0, vb = 0;
+  for (let i = 0; i < n; i++) {
+    c += (ra[i] - ma) * (rb[i] - mb);
+    va += (ra[i] - ma) ** 2;
+    vb += (rb[i] - mb) ** 2;
+  }
+  return r2x(c / Math.sqrt(va * vb));
+}
+const AT_RHO_SCORE = spearman(AT_ROWS.map((r) => atScore(r.domain)), AT_ROWS.map((r) => r.usd));
+const AT_RHO_SEG = spearman(AT_ROWS.map((r) => r.segMedian), AT_ROWS.map((r) => r.usd));
+const AT_LIQUID = AT_ROWS.find((r) => r.domain === "Liquid.org")!;
+const AT_TABLE_ROWS: EvidenceRow[] = AT_ROWS.map((r) => ({
+  name: r.domain,
+  cells: [usd0(r.usd), `${usd0(r.segMedian)} (${r.segUsed ? `${AT_TYPE[r.type]} ${atGroup(r.group)}` : `all ${atGroup(r.group)}`})`, `${r2x(r.segMedian / r.usd).toFixed(2)}×`, String(atScore(r.domain))],
+  sources: [r.src as SrcId],
+  sortValue: -r.usd,
+})).sort((a, b) => a.sortValue! - b.sortValue! || a.name.localeCompare(b.name));
+const statCells = (all: ReturnType<typeof atStats>, bands: ReturnType<typeof atStats>[], f: (s: ReturnType<typeof atStats>) => string) => [f(all), ...bands.map(f)];
+const AT_SUMMARY: AnswerTable = {
+  heading: "How far the estimates were from the sale prices",
+  caption: "Median of estimate ÷ sale price (1.00× = exact), median miss (the gap as a share of the sale price) and estimates within 50% of the sale, by price band.",
+  rowHeader: "Method and measure",
+  columns: [`All ${AT_ROWS.length}`, ...AT_BANDS.map((b, i) => `${b.label} (${AT_SEG_BAND[i].n})`)],
+  rows: [
+    { name: "Comparable-sales estimate: estimate ÷ sale", cells: statCells(AT_SEG, AT_SEG_BAND, (s) => `${s.ratio.toFixed(2)}×`) },
+    { name: "Comparable-sales estimate: median miss", cells: statCells(AT_SEG, AT_SEG_BAND, (s) => `${s.miss}%`) },
+    { name: "Comparable-sales estimate: within 50%", cells: statCells(AT_SEG, AT_SEG_BAND, (s) => `${s.within} of ${s.n}`) },
+    { name: "Extension median: estimate ÷ sale", cells: statCells(AT_EXT, AT_EXT_BAND, (s) => `${s.ratio.toFixed(2)}×`) },
+    { name: "Extension median: median miss", cells: statCells(AT_EXT, AT_EXT_BAND, (s) => `${s.miss}%`) },
+    { name: "Extension median: within 50%", cells: statCells(AT_EXT, AT_EXT_BAND, (s) => `${s.within} of ${s.n}`) },
+    { name: "NameMog score: median score", cells: [String(AT_SCORE_ALL), ...AT_SCORE_BAND.map(String)] },
+  ],
+};
+const AT_NUMS = [
+  ...AT_ROWS.flatMap((r) => [r.usd, r.segMedian, r2x(r.segMedian / r.usd), atScore(r.domain)]),
+  ...[AT_SEG, ...AT_SEG_BAND, AT_EXT, ...AT_EXT_BAND].flatMap((s) => [s.n, s.ratio, s.miss, s.within, s.over, s.under]),
+  ...AT_SCORE_BAND, AT_SCORE_ALL, AT_RHO_SCORE, AT_RHO_SEG, AT_LIQUID.segMedian, AT_LIQUID.usd,
+  // band edges, the 50% window, the 1.00× reference, the 0-1 correlation scale, the minimum group size
+  2000, 20000, 50, 1, 0, FACTS.appraisalTest.minSegment, VAL.share2000PlusPct,
+];
+const AT_BAND_LOW = AT_SEG_BAND[0], AT_BAND_MID = AT_SEG_BAND[1], AT_BAND_HIGH = AT_SEG_BAND[2];
+
+/* Payment plans: what a buyer pays on a $10,000 domain (inputs, not valuations). */
+const PLAN_PRICE = 10000;
+const PLAN_MONTHS = [12, 24] as const;
+const planMonthly = (m: number) => r2(PLAN_PRICE / m);
+const holdingFee = (m: number) => r2(Math.max(pctOf(PLAN_PRICE, "escrowHoldingPct"), N.escrowHoldingMin.n) * m);
+const PLAN_ESCROW = escrowComFee(PLAN_PRICE);
+const holdingAdds = (m: number) => r2(holdingFee(m) + PLAN_ESCROW);
+const PLAN_PAID_BEFORE_LAST = r2(PLAN_PRICE - planMonthly(12));
+const monthlyText = PLAN_MONTHS.map((m) => money2(planMonthly(m))).join(" / ");
+const HOLD_MONTHS = [6, 12, 24, 60] as const;
+const PLAN_ROWS: EvidenceRow[] = [
+  {
+    name: "Afternic Lease to Own",
+    cells: [`${monthlyText}, plus the fees shown at checkout`, "Applicable fees, added to the price and split over the months chosen", NOT_VERIFIED, NOT_VERIFIED],
+    sources: ["afternicLto3"],
+  },
+  {
+    name: "Atom payment plan",
+    cells: [`${monthlyText}, where the seller offers the term`, T.atomPlanFees.value.replace(/; no early-payoff fee$/, ""), T.atomPlanMissed.value, T.atomPlanEarly.value],
+    sources: ["atomPlan3", "atomPlanTerms3"],
+  },
+  {
+    name: "Escrow.com domain holding",
+    cells: [
+      `${monthlyText} toward the price, plus the holding fee`,
+      `${fmt("escrowHoldingPct")} of the value or ${fmt("escrowHoldingMin")} a month, whichever is more, plus the escrow fee: ${PLAN_MONTHS.map((m) => money2(holdingAdds(m))).join(" / ")} on ${money2(PLAN_PRICE)}`,
+      NOT_VERIFIED,
+      NOT_VERIFIED,
+    ],
+    sources: ["escrowHolding3", "escrowFees"],
+  },
+  {
+    name: "Saw.com Domain Management Service",
+    cells: [T.sawPlanSchedule.value, `Seller side. ${T.sawPlanLines.value}`, T.sawPlanDefault.value, T.sawPlanEarly.value],
+    sources: ["sawFeeSchedule", "sawTerms"],
+  },
+  {
+    name: "Spaceship SellerHub Lease-to-Own",
+    cells: ["Installments on the schedule shown at checkout", `${T.spaceshipLtoFees.value}. ${T.spaceshipLtoSellerFees.value}`, T.spaceshipLtoDefault.value, T.spaceshipLtoEarly.value],
+    sources: ["spaceshipLtoTerms"],
+  },
+];
+const PLAN_TOTALS: AnswerTable = {
+  heading: `Escrow.com: total cost of a ${money2(PLAN_PRICE)} domain, paid in full or held over a plan`,
+  caption: `Escrow.com's standard escrow fee on ${money2(PLAN_PRICE)} plus, on a plan, the Lease with Purchase holding fee for each month (${fmt("escrowHoldingPct")} of the value or ${fmt("escrowHoldingMin")} minimum). Assumes one party pays all fees; Escrow.com lets buyer and seller split them.`,
+  rowHeader: "Route",
+  columns: ["Escrow.com fees", "Total paid", "Added by the plan"],
+  rows: [
+    { name: "Paid in full", cells: [money2(PLAN_ESCROW), money2(PLAN_PRICE + PLAN_ESCROW), "$0"] },
+    ...HOLD_MONTHS.map((m) => ({ name: `Domain holding, ${m} months`, cells: [money2(holdingAdds(m)), money2(r2(PLAN_PRICE + holdingAdds(m))), money2(holdingFee(m))] })),
+  ],
+};
+const PLAN_NUMS = [
+  PLAN_PRICE, ...PLAN_MONTHS, ...PLAN_MONTHS.map(planMonthly), ...PLAN_MONTHS.map(holdingAdds), PLAN_ESCROW, PLAN_PAID_BEFORE_LAST, PLAN_PRICE + PLAN_ESCROW, 0,
+  ...HOLD_MONTHS, ...HOLD_MONTHS.flatMap((m) => [holdingFee(m), holdingAdds(m), r2(PLAN_PRICE + holdingAdds(m))]),
+];
+
+/* Price ranges by name type: medians and quartiles of 2026 DNJournal reported sales (data/blog-facts.json valuation). */
+const PR_GROUPS: { name: string; s: Seg }[] = [
+  { name: "One-word .com", s: VAL.comByType["dictionary-1"] },
+  { name: "One-word .ai", s: VAL.aiByType["dictionary-1"] },
+  { name: ".ai, 5 characters or fewer", s: NTS.aiShort },
+  { name: "All .ai", s: EXT.ai },
+  { name: "Acronym .com (2 to 4 letters)", s: VAL.comByType.acronym },
+  { name: ".co", s: EXT.co },
+  { name: "Three-word .com", s: NTS.com3word },
+  { name: "Two-word .com", s: NTS.com2word },
+  { name: "Brandable .com (invented or non-English)", s: VAL.comByType.brandable },
+  { name: ".io, 5 characters or fewer", s: NTS.ioShort },
+  { name: "All .io", s: EXT.io },
+  { name: "Other generic extensions", s: EXT["other gTLD"] },
+  { name: ".net", s: EXT.net },
+  { name: ".org", s: EXT.org },
+  { name: "Other country codes", s: EXT["other ccTLD"] },
+  { name: ".de", s: EXT.de },
+];
+const PR_ROWS: EvidenceRow[] = PR_GROUPS.map((g) => ({
+  name: g.name,
+  cells: [nf(g.s.n), `${usd0(g.s.p25)} to ${usd0(g.s.p75)}`, usd0(g.s.median), `${g.s.share10kPlus}%`],
+  sources: ["dnjArchive"] as SrcId[],
+  sortValue: -g.s.median,
+})).sort((a, b) => a.sortValue! - b.sortValue! || a.name.localeCompare(b.name));
+const PR_COM = EXT.com;
+const PR_TOP = VAL.topSales;
+const PR_NUMS = [
+  ...PR_GROUPS.flatMap((g) => [g.s.n, g.s.p25, g.s.median, g.s.p75, g.s.share10kPlus]),
+  VAL.n, VAL.reports, VAL.duplicatesDropped, VAL.minSegment, VAL.share2000PlusPct, 2000, 10000, 25, 75, 5,
+  PR_COM.n, PR_COM.median, VAL.comByLength["3"].median, VAL.comByLength["4"].median, 3, 4,
+  PR_TOP.shop, PR_TOP.ai,
+  // the period printed in the method FAQ: 22 December 2025 to 29 November 2026
+  22, 2025, 29, 2026,
 ];
 
 export const ANSWERS: Answer[] = [
@@ -1636,7 +1842,7 @@ export const ANSWERS: Answer[] = [
         a: `Yes, through its Domain Management Service: the seller moves the domain to an account Saw.com controls within ten business days of the first payment, and the buyer can use it while paying. The minimum plan commission is ${fmt("sawPlanPct")} of the sale price plus transfer cost, or ${fmt("sawPlanMin")} plus that cost, on self brokerage, and ${fmt("sawPlanMinNote")} on premium brokerage.`,
       },
     ],
-    related: ["domain-escrow-services-compared", "which-marketplaces-sell-domain-names", "how-do-i-buy-a-domain-that-is-already-registered"],
+    related: ["domain-escrow-services-compared", "which-marketplaces-sell-domain-names", "how-do-i-buy-a-domain-that-is-already-registered", PLAN_COST_SLUG],
     datePublished: SAW_COMPARE_CHECKED,
     dateModified: SAW_COMPARE_CHECKED,
   },
@@ -2239,6 +2445,157 @@ export const ANSWERS: Answer[] = [
     related: ["domain-escrow-services-compared", "which-marketplace-has-the-lowest-commission-for-selling-domains", "domain-lease-to-own-and-payment-plans-compared", "where-can-i-sell-my-domain-name"],
     datePublished: GAP_PUBLISHED,
     dateModified: GAP_PUBLISHED,
+  },  /* ---------------------------------------------------------------- answers batch 3 (30 December 2026) */
+  {
+    slug: APPRAISAL_TEST_SLUG,
+    question: "How accurate are domain appraisals? 50 reported sales tested",
+    metaTitle: "Domain Appraisal Accuracy: 50 Real Sales Tested",
+    metaDescription: `Comparable-sales appraisals vs 50 reported domain sales: a median miss of ${AT_SEG.miss}%, within 50% on ${AT_SEG.within} of 50. Every name, estimate and sale price shown.`,
+    pillar: "sell",
+    promptIds: [],
+    checked: BATCH3_CHECKED,
+    checkedNote: `Every sale price was re-read on ${B3_DATE} from the public page linked beside it (DNJournal, Domain Name Wire or DSAD), one plain request per page. Estimates use the medians of the ${nf(VAL.n)} sales in DNJournal's ${VAL.reports} biweekly 2026 sales reports (22 December 2025 to 29 November 2026), grouped by extension and word type with the classifier those medians were built with; the NameMog score is computed from the name alone, without registration age.`,
+    uses: [],
+    derived: [AT_ROWS.length, AT_SEG.ratio, AT_SEG.miss, AT_SEG.within],
+    tableDerived: AT_NUMS,
+    answer: `Checked ${B3_DATE} on ${AT_ROWS.length} domain sales reported from October to December: a comparable-sales estimate, the median price of similar names, came in at a median ${AT_SEG.ratio.toFixed(2)} times the sale price but missed by a median ${AT_SEG.miss}%, landing within 50% on ${AT_SEG.within} of 50. It ran high on cheap names and low on premium ones.`,
+    tableHeading: "Each name: reported sale, comparable-sales estimate and NameMog score",
+    tableCaption: `Sales reported from 13 October to 11 December 2026; prices re-read ${B3_DATE}. Estimate = median 2026 reported price of names with the same extension and word type (group in parentheses). Sorted by sale price, highest first.`,
+    rowHeader: "Domain",
+    rowOrder: "Sorted by reported sale price, highest first.",
+    columns: ["Reported sale", "Comparable-sales estimate", "Estimate ÷ sale", "NameMog score"],
+    rows: AT_TABLE_ROWS,
+    extraTables: [AT_SUMMARY],
+    notes: [
+      `The sample: ${AT_BAND_LOW.n} sales under $2,000 (GoDaddy expired-auction closing prices listed by DSAD), ${AT_BAND_MID.n} from $2,000 to $20,000 and ${AT_BAND_HIGH.n} over $20,000 (DNJournal's charts and Domain Name Wire's end-user lists). Names were picked within each band to spread extensions, so the sample is not random.`,
+      `The comparable-sales estimate is the median price of names sold in the same extension and word type (one-word .ai, brandable .com and so on), counting only groups of at least ${FACTS.appraisalTest.minSegment} sales and leaving the tested name out; for a smaller group the median of the whole extension is used. The extension median uses the extension alone.`,
+      `All ${AT_BAND_LOW.n} sales under $2,000 drew a higher estimate, a median ${AT_BAND_LOW.ratio.toFixed(2)} times the sale: they are expired-auction closing bids, and ${VAL.share2000PlusPct}% of the reported sales behind the medians were $2,000 or more. Over $20,000, ${AT_BAND_HIGH.under} of ${AT_BAND_HIGH.n} estimates came in below the sale, a median ${AT_BAND_HIGH.ratio.toFixed(2)} times; Liquid.org sold for ${usd0(AT_LIQUID.usd)} against a one-word .org median of ${usd0(AT_LIQUID.segMedian)}.`,
+      `Adding the word type helped a little: the extension median alone missed by a median ${AT_EXT.miss}% and was within 50% on ${AT_EXT.within} of 50 names, against ${AT_SEG.miss}% and ${AT_SEG.within} for the comparable-sales estimate.`,
+      `NameMog's appraisal score rates the name itself (extension, length, words, characters, pronounceability) and gives no dollar figure, so it is compared by order: its rank correlation with the sale prices was ${AT_RHO_SCORE.toFixed(2)}, against ${AT_RHO_SEG.toFixed(2)} for the comparable-sales estimate (1 means the same order, 0 no relation). Median scores rose from ${AT_SCORE_BAND[0]} to ${AT_SCORE_BAND[1]} to ${AT_SCORE_BAND[2]} across the three bands.`,
+    ],
+    faqs: [
+      {
+        q: "How accurate is a domain appraisal?",
+        a: `On ${AT_ROWS.length} reported sales, a comparable-sales estimate missed the sale price by a median ${AT_SEG.miss}% and landed within 50% on ${AT_SEG.within} of 50 names. It did better between $2,000 and $20,000, with a median miss of ${AT_BAND_MID.miss}%, than on cheap expired-auction names or on premium names over $20,000.`,
+      },
+      {
+        q: "Why do appraisals undervalue premium domains?",
+        a: `A median describes the typical name in a group, and premium names are not typical: Liquid.org sold for ${usd0(AT_LIQUID.usd)} while one-word .org names had a median of ${usd0(AT_LIQUID.segMedian)}. Over $20,000, ${AT_BAND_HIGH.under} of ${AT_BAND_HIGH.n} comparable-sales estimates came in below the sale, at a median ${AT_BAND_HIGH.ratio.toFixed(2)} times the price.`,
+      },
+      {
+        q: "Why do appraisals overvalue cheap domains?",
+        a: `The cheapest sales here are expired-auction closing bids. All ${AT_BAND_LOW.n} sales under $2,000 drew a higher estimate, a median ${AT_BAND_LOW.ratio.toFixed(2)} times the sale, because the medians come from reported sales of which ${VAL.share2000PlusPct}% were $2,000 or more.`,
+      },
+      {
+        q: "How was this appraisal test run?",
+        a: `${AT_ROWS.length} names with public sale prices from DNJournal, Domain Name Wire and DSAD, each re-read on ${B3_DATE}. Each estimate is the median price of similar names reported in 2026 (same extension and word type, at least ${FACTS.appraisalTest.minSegment} sales, the tested name left out); the miss is the gap between estimate and sale as a share of the sale.`,
+      },
+    ],
+    related: [PRICE_RANGES_SLUG, "where-can-i-sell-my-domain-name", "cost-to-buy-a-domain-someone-already-owns"],
+    datePublished: BATCH3_CHECKED,
+    dateModified: BATCH3_CHECKED,
+  },
+  {
+    slug: PLAN_COST_SLUG,
+    question: "How do domain payment plans work, and what do they cost the buyer?",
+    metaTitle: "Domain Payment Plans: What They Cost the Buyer",
+    metaDescription: `Atom adds no charge in most cases; Escrow.com's domain holding adds at least $100 a month. How payment plans work and what a $10,000 domain costs in total.`,
+    pillar: "buy",
+    promptIds: [],
+    checked: BATCH3_CHECKED,
+    uses: ["escrowHoldingMin", "spaceshipLtoGraceDays"],
+    derived: [holdingAdds(12), PLAN_PRICE, 12],
+    tableDerived: PLAN_NUMS,
+    answer: `Checked ${B3_DATE}: you pay monthly while a marketplace or escrow service holds the domain, which transfers after the last payment. Atom adds no charge in most cases; Escrow.com adds at least ${fmt("escrowHoldingMin")} a month plus its escrow fee, ${money2(holdingAdds(12))} on ${money2(PLAN_PRICE)} over 12 months. Miss a payment for ${fmt("spaceshipLtoGraceDays")} days at Spaceship and you lose what you paid.`,
+    tableHeading: "What a payment plan costs the buyer, by service",
+    tableCaption: `Checked ${B3_DATE} (Spaceship: rendered capture of its marketplace agreement, 29 December 2026; Saw.com: fee schedule read 9 December 2026, terms from its site source, 12 December 2026). Monthly amounts are a ${money2(PLAN_PRICE)} price divided by the months; rows alphabetical.`,
+    rowHeader: "Service",
+    columns: [`Monthly on ${money2(PLAN_PRICE)} over 12 / 24 months`, "Cost the plan adds", "Missed payment", "Paying off early"],
+    rows: PLAN_ROWS,
+    extraTables: [PLAN_TOTALS],
+    notes: [
+      `How a plan runs: the buyer agrees the price and term and pays the first installment, then the seller moves the domain into an account the plan's operator controls. On Afternic, Atom, Spaceship and Saw.com the buyer can use the domain during the plan; ownership transfers after the final payment.`,
+      `The cost that matters most is the risk at the end. On a 12-month plan for ${money2(PLAN_PRICE)} the last installment is ${money2(planMonthly(12))}; missing it past the grace period (${fmt("atomPlanGraceDays")} days at Atom, ${fmt("spaceshipLtoGraceDays")} at Spaceship, more than ${fmt("sawPlanDefaultDays")} at Saw.com) loses the domain and the ${money2(PLAN_PAID_BEFORE_LAST)} already paid, which is not refunded.`,
+      `Paying in full costs less than a holding plan at Escrow.com: on ${money2(PLAN_PRICE)} its fee is ${money2(PLAN_ESCROW)}, and a 12-month domain holding adds ${money2(holdingFee(12))} in holding fees on top; each change to the agreed schedule costs ${fmt("escrowHoldingChange")}.`,
+      `Sellers carry part of the cost: Afternic cuts the seller's commission on longer terms (${T.afternicLtoSeller.value.replace(/^Seller: standard commission, /, "")}), Spaceship's terms make the seller pay renewal and transfer fees during the plan, and Saw.com's minimum plan commission on self brokerage is ${fmt("sawPlanPct")} of the price or ${fmt("sawPlanMin")}, plus transfer cost; for that, Saw.com holds the domain in a registrar account it controls and licenses the buyer to use it while paying.`,
+      `For term lengths, down payments and who holds the domain at each service, see the lease-to-own comparison under Related answers.`,
+    ],
+    noteSources: ["atomPlanTerms3"],
+    faqs: [
+      {
+        q: "How does a domain payment plan work?",
+        a: "You agree a price and term, pay the first installment, and the domain moves into an account the marketplace or escrow service controls. On Afternic, Atom, Spaceship and Saw.com you can use it during the plan, and ownership transfers to you after the final payment or an early payoff.",
+      },
+      {
+        q: "Does a domain payment plan cost more than paying in full?",
+        a: `It depends on the route. Atom adds no charge in most cases, though an administrative fee may apply from 12 months; Spaceship shows its fees at checkout and adds none during the term; Escrow.com's holding adds at least ${fmt("escrowHoldingMin")} a month, ${money2(holdingFee(12))} over 12 months, on top of its escrow fee.`,
+      },
+      {
+        q: "What happens if I miss a payment on a domain payment plan?",
+        a: `You get a short grace period, then lose the domain and what you paid: ${fmt("atomPlanGraceDays")} days at Atom and ${fmt("spaceshipLtoGraceDays")} days at Spaceship; at Saw.com a payment more than ${fmt("sawPlanDefaultDays")} days late is a default, the domain goes back to the seller and earlier payments are not refunded.`,
+      },
+      {
+        q: "Can I pay off a domain payment plan early?",
+        a: "Yes at Atom, Spaceship and Saw.com. Atom and Spaceship charge no additional fee for paying off early, and Saw.com's terms let the buyer pay the remaining balance at any time. Atom then removes its plan lock and Spaceship transfers ownership to the buyer.",
+      },
+    ],
+    paysFor: PAYS_PAYMENT,
+    related: ["domain-lease-to-own-and-payment-plans-compared", "domain-escrow-services-compared", PRICE_RANGES_SLUG, "cost-to-buy-a-domain-someone-already-owns"],
+    datePublished: BATCH3_CHECKED,
+    dateModified: BATCH3_CHECKED,
+  },
+  {
+    slug: PRICE_RANGES_SLUG,
+    question: "How much does a taken domain cost? Price ranges by name type",
+    metaTitle: "Taken Domain Prices by Name Type, 2026 Sales",
+    metaDescription: `One-word .com names sold for a median ${usd0(VAL.comByType["dictionary-1"].median)} in 2026, two-word .com ${usd0(NTS.com2word.median)}. Price ranges by name type and extension from ${nf(VAL.n)} sales.`,
+    pillar: "buy",
+    promptIds: [],
+    checked: BATCH3_CHECKED,
+    checkedNote: `Medians and quartiles come from the ${nf(VAL.n)} sales in DNJournal's ${VAL.reports} biweekly 2026 sales reports (22 December 2025 to 29 November 2026), listed in its archive and re-checked on ${B3_DATE}; groups under ${VAL.minSegment} sales are not shown. Word type is judged against a common-English word list; record prices are from DNJournal's year-to-date chart, read the same day.`,
+    uses: [],
+    derived: [VAL.n, VAL.comByType["dictionary-1"].median, VAL.aiByType["dictionary-1"].median, NTS.com2word.median, VAL.comByType.brandable.median, EXT.org.median, EXT.net.median],
+    tableDerived: PR_NUMS,
+    answer: `Checked ${B3_DATE} against ${nf(VAL.n)} sales reported in 2026: one-word .com names had a median price of ${usd0(VAL.comByType["dictionary-1"].median)} and one-word .ai ${usd0(VAL.aiByType["dictionary-1"].median)}, while two-word and brandable .com names sat near ${usd0(NTS.com2word.median)} and ${usd0(VAL.comByType.brandable.median)}, and .org and .net near ${usd0(EXT.org.median)} and ${usd0(EXT.net.median)}. Half of each group sold inside the ranges below.`,
+    tableHeading: "Reported sale prices by name type and extension",
+    tableCaption: `DNJournal's 2026 reported sales, 22 December 2025 to 29 November 2026, re-checked ${B3_DATE}. Middle half = 25th to 75th percentile price. Sorted by median price, highest first.`,
+    rowHeader: "Name type",
+    rowOrder: "Sorted by median price, highest first.",
+    columns: ["Sales", "Middle half of prices", "Median", "Sold for $10,000+"],
+    rows: PR_ROWS,
+    notes: [
+      "How to read the table: half of each group sold inside the middle-half range, a quarter for more and a quarter for less; the median is the price in the middle.",
+      `These are reported sales, which start around $2,000: Sedo's and Atom's tables in DNJournal's reports list sales from $2,000, and ${VAL.share2000PlusPct}% of the ${nf(VAL.n)} sales were $2,000 or more.`,
+      `Short names cost more within an extension: 4-character .com names had a median of ${usd0(VAL.comByLength["4"].median)} and 3-character .com names ${usd0(VAL.comByLength["3"].median)}, against ${usd0(PR_COM.median)} for all ${nf(PR_COM.n)} .com sales.`,
+      `Records sit far above these ranges: the largest sales reported in 2026 were Shop.com at ${usd0(PR_TOP.shop)} and AI.com at ${usd0(PR_TOP.ai)}, on DNJournal's year-to-date chart.`,
+      "On top of the price, a broker, escrow service or marketplace buyer fee can add to what you pay; the related answers compare those costs.",
+    ],
+    noteSources: ["dnjYtdChart"],
+    faqs: [
+      {
+        q: "How much does a one-word .com domain cost?",
+        a: `In the ${VAL.comByType["dictionary-1"].n} one-word .com sales DNJournal reported in 2026, the median price was ${usd0(VAL.comByType["dictionary-1"].median)} and the middle half sold for ${usd0(VAL.comByType["dictionary-1"].p25)} to ${usd0(VAL.comByType["dictionary-1"].p75)}; ${VAL.comByType["dictionary-1"].share10kPlus}% went for $10,000 or more. Records run higher: Shop.com sold for ${usd0(PR_TOP.shop)}.`,
+      },
+      {
+        q: "How much does a two-word .com domain cost?",
+        a: `The median of ${nf(NTS.com2word.n)} two-word .com sales was ${usd0(NTS.com2word.median)}, with the middle half between ${usd0(NTS.com2word.p25)} and ${usd0(NTS.com2word.p75)}, and ${NTS.com2word.share10kPlus}% reached $10,000 or more. Three-word .com names had a median of ${usd0(NTS.com3word.median)} across ${NTS.com3word.n} sales.`,
+      },
+      {
+        q: "How much do .ai domains cost?",
+        a: `.ai names had a median of ${usd0(EXT.ai.median)} across ${EXT.ai.n} reported sales, and ${EXT.ai.share10kPlus}% sold for $10,000 or more. One-word .ai names had a median of ${usd0(VAL.aiByType["dictionary-1"].median)}, and .ai names of 5 characters or fewer ${usd0(NTS.aiShort.median)}.`,
+      },
+      {
+        q: "Is a .io domain cheaper than a .com?",
+        a: `About the same at the median: ${usd0(EXT.io.median)} for .io across ${EXT.io.n} sales against ${usd0(PR_COM.median)} for .com across ${nf(PR_COM.n)}. Short .io names of 5 characters or fewer had a median of ${usd0(NTS.ioShort.median)}, but a quarter of them sold for more than ${usd0(NTS.ioShort.p75)}.`,
+      },
+      {
+        q: "Where do these domain prices come from?",
+        a: `DNJournal's ${VAL.reports} biweekly sales reports covering 22 December 2025 to 29 November 2026: ${nf(VAL.n)} sales after ${VAL.duplicatesDropped} duplicates were dropped. Medians and quartiles are computed per group, and groups with fewer than ${VAL.minSegment} sales are left out.`,
+      },
+    ],
+    related: [APPRAISAL_TEST_SLUG, "cost-to-buy-a-domain-someone-already-owns", "how-do-i-buy-a-domain-that-is-already-registered", PLAN_COST_SLUG],
+    datePublished: BATCH3_CHECKED,
+    dateModified: BATCH3_CHECKED,
   },
 ];
 

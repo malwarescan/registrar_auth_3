@@ -13,12 +13,13 @@ export const CHECKED_TEXT =
 
 /** CHECKED_TEXT plus, on pages citing a rendered-page capture, which companies' pages were read that way and when. */
 export function checkedText(a: Answer): string {
+  const base = a.checkedNote ?? CHECKED_TEXT;
   const rendered = answerSources(a).filter((id) => (SRC[id] as { method?: string }).method);
-  if (!rendered.length) return CHECKED_TEXT;
+  if (!rendered.length) return base;
   const who = [...new Set(rendered.map((id) => SRC[id].label.split(":")[0].replace(/ help$/, "")))];
   const list = who.length < 2 ? who.join("") : `${who.slice(0, -1).join(", ")} and ${who.at(-1)}`;
   const dates = [...new Set(rendered.map((id) => fmtDate(SRC[id].checked)))].join(" and ");
-  return `${CHECKED_TEXT} The ${list} pages dated ${dates} were read from a rendered capture of the page on that date.`;
+  return `${base} The ${list} pages dated ${dates} were read from a rendered capture of the page on that date.`;
 }
 
 /** "How tags are assigned": one line per tag that the page's table uses (name, rule, data used). */
