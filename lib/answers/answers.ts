@@ -5,7 +5,7 @@
  * sentence may only use the numbers its `uses` list names (plus `derived` values computed here from them).
  * Rows are alphabetical. NameSilo (the operator) gets the same rule as everyone else, Not-verified cells included.
  */
-import { N, NOT_VERIFIED, SRC, T, ANSWERS_CHECKED, ANSWERS_PUBLISHED, BATCH3_CHECKED, BROKER_GAPS_CHECKED, RENDERED_CHECKED, SAW_COMPARE_CHECKED, SAW_SOURCE_CHECKED, fmt, fmtDate, type NumKey, type SrcId } from "./facts";
+import { N, NOT_VERIFIED, SRC, T, ANSWERS_CHECKED, ANSWERS_PUBLISHED, BATCH3_CHECKED, BATCH4_CHECKED, BROKER_GAPS_CHECKED, RENDERED_CHECKED, SAW_COMPARE_CHECKED, SAW_SOURCE_CHECKED, fmt, fmtDate, type NumKey, type SrcId } from "./facts";
 import { alwaysBelow, assertBrokerInputsAgree, breakEven, crossings } from "./broker-math";
 import { buyerCost, cheaperThanSawBelow, godaddyBuyerCost, minimumCeiling, sawBelowMediaOptionsMinimum } from "@/lib/blog/brokers";
 import { FACTS } from "@/lib/blog/facts";
@@ -531,6 +531,10 @@ export const FEES_COMPARED_SLUG = "domain-broker-and-marketplace-fees-compared";
 export const APPRAISAL_TEST_SLUG = "how-accurate-are-domain-appraisals";
 export const PLAN_COST_SLUG = "how-domain-payment-plans-work-and-what-they-cost";
 export const PRICE_RANGES_SLUG = "taken-domain-price-ranges-by-name-type";
+/** Answers batch 4 (31 December 2026). */
+export const TIMELINE_SLUG = "how-long-does-it-take-to-buy-a-taken-domain";
+export const NEGOTIATE_SLUG = "how-to-negotiate-to-buy-a-domain";
+export const ANON_SLUG = "buy-a-domain-anonymously";
 const H2H_NAME: Record<H2HId, string> = { sedo: "Sedo", brannans: "Brannans", mediaOptions: "MediaOptions", godaddy: "GoDaddy" };
 /** GoDaddy is not one of the six brokers in buyerCost (its fee comes from godaddyBuyerCost). */
 const h2hCost = (b: H2HId): ((p: number) => number) => (b === "godaddy" ? godaddyBuyerCost : buyerCost[b]);
@@ -1234,6 +1238,105 @@ const PR_NUMS = [
   22, 2025, 29, 2026,
 ];
 
+/* ------------------------------------------------------------------ answers batch 4 (31 December 2026) */
+
+const D4 = fmtDate(BATCH4_CHECKED);
+/** "How this was checked" for batch 4: which pages were read how (the rendered-capture sentence is added by checkedText). */
+const B4_NOTE = `Each value comes from the company's own page or policy, fetched with one plain request on the date shown beside each source (most on ${D4}). Saw.com's statements are read from Saw.com's own site source, dated 12 December 2026; Sedo's broker page and Dynadot's broker page keep their 11 December 2026 read.`;
+const B4_COM2 = NTS.com2word;
+
+/* How long it takes: stages in the order they happen, each from the page that states it. */
+const TL_ROWS: EvidenceRow[] = (
+  [
+    { name: "Listed, Buy Now: Afternic Fast Transfer", cells: [T.afternicInstant4.value, `${T.afternicFtRules.value}. ${T.afternicStandardManual.value}`], sources: ["afternicFastTransfer4"] },
+    { name: "Listed, Buy Now: Atom", cells: [T.atomTransfer4.value, "For most purchases Atom moves the name into an Atom-managed registrar account, with no action needed from the buyer"], sources: ["atomTransfer4"] },
+    { name: "Buyer broker: Atom", cells: [T.atomBrokerTimeline4.value, T.atomBrokerAnon.value], sources: ["atomBroker4"] },
+    { name: "Buyer broker: Brannans", cells: [T.brannansTimeline4.value, "Brannans finds the owner, makes contact anonymously, negotiates the price and closes through Escrow.com"], sources: ["brannansBuy4"] },
+    { name: "Buyer broker: GoDaddy Domain Broker Service", cells: [`A personal broker mediates for up to ${fmt("godaddyMediateDays")} days`, `${cap(T.godaddyOffer.value)}; ${T.godaddyCloses.value}`], sources: ["godaddyBrokerService"] },
+    { name: "Buyer broker: MediaOptions", cells: [T.moTimeline4.value, `${cap(T.moOwnerResearch.value.replace(/^MediaOptions researches/, "it researches"))}, then negotiates and moves the domain into your account`], sources: ["mediaOptionsBuy4"] },
+    { name: "Buyer broker: Saw.com", cells: [T.sawTiming.value, cap(T.sawBrokerNegotiates.value)], sources: ["sawBuyDomain"] },
+    { name: "Escrow.com: payment", cells: [T.escrowPayment4.value, `${T.escrowSteps4.value}. ${T.escrowVerify3000.value}`], sources: ["escrowDuration4", "escrowHowItWorks4"] },
+    { name: "Escrow.com: transfer, inspection and release", cells: [T.escrowInspection4.value, `Escrow.com releases the funds once it verifies the transfer or the inspection period ends. ${T.escrowNoTransfer4.value}`], sources: ["escrowDuration4", "escrowNoTransfer4", "escrowHowItWorks4"] },
+    { name: "Sedo: payment and transfer", cells: ["After buyer and seller agree a price through offers and counteroffers", T.sedoTransferSteps.value], sources: ["sedoTransferHelp4", "sedoBuyerCost4"] },
+    { name: "Registrar transfer (ICANN)", cells: [`Up to ${fmt("icannNackDays")} calendar days once the transfer is requested`, `${T.icannNack.value}. ${T.icannAuthInfo4.value}`], sources: ["icannTransferPolicy4", "icannRegistrantFaq4"] },
+    { name: "Change of registrant (ICANN)", cells: [T.icannCorOneDay.value, `${T.icannCorLock.value}. ${T.icannTransferFirst.value}`], sources: ["icannTransferPolicy4", "icannRegistrantFaq4"] },
+    { name: "New registration or recent transfer (ICANN)", cells: [`${fmt("icannCorLockDays")} days`, T.icannNewRegLock.value], sources: ["icannRegistrantFaq4"] },
+    { name: "Expired name, backorder: Dynadot", cells: [T.dynadotBackorderWait.value, `${T.dynadotBackorderFree.value}. ${T.icannDrop4.value}`], sources: ["dynadotBackorder", "icannRenewalFaq4"] },
+  ] as { name: string; cells: string[]; sources: SrcId[] }[]
+).map((r, i) => ({ ...r, sortValue: i + 1 }));
+
+/* How to negotiate: where offers go and how each route negotiates (rows alphabetical). */
+const NEG_ROWS: EvidenceRow[] = [
+  {
+    name: "Atom broker",
+    cells: [`${T.atomBrokerResearch.value}; ${lc(T.atomBrokerAnon.value)}`, `${fmt("atomBrokerFee")} to start, plus ${fmt("atomBrokerPct")} if Atom lands the domain; ${T.atomNothingMore.value}`],
+    sources: ["atomBroker4", "atomBroker"],
+  },
+  {
+    name: "Atom Make Offer",
+    cells: [`${T.atomOfferFloor.value}. ${T.atomCounter.value}. ${T.atomPremiumNegotiates.value}`, "The agreed price; Atom's commission is taken from the seller's sale price"],
+    sources: ["atomOffers", "atomSellerTerms"],
+  },
+  {
+    name: "Brannans broker",
+    cells: [`${T.brannansComps.value}; your name, company and budget stay out of the conversation`, `${fmt("brannansDeposit")} deposit, then ${fmt("brannansPct")} commission plus Escrow.com's fees if the seller agrees`],
+    sources: ["brannansBuy4", "brannansBuy"],
+  },
+  {
+    name: "Dynadot broker",
+    cells: [`Dynadot's broker approaches the owner for you. ${T.dynadotAnon.value}`, `${fmt("dynadotBrokerFee")} non-refundable fee, plus ${fmt("dynadotBrokerPct")} commission on a successful purchase (${fmt("dynadotBrokerMin")} minimum)`],
+    sources: ["dynadotBuyBroker"],
+  },
+  {
+    name: "GoDaddy Domain Broker Service",
+    cells: [`${cap(T.godaddyNegotiates.value)}; ${T.godaddyOffer.value}`, `${fmt("godaddyBrokerFee")} per domain, non-refundable, plus ${fmt("godaddyBrokerPct")} commission`],
+    sources: ["godaddyBrokerService"],
+  },
+  {
+    name: "MediaOptions broker",
+    cells: [`${T.moOwnerResearch.value}; ${lc(T.moAnon4.value)}`, `Typically ${fmt("moBrokerPct")} of the final price, ${fmt("moBrokerMin")} minimum, nothing upfront`],
+    sources: ["mediaOptionsBuy4", "mediaOptionsBuy"],
+  },
+  {
+    name: "Saw.com buyer brokerage",
+    cells: [
+      `${cap(T.sawBrokerNegotiates.value)}; Saw.com says ${T.sawValueGuidance.value}`,
+      `${fmt("sawBuyer")} of the price plus a ${fmt("sawBuyerFee")} consultative fee, or ${fmt("sawBuyerMin")} plus that fee if higher; for that, Saw.com says it manages the entire process, from first contact to safe transfer of ownership`,
+    ],
+    sources: ["sawFeeSchedule", "sawBuyDomain", "sawFaq"],
+  },
+  {
+    name: "Sedo buyer brokerage",
+    cells: [`Sedo's broker negotiates for you. ${T.sedoAnon.value}`, `${fmt("sedoBuyerBrokerPct")} on top of the agreed price, plus a ${fmt("sedoBuyerBrokerFee")} fee that is not refunded if no deal is reached`],
+    sources: ["sedoBrokerService", "sedoBuyerCost"],
+  },
+  {
+    name: "Sedo listing",
+    cells: ["Buyer and seller set the price through offers and counteroffers on Sedo", "The agreed price and nothing more; the seller pays the commission"],
+    sources: ["sedoBuyerCost4"],
+  },
+];
+const NEG_NUMS = [B4_COM2.median, B4_COM2.n, B4_COM2.p25, B4_COM2.p75, VAL.reports];
+
+/* Buying anonymously: who deals with the owner and when the buyer's identity can come out (rows alphabetical). */
+const ANON_ROWS: EvidenceRow[] = [
+  { name: "Atom broker", cells: ["Atom reaches out as the broker; the owner only sees Atom", "Only if you choose to reveal yourself, at any point in the deal"], sources: ["atomBroker4"] },
+  { name: "Atom Make Offer (Standard listing)", cells: ["You, through Atom's offer center", T.atomBuyerContact.value], sources: ["atomOffers"] },
+  { name: "Brannans broker", cells: ["Brannans finds the owner and makes contact anonymously", `${T.brannansAnon4.value}; Brannans says your identity stays confidential from start to finish`], sources: ["brannansBuy4"] },
+  { name: "Dynadot broker", cells: ["Dynadot's broker", T.dynadotAnon.value], sources: ["dynadotBuyBroker"] },
+  {
+    name: "Escrow.com broker transaction",
+    cells: ["The broker sets the deal up as transparent to either side, to both, or confidential", `${T.escrowAnonUntilFunds.value}; the seller sees the buyer's name, email, address and phone once payment is approved`],
+    sources: ["escrowBrokerPrivacy4", "escrowInstructions4"],
+  },
+  { name: "GoDaddy Domain Broker Service", cells: ["A dedicated GoDaddy broker", cap(T.godaddyAnon.value)], sources: ["godaddyBrokerService"] },
+  { name: "MediaOptions broker", cells: ["MediaOptions, through the negotiation and the closing", T.moWhoisPrivacy.value], sources: ["mediaOptionsBuy4"] },
+  { name: "Registration record (ICANN)", cells: ["Anyone who looks the domain up", `${T.icannRedacted.value}. ${T.icannOrgPublished.value}`], sources: ["icannRegDataPolicy", "icannRegData4"] },
+  { name: "Saw.com buyer brokerage", cells: [T.sawConfidential.value, cap(T.sawDisclosureLater.value)], sources: ["sawBuyDomain"] },
+  { name: "Sedo buyer brokerage", cells: [`Sedo's broker. ${T.sedoAnon.value}`, `Asking Sedo to keep a brokered sale private may cost an extra ${fmt("sedoPrivacyPct")} commission`], sources: ["sedoBrokerService", "sedoPublicity"] },
+  { name: "Sedo marketplace offer", cells: ["You, through Sedo's offer and counteroffer system", T.sedoPublic.value], sources: ["sedoPublicity"] },
+];
+
 export const ANSWERS: Answer[] = [
   {
     slug: "where-can-i-sell-my-domain-name",
@@ -1742,7 +1845,7 @@ export const ANSWERS: Answer[] = [
         a: `Not by age alone, and misuse is penalised. Google's spam policies call it expired domain abuse when an expired domain is bought mainly to rank low-value content. Before buying, check the domain's archive history, backlinks and any manual action, as the history guide explains.`,
       },
     ],
-    related: ["which-marketplaces-sell-domain-names", "how-do-i-buy-a-domain-that-is-already-registered", "where-can-i-sell-my-domain-name"],
+    related: ["which-marketplaces-sell-domain-names", "how-do-i-buy-a-domain-that-is-already-registered", "where-can-i-sell-my-domain-name", TIMELINE_SLUG],
     datePublished: ANSWERS_PUBLISHED,
     dateModified: ANSWERS_CHECKED,
   },
@@ -2491,7 +2594,7 @@ export const ANSWERS: Answer[] = [
         a: `${AT_ROWS.length} names with public sale prices from DNJournal, Domain Name Wire and DSAD, each re-read on ${B3_DATE}. Each estimate is the median price of similar names reported in 2026 (same extension and word type, at least ${FACTS.appraisalTest.minSegment} sales, the tested name left out); the miss is the gap between estimate and sale as a share of the sale.`,
       },
     ],
-    related: [PRICE_RANGES_SLUG, "where-can-i-sell-my-domain-name", "cost-to-buy-a-domain-someone-already-owns"],
+    related: [PRICE_RANGES_SLUG, "where-can-i-sell-my-domain-name", "cost-to-buy-a-domain-someone-already-owns", NEGOTIATE_SLUG],
     datePublished: BATCH3_CHECKED,
     dateModified: BATCH3_CHECKED,
   },
@@ -2596,6 +2699,168 @@ export const ANSWERS: Answer[] = [
     related: [APPRAISAL_TEST_SLUG, "cost-to-buy-a-domain-someone-already-owns", "how-do-i-buy-a-domain-that-is-already-registered", PLAN_COST_SLUG],
     datePublished: BATCH3_CHECKED,
     dateModified: BATCH3_CHECKED,
+  },  /* ---------------------------------------------------------------- answers batch 4 (31 December 2026) */
+  {
+    slug: TIMELINE_SLUG,
+    question: "How long does it take to buy a taken domain?",
+    metaTitle: "How Long Does It Take to Buy a Taken Domain?",
+    metaDescription: "A listed name can move the same day; a broker deal takes weeks, and escrow 1 to 20 business days. Each stage timed from Escrow.com, Atom, Sedo and ICANN.",
+    pillar: "buy",
+    promptIds: [],
+    checked: BATCH4_CHECKED,
+    checkedNote: B4_NOTE,
+    uses: ["escrowDaysLow4", "escrowDaysHigh4", "icannCorLockDays"],
+    answer: `Checked ${D4}: a listed name can be yours the same day, instantly with Afternic Fast Transfer or within a few hours at Atom. An unlisted name bought through a broker takes weeks. Escrow.com says most escrows close in ${fmt("escrowDaysLow4")} to ${fmt("escrowDaysHigh4")} business days, and a change of owner can lock the name against registrar transfers for ${fmt("icannCorLockDays")} days.`,
+    tableHeading: "Each stage of buying a taken domain, and how long it takes",
+    tableCaption: `Typical time as each company or ICANN states it, checked ${D4} (Saw.com: its site source, 12 December 2026; GoDaddy and Dynadot: rendered captures, 29 December 2026). Sorted by stage: buying a listed name, buyer brokers, escrow, the registrar transfer, then expired names.`,
+    rowHeader: "Stage or route",
+    rowOrder: "Sorted by stage: buying a listed name, buyer brokers, escrow, the registrar transfer, then expired names.",
+    columns: ["Typical time", "What happens"],
+    rows: TL_ROWS,
+    notes: [
+      `Two ways the name reaches you: a move between accounts at the same registrar (often called a push), or a transfer between registrars with the AuthInfo code; Escrow.com's domain guide covers both. Afternic's Fast Transfer and Atom's delivery into an Atom-managed account need no transfer step from the buyer. Moving the name to your own registrar later is a registrar transfer, which the registry completes unless the current registrar rejects it within ${fmt("icannNackDays")} calendar days.`,
+      `Plan the order of steps around the ${fmt("icannCorLockDays")}-day locks: ICANN's Transfer Policy makes the registrar lock a name against registrar transfers for ${fmt("icannCorLockDays")} days after a change of registrant unless the holder opted out first, and a registrar may refuse a transfer within ${fmt("icannCorLockDays")} days of a new registration or a previous transfer. ICANN suggests finishing a registrar transfer before changing the contact details.`,
+      `Escrow adds its own steps: ${lc(T.escrowPayment4.value)}; above $3,000 every party completes an account verification; the inspection period runs 1 to 30 days, as buyer and seller choose; and if the seller does not start the transfer within 10 days, the buyer can ask Escrow.com to cancel.`,
+      `Broker timelines, as each broker states them: Saw.com reports that straightforward deals can complete in a few days and most professional acquisitions take about one to four weeks; Brannans says two to six weeks from first contact to closing, plus 5 to 10 business days for the transfer once terms are agreed; Atom says two to eight weeks and MediaOptions 2-8 weeks; GoDaddy's broker mediates for up to ${fmt("godaddyMediateDays")} days.`,
+      `If the owner lets the name expire instead of selling, the wait is longer: after deletion ICANN lists a 30-day redemption period and 5 days of PendingDelete, and Dynadot says a backorder usually waits 65-75 days from expiry, with no drop guaranteed.`,
+    ],
+    noteSources: ["escrowHowItWorks4"],
+    faqs: [
+      {
+        q: "How long does it take to buy a domain someone already owns?",
+        a: "If it is listed, the same day: Afternic's Fast Transfer moves the name instantly after payment and Atom typically within a few hours. If it is not listed, a broker has to find and persuade the owner first, which Atom puts at two to eight weeks and Brannans at two to six weeks to closing.",
+      },
+      {
+        q: "How long does a domain transfer take after buying?",
+        a: `A move inside one registrar or marketplace can be instant. A transfer between registrars completes unless the current registrar rejects it within ${fmt("icannNackDays")} calendar days, and the registrar must give the AuthInfo code within ${fmt("icannNackDays")} calendar days of your request. Brannans says the transfer usually takes 5 to 10 business days once terms are agreed.`,
+      },
+      {
+        q: "How long does domain escrow take?",
+        a: `Escrow.com says most transactions complete within ${fmt("escrowDaysLow4")} to ${fmt("escrowDaysHigh4")} business days. A wire takes 1 to 5 business days to process, a card or PayPal payment one business day, and the inspection period buyer and seller choose runs from 1 to 30 days before the funds are released.`,
+      },
+      {
+        q: "Why can't I move a domain I just bought to another registrar?",
+        a: `ICANN's Transfer Policy has the registrar lock a name against registrar transfers for ${fmt("icannCorLockDays")} days after a change of registrant, unless the holder opted out before the change, and lets a registrar refuse a transfer within ${fmt("icannCorLockDays")} days of a new registration or a previous transfer.`,
+      },
+      {
+        q: "How long does a domain broker take to buy a domain?",
+        a: `Weeks, by the brokers' own figures: Saw.com reports about one to four weeks for most professional acquisitions, Brannans two to six weeks, Atom two to eight weeks and MediaOptions 2-8 weeks. GoDaddy's broker mediates with the owner for up to ${fmt("godaddyMediateDays")} days, and none of them can promise the owner will sell.`,
+      },
+    ],
+    paysFor: PAYS,
+    related: ["how-do-i-buy-a-domain-that-is-already-registered", NEGOTIATE_SLUG, "domain-escrow-services-compared", ANON_SLUG],
+    datePublished: BATCH4_CHECKED,
+    dateModified: BATCH4_CHECKED,
+  },
+  {
+    slug: NEGOTIATE_SLUG,
+    question: "How do you negotiate to buy a domain name?",
+    metaTitle: "How to Negotiate to Buy a Domain Name",
+    metaDescription: `Price it from comparable sales (two-word .com median ${usd0(B4_COM2.median)}), offer through the marketplace, answer counteroffers, then close through escrow.`,
+    pillar: "buy",
+    promptIds: [],
+    checked: BATCH4_CHECKED,
+    checkedNote: B4_NOTE,
+    uses: ["atomOfferFloorPct"],
+    derived: [B4_COM2.median, B4_COM2.n],
+    tableDerived: NEG_NUMS,
+    answer: `Checked ${D4}: price the name from comparable reported sales before you offer; two-word .com names sold for a median ${usd0(B4_COM2.median)} across ${nf(B4_COM2.n)} sales DNJournal reported in 2026. On a listing, offer through the marketplace: Atom's form takes offers at the seller's floor, typically ${fmt("atomOfferFloorPct")} of the target price or more. Unlisted, a broker negotiates for you.`,
+    tableHeading: "How each route negotiates, and what it costs the buyer",
+    tableCaption: `Checked ${D4} (Saw.com: fee schedule read 9 December 2026 and its site source, 12 December 2026; Sedo's and Dynadot's broker pages: 11 December 2026; GoDaddy: rendered capture, 29 December 2026). Rows alphabetical.`,
+    rowHeader: "Route",
+    columns: ["How the negotiation works", "Buyer's cost"],
+    rows: NEG_ROWS,
+    steps: {
+      heading: "Steps",
+      items: [
+        "Check whether the name is listed: visit it and search the marketplaces. A price, a Buy Now button or an offer form shows the owner will sell and where the negotiation happens.",
+        `Look up comparable sales. DNJournal publishes biweekly reports of reported sales; across its ${VAL.reports} reports in 2026, half of two-word .com names sold between ${usd0(B4_COM2.p25)} and ${usd0(B4_COM2.p75)}. Sedo publishes the domain and price of its offer and counteroffer sales unless a party asks for privacy.`,
+        "Find out who owns it: ICANN Lookup shows the registrar, the dates and the status codes. Where the registrant's details are redacted, reach the owner through the registrar's contact channel or a broker.",
+        "Make the first offer inside the marketplace's rules: Atom's form takes only offers at or above the seller's floor, and the seller can accept, reject or counter.",
+        "Answer counteroffers in writing, agree the price and terms, then pay only through the marketplace or an escrow service, never before the transfer is secured.",
+      ],
+    },
+    notes: [
+      `What to research before an offer: comparable sales (Brannans negotiates with comparable sales data, Atom's brokers look at what is selling in the name's category and what buyers are paying, and Saw.com says ${T.sawValueGuidance.value}), whether the name is listed, and who owns it; MediaOptions researches the owner to judge how likely they are to sell.`,
+      `How counteroffers run: on Atom ${lc(T.atomCounter.value)}, and on Premium listings Atom's team assists. GoDaddy's broker starts at the minimum price you choose and works up to your maximum offer; ${T.godaddyOffer.value}.`,
+      `When a broker helps: when the owner is not selling publicly, or when you want your name kept out. Saw.com says ${T.sawDirectContact.value}. A broker adds a fee, so weigh it against the discount it needs to win; the break-even answer under Related answers works that out.`,
+      `Closing: once the price is agreed, pay through the marketplace or escrow. ${T.escrowSteps4.value}; on Sedo the buyer pays Sedo, starts the transfer and is assigned a transfer specialist.`,
+      `Price data is a guide, not a quote: the medians come from sales DNJournal reported in 2026, and a quarter of two-word .com names sold for more than ${usd0(B4_COM2.p75)}.`,
+    ],
+    noteSources: ["dnjArchive", "sedoPublicity", "icannRegDataPolicy", "escrowHowItWorks4", "sedoTransferHelp4"],
+    faqs: [
+      {
+        q: "How do I make an offer on a domain name?",
+        a: "Use the offer form on the domain's for-sale page or marketplace listing, so the marketplace handles payment and transfer. On Atom the offer must clear the seller's floor and the seller can accept, reject or counter; on Sedo buyer and seller set the price through offers and counteroffers. If it is not listed, use a broker.",
+      },
+      {
+        q: "How much should I offer for a domain?",
+        a: `Start from comparable reported sales: two-word .com names had a median of ${usd0(B4_COM2.median)} in the sales DNJournal reported in 2026, with half between ${usd0(B4_COM2.p25)} and ${usd0(B4_COM2.p75)}. On Atom an offer must clear the seller's floor, typically ${fmt("atomOfferFloorPct")} of the target price or more.`,
+      },
+      {
+        q: "Should I use a broker to negotiate for a domain?",
+        a: `A broker helps when the owner is not selling publicly or you want your identity kept out. Saw.com says direct contact can reveal buyer identity or strategy; Atom, Brannans, Dynadot, GoDaddy, MediaOptions and Sedo also negotiate for buyers. Fees run from Atom's ${fmt("atomBrokerFee")} plus ${fmt("atomBrokerPct")} to Sedo's ${fmt("sedoBuyerBrokerPct")} plus ${fmt("sedoBuyerBrokerFee")}.`,
+      },
+      {
+        q: "Do domain sellers accept counteroffers?",
+        a: `On marketplaces the seller can counter and the buyer can answer: Atom lets the seller accept, reject or counter, and the buyer then accepts or rejects the counteroffer. With GoDaddy's broker, an offer stays valid for up to 10 business days and cannot be cancelled unless you accept the seller's counteroffer.`,
+      },
+    ],
+    paysFor: PAYS,
+    related: [PRICE_RANGES_SLUG, "is-a-domain-buyer-broker-worth-it", TIMELINE_SLUG, ANON_SLUG],
+    datePublished: BATCH4_CHECKED,
+    dateModified: BATCH4_CHECKED,
+  },
+  {
+    slug: ANON_SLUG,
+    question: "How do you buy a domain anonymously?",
+    metaTitle: "How to Buy a Domain Anonymously",
+    metaDescription: "Use a buyer broker that contacts the owner in its own name, pay through escrow, then keep the registration private. Who sees your identity, route by route.",
+    pillar: "buy",
+    promptIds: [],
+    checked: BATCH4_CHECKED,
+    checkedNote: B4_NOTE,
+    uses: [],
+    answer: `Checked ${D4}: hire a buyer broker that contacts the owner in its own name (Atom, Brannans, Dynadot, GoDaddy, MediaOptions, Saw.com and Sedo all do), pay through escrow, then keep the registration private. In an Escrow.com broker deal both sides can stay anonymous until the buyer's funds are secured, and Sedo never makes buyer or seller details public.`,
+    tableHeading: "Who deals with the owner, and when your identity can come out",
+    tableCaption: `Checked ${D4} (Saw.com: its site source, 12 December 2026; Sedo's and Dynadot's broker pages: 11 December 2026; GoDaddy: rendered capture, 29 December 2026; ICANN's redaction rules: 29 December 2026). Rows alphabetical.`,
+    rowHeader: "Route",
+    columns: ["Who deals with the owner", "When your identity can come out"],
+    rows: ANON_ROWS,
+    notes: [
+      `Why buyers hide: Dynadot says ${T.dynadotCorporate.value}, Brannans that ${T.brannansInflate.value}, and Saw.com that contacting the owner as Saw.com representing a client reduces the risk of price inflation based on the buyer's identity. MediaOptions adds that ${T.moOwnerInfo.value}.`,
+      `Escrow alone does not hide you: in a standard Escrow.com deal ${lc(T.escrowBuyerProfile.value)}, and above $3,000 every party completes an individual or company account verification. In a broker transaction the broker can restrict what each side sees until the funds are secured; once payment is approved the seller sees the buyer's contact details.`,
+      `Marketplace offers are partly visible: on Atom Standard listings the seller may see your contact details if you allowed sharing, and on Sedo the domain and price of an offer and counteroffer sale are published unless you ask for privacy during the transfer, while buyer and seller details never are.`,
+      `After the transfer: ${lc(T.icannRedacted.value)}. MediaOptions sets up Whois privacy at your registrar as part of the transfer, and Saw.com says disclosure comes later only when the transaction, escrow provider or transfer requires it.`,
+      `Buying through a company, such as an LLC: under ICANN's Registration Data Policy ${lc(T.icannOrgPublished.value)}. Escrow.com's account verification above $3,000 can be a company verification instead of an individual one.`,
+    ],
+    noteSources: ["dynadotWhyBroker", "escrowDuration4"],
+    faqs: [
+      {
+        q: "Can I buy a domain without the owner knowing who I am?",
+        a: "Yes, through a buyer broker that approaches the owner in its own name. Atom says the owner only sees Atom, Brannans keeps your name, company and budget out of the conversation, Saw.com contacts owners as Saw.com representing a client, and Dynadot, GoDaddy, MediaOptions and Sedo also keep the buyer anonymous.",
+      },
+      {
+        q: "Does escrow reveal my identity to the seller?",
+        a: "In a standard Escrow.com deal the seller transfers the domain using the details in your profile. In a broker transaction the broker can keep buyer and seller anonymous until Escrow.com secures the buyer's funds; once payment is approved, the seller sees the buyer's name, email, address and phone.",
+      },
+      {
+        q: "Will my name show in WHOIS after I buy a domain?",
+        a: "Where redaction applies, the registrant's name, street, postal code and phone are left out of the registration record and marked as redacted. A company entered as the Registrant Organization is published only if the holder agrees, and MediaOptions sets up Whois privacy at your registrar as part of its transfer.",
+      },
+      {
+        q: "Should I buy a domain through an LLC to stay anonymous?",
+        a: "A company can hold the domain: ICANN's Registration Data Policy makes a company entered as the Registrant Organization the registered name holder, published only if the holder agrees. Escrow.com accepts a company verification above $3,000. To keep the company itself out of the negotiation, a buyer broker still does the approaching.",
+      },
+      {
+        q: "Why do domain prices go up when a big company is buying?",
+        a: "Owners price what they think the buyer can pay. Dynadot says sellers tend to raise prices if they know a major corporation is interested, Brannans that owners who know who is interested may inflate prices, and MediaOptions that the owner should not learn things like how much capital your company raised.",
+      },
+    ],
+    paysFor: PAYS,
+    related: ["is-a-domain-buyer-broker-worth-it", "how-brokers-verify-domain-ownership", NEGOTIATE_SLUG, TIMELINE_SLUG],
+    datePublished: BATCH4_CHECKED,
+    dateModified: BATCH4_CHECKED,
   },
 ];
 
