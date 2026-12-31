@@ -79,6 +79,15 @@ const rc = (url: string, label: string): AnswerSource => ({ url, label, checked:
  */
 export const BATCH3_CHECKED = "2026-12-30";
 const b3 = (url: string, label: string): AnswerSource => ({ url, label, checked: BATCH3_CHECKED, status: 200 });
+/**
+ * Answers batch 4 (31 December 2026): one plain curl GET per page on this date (default user agent, no retry), raw HTML, a text
+ * extract and sha256 per page in citations/namemog-answers-4-2026-12-31/manifest.jsonl. Sedo's marketplace agreement and broker
+ * page answered HTTP 503 and Dynadot's help pages HTTP 403 on this date; nothing was retried and no value comes from those
+ * responses (Sedo's broker page keeps its 11 December read; Dynadot's pages come from the 11 December read or the 29 December
+ * rendered capture). Every quote below is copied from that day's capture.
+ */
+export const BATCH4_CHECKED = "2026-12-31";
+const b4 = (url: string, label: string): AnswerSource => ({ url, label, checked: BATCH4_CHECKED, status: 200 });
 
 export const SRC = {
   afternicSell: s("https://www.afternic.com/sell-domains", "Afternic: Sell your domains (commission rates, $15 minimum)"),
@@ -183,6 +192,30 @@ export const SRC = {
   // Rendered-page capture (29 December 2026), citations/competitor-content-2026-12-29/raw/firecrawl/spaceship/www_spaceship_com_legal_domain_marketplace_.md
   // (sha256 b57ad507775d81124a57361c1894a9cee364fd981a194b6789d5838b6a185076), section 10, Lease-to-Own Domain Purchases.
   spaceshipLtoTerms: rc("https://www.spaceship.com/legal/domain-marketplace/", "Spaceship: Domain Marketplace Agreement (section 10, Lease-to-Own purchases)"),
+  // Answers batch 4 (BATCH4_CHECKED, 31 December 2026).
+  icannRegistrantFaq4: b4("https://www.icann.org/resources/pages/name-holder-faqs-2017-10-10-en", "ICANN: FAQs for registrants, transferring your domain name (60-day locks, AuthInfo within 5 days)"),
+  icannTransferPolicy4: b4("https://www.icann.org/en/contracted-parties/accredited-registrars/resources/domain-name-transfers/policy", "ICANN: Transfer Policy (section I.B.6.2 five-day window; section II.C change of registrant and 60-day lock)"),
+  icannRegData4: b4("https://www.icann.org/en/contracted-parties/consensus-policies/registration-data-policy", "ICANN: Registration Data Policy (section 6.6, Registrant Organization)"),
+  icannRenewalFaq4: b4("https://www.icann.org/resources/pages/domain-name-renewal-expiration-faqs-2018-12-07-en", "ICANN: FAQs for registrants, domain name renewals and expiration (30-day redemption, 5-day pending delete)"),
+  escrowHowItWorks4: b4("https://www.escrow.com/domains/how-it-works", "Escrow.com: How to buy and sell domains online (5 steps, inspection period)"),
+  escrowDuration4: b4("https://www.escrow.com/support/faqs/how-long-does-the-escrow-process-take", "Escrow.com FAQ: How long does the escrow process take? (1 to 20 business days)"),
+  escrowNoTransfer4: b4("https://www.escrow.com/support/faqs/what-if-the-seller-does-not-transfer-the-domain", "Escrow.com FAQ: What if the Seller does not transfer the domain? (10 days)"),
+  escrowBrokerPrivacy4: b4("https://www.escrow.com/support/faqs/as-a-broker,-how-do-i-keep-buyer,-seller,-and-transaction-information-private", "Escrow.com FAQ: As a broker, how do I keep buyer, seller and transaction information private?"),
+  escrowInstructions4: b4("https://www.escrow.com/escrow-101/general-escrow-instructions", "Escrow.com: General escrow instructions (domain names; transactions involving a broker)"),
+  sedoPublicity: b4("https://faq-us.sedo.com/app/answers/detail/a_id/789", "Sedo FAQ: If I buy or sell a domain through Sedo, will the transaction be publicized?"),
+  sedoBuyerCost4: b4("https://faq-us.sedo.com/app/answers/detail/a_id/1127", "Sedo FAQ: How much will it cost me to buy a domain listed on Sedo? (price set through negotiation)"),
+  sedoTransferHelp4: b4("https://faq-us.sedo.com/app/answers/detail/a_id/1152", "Sedo FAQ: Does the commission fee include Sedo's help with the transfer? (five transfer steps)"),
+  afternicFastTransfer4: b4("https://www.afternic.com/fast-transfer", "Afternic: Fast Transfer (instant transfer; 60-day eligibility rules; Standard Network manual transfer)"),
+  atomTransfer4: b4("https://www.atom.com/help/article/how-does-the-domain-transfer-process-work", "Atom help: How does the domain transfer process work? (within a few hours of payment)"),
+  atomOffers: b4("https://www.atom.com/help/article/marketplace-price-request-make-an-offer-features", "Atom help: Marketplace Price Request and Make An Offer features (offer floor, counteroffers)"),
+  atomBroker4: b4("https://www.atom.com/domain-broker", "Atom: Domain broker service (two to eight weeks; the owner only sees Atom)"),
+  brannansBuy4: b4("https://www.brannans.com/buy-a-domain/", "Brannans: Buy a premium domain (two to six weeks; anonymous outreach; comparable sales)"),
+  mediaOptionsBuy4: b4("https://mediaoptions.com/domain-aquisitions/", "MediaOptions: Domain acquisitions (2-8 weeks; anonymous; Whois privacy after transfer)"),
+  // Rendered-page captures (RENDERED_CHECKED, 29 December 2026): citations/competitor-content-2026-12-29/raw/firecrawl/dynadot/
+  // www_dynadot_com_market_backorder.md (sha256 fd05e3bfb4525bed0e6db04492917d18d34b3304c333b23fa89e6b34e5b231a0) and
+  // www_dynadot_com_hub_aftermarket_why_hire_domain_broker.md (sha256 38ff4b2731aa3bfdb047b4e3f5d136380e8d1080e2923845a87e13e73cc7dd41).
+  dynadotBackorder: rc("https://www.dynadot.com/market/backorder", "Dynadot: Domain backorders (65-75 days from expiry; no drop guaranteed)"),
+  dynadotWhyBroker: rc("https://www.dynadot.com/hub/aftermarket/why-hire-domain-broker", "Dynadot: Why hire a domain broker (corporate anonymity)"),
 } as const satisfies Record<string, AnswerSource>;
 
 export type SrcId = keyof typeof SRC;
@@ -242,6 +275,24 @@ const SPACESHIP_SELL = "The seller pays a 10% commission whenever they sell doma
 const MO_SELL = "Our commission is 15% of the final sale price, with a $1,000 minimum.";
 const ICANN_RGP =
   "If deleted, the domain name will enter into a redemption period for 30 days, under which it remains available to restore. If it is not restored, the domain name will enter into PendingDelete status for 5 days.";
+
+/* Answers batch 4 (31 December 2026): quotes from that day's captures (citations/namemog-answers-4-2026-12-31/text/). */
+const ICANN_NACK = "6.2 The Registry Operator shall complete the requested transfer unless, within five (5) calendar days, Registry Operator receives a NACK protocol command from the Registrar of Record.";
+const ICANN_REGISTRANT_60 =
+  "Your registrar may deny a transfer request if the domain name is within 60 days of initial registration. Another situation is if the domain name is subject to a 60-day Change of Registrant lock. You cannot transfer a domain name to a different registrar within 60 days of making changes to the registrant name, organization or email address";
+const ATOM_OFFER_FLOOR = "The offer must be above the minimum threshold (typically 70% or above the target selling price).";
+const ATOM_COUNTER =
+  "As a seller of the Domain, you can either accept the offer, reject the offer or counter the offer with an alternate price. If you counter the offer, the buyer will be notified, and they will have an opportunity to accept or reject your counter offer.";
+const SEDO_PUBLIC =
+  "If you buy or sell a domain through Sedo’s standard offer/counter-offer system, the domain name and sale price will be made public. You will have the option to request that this information not be published during the transfer process. Buyer and seller details are never disclosed to the public.";
+const SEDO_PRIVACY_FEE = "If an agreement is reached through the use of Sedo's brokerage services , you may be charged an additional 2.5% commission fee for requesting transaction privacy.";
+const ESCROW_PAYMENT_TIMES =
+  "Wire payments are processed within 1 - 5 business days. PayPal and credit card payments are processed within one business day.";
+const ESCROW_INSPECTION = "The Buyers and Sellers select the Inspection Period , which is between 1 - 30 days.";
+const AFTERNIC_FT_RULES =
+  "The domain must also be registered for 60 days or longer with a Fast Transfer supported registrar, and must not be within 30 days of expiration or under a 60-day lock.";
+const SAW_TIMING =
+  "Straightforward transactions can complete in a few days, while most professional acquisitions take about one to four weeks. Locating a private owner or negotiating a complex deal can take longer. Listed domains with a clear asking price are often faster.";
 
 /** Every number an answer may print. Keys are referenced by each answer's `uses` list (qa-answers checks parity). */
 export const N = {
@@ -378,6 +429,13 @@ export const N = {
   moSellerMin: { n: 1000, unit: "$", src: "mediaOptionsSell", quote: MO_SELL },
   // Answers batch 3 (30 December 2026).
   spaceshipLtoGraceDays: { n: 7, unit: "days", src: "spaceshipLtoTerms", quote: "The Buyer shall have seven (7) days to cure the missed payment (“Grace Period”)." },
+  // Answers batch 4 (31 December 2026).
+  escrowDaysLow4: { n: 1, unit: "days", src: "escrowDuration4", quote: "While most transactions are completed within 1 to 20 business days" },
+  escrowDaysHigh4: { n: 20, unit: "days", src: "escrowDuration4", quote: "While most transactions are completed within 1 to 20 business days" },
+  icannNackDays: { n: 5, unit: "days", src: "icannTransferPolicy4", quote: ICANN_NACK },
+  icannCorLockDays: { n: 60, unit: "days", src: "icannTransferPolicy4", quote: "The Registrar must impose a 60-day inter-registrar transfer lock" },
+  atomOfferFloorPct: { n: 70, unit: "%", src: "atomOffers", quote: ATOM_OFFER_FLOOR },
+  sedoPrivacyPct: { n: 2.5, unit: "%", src: "sedoPublicity", quote: SEDO_PRIVACY_FEE },
 } as const satisfies Record<string, Num>;
 
 export type NumKey = keyof typeof N;
@@ -715,6 +773,133 @@ export const T = {
   },
   atomPlanEarly: { value: "Any time, with no early-payoff fee", src: "atomPaymentPlan", quote: "You may pay off your remaining balance at any time, with no additional fees for early payoff." },
   atomPlanMissed: { value: "10 days to fix a failed payment; then the plan is cancelled and earlier payments are forfeited", src: "atomPaymentPlanTerms", quote: "If a payment fails you have 10 days to fix it, or the plan is cancelled and earlier payments are forfeited." },
+  // Answers batch 4 (31 December 2026): timelines, offers and buyer privacy, in each company's own words.
+  icannNack: { value: "The registry completes the transfer unless the current registrar rejects it within 5 calendar days", src: "icannTransferPolicy4", quote: ICANN_NACK },
+  icannAuthInfo4: { value: "The registrar must give you the AuthInfo code within 5 calendar days of your request", src: "icannRegistrantFaq4", quote: "Your registrar must provide you with the AuthInfo code within five (5) calendar days of your request." },
+  icannCorOneDay: { value: "The registrar processes a change of registrant within 1 day of the confirmations", src: "icannTransferPolicy4", quote: "1.5 Process the Change of Registrant within one (1) day of obtaining the confirmations described above;" },
+  icannCorLock: {
+    value: "After a change of registrant the registrar must lock the name against registrar transfers for 60 days, unless the holder opted out before the change",
+    src: "icannTransferPolicy4",
+    quote: "The Registrar must impose a 60-day inter-registrar transfer lock ... the Registrar may allow the Registered Name Holder to opt out of the 60-day inter-registrar transfer lock prior to any Change of Registrant request",
+  },
+  icannNewRegLock: {
+    value: "A registrar may refuse a registrar transfer within 60 days of the first registration or of a previous transfer",
+    src: "icannRegistrantFaq4",
+    quote: `${ICANN_REGISTRANT_60} ... Registrars also have the option of denying a transfer request within 60 days from when you last transferred the domain name to a different registrar.`,
+  },
+  icannTransferFirst: { value: "ICANN suggests completing a registrar transfer before changing the contact details", src: "icannRegistrantFaq4", quote: "If your ultimate goal is to transfer the domain name, you may want to consider completing the transfer process before changing your contact information." },
+  icannOrgPublished: {
+    value: "A company entered as the Registrant Organization becomes the registered name holder and is published only if the holder agrees",
+    src: "icannRegData4",
+    quote: "6.6.1. The Registrant Organization will be published in RDDS if the Registered Name Holder agrees to the publication of the value; and 6.6.2. The Registrant Organization will be considered the Registered Name Holder.",
+  },
+  icannDrop4: {
+    value: "A deleted name has a 30-day redemption period, then 5 days of PendingDelete before anyone can register it",
+    src: "icannRenewalFaq4",
+    quote: ICANN_RGP,
+  },
+  escrowTimeline4: { value: "Most transactions complete within 1 to 20 business days", src: "escrowDuration4", quote: "While most transactions are completed within 1 to 20 business days" },
+  escrowPayment4: { value: "Wire payments take 1 to 5 business days to process; card and PayPal payments one business day", src: "escrowDuration4", quote: ESCROW_PAYMENT_TIMES },
+  escrowInspection4: { value: "An inspection period of 1 to 30 days, chosen by buyer and seller", src: "escrowDuration4", quote: ESCROW_INSPECTION },
+  escrowVerify3000: {
+    value: "Above $3,000 every party completes an individual or company account verification",
+    src: "escrowDuration4",
+    quote: "for transactions over $3,000, all users of the transaction will need to complete an individual or company account verification.",
+  },
+  escrowSteps4: {
+    value: "Escrow.com secures the payment, then tells the seller to transfer; the inspection period starts once the buyer has the domain",
+    src: "escrowHowItWorks4",
+    quote: "Once Escrow.com verifies and secures the payment, the seller is instructed to transfer the domain name. ... When the buyer indicates they have possession of the domain or Escrow.com confirms receipt through WHO.IS, the inspection period begins.",
+  },
+  escrowNoTransfer4: {
+    value: "If the seller does not start the transfer within 10 days, the buyer can ask to cancel; the funds come back minus the escrow fee",
+    src: "escrowNoTransfer4",
+    quote: "If the Seller does not initiate the transfer within 10 days, the buyer can request a cancellation by sending an email to support@escrow.com . After the transaction is canceled, the funds will be returned to the Buyer, minus the entire escrow fee.",
+  },
+  escrowBrokerViews: {
+    value: "A broker can set the deal up as transparent to either side, to both, or confidential; the seller sees the buyer's name, email, address and phone once payment is approved",
+    src: "escrowBrokerPrivacy4",
+    quote: "We offer multiple ways to set up the Broker transaction: transparent to Buyer, transparent to Seller, transparent to Buyer and Seller, or confidential. The Seller will see the Buyer's contact information (name, email, physical address, and primary phone) once payment has been approved.",
+  },
+  escrowAnonUntilFunds: {
+    value: "Where the broker restricts information, buyer and seller can stay anonymous until Escrow.com secures the buyer's funds",
+    src: "escrowInstructions4",
+    quote: "In the event the Broker restricts any information, the Buyer and Seller information may remain anonymous until such time as Escrow.com secures the Buyer’s funds.",
+  },
+  escrowBuyerProfile: { value: "The seller transfers the domain using the details in the buyer's profile", src: "escrowInstructions4", quote: "Seller shall transfer a Domain Name(s) to Buyer based upon information provided in Buyer's profile." },
+  sedoPublic: {
+    value: "Buyer and seller details are never made public; the domain and price are published unless you ask for privacy during the transfer",
+    src: "sedoPublicity",
+    quote: SEDO_PUBLIC,
+  },
+  sedoNegotiated: { value: "The price is set by buyer and seller through negotiation; the buyer pays the agreed price and the seller pays the commission", src: "sedoBuyerCost4", quote: "Sedo requires you to pay the agreed purchase price and nothing more. The sales commission fee is covered by the seller. The purchase price of the domain is determined by the buyer and seller through the negotiations." },
+  sedoTransferSteps: {
+    value: "The buyer pays Sedo, starts the transfer, the seller accepts it, ownership is confirmed and the seller is paid; a transfer specialist is assigned",
+    src: "sedoTransferHelp4",
+    quote: "1. The buyer makes payment to Sedo’s account. 2. The buyer initiates the transfer request. 3. The seller accepts the transfer request. 4. New ownership of the domain is confirmed. 5. Funds are issued to the seller, less any commission fees. You will be assigned a transfer specialist",
+  },
+  afternicInstant4: { value: "Fast Transfer: the domain moves to the buyer instantly after payment", src: "afternicFastTransfer4", quote: "When a domain with Fast Transfer enabled is sold, the domain is transferred to the buyer instantly." },
+  afternicFtRules: { value: "Fast Transfer needs a name registered 60 days or longer, not within 30 days of expiry and not under a 60-day lock", src: "afternicFastTransfer4", quote: AFTERNIC_FT_RULES },
+  afternicStandardManual: {
+    value: "Other listings are transferred by the seller by hand, and payment is released once the transfer completes",
+    src: "afternicFastTransfer4",
+    quote: "sales require manual fulfillment on your part to complete the transfer. ... Payment is released once the domain is successfully transferred to the buyer.",
+  },
+  atomTransfer4: {
+    value: "Typically within a few hours of the payment being verified, sometimes longer depending on the current registrar",
+    src: "atomTransfer4",
+    quote: "After verifying your payment, the domain is typically transferred into your Atom managed registrar account within a few hours. In some cases, it may take slightly longer depending on the domain’s current registrar.",
+  },
+  atomOfferFloor: { value: "An offer must clear the seller's minimum, typically 70% or more of the target price", src: "atomOffers", quote: ATOM_OFFER_FLOOR },
+  atomCounter: { value: "The seller accepts, rejects or counters; the buyer can accept or reject the counteroffer", src: "atomOffers", quote: ATOM_COUNTER },
+  atomPriceDeadline: { value: "On a Request Price listing the seller quotes a price and can set a deadline on it, such as 24 or 48 hours", src: "atomOffers", quote: "You can provide a price by responding to the Price Request from your offer center. You will also be able to set a deadline for the price (e.g. 24 hours, 48 hours etc)." },
+  atomPremiumNegotiates: { value: "On Premium listings Atom's team assists with the negotiation", src: "atomOffers", quote: "For Premium listings, Atom team will assist with any negotiations with the buyer." },
+  atomBuyerContact: {
+    value: "On Standard listings the seller may see the buyer's contact details if the buyer allowed sharing them",
+    src: "atomOffers",
+    quote: "For Standard Listings, you may be able to see buyer's contact information in the offer center as long as they have allowed that information to be shared with the seller.",
+  },
+  atomBrokerTimeline4: { value: "Most deals take two to eight weeks, depending on how quickly the owner replies and how much back-and-forth there is", src: "atomBroker4", quote: "Most deals take two to eight weeks. It depends on whether the owner replies quickly, how much back-and-forth is involved, and any legal stuff." },
+  atomBrokerAnon: {
+    value: "Atom reaches out as the broker and the owner only sees Atom; you can stay anonymous or reveal yourself later",
+    src: "atomBroker4",
+    quote: "Not unless you want them to. We reach out as the broker, not as you. The owner only sees us. You can stay anonymous through the whole deal — or reveal yourself at the right moment, your call.",
+  },
+  atomBrokerResearch: {
+    value: "Atom researches what is selling in the name's category and what buyers are paying, and plans how to open and answer pushback",
+    src: "atomBroker4",
+    quote: "What's selling in your category, and what buyers are paying right now. A plan for the conversation How to open, what to say, and what to do if they push back.",
+  },
+  brannansTimeline4: { value: "Typically two to six weeks from first contact to closing", src: "brannansBuy4", quote: "The process typically takes two to six weeks from first contact to closing." },
+  brannansTransferDays: { value: "Once terms are agreed, the transfer usually takes 5 to 10 business days", src: "brannansBuy4", quote: "The actual transfer process, once terms are agreed upon, usually takes 5-10 business days." },
+  brannansAnon4: { value: "Your name, company and budget stay out of the conversation with the owner", src: "brannansBuy4", quote: "Your name, your company, and your budget stay out of the conversation entirely." },
+  brannansComps: { value: "Brannans negotiates using comparable sales data", src: "brannansBuy4", quote: "We negotiate the price using comparable sales data and market knowledge built over 20+ years." },
+  brannansInflate: { value: "owners who know who is interested may inflate prices", src: "brannansBuy4", quote: "This anonymity is crucial because if owners know who's interested, they may inflate prices." },
+  moTimeline4: { value: "Acquiring the domain within 2-8 weeks is possible", src: "mediaOptionsBuy4", quote: "Acquiring the desired domain name within 2-8 weeks is possible." },
+  moAnon4: { value: "Your identity stays anonymous through the negotiation and the closing", src: "mediaOptionsBuy4", quote: "Your identity will remain anonymous and private throughout the negotiation process and the transaction’s closing." },
+  moWhoisPrivacy: {
+    value: "The transfer is set up with Whois privacy at your registrar, so your identity stays protected after the purchase",
+    src: "mediaOptionsBuy4",
+    quote: "A domain broker service ensures a private, seamless domain transaction and transfer process with Whois privacy service enabled to your domain registration company account. This continues the protection of your identity as the buyer after the purchase and transfer.",
+  },
+  moOwnerInfo: { value: "the owner should not learn things like how much capital your company raised or its revenue", src: "mediaOptionsBuy4", quote: "It is essential that the domain owner does not have valuable information about your company, such as how much capital you raised or your revenue." },
+  moOwnerResearch: { value: "MediaOptions researches the owner to judge how likely they are to sell", src: "mediaOptionsBuy4", quote: "Research the owner to understand the risk/opportunity for them to sell." },
+  dynadotBackorderWait: { value: "Usually 65-75 days from the day the domain expires, and no drop is guaranteed", src: "dynadotBackorder", quote: "Yes, but no drop is guaranteed. ... A backorder is a waiting game, and the wait usually runs between 65-75 days from the day a domain expires." },
+  dynadotBackorderFree: { value: "Placing a backorder is free; you pay only if the name is caught", src: "dynadotBackorder", quote: "Placing a backorder request is free. You only pay if we successfully catch the domain." },
+  dynadotCorporate: {
+    value: "sellers tend to raise prices if they know a major corporation is interested",
+    src: "dynadotWhyBroker",
+    quote: "Large companies often utilize domain brokerage services to maintain anonymity. Sellers tend to raise prices if they know a major corporation is interested.",
+  },
+  // Saw.com, from its site source at commit 67e3e18 (SAW_SOURCE_CHECKED): src/lib/semantic/pages/buy-domain-page.js, FAQ answers.
+  sawTiming: { value: "Straightforward deals can complete in a few days; most professional acquisitions take about one to four weeks, and locating a private owner can take longer", src: "sawBuyDomain", quote: SAW_TIMING },
+  sawDisclosureLater: {
+    value: "buyer identity often stays confidential through outreach and negotiation, with disclosure later only when the transaction, escrow provider or transfer requires it",
+    src: "sawBuyDomain",
+    quote: "In many acquisitions, buyer identity remains confidential during outreach and negotiation. Disclosure can be introduced later when required by the transaction, escrow provider, or transfer process.",
+  },
+  sawDirectContact: { value: "direct contact can reveal buyer identity or strategy and may weaken negotiating position", src: "sawBuyDomain", quote: "Direct contact can reveal buyer identity or strategy and may weaken negotiating position." },
+  sawValueGuidance: { value: "its brokers provide acquisition strategy and valuation guidance during outreach and negotiation", src: "sawBuyDomain", quote: "SAW.com brokers provide acquisition strategy and valuation guidance during outreach and negotiation." },
 } as const satisfies Record<string, TextFact>;
 
 /** "9 December 2026" from "2026-12-09". */

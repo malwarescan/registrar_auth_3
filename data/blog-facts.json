@@ -1058,6 +1058,148 @@
       "method": "Rendered-page capture (Firecrawl scrape, HTTP 200), 29 December 2026",
       "quote": "The seller pays a 10% commission whenever they sell domain names. So, on payout, the seller will receive the domain’s selling price minus 10%, on premium domains for sale too.",
       "evidence": "citations/competitor-content-2026-12-29/raw/firecrawl/spaceship/www_spaceship_com_sellerhub_.md (sha256 4910f764d6c2b55bd782f58b5f58c30041a89d5dd8f2e38ca8b2befc0aa83b36)"
+    },
+    "icannRegistrantFaq4": {
+      "url": "https://www.icann.org/resources/pages/name-holder-faqs-2017-10-10-en",
+      "label": "ICANN: FAQs for registrants, transferring your domain name (60-day locks, AuthInfo within 5 days)",
+      "checked": "2026-12-31",
+      "quote": "Your registrar must provide you with the AuthInfo code within five (5) calendar days of your request.",
+      "evidence": "citations/namemog-answers-4-2026-12-31/raw/www.icann.org_resources_pages_name-holder-faqs-2017-10-10-en.html (sha256 41a3b810728da78ef25026e3d03914ffe2f83a21179bb6fac684e5148bb9399d)"
+    },
+    "icannTransferPolicy4": {
+      "url": "https://www.icann.org/en/contracted-parties/accredited-registrars/resources/domain-name-transfers/policy",
+      "label": "ICANN: Transfer Policy (section I.B.6.2 five-day window; section II.C change of registrant and 60-day lock)",
+      "checked": "2026-12-31",
+      "quote": "6.2 The Registry Operator shall complete the requested transfer unless, within five (5) calendar days, Registry Operator receives a NACK protocol command from the Registrar of Record.",
+      "evidence": "citations/namemog-answers-4-2026-12-31/raw/www.icann.org_en_contracted-parties_accredited-registrars_resources_domain-name-transfers_policy.html (sha256 44c4403787ead0708c69f0aba648c5fdd3f9b3e8b6d2f6613ffe837b9d23d091)"
+    },
+    "icannRegData4": {
+      "url": "https://www.icann.org/en/contracted-parties/consensus-policies/registration-data-policy",
+      "label": "ICANN: Registration Data Policy (section 6.6, Registrant Organization)",
+      "checked": "2026-12-31",
+      "quote": "6.6.1. The Registrant Organization will be published in RDDS if the Registered Name Holder agrees to the publication of the value; and 6.6.2. The Registrant Organization will be considered the Registered Name Holder.",
+      "evidence": "citations/namemog-answers-4-2026-12-31/raw/www.icann.org_en_contracted-parties_consensus-policies_registration-data-policy.html (sha256 df5800aabc459ebb79ecd2c56aff56161f860ca61d30e263e394ff93e6b5eaa5)"
+    },
+    "icannRenewalFaq4": {
+      "url": "https://www.icann.org/resources/pages/domain-name-renewal-expiration-faqs-2018-12-07-en",
+      "label": "ICANN: FAQs for registrants, domain name renewals and expiration (30-day redemption, 5-day pending delete)",
+      "checked": "2026-12-31",
+      "quote": "If deleted, the domain name will enter into a redemption period for 30 days, under which it remains available to restore. If it is not restored, the domain name will enter into PendingDelete status for 5 days.",
+      "evidence": "citations/namemog-answers-4-2026-12-31/raw/www.icann.org_resources_pages_domain-name-renewal-expiration-faqs-2018-12-07-en.html (sha256 6d1c07f0538f6cd567b7b6979e0d3320d1a354c7fe036219742e5f4dc476cb41)"
+    },
+    "escrowHowItWorks4": {
+      "url": "https://www.escrow.com/domains/how-it-works",
+      "label": "Escrow.com: How to buy and sell domains online (5 steps, inspection period)",
+      "checked": "2026-12-31",
+      "quote": "Once Escrow.com verifies and secures the payment, the seller is instructed to transfer the domain name. ... When the buyer indicates they have possession of the domain or Escrow.com confirms receipt through WHO.IS, the inspection period begins.",
+      "evidence": "citations/namemog-answers-4-2026-12-31/raw/www.escrow.com_domains_how-it-works.html (sha256 cf4d38147e9ca078dc786c9e1c096138a70a9b4600c385716da2ac95da72d0e1)"
+    },
+    "escrowDuration4": {
+      "url": "https://www.escrow.com/support/faqs/how-long-does-the-escrow-process-take",
+      "label": "Escrow.com FAQ: How long does the escrow process take? (1 to 20 business days)",
+      "checked": "2026-12-31",
+      "quote": "While most transactions are completed within 1 to 20 business days",
+      "evidence": "citations/namemog-answers-4-2026-12-31/raw/www.escrow.com_support_faqs_how-long-does-the-escrow-process-take.html (sha256 10eb4e134f23a25871031244c3236aa3dfb96c8445926af21fc50437bc14282c)"
+    },
+    "escrowNoTransfer4": {
+      "url": "https://www.escrow.com/support/faqs/what-if-the-seller-does-not-transfer-the-domain",
+      "label": "Escrow.com FAQ: What if the Seller does not transfer the domain? (10 days)",
+      "checked": "2026-12-31",
+      "quote": "If the Seller does not initiate the transfer within 10 days, the buyer can request a cancellation by sending an email to support@escrow.com . After the transaction is canceled, the funds will be returned to the Buyer, minus the entire escrow fee.",
+      "evidence": "citations/namemog-answers-4-2026-12-31/raw/www.escrow.com_support_faqs_what-if-the-seller-does-not-transfer-the-domain.html (sha256 31aa03a12ae0027ad5b656dc7a3113a0d721dc5b9ef60b44845f773842a88df0)"
+    },
+    "escrowBrokerPrivacy4": {
+      "url": "https://www.escrow.com/support/faqs/as-a-broker,-how-do-i-keep-buyer,-seller,-and-transaction-information-private",
+      "label": "Escrow.com FAQ: As a broker, how do I keep buyer, seller and transaction information private?",
+      "checked": "2026-12-31",
+      "quote": "We offer multiple ways to set up the Broker transaction: transparent to Buyer, transparent to Seller, transparent to Buyer and Seller, or confidential. The Seller will see the Buyer's contact information (name, email, physical address, and primary phone) once payment has been approved.",
+      "evidence": "citations/namemog-answers-4-2026-12-31/raw/www.escrow.com_support_faqs_as-a-broker_-how-do-i-keep-buyer_-seller_-and-transaction-information-private.html (sha256 bca0437cc7f38a846fc22e3f13e6f51fd94f6dc226b02518229966048335027d)"
+    },
+    "escrowInstructions4": {
+      "url": "https://www.escrow.com/escrow-101/general-escrow-instructions",
+      "label": "Escrow.com: General escrow instructions (domain names; transactions involving a broker)",
+      "checked": "2026-12-31",
+      "quote": "In the event the Broker restricts any information, the Buyer and Seller information may remain anonymous until such time as Escrow.com secures the Buyer’s funds.",
+      "evidence": "citations/namemog-answers-4-2026-12-31/raw/www.escrow.com_escrow-101_general-escrow-instructions.html (sha256 4d13e7698bded7f21ce29b7943d6a5a4b2846688853317ca4b15c7ee5157114b)"
+    },
+    "sedoPublicity": {
+      "url": "https://faq-us.sedo.com/app/answers/detail/a_id/789",
+      "label": "Sedo FAQ: If I buy or sell a domain through Sedo, will the transaction be publicized?",
+      "checked": "2026-12-31",
+      "quote": "If an agreement is reached through the use of Sedo's brokerage services , you may be charged an additional 2.5% commission fee for requesting transaction privacy.",
+      "evidence": "citations/namemog-answers-4-2026-12-31/raw/faq-us.sedo.com_app_answers_detail_a_id_789.html (sha256 f9c8c041896cb152e0263ec4b37191fd01016610ef60ba8601fb0d2ce5282c31)"
+    },
+    "sedoBuyerCost4": {
+      "url": "https://faq-us.sedo.com/app/answers/detail/a_id/1127",
+      "label": "Sedo FAQ: How much will it cost me to buy a domain listed on Sedo? (price set through negotiation)",
+      "checked": "2026-12-31",
+      "quote": "Sedo requires you to pay the agreed purchase price and nothing more. The sales commission fee is covered by the seller. The purchase price of the domain is determined by the buyer and seller through the negotiations.",
+      "evidence": "citations/namemog-answers-4-2026-12-31/raw/faq-us.sedo.com_app_answers_detail_a_id_1127.html (sha256 fbad3bb9ee62cf868b6e8f9a9720a34f324fbdbc9acaeeebc3bcc5b6790740df)"
+    },
+    "sedoTransferHelp4": {
+      "url": "https://faq-us.sedo.com/app/answers/detail/a_id/1152",
+      "label": "Sedo FAQ: Does the commission fee include Sedo's help with the transfer? (five transfer steps)",
+      "checked": "2026-12-31",
+      "quote": "1. The buyer makes payment to Sedo’s account. 2. The buyer initiates the transfer request. 3. The seller accepts the transfer request. 4. New ownership of the domain is confirmed. 5. Funds are issued to the seller, less any commission fees. You will be assigned a transfer specialist",
+      "evidence": "citations/namemog-answers-4-2026-12-31/raw/faq-us.sedo.com_app_answers_detail_a_id_1152.html (sha256 3ef284aeb02b60c8b2d28bc1aa921bd511c4b712d1932ab0b22cb3315c6814f8)"
+    },
+    "afternicFastTransfer4": {
+      "url": "https://www.afternic.com/fast-transfer",
+      "label": "Afternic: Fast Transfer (instant transfer; 60-day eligibility rules; Standard Network manual transfer)",
+      "checked": "2026-12-31",
+      "quote": "When a domain with Fast Transfer enabled is sold, the domain is transferred to the buyer instantly.",
+      "evidence": "citations/namemog-answers-4-2026-12-31/raw/www.afternic.com_fast-transfer.html (sha256 98f4e91fdbfd19e8b21e9d131f55dd34c97dde9afcbc5da6a3424cdf03deb968)"
+    },
+    "atomTransfer4": {
+      "url": "https://www.atom.com/help/article/how-does-the-domain-transfer-process-work",
+      "label": "Atom help: How does the domain transfer process work? (within a few hours of payment)",
+      "checked": "2026-12-31",
+      "quote": "After verifying your payment, the domain is typically transferred into your Atom managed registrar account within a few hours. In some cases, it may take slightly longer depending on the domain’s current registrar.",
+      "evidence": "citations/namemog-answers-4-2026-12-31/raw/www.atom.com_help_article_how-does-the-domain-transfer-process-work.html (sha256 9bfafeaec212df5a6503c1c32e9b748c8b654228249147cef2ff3a93b35c0a40)"
+    },
+    "atomOffers": {
+      "url": "https://www.atom.com/help/article/marketplace-price-request-make-an-offer-features",
+      "label": "Atom help: Marketplace Price Request and Make An Offer features (offer floor, counteroffers)",
+      "checked": "2026-12-31",
+      "quote": "The offer must be above the minimum threshold (typically 70% or above the target selling price).",
+      "evidence": "citations/namemog-answers-4-2026-12-31/raw/www.atom.com_help_article_marketplace-price-request-make-an-offer-features.html (sha256 e5330e1a18858da07b4f6ced5c82e79118c5d2f8b941b996fd26844ec9bf91bb)"
+    },
+    "atomBroker4": {
+      "url": "https://www.atom.com/domain-broker",
+      "label": "Atom: Domain broker service (two to eight weeks; the owner only sees Atom)",
+      "checked": "2026-12-31",
+      "quote": "Most deals take two to eight weeks. It depends on whether the owner replies quickly, how much back-and-forth is involved, and any legal stuff.",
+      "evidence": "citations/namemog-answers-4-2026-12-31/raw/www.atom.com_domain-broker.html (sha256 004dca1baff3ed74167d560207113f4a3291402f3b42f02b6f43d9301d15a641)"
+    },
+    "brannansBuy4": {
+      "url": "https://www.brannans.com/buy-a-domain/",
+      "label": "Brannans: Buy a premium domain (two to six weeks; anonymous outreach; comparable sales)",
+      "checked": "2026-12-31",
+      "quote": "The process typically takes two to six weeks from first contact to closing.",
+      "evidence": "citations/namemog-answers-4-2026-12-31/raw/www.brannans.com_buy-a-domain_.html (sha256 70feddf5831d70c74da9d222c6d237ecc6497b0117365d636eaefc7cbe070cfa)"
+    },
+    "mediaOptionsBuy4": {
+      "url": "https://mediaoptions.com/domain-aquisitions/",
+      "label": "MediaOptions: Domain acquisitions (2-8 weeks; anonymous; Whois privacy after transfer)",
+      "checked": "2026-12-31",
+      "quote": "Acquiring the desired domain name within 2-8 weeks is possible.",
+      "evidence": "citations/namemog-answers-4-2026-12-31/raw/mediaoptions.com_domain-aquisitions_.html (sha256 e19a12f758ba1872c0ba94e15072d36d9152dfd59b882fb61b798b9542a99327)"
+    },
+    "dynadotBackorder": {
+      "url": "https://www.dynadot.com/market/backorder",
+      "label": "Dynadot: Domain backorders (65-75 days from expiry; no drop guaranteed)",
+      "checked": "2026-12-29",
+      "method": "Rendered-page capture (Firecrawl scrape, HTTP 200), 29 December 2026",
+      "quote": "Yes, but no drop is guaranteed. ... A backorder is a waiting game, and the wait usually runs between 65-75 days from the day a domain expires.",
+      "evidence": "citations/competitor-content-2026-12-29/raw/firecrawl/dynadot/www_dynadot_com_market_backorder.md (sha256 fd05e3bfb4525bed0e6db04492917d18d34b3304c333b23fa89e6b34e5b231a0)"
+    },
+    "dynadotWhyBroker": {
+      "url": "https://www.dynadot.com/hub/aftermarket/why-hire-domain-broker",
+      "label": "Dynadot: Why hire a domain broker (corporate anonymity)",
+      "checked": "2026-12-29",
+      "method": "Rendered-page capture (Firecrawl scrape, HTTP 200), 29 December 2026",
+      "quote": "Large companies often utilize domain brokerage services to maintain anonymity. Sellers tend to raise prices if they know a major corporation is interested.",
+      "evidence": "citations/competitor-content-2026-12-29/raw/firecrawl/dynadot/www_dynadot_com_hub_aftermarket_why_hire_domain_broker.md (sha256 38ff4b2731aa3bfdb047b4e3f5d136380e8d1080e2923845a87e13e73cc7dd41)"
     }
   },
   "escrow": {
