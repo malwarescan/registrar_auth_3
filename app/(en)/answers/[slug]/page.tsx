@@ -83,7 +83,7 @@ export default async function AnswerPage({ params }: PageProps) {
           {fullComparison}
           {a.seeAlso && (
             <p className="text-sm">
-              Broker comparison:{" "}
+              {a.seeAlso.lead ?? "Broker comparison"}:{" "}
               <Link href={a.seeAlso.href} className={link}>
                 {a.seeAlso.label}
               </Link>
