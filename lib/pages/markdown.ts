@@ -24,6 +24,7 @@ import {
   exampleAppraisals,
   exampleWords,
 } from "@/lib/appraisal/page-copy";
+import { sellerProceedsMarkdown } from "@/lib/seller-proceeds/markdown";
 import { BLANK_CELL_NOTE } from "@/lib/blank-cell";
 import { fmtDate } from "@/lib/blog/facts";
 import { BLOG_POSTS, blogPostPath, listPosts } from "@/lib/blog/posts";
@@ -155,6 +156,7 @@ export const PAGE_MD_PATH: Record<PageMd, string> = {
   methodology: "/methodology",
   compare: "/compare",
   appraisal: "/appraisal",
+  "seller-proceeds": "/seller-proceeds",
   guides: "/guides",
   blog: "/blog",
   answers: ANSWERS_PATH,
@@ -172,6 +174,8 @@ export function pageMarkdown(page: PageMd): string | null {
       return compare();
     case "appraisal":
       return appraisal();
+    case "seller-proceeds":
+      return sellerProceedsMarkdown();
     case "guides":
       return guidesIndex();
     case "blog":

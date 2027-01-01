@@ -3,6 +3,8 @@ import { listPosts, renderPost } from "@/lib/blog/posts";
 import { GUIDES } from "@/lib/guides/guides";
 import { ANSWERS, ANSWERS_PATH, answerPath } from "@/lib/answers/answers";
 import { getSiteUrl } from "@/lib/site";
+import { SELLER_PROCEEDS_PATH } from "@/lib/seller-proceeds/page-copy";
+import { FEES_CHECKED } from "@/lib/seller-proceeds/venues";
 import { absoluteLanguages } from "@/lib/i18n/metadata";
 
 /** Last real content change to the compare, about and methodology pages. Bump when their copy changes. */
@@ -22,6 +24,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${siteUrl}/about`, lastModified: STATIC_PAGES_UPDATED, changeFrequency: "yearly", priority: 0.4 },
     { url: `${siteUrl}/methodology`, lastModified: STATIC_PAGES_UPDATED, changeFrequency: "monthly", priority: 0.6 },
     { url: `${siteUrl}/appraisal`, lastModified: "2026-12-27", changeFrequency: "monthly", priority: 0.8 },
+    { url: `${siteUrl}${SELLER_PROCEEDS_PATH}`, lastModified: FEES_CHECKED, changeFrequency: "monthly", priority: 0.8 },
   ];
 
   const guideRoutes: MetadataRoute.Sitemap = [

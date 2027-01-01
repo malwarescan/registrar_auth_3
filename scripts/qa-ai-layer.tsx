@@ -109,7 +109,7 @@ async function main() {
   }
 
   /* 4. HTML: alternates declared; no X-Robots-Tag from next.config on HTML paths. */
-  const templates = ["page.tsx", "about/page.tsx", "methodology/page.tsx", "compare/page.tsx", "appraisal/page.tsx", "guides/page.tsx", "blog/page.tsx", "answers/page.tsx", "guides/[slug]/page.tsx", "blog/[slug]/page.tsx", "answers/[slug]/page.tsx"];
+  const templates = ["page.tsx", "about/page.tsx", "methodology/page.tsx", "compare/page.tsx", "appraisal/page.tsx", "seller-proceeds/page.tsx", "guides/page.tsx", "blog/page.tsx", "answers/page.tsx", "guides/[slug]/page.tsx", "blog/[slug]/page.tsx", "answers/[slug]/page.tsx"];
   for (const t of templates) assert(`app/(en)/${t}: declares its text/markdown alternate`, readFileSync(join("app", "(en)", t), "utf8").includes('"text/markdown"'));
   const headerRules = await nextConfig.headers!();
   for (const path of [...englishPaths, ...localePaths]) {
@@ -140,7 +140,7 @@ async function main() {
   for (const a of ANSWERS) assert(`llms.txt lists ${a.slug}.md`, llms.includes(`${site}${answerPath(a.slug)}.md)`));
   for (const g of GUIDES) assert(`llms.txt lists /guides/${g.slug}.md`, llms.includes(`${site}/guides/${g.slug}.md)`));
   for (const p of listPosts()) assert(`llms.txt lists ${p.slug}.md`, llms.includes(`${site}${blogPostPath(p.slug)}.md)`));
-  for (const tool of ["/appraisal.md", "/compare.md"]) assert(`llms.txt lists ${tool}`, llms.includes(`${site}${tool})`));
+  for (const tool of ["/appraisal.md", "/compare.md", "/seller-proceeds.md"]) assert(`llms.txt lists ${tool}`, llms.includes(`${site}${tool})`));
   const answerLines = indexLines.filter((l) => l.includes("/answers/"));
   assert("llms.txt: every answer line carries a number", answerLines.every((l) => /\d/.test(l.split("): ")[1] ?? "")));
   assert("llms.txt links llms-full.txt", llms.includes(`${site}/llms-full.txt`));

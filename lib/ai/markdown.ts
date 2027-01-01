@@ -21,7 +21,8 @@ export function englishMarkdownPages(): { path: string; kind: MarkdownKind }[] {
     ...listPosts().map((p) => ({ path: blogPostPath(p.slug), kind: "blog" as const })),
     { path: "/appraisal", kind: "tool" as const },
     { path: "/compare", kind: "tool" as const },
-    ...PAGE_MD.filter((p) => p !== "appraisal" && p !== "compare").map((p) => ({ path: PAGE_MD_PATH[p], kind: "page" as const })),
+    { path: "/seller-proceeds", kind: "tool" as const },
+    ...PAGE_MD.filter((p) => p !== "appraisal" && p !== "compare" && p !== "seller-proceeds").map((p) => ({ path: PAGE_MD_PATH[p], kind: "page" as const })),
   ].filter((p) => p.path !== "/blog" || listPosts().length > 0);
 }
 
