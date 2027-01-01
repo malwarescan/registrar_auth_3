@@ -88,6 +88,15 @@ const b3 = (url: string, label: string): AnswerSource => ({ url, label, checked:
  */
 export const BATCH4_CHECKED = "2026-12-31";
 const b4 = (url: string, label: string): AnswerSource => ({ url, label, checked: BATCH4_CHECKED, status: 200 });
+/**
+ * Answers batch 5 (1 January 2027): one plain curl GET per page on this date (default user agent, no retry), raw HTML, a text
+ * extract and sha256 per page in citations/namemog-answers-5-2027-01-01/manifest.jsonl. Dynadot's marketplace and Spaceship's
+ * SellerHub answered HTTP 403, and Sedo's broker and appraisal pages HTTP 503, on this date; nothing was retried and no value
+ * comes from those responses (Dynadot's and Spaceship's values keep their 13 and 29 December reads; Sedo's broker page its
+ * 11 December read). Every quote below is copied from that day's capture.
+ */
+export const BATCH5_CHECKED = "2027-01-01";
+const b5 = (url: string, label: string): AnswerSource => ({ url, label, checked: BATCH5_CHECKED, status: 200 });
 
 export const SRC = {
   afternicSell: s("https://www.afternic.com/sell-domains", "Afternic: Sell your domains (commission rates, $15 minimum)"),
@@ -216,6 +225,37 @@ export const SRC = {
   // www_dynadot_com_hub_aftermarket_why_hire_domain_broker.md (sha256 38ff4b2731aa3bfdb047b4e3f5d136380e8d1080e2923845a87e13e73cc7dd41).
   dynadotBackorder: rc("https://www.dynadot.com/market/backorder", "Dynadot: Domain backorders (65-75 days from expiry; no drop guaranteed)"),
   dynadotWhyBroker: rc("https://www.dynadot.com/hub/aftermarket/why-hire-domain-broker", "Dynadot: Why hire a domain broker (corporate anonymity)"),
+  // Answers batch 5 (BATCH5_CHECKED, 1 January 2027).
+  afternicSell5: b5("https://www.afternic.com/sell-domains", "Afternic: Sell your domains (commission rates; Buy it Now; Lease to Own commission discounts)"),
+  afternicFastTransfer5: b5("https://www.afternic.com/fast-transfer", "Afternic: Fast Transfer (Standard Network manual transfer; payment released once transferred)"),
+  afternicLto5: b5("https://www.afternic.com/lease-to-own", "Afternic: Lease to Own (terms up to 60 months; monthly seller payouts)"),
+  afternicBroker5: b5("https://www.afternic.com/domain-broker", "Afternic: Domain brokerage (brokers for sellers and buyers)"),
+  sedoCost5: b5("https://faq-us.sedo.com/app/answers/detail/a_id/593", "Sedo FAQ: What is the cost to sell a domain through Sedo? (free listing; brokerage 15%)"),
+  sedoPayouts5: b5("https://faq-us.sedo.com/app/answers/detail/a_id/1246", "Sedo FAQ: How can I receive payments from Sedo? (sent once ownership change is confirmed)"),
+  sedoSell5: b5("https://sedo.com/us/sell-domains/", "Sedo: Sell domains (Buy Now, Make Offer, auctions)"),
+  atomSellerTerms5: b5("https://www.atom.com/help/article/domain-marketplace-terms-conditions-sellers", "Atom: Domain Marketplace terms and conditions for sellers (key points, commission, payout)"),
+  atomBroker5: b5("https://www.atom.com/domain-broker", "Atom: Domain broker service ($64 to start, 10% if landed)"),
+  mediaOptionsSell5: b5("https://mediaoptions.com/domain-broker/", "MediaOptions: Domain brokerage services (15% seller commission, $1,000 minimum, exclusive agreement; appraisal reports)"),
+  mediaOptionsBuy5: b5("https://mediaoptions.com/domain-aquisitions/", "MediaOptions: Domain acquisitions (typically 10%, $2,500 minimum, no upfront costs)"),
+  brannansHome5: b5("https://www.brannans.com/", "Brannans: Domain brokers (buy: $69.99 per domain plus 15%; sell: submit a domain, no fees to submit)"),
+  brannansBuy5: b5("https://www.brannans.com/buy-a-domain/", "Brannans: Buy a premium domain (acquisition request, $69.99 deposit, Escrow.com)"),
+  brannansValue5: b5("https://www.brannans.com/resources/how-to-value-a-domain-name/", "Brannans: How to value a domain name, a broker's guide"),
+  domainAgentsBuyers: b5("https://domainagents.com/buyers", "DomainAgents: Buy a domain ($19.95 offer credit; 10% up to $25,000, then $2,500 plus 7.5%)"),
+  domainAgentsSellers: b5("https://domainagents.com/sellers", "DomainAgents: Sellers (0% seller fee; the buyer assumes all fees)"),
+  domainAgentsAssist: b5("https://domainagents.com/assist", "DomainAgents: Assist (flat $79 plus cost per domain for escrow and transfer help)"),
+  domainAgentsConsulting: b5("https://domainagents.com/broker", "DomainAgents: Domain name consulting ($199 for 30 minutes; market-based price guidance)"),
+  gritBuying: b5("https://www.gritbrokerage.com/buying-domains", "Grit Brokerage: Domain name acquisitions (stealth acquisition service)"),
+  gritSelling: b5("https://www.gritbrokerage.com/selling-domains", "Grit Brokerage: Selling domain names (outbound sales, monthly buyer newsletter)"),
+  lumisFaq: b5("https://lumis.com/faq/", "Lumis: FAQ (buyer broker only; how to get started)"),
+  lumisAbout: b5("https://lumis.com/about-us/", "Lumis: About us (fee only after the domain is secured, no retainer)"),
+  dnjLatest5: b5("https://www.dnjournal.com/domainsales.htm", "DNJournal: Latest domain sales report (an educational tool, not a complete list)"),
+  // Rendered-page captures (RENDERED_CHECKED, 29 December 2026): citations/competitor-content-2026-12-29/raw/firecrawl/
+  // dynadot/www_dynadot_com_hub_domain_investing_how_to_determine_domain_value.md (sha256 6bc8282f2c12e92ed78fce4a078ac7f1e535a11708de6bda4dff23622b47f684),
+  // dynadot/www_dynadot_com_domain_appraisal.md (sha256 a10eb163b8c84f74e23d869165061ffd693cbdae9dad09b9d7756142c1e85e80) and
+  // godaddy/www_godaddy_com_domain_value_appraisal.md (sha256 fd5614d3e47c0c098be4bef108bfa1f3b394127500038b067387fee30ac1b343).
+  dynadotValueGuide: rc("https://www.dynadot.com/hub/domain-investing/how-to-determine-domain-value", "Dynadot: How to determine domain value (median marketplace sale; three buyer groups)"),
+  dynadotAppraisalTool: rc("https://www.dynadot.com/domain/appraisal", "Dynadot: Free domain appraisal tool (what it analyzes)"),
+  godaddyAppraisal: rc("https://www.godaddy.com/domain-value-appraisal", "GoDaddy: Domain appraisal (machine learning with sales data)"),
 } as const satisfies Record<string, AnswerSource>;
 
 export type SrcId = keyof typeof SRC;
@@ -293,6 +333,15 @@ const AFTERNIC_FT_RULES =
   "The domain must also be registered for 60 days or longer with a Fast Transfer supported registrar, and must not be within 30 days of expiration or under a 60-day lock.";
 const SAW_TIMING =
   "Straightforward transactions can complete in a few days, while most professional acquisitions take about one to four weeks. Locating a private owner or negotiating a complex deal can take longer. Listed domains with a clear asking price are often faster.";
+
+/* Answers batch 5 (1 January 2027): quotes from that day's captures (citations/namemog-answers-5-2027-01-01/text/). */
+const AFTERNIC_LTO5 =
+  "Lease to Own allows buyers to pay for a domain name over time instead of all upfront. Lease to Own provides advantages to sellers through recurring revenue streams from lease agreements and commission discounts up to 15% based on term length.";
+const BRANNANS_TOOL = "If you are looking to buy or sell a domain at a price above $10,000, do not rely on a domain valuation tool alone.";
+const DA_CREDIT = "Show buyers you are serious by qualifying your offer and engaging the buyer brokerage services of DomainAgents for $19.95.";
+const DA_FEES = "Domain Price $25,000 USD & Under DomainAgents Fee 10% Escrow.com Fee 2.6% - 2.4% (Min. $50) Domain Price $25,001+ DomainAgents Fee $2,500 +7.5% on the amount over $25,000";
+const DA_SELLER = "Domain Negotiated Sales Price 0% Date Buyer Assumes All Fees Domain Buy-It-Now / Fixed Price Sale Price 0% Date Buyer Assumes All Fees";
+const DD_MEDIAN = "Most domains sell cheaply: the median sale on Dynadot's marketplace in Q2 2026 was $18.87.";
 
 /** Every number an answer may print. Keys are referenced by each answer's `uses` list (qa-answers checks parity). */
 export const N = {
@@ -436,6 +485,41 @@ export const N = {
   icannCorLockDays: { n: 60, unit: "days", src: "icannTransferPolicy4", quote: "The Registrar must impose a 60-day inter-registrar transfer lock" },
   atomOfferFloorPct: { n: 70, unit: "%", src: "atomOffers", quote: ATOM_OFFER_FLOOR },
   sedoPrivacyPct: { n: 2.5, unit: "%", src: "sedoPublicity", quote: SEDO_PRIVACY_FEE },
+  // Answers batch 5 (1 January 2027).
+  afternicBuyNowLift: { n: 65, unit: "%", src: "afternicSell5", quote: "Our data shows that setting a Buy it Now price can increase your chances of selling by up to 65%." },
+  afternicLtoDiscount5: { n: 15, unit: "%", src: "afternicSell5", quote: AFTERNIC_LTO5 },
+  afternicLtoMonths5: { n: 60, unit: "count", src: "afternicLto5", quote: "Lease to Own allows buyers to purchase a domain name over a set term of up to 60 months." },
+  afternicBasicNs5: { n: 15, unit: "%", src: "afternicSell5", quote: AFTERNIC_RATES },
+  afternicBoost5: { n: 30, unit: "%", src: "afternicSell5", quote: AFTERNIC_RATES },
+  afternicMin5: { n: 15, unit: "$", src: "afternicSell5", quote: AFTERNIC_RATES },
+  sedoBrokerSeller5: { n: 15, unit: "%", src: "sedoCost5", quote: "Should you sell a domain using our brokerage service, the commission fee is 15%." },
+  sedoAuctionFrom: { n: 59, unit: "$", src: "sedoSell5", quote: "Starting at just $59 Direct Auction" },
+  atomStandard5: { n: 7.5, unit: "%", src: "atomSellerTerms5", quote: ATOM_RATES },
+  atomPay5: { n: 4.5, unit: "%", src: "atomSellerTerms5", quote: ATOM_RATES },
+  atomPlus5: { n: 15, unit: "%", src: "atomSellerTerms5", quote: ATOM_RATES },
+  atomPremiumHigh5: { n: 30, unit: "%", src: "atomSellerTerms5", quote: ATOM_RATES },
+  atomBrokerFee5: { n: 64, unit: "$", src: "atomBroker5", quote: ATOM_BROKER },
+  atomBrokerPct5: { n: 10, unit: "%", src: "atomBroker5", quote: ATOM_BROKER },
+  moSellerPct5: { n: 15, unit: "%", src: "mediaOptionsSell5", quote: MO_SELL },
+  moSellerMin5: { n: 1000, unit: "$", src: "mediaOptionsSell5", quote: MO_SELL },
+  moBrokerPct5: { n: 10, unit: "%", src: "mediaOptionsBuy5", quote: MO_BROKER },
+  moBrokerMin5: { n: 2500, unit: "$", src: "mediaOptionsBuy5", quote: MO_BROKER },
+  brannansFee5: { n: 69.99, unit: "$", src: "brannansHome5", quote: "$69.99 per domain + 15% commission." },
+  brannansPct5: { n: 15, unit: "%", src: "brannansHome5", quote: "$69.99 per domain + 15% commission." },
+  brannansToolAbove: { n: 10000, unit: "$", src: "brannansValue5", quote: BRANNANS_TOOL },
+  daCredit: { n: 19.95, unit: "$", src: "domainAgentsBuyers", quote: DA_CREDIT },
+  daPct: { n: 10, unit: "%", src: "domainAgentsBuyers", quote: DA_FEES },
+  daTier: { n: 25000, unit: "$", src: "domainAgentsBuyers", quote: DA_FEES },
+  daOverBase: { n: 2500, unit: "$", src: "domainAgentsBuyers", quote: DA_FEES },
+  daOverPct: { n: 7.5, unit: "%", src: "domainAgentsBuyers", quote: DA_FEES },
+  daSellerPct: { n: 0, unit: "%", src: "domainAgentsSellers", quote: DA_SELLER },
+  daAssist: { n: 79, unit: "$", src: "domainAgentsAssist", quote: "For a flat rate of just $79 + cost per domain, our team offers expert guidance and support, ensuring a smooth and successful transfer for both parties." },
+  daConsult: { n: 199, unit: "$", src: "domainAgentsConsulting", quote: "Domain Name Consulting $199 for a 30 minute discussion with a domain name expert." },
+  daConsultMinutes: { n: 30, unit: "count", src: "domainAgentsConsulting", quote: "Domain Name Consulting $199 for a 30 minute discussion with a domain name expert." },
+  dynadotMedianSale: { n: 18.87, unit: "$", src: "dynadotValueGuide", quote: DD_MEDIAN },
+  // Saw.com, from its site source at commit 67e3e18 (SAW_SOURCE_CHECKED): the fee schedule (src/routes/fee-schedule/+page.svelte).
+  sawWrittenAppraisal: { n: 499, unit: "$", src: "sawFeeSchedule", quote: "Written Single Appraisal $499.00" },
+  sawFreeAppraisals: { n: 5, unit: "count", src: "sawFeeSchedule", quote: "5 Per day Automated Free" },
 } as const satisfies Record<string, Num>;
 
 export type NumKey = keyof typeof N;
@@ -900,6 +984,117 @@ export const T = {
   },
   sawDirectContact: { value: "direct contact can reveal buyer identity or strategy and may weaken negotiating position", src: "sawBuyDomain", quote: "Direct contact can reveal buyer identity or strategy and may weaken negotiating position." },
   sawValueGuidance: { value: "its brokers provide acquisition strategy and valuation guidance during outreach and negotiation", src: "sawBuyDomain", quote: "SAW.com brokers provide acquisition strategy and valuation guidance during outreach and negotiation." },
+  // Answers batch 5 (1 January 2027): selling, valuing and broker services, in each company's own words.
+  afternicBuyNow5: { value: "Afternic says a Buy it Now price can increase the chance of selling by up to 65%", src: "afternicSell5", quote: "Our data shows that setting a Buy it Now price can increase your chances of selling by up to 65%." },
+  afternicManual5: {
+    value: "Without Fast Transfer the seller completes the transfer by hand, and payment is released once the domain reaches the buyer",
+    src: "afternicFastTransfer5",
+    quote: "sales require manual fulfillment on your part to complete the transfer. ... Payment is released once the domain is successfully transferred to the buyer.",
+  },
+  afternicFtFaster5: { value: "Fast Transfer gets the seller paid quicker, with a faster closing than the Standard Network", src: "afternicFastTransfer5", quote: "Get paid quicker with a faster closing time compared with the standard network" },
+  afternicLtoPayouts5: { value: "Lease to Own payouts reach the seller on a regular monthly schedule", src: "afternicLto5", quote: "Recurring Revenue: Payouts to sellers occur on a regular, monthly schedule." },
+  afternicLtoLocked5: {
+    value: "the buyer can use the name during the lease while it stays locked, and it transfers to the buyer after the last payment",
+    src: "afternicLto5",
+    quote: "With the Lease to Own option, buyers can immediately start using the domain during the lease period, but the domain remains in a locked state. After all of the payments are made, the domain is officially transferred to the buyer.",
+  },
+  afternicBrokers5: {
+    value: "Afternic's brokers negotiate for sellers, and for buyers who want a listed or owned name",
+    src: "afternicBroker5",
+    quote: "Have our brokers negotiate on your behalf. ... Let our expert brokers negotiate with the owner and guide you through the purchase process as well.",
+  },
+  sedoFreeListing5: {
+    value: "Listing is free; Sedo charges a commission when the name sells, with funds transfer and transfer help included",
+    src: "sedoCost5",
+    quote: "Creating an account and listing a domain for sale on Sedo's marketplace is completely free. Should you sell a domain through Sedo's standard marketplace, you will be assessed a commission fee (a minimum fee applies, based on the extension of the domain). Transfer of funds and assistance with the transfer of the domain are included at no additional charge.",
+  },
+  sedoPaid5: {
+    value: "By PayPal, wire transfer or direct deposit (ACH), sent once Sedo confirms the change of ownership",
+    src: "sedoPayouts5",
+    quote: "Depending on where you reside, Sedo issues payments in one of 3 ways: PayPal, Wire Transfer and Direct Deposit (ACH) ... Note: Money from domain sales is sent once we've confirmed a change of ownership.",
+  },
+  sedoBuyNowFaster: { value: "Sedo says fixed-price Buy Now domains sell up to three times faster than its other sale options", src: "sedoSell5", quote: "Buy Now domains offered at a fixed price are sold up to three times faster in comparison to other sales options." },
+  sedoMakeOffer5: {
+    value: "A Make Offer listing invites offers, and the seller negotiates with each interested buyer directly",
+    src: "sedoSell5",
+    quote: "Communicate to potential buyers that you are interested in receiving offers for your domain. You can start negotiating with any interested parties directly and agree on a price as soon as an offer is received. No initial fee",
+  },
+  sedoAuction: {
+    value: "once the first offer arrives, the seller can put the name up for auction with that offer as the reserve price, from $59",
+    src: "sedoSell5",
+    quote: "Offer a domain for sale as \"Make Offer\". As soon as the first offer is received, you can put your domain up for auction – using the original offer as the reserve price ! Starting at just $59",
+  },
+  atomSellsForYou: {
+    value: "Listing lets Atom agree sale terms with buyers for you and collect the payment; when the name sells, you transfer it promptly",
+    src: "atomSellerTerms5",
+    quote: "Atom sells for you. Listing a domain authorizes Atom to agree sale terms with buyers on your behalf and collect payment. When it sells, you must transfer it promptly.",
+  },
+  atomPayout5: { value: "the sale price less Atom's commission", src: "atomSellerTerms5", quote: "Your final payout is calculated based on the actual selling price of the domain, after deducting Atom’s commission." },
+  atomExclusive5: {
+    value: "Premium listings are exclusive and need 30 days' notice to remove; Standard and Plus listings are non-exclusive",
+    src: "atomSellerTerms5",
+    quote: "Premium listings are exclusive, must use Atom name servers, and need 30 days’ notice to remove. Plus and Standard listings are non-exclusive; Standard needs 3 days’ notice to remove.",
+  },
+  atomBrokerStart5: { value: "Tell Atom which domain you want and pay the one-time start fee, which covers research, finding the owner and the broker's time", src: "atomBroker5", quote: "To get started $64 One-time. Covers research on the domain, finding the owner, and your broker's time." },
+  moExclusive5: { value: "MediaOptions requires an exclusive brokerage agreement for every name it represents", src: "mediaOptionsSell5", quote: "In addition, we require an exclusive brokerage agreement for all digital assets we represent, with no exceptions." },
+  moAppraisal5: { value: "MediaOptions' appraisals include a report with comparable sales data, market trends and recommendations", src: "mediaOptionsSell5", quote: "Our domain name appraisals include a comprehensive report with comparable sales data, market trends, and expert recommendations." },
+  moPayOnSuccess5: { value: "Contact a senior broker; you pay only if MediaOptions acquires the name", src: "mediaOptionsBuy5", quote: "You only pay if we are successful in acquiring your domain name. We are very flexible and easy to work with. Contact one of our senior domain name brokers" },
+  brannansSubmit: { value: "Submit the domain for review; Brannans replies with next steps if it meets its criteria, with no fees or obligation to submit", src: "brannansHome5", quote: "Submit your domain and our team will review it. If it meets our criteria, we'll reach out with next steps. No fees, no obligation." },
+  brannansBoth: { value: "Brannans handles outreach, negotiation and transfer for buyers and sellers", src: "brannansHome5", quote: "Whether you're acquiring a domain that's not for sale or selling one that is, Brannans handles the outreach, negotiation, and transfer." },
+  brannansRequest5: { value: "Start an acquisition request and pay the deposit, which secures a dedicated broker", src: "brannansBuy5", quote: "Start Your Domain Acquisition Your $69.99 deposit secures a dedicated domain broker." },
+  brannansEscrowFees5: { value: "the buyer pays the agreed price plus the commission and Escrow.com's fees", src: "brannansBuy5", quote: "If the seller agrees to sell the domain, you pay the negotiated sale price plus a 15% commission and fees at Escrow.com to securely transfer the domain to you." },
+  brannansShorter: { value: "shorter names sell for more, the most consistent pattern in sales data", src: "brannansValue5", quote: "Shorter domain names sell for more. This is the single most consistent pattern in sales data." },
+  brannansBuyer: {
+    value: "a domain is premium if identifiable companies would pay a meaningful price for it; if no specific buyer comes to mind, it is probably worth less than the owner thinks",
+    src: "brannansValue5",
+    quote: "A domain is premium if identifiable companies would pay a meaningful price for it. If no specific buyer comes to mind, the domain is probably not as valuable as the owner thinks.",
+  },
+  brannansToolGap: { value: "it has bought names for clients at a third of GoDaddy's appraisal value and sold others at multiples of it", src: "brannansValue5", quote: "Brannans has acquired domains for clients at a third of the GoDaddy appraisal value and sold others at multiples of it." },
+  brannansToolAlone: { value: "above $10,000, do not rely on a valuation tool alone", src: "brannansValue5", quote: BRANNANS_TOOL },
+  daOffer: {
+    value: "Make an offer on the domain and buy a $19.95 credit; DomainAgents finds and contacts the owner, and if it cannot, the credit moves to another name",
+    src: "domainAgentsBuyers",
+    quote: `${DA_CREDIT} 2 Offer Submission We'll work to find and contact the domain owner with your offer. If we can’t, you’ll receive a credit to make an offer on another domain name.`,
+  },
+  daEscrow: { value: "When a deal is agreed, DomainAgents sets up a licensed escrow transaction and helps with the transfer", src: "domainAgentsBuyers", quote: "If an agreement is reached, we set up a licensed escrow transaction, then help you transfer the domain name into your ownership." },
+  daSellerDirect: { value: "sellers negotiate directly with the buyer, and DomainAgents runs the Escrow.com process and the transfer", src: "domainAgentsSellers", quote: "All negotiations are conducted directly between you and the buyer. ... If an agreement is reached, DomainAgents facilitates the Escrow.com process and the transfer of domain name ownership." },
+  daConsultGuide: { value: "market-based price guidance from real offer and sale data, in a paid consultation; DomainAgents does not negotiate in that service", src: "domainAgentsConsulting", quote: "Market-Based Price Guidance Understand what the domain is likely worth in today’s market based on real-world offer and sale data." },
+  gritStealth: { value: "A stealth acquisition service: Grit reaches out to the owner for you and negotiates; all sales go through a third-party escrow company", src: "gritBuying", quote: "Our firm offers a stealth acquisition service where we reach out to a domain owner on your behalf and negotiate the best possible price. ... All sales go through a safe and secure 3rd party escrow company." },
+  gritOutbound: {
+    value: "For sellers: researchers identify potential buyers, brokers contact decision makers, and a monthly newsletter reaches over 8,000 domain buyers and end users",
+    src: "gritSelling",
+    quote: "We have full time researchers that identify all potential buyers for a domain. ... We also do a monthly newsletter that goes out to over 8,000 domain buyers and end users that are regularly looking to buy premium domains.",
+  },
+  gritContact: { value: "Contact Grit through its site to discuss an acquisition or a sale", src: "gritSelling", quote: "Please contact us here in order to discuss the sale of your domains." },
+  lumisBuyerOnly: { value: "Buyers only: Lumis is a buyer broker and does not help sell domain names", src: "lumisFaq", quote: "Lumis is a domain buyer broker. ... No. We do not assist in selling domain names." },
+  lumisFee: { value: "No retainer; a fee only after the domain is secured, discussed per domain", src: "lumisAbout", quote: "There’s only a fee after your domain is secured. With no retainer, we depend on the success of the deal." },
+  lumisStart: { value: "Email Sales@lumis.com to schedule a phone call", src: "lumisFaq", quote: "Reach out to our team via Sales@lumis.com and we’ll schedule a time for a phone call to discuss." },
+  dnjNotComplete: {
+    value: "DNJournal calls its sales column an educational tool, not a complete list, because many sales are kept private",
+    src: "dnjLatest5",
+    quote: "This column is meant to be an educational tool, not a complete list documenting ALL high value domain sales. Such a list is impossible to produce because many sales are kept private at the insistence of buyers, sellers or both.",
+  },
+  dynadotMedian: { value: "Dynadot says most domains sell cheaply: the median sale on its marketplace in Q2 2026 was $18.87", src: "dynadotValueGuide", quote: DD_MEDIAN },
+  dynadotBuyerGroups: {
+    value: "buyers come in three groups: end users who would build on the name, investors who resell, and, for plenty of names, nobody yet",
+    src: "dynadotValueGuide",
+    quote: "Buyers come in three groups. End users are businesses that would build on the name. Investors are resellers who buy names to sell them later. And for plenty of names, there's nobody yet.",
+  },
+  dynadotNoBuyer: { value: "an appraisal estimates the price without knowing who the buyer is", src: "dynadotValueGuide", quote: "An appraisal is an estimate of that price, made without knowing who the buyer is." },
+  dynadotToolInputs: {
+    value: "Dynadot's free tool weighs memorability, length, keyword popularity, the extension, historical aftermarket sales and search trends, and shows comparable sales",
+    src: "dynadotAppraisalTool",
+    quote: "Our domain appraisal tool estimates your domain’s value using key qualifiers, including: - Domain memorability - Domain length - Keyword popularity - Top-level domain value - Historical aftermarket sales data - Domain search trends ... Type in your domain and receive an estimated valuation, see comparable sales",
+  },
+  godaddyMethod: { value: "GoDaddy says its appraisal combines machine learning with real-market sales data", src: "godaddyAppraisal", quote: "Our exclusive algorithm combines machine learning with real-market sales data compiled from our 20+ years of experience." },
+  // Saw.com, from its site source at commit 67e3e18 (SAW_SOURCE_CHECKED): the FAQ (src/routes/faq/+page.js).
+  // Saw.com's appraisal page (src/lib/semantic/pages/appraisals-page.js, same commit).
+  sawOutbound: { value: "Saw.com reports that its appraisal results page sends estimates above $200,000 to outbound brokerage", src: "sawAppraisals", quote: "The SAW.com results page sends estimates above $200,000 to outbound brokerage." },
+  sawPriceAdvice: {
+    value: "its brokers advise on the price of a domain you are buying or selling, so that a buyer does not overpay and a seller is not underpaid",
+    src: "sawFaq",
+    quote: "Brokers can provide advice on the pricing of the domain you are buying or selling, ensuring you do not overpay as a buyer or get under paid as a seller.",
+  },
 } as const satisfies Record<string, TextFact>;
 
 /** "9 December 2026" from "2026-12-09". */

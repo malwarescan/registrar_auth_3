@@ -1200,6 +1200,191 @@
       "method": "Rendered-page capture (Firecrawl scrape, HTTP 200), 29 December 2026",
       "quote": "Large companies often utilize domain brokerage services to maintain anonymity. Sellers tend to raise prices if they know a major corporation is interested.",
       "evidence": "citations/competitor-content-2026-12-29/raw/firecrawl/dynadot/www_dynadot_com_hub_aftermarket_why_hire_domain_broker.md (sha256 38ff4b2731aa3bfdb047b4e3f5d136380e8d1080e2923845a87e13e73cc7dd41)"
+    },
+    "afternicSell5": {
+      "url": "https://www.afternic.com/sell-domains",
+      "label": "Afternic: Sell your domains (commission rates; Buy it Now; Lease to Own commission discounts)",
+      "checked": "2027-01-01",
+      "quote": "Our data shows that setting a Buy it Now price can increase your chances of selling by up to 65%.",
+      "evidence": "citations/namemog-answers-5-2027-01-01/raw/www.afternic.com_sell-domains.html (sha256 4cbfae3f68279bdad96ba7ab23bfd23286d500d398929b7bce88627409a98d90)"
+    },
+    "afternicFastTransfer5": {
+      "url": "https://www.afternic.com/fast-transfer",
+      "label": "Afternic: Fast Transfer (Standard Network manual transfer; payment released once transferred)",
+      "checked": "2027-01-01",
+      "quote": "sales require manual fulfillment on your part to complete the transfer.",
+      "evidence": "citations/namemog-answers-5-2027-01-01/raw/www.afternic.com_fast-transfer.html (sha256 b409addb4b85ba0f5532a32f76abbe44cf616a708e854d1aafef19d8ea332136)"
+    },
+    "afternicLto5": {
+      "url": "https://www.afternic.com/lease-to-own",
+      "label": "Afternic: Lease to Own (terms up to 60 months; monthly seller payouts)",
+      "checked": "2027-01-01",
+      "quote": "Lease to Own allows buyers to purchase a domain name over a set term of up to 60 months.",
+      "evidence": "citations/namemog-answers-5-2027-01-01/raw/www.afternic.com_lease-to-own.html (sha256 12b3c9745595ced3c00ceeccf7acf08b23318dd1b94d3dd8899beab6c6f44dfd)"
+    },
+    "afternicBroker5": {
+      "url": "https://www.afternic.com/domain-broker",
+      "label": "Afternic: Domain brokerage (brokers for sellers and buyers)",
+      "checked": "2027-01-01",
+      "quote": "Have our brokers negotiate on your behalf.",
+      "evidence": "citations/namemog-answers-5-2027-01-01/raw/www.afternic.com_domain-broker.html (sha256 0211d6483a7f4164fe725bde71ced528adcd22959451976acf1e62b1ce20b7c6)"
+    },
+    "sedoCost5": {
+      "url": "https://faq-us.sedo.com/app/answers/detail/a_id/593",
+      "label": "Sedo FAQ: What is the cost to sell a domain through Sedo? (free listing; brokerage 15%)",
+      "checked": "2027-01-01",
+      "quote": "Should you sell a domain using our brokerage service, the commission fee is 15%.",
+      "evidence": "citations/namemog-answers-5-2027-01-01/raw/faq-us.sedo.com_app_answers_detail_a_id_593.html (sha256 370bda85dc8e56ef44b464f5c077930e8f60c8a10bab087ee3e9e10275089170)"
+    },
+    "sedoPayouts5": {
+      "url": "https://faq-us.sedo.com/app/answers/detail/a_id/1246",
+      "label": "Sedo FAQ: How can I receive payments from Sedo? (sent once ownership change is confirmed)",
+      "checked": "2027-01-01",
+      "quote": "Depending on where you reside, Sedo issues payments in one of 3 ways: PayPal, Wire Transfer and Direct Deposit (ACH)",
+      "evidence": "citations/namemog-answers-5-2027-01-01/raw/faq-us.sedo.com_app_answers_detail_a_id_1246.html (sha256 b73521d1731444a3c356721e5e1afa160f5d57e6b2be6be79f9874396d267efa)"
+    },
+    "sedoSell5": {
+      "url": "https://sedo.com/us/sell-domains/",
+      "label": "Sedo: Sell domains (Buy Now, Make Offer, auctions)",
+      "checked": "2027-01-01",
+      "quote": "Starting at just $59 Direct Auction",
+      "evidence": "citations/namemog-answers-5-2027-01-01/raw/sedo.com_us_sell-domains.html (sha256 7a127697d4808b384541b80db3a6dad2d12b4498cbfb3c66f49d39698345411d)"
+    },
+    "atomSellerTerms5": {
+      "url": "https://www.atom.com/help/article/domain-marketplace-terms-conditions-sellers",
+      "label": "Atom: Domain Marketplace terms and conditions for sellers (key points, commission, payout)",
+      "checked": "2027-01-01",
+      "quote": "From 4.5% (AtomPay) and 7.5% (Standard) up to 15% (Plus) and 15% to 30% (Premium), taken from the sale price.",
+      "evidence": "citations/namemog-answers-5-2027-01-01/raw/www.atom.com_help_article_domain-marketplace-terms-conditions-sellers.html (sha256 4b7c3747cbda2a649b0b9b888073ede74e6246298743b66483962b9111401850)"
+    },
+    "atomBroker5": {
+      "url": "https://www.atom.com/domain-broker",
+      "label": "Atom: Domain broker service ($64 to start, 10% if landed)",
+      "checked": "2027-01-01",
+      "quote": "A one-time $64 fee to get started — that covers research and broker time. If we land the domain, we charge 10% on top.",
+      "evidence": "citations/namemog-answers-5-2027-01-01/raw/www.atom.com_domain-broker.html (sha256 e7d321aff862cc5893b1b5b10abc2469ab50291f44012b39df00f99d83aebbd5)"
+    },
+    "mediaOptionsSell5": {
+      "url": "https://mediaoptions.com/domain-broker/",
+      "label": "MediaOptions: Domain brokerage services (15% seller commission, $1,000 minimum, exclusive agreement; appraisal reports)",
+      "checked": "2027-01-01",
+      "quote": "Our commission is 15% of the final sale price, with a $1,000 minimum.",
+      "evidence": "citations/namemog-answers-5-2027-01-01/raw/mediaoptions.com_domain-broker.html (sha256 b8ee7cd2acd0390ce784456650dbae2e59725ea04fa4df7992912c12a778e887)"
+    },
+    "mediaOptionsBuy5": {
+      "url": "https://mediaoptions.com/domain-aquisitions/",
+      "label": "MediaOptions: Domain acquisitions (typically 10%, $2,500 minimum, no upfront costs)",
+      "checked": "2027-01-01",
+      "quote": "Our fee for a successful sale is typically 10% of the final acquisition price, with a minimum of $2,500.",
+      "evidence": "citations/namemog-answers-5-2027-01-01/raw/mediaoptions.com_domain-aquisitions.html (sha256 e19a12f758ba1872c0ba94e15072d36d9152dfd59b882fb61b798b9542a99327)"
+    },
+    "brannansHome5": {
+      "url": "https://www.brannans.com/",
+      "label": "Brannans: Domain brokers (buy: $69.99 per domain plus 15%; sell: submit a domain, no fees to submit)",
+      "checked": "2027-01-01",
+      "quote": "$69.99 per domain + 15% commission.",
+      "evidence": "citations/namemog-answers-5-2027-01-01/raw/www.brannans.com.html (sha256 019fa7a118c458374ee2991a0aaceaff725b8dc251486ebeb10e404c8dd5f307)"
+    },
+    "brannansBuy5": {
+      "url": "https://www.brannans.com/buy-a-domain/",
+      "label": "Brannans: Buy a premium domain (acquisition request, $69.99 deposit, Escrow.com)",
+      "checked": "2027-01-01",
+      "quote": "Start Your Domain Acquisition Your $69.99 deposit secures a dedicated domain broker.",
+      "evidence": "citations/namemog-answers-5-2027-01-01/raw/www.brannans.com_buy-a-domain.html (sha256 7c5c34fe560078d577b4805226bfc3dc6488b7a4638e8e86249adb2a9442345f)"
+    },
+    "brannansValue5": {
+      "url": "https://www.brannans.com/resources/how-to-value-a-domain-name/",
+      "label": "Brannans: How to value a domain name, a broker's guide",
+      "checked": "2027-01-01",
+      "quote": "If you are looking to buy or sell a domain at a price above $10,000, do not rely on a domain valuation tool alone.",
+      "evidence": "citations/namemog-answers-5-2027-01-01/raw/www.brannans.com_resources_how-to-value-a-domain-name.html (sha256 094060bca05c5e99751f92a77181d5ad0aa82323769149f6c00481af203787a7)"
+    },
+    "domainAgentsBuyers": {
+      "url": "https://domainagents.com/buyers",
+      "label": "DomainAgents: Buy a domain ($19.95 offer credit; 10% up to $25,000, then $2,500 plus 7.5%)",
+      "checked": "2027-01-01",
+      "quote": "Show buyers you are serious by qualifying your offer and engaging the buyer brokerage services of DomainAgents for $19.95.",
+      "evidence": "citations/namemog-answers-5-2027-01-01/raw/domainagents.com_buyers.html (sha256 2f5c333a90de157d3df60ac4f14d4e2368a7b323c52d175ff94b97567392ba52)"
+    },
+    "domainAgentsSellers": {
+      "url": "https://domainagents.com/sellers",
+      "label": "DomainAgents: Sellers (0% seller fee; the buyer assumes all fees)",
+      "checked": "2027-01-01",
+      "quote": "Domain Negotiated Sales Price 0% Date Buyer Assumes All Fees Domain Buy-It-Now / Fixed Price Sale Price 0% Date Buyer Assumes All Fees",
+      "evidence": "citations/namemog-answers-5-2027-01-01/raw/domainagents.com_sellers.html (sha256 fe9fa3bb2747cf51bce3e4ed2309973421331f9b2ccfb6a74d81daca29f04934)"
+    },
+    "domainAgentsAssist": {
+      "url": "https://domainagents.com/assist",
+      "label": "DomainAgents: Assist (flat $79 plus cost per domain for escrow and transfer help)",
+      "checked": "2027-01-01",
+      "quote": "For a flat rate of just $79 + cost per domain, our team offers expert guidance and support, ensuring a smooth and successful transfer for both parties.",
+      "evidence": "citations/namemog-answers-5-2027-01-01/raw/domainagents.com_assist.html (sha256 1b1cac31879468f3965ed93eefdb3f3290a7e9406a46c13b7444bc4aceec1539)"
+    },
+    "domainAgentsConsulting": {
+      "url": "https://domainagents.com/broker",
+      "label": "DomainAgents: Domain name consulting ($199 for 30 minutes; market-based price guidance)",
+      "checked": "2027-01-01",
+      "quote": "Domain Name Consulting $199 for a 30 minute discussion with a domain name expert.",
+      "evidence": "citations/namemog-answers-5-2027-01-01/raw/domainagents.com_broker.html (sha256 8c835a0ba0b2c07fe1e5b50d2de38eec34539fc8a0944122b294dbd11809b786)"
+    },
+    "gritBuying": {
+      "url": "https://www.gritbrokerage.com/buying-domains",
+      "label": "Grit Brokerage: Domain name acquisitions (stealth acquisition service)",
+      "checked": "2027-01-01",
+      "quote": "Our firm offers a stealth acquisition service where we reach out to a domain owner on your behalf and negotiate the best possible price.",
+      "evidence": "citations/namemog-answers-5-2027-01-01/raw/www.gritbrokerage.com_buying-domains.html (sha256 9603f5d39d1f97e1d4b3267a6024a6906d6ced1904e4448227167aea20396232)"
+    },
+    "gritSelling": {
+      "url": "https://www.gritbrokerage.com/selling-domains",
+      "label": "Grit Brokerage: Selling domain names (outbound sales, monthly buyer newsletter)",
+      "checked": "2027-01-01",
+      "quote": "We have full time researchers that identify all potential buyers for a domain.",
+      "evidence": "citations/namemog-answers-5-2027-01-01/raw/www.gritbrokerage.com_selling-domains.html (sha256 36268517c09cfeb39f2897b4aea5ca12aab358040f65b5bf113bf5a498de05a3)"
+    },
+    "lumisFaq": {
+      "url": "https://lumis.com/faq/",
+      "label": "Lumis: FAQ (buyer broker only; how to get started)",
+      "checked": "2027-01-01",
+      "quote": "Lumis is a domain buyer broker.",
+      "evidence": "citations/namemog-answers-5-2027-01-01/raw/lumis.com_faq.html (sha256 76bfdd76cdfb1d33f28fa345445046a47eaffba56d5d2ac9a72f0c9f83f5ac7b)"
+    },
+    "lumisAbout": {
+      "url": "https://lumis.com/about-us/",
+      "label": "Lumis: About us (fee only after the domain is secured, no retainer)",
+      "checked": "2027-01-01",
+      "quote": "There’s only a fee after your domain is secured. With no retainer, we depend on the success of the deal.",
+      "evidence": "citations/namemog-answers-5-2027-01-01/raw/lumis.com_about-us.html (sha256 af3f7e8bec3ee4154dbc5cb032c2123550ec841b4858be505f0d528d9a9d8a7e)"
+    },
+    "dnjLatest5": {
+      "url": "https://www.dnjournal.com/domainsales.htm",
+      "label": "DNJournal: Latest domain sales report (an educational tool, not a complete list)",
+      "checked": "2027-01-01",
+      "quote": "This column is meant to be an educational tool, not a complete list documenting ALL high value domain sales. Such a list is impossible to produce because many sales are kept private at the insistence of buyers, sellers or both.",
+      "evidence": "citations/namemog-answers-5-2027-01-01/raw/www.dnjournal.com_domainsales.htm.html (sha256 b75080f8e913ef058db1863d1a3db49693885fa316c22a54c0bdbec3486bffdd)"
+    },
+    "dynadotValueGuide": {
+      "url": "https://www.dynadot.com/hub/domain-investing/how-to-determine-domain-value",
+      "label": "Dynadot: How to determine domain value (median marketplace sale; three buyer groups)",
+      "checked": "2026-12-29",
+      "method": "Rendered-page capture (Firecrawl scrape, HTTP 200), 29 December 2026",
+      "quote": "Most domains sell cheaply: the median sale on Dynadot's marketplace in Q2 2026 was $18.87.",
+      "evidence": "citations/competitor-content-2026-12-29/raw/firecrawl/dynadot/www_dynadot_com_hub_domain_investing_how_to_determine_domain_value.md (sha256 6bc8282f2c12e92ed78fce4a078ac7f1e535a11708de6bda4dff23622b47f684)"
+    },
+    "dynadotAppraisalTool": {
+      "url": "https://www.dynadot.com/domain/appraisal",
+      "label": "Dynadot: Free domain appraisal tool (what it analyzes)",
+      "checked": "2026-12-29",
+      "method": "Rendered-page capture (Firecrawl scrape, HTTP 200), 29 December 2026",
+      "quote": "Our domain appraisal tool estimates your domain’s value using key qualifiers, including: - Domain memorability - Domain length - Keyword popularity - Top-level domain value - Historical aftermarket sales data - Domain search trends",
+      "evidence": "citations/competitor-content-2026-12-29/raw/firecrawl/dynadot/www_dynadot_com_domain_appraisal.md (sha256 a10eb163b8c84f74e23d869165061ffd693cbdae9dad09b9d7756142c1e85e80)"
+    },
+    "godaddyAppraisal": {
+      "url": "https://www.godaddy.com/domain-value-appraisal",
+      "label": "GoDaddy: Domain appraisal (machine learning with sales data)",
+      "checked": "2026-12-29",
+      "method": "Rendered-page capture (Firecrawl scrape, HTTP 200), 29 December 2026",
+      "quote": "Our exclusive algorithm combines machine learning with real-market sales data compiled from our 20+ years of experience.",
+      "evidence": "citations/competitor-content-2026-12-29/raw/firecrawl/godaddy/www_godaddy_com_domain_value_appraisal.md (sha256 fd5614d3e47c0c098be4bef108bfa1f3b394127500038b067387fee30ac1b343)"
     }
   },
   "escrow": {

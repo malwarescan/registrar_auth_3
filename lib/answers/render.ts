@@ -160,7 +160,7 @@ export function answerToMarkdown(a: Answer): string {
     a.answer,
     ...(a.scoreboard ? [`**${a.scoreboard}**`] : []),
     `Full comparison: [${up.title}](${site}${up.href})`,
-    ...(a.seeAlso ? [`Broker comparison: [${a.seeAlso.label}](${site}${a.seeAlso.href})`] : []),
+    ...(a.seeAlso ? [`${a.seeAlso.lead ?? "Broker comparison"}: [${a.seeAlso.label}](${site}${a.seeAlso.href})`] : []),
     ...(a.ahead
       ? [
           `## ${a.ahead.heading}\n\n${a.paysFor ? `### ${a.paysFor.heading}\n\n${a.paysFor.items.map((t) => `- ${t}`).join("\n")}\n\n### ${AHEAD_FEES_HEADING}\n\n` : ""}${a.ahead.items.map((t) => `- ${t}`).join("\n")}${

@@ -5,7 +5,7 @@
  * sentence may only use the numbers its `uses` list names (plus `derived` values computed here from them).
  * Rows are alphabetical. NameSilo (the operator) gets the same rule as everyone else, Not-verified cells included.
  */
-import { N, NOT_VERIFIED, SRC, T, ANSWERS_CHECKED, ANSWERS_PUBLISHED, BATCH3_CHECKED, BATCH4_CHECKED, BROKER_GAPS_CHECKED, RENDERED_CHECKED, SAW_COMPARE_CHECKED, SAW_SOURCE_CHECKED, fmt, fmtDate, type NumKey, type SrcId } from "./facts";
+import { N, NOT_VERIFIED, SRC, T, ANSWERS_CHECKED, ANSWERS_PUBLISHED, BATCH3_CHECKED, BATCH4_CHECKED, BATCH5_CHECKED, BROKER_GAPS_CHECKED, RENDERED_CHECKED, SAW_COMPARE_CHECKED, SAW_SOURCE_CHECKED, fmt, fmtDate, type NumKey, type SrcId } from "./facts";
 import { alwaysBelow, assertBrokerInputsAgree, breakEven, crossings } from "./broker-math";
 import { buyerCost, cheaperThanSawBelow, godaddyBuyerCost, minimumCeiling, sawBelowMediaOptionsMinimum } from "@/lib/blog/brokers";
 import { FACTS } from "@/lib/blog/facts";
@@ -83,7 +83,7 @@ export type Answer = {
   faqs: AnswerFaq[];
   related: string[];
   /** Optional link to a deeper comparison on the site (rendered under "Full comparison"). */
-  seeAlso?: { href: string; label: string };
+  seeAlso?: { href: string; label: string; lead?: string };
   /**
    * Computed tables under the evidence table (broker answers, 29 December 2026): each row is computed from the evidence
    * rows' sources, so they carry no Checked/Source columns. Few columns, so they never scroll sideways.
@@ -1337,6 +1337,254 @@ const ANON_ROWS: EvidenceRow[] = [
   { name: "Sedo marketplace offer", cells: ["You, through Sedo's offer and counteroffer system", T.sedoPublic.value], sources: ["sedoPublicity"] },
 ];
 
+/* ------------------------------------------------------------------ answers batch 5 (1 January 2027) */
+
+/** Answers batch 5 (1 January 2027). */
+export const HOW_SELL_SLUG = "how-to-sell-a-domain-name";
+export const WORTH_SLUG = "how-much-is-my-domain-worth";
+export const BROKERS_SLUG = "list-of-domain-brokers";
+const D5 = fmtDate(BATCH5_CHECKED);
+/** "How this was checked" for batch 5 (the rendered-capture sentence is added by checkedText). */
+const B5_NOTE = `Each value comes from the company's own page, fetched with one plain request on the date shown beside each source (most on ${D5}). Saw.com's statements are read from Saw.com's own site source, dated 12 December 2026. Reported-sales figures are computed from DNJournal's 2026 sales reports, read 30 December 2026.`;
+const B5_COM2 = NTS.com2word;
+const COM_LEN = VAL.comByLength as unknown as Record<"3" | "4" | "5-6" | "7-8" | "15+", Seg>;
+const COM_TYPE = VAL.comByType as unknown as Record<"dictionary-1" | "acronym" | "brandable", Seg>;
+const VAL_ALL = VAL.all as Seg;
+const VAL_MIN = VAL.min as number;
+
+/* How to sell: the steps in order, each with what the marketplaces' own pages say (listings alphabetical within step 3). */
+const SELL_ROWS: EvidenceRow[] = (
+  [
+    {
+      name: "1. Price it from comparable sales",
+      cells: [
+        `Find reported sales of names with the same extension, length and word type. ${T.dnjNotComplete.value}`,
+        `Two-word .com names: median ${usd0(B5_COM2.median)}, half between ${usd0(B5_COM2.p25)} and ${usd0(B5_COM2.p75)}, across ${nf(B5_COM2.n)} sales reported in 2026`,
+      ],
+      sources: ["dnjArchive", "dnjLatest5"],
+    },
+    {
+      name: "2. Sale format: Buy Now",
+      cells: [`A fixed price the buyer can pay at once. ${T.afternicBuyNow5.value}, and ${T.sedoBuyNowFaster.value}`, "Listing is free at Sedo; the commission is due only when the name sells"],
+      sources: ["afternicSell5", "sedoSell5", "sedoCost5"],
+    },
+    {
+      name: "2. Sale format: Make Offer",
+      cells: [`${T.sedoMakeOffer5.value}. On Atom, ${lc(T.atomCounter.value)}`, `No initial fee for a Sedo Make Offer listing; ${T.sedoAuction.value}`],
+      sources: ["sedoSell5", "atomOffers"],
+    },
+    {
+      name: "2. Sale format: lease to own",
+      cells: [
+        `At Afternic the buyer pays monthly over up to ${fmt("afternicLtoMonths5")} months; ${T.afternicLtoLocked5.value}`,
+        `${T.afternicLtoPayouts5.value}; Afternic discounts the seller's commission by up to ${fmt("afternicLtoDiscount5")}, depending on the term`,
+      ],
+      sources: ["afternicLto5", "afternicSell5"],
+    },
+    {
+      name: "3. List it: Afternic (a GoDaddy brand)",
+      cells: [`List once and the name is shown across Afternic's registrar partners; with Fast Transfer it moves to the buyer instantly. ${T.afternicManual5.value}`, `${fmt("afternicBasicNs5")} to ${fmt("afternicBoost5")} of the price, ${fmt("afternicMin5")} minimum. ${T.afternicFtFaster5.value}`],
+      sources: ["afternicSell5", "afternicFastTransfer5", "afternicAbout"],
+    },
+    {
+      name: "3. List it: Atom",
+      cells: [T.atomSellsForYou.value, `From ${fmt("atomPay5")} (AtomPay) and ${fmt("atomStandard5")} (Standard) up to ${fmt("atomPremiumHigh5")} (Premium); your payout is ${T.atomPayout5.value}`],
+      sources: ["atomSellerTerms5"],
+    },
+    {
+      name: "3. List it: Dynadot",
+      cells: ["User listings and auctions on Dynadot's marketplace, with no listing fee", `${fmt("dynadotListing")}; ${lc(T.dynadotPayout.value)}`],
+      sources: ["dynadotMarket", "dynadotOpenMarketplace", "dynadotPayout"],
+    },
+    {
+      name: "3. List it: Saw.com",
+      cells: [`Saw.com reports that ${T.sawSelfOrRep.value}`, `${fmt("sawSelf")} self brokerage (${fmt("sawSelfMin")} minimum) or ${fmt("sawPremium")} premium brokerage (${fmt("sawPremiumMin")} minimum)`],
+      sources: ["sawFaq", "sawFeeSchedule"],
+    },
+    {
+      name: "3. List it: Sedo",
+      cells: [`${T.sedoFreeListing5.value}. Buy Now, Make Offer and auction listings`, `${fmt("sedoStandard")} (${fmt("sedoMls")} through SedoMLS); paid ${lc(T.sedoPaid5.value)}`],
+      sources: ["sedoCost5", "sedoSell5", "sedoMls", "sedoPayouts5"],
+    },
+    {
+      name: "3. List it: Spaceship SellerHub",
+      cells: [T.spaceshipAnyRegistrar.value, `${fmt("spaceshipSeller")}; on payout the seller receives the price minus ${fmt("spaceshipSeller")}`],
+      sources: ["spaceshipSellerHub"],
+    },
+    {
+      name: "4. Buyer found privately: escrow or a payment link",
+      cells: [
+        `${T.escrowSteps4.value}. A marketplace payment link closes the same way`,
+        `Escrow.com ${fmt("escrowT1Pct")} (${fmt("escrowT1Min")} minimum) up to ${fmt("escrowT1Max")}, ${fmt("escrowT2Pct")} above, split as buyer and seller agree; AtomPay ${fmt("atomPay5")}, Dynadot Pay Link ${fmt("dynadotPayLink")}`,
+      ],
+      sources: ["escrowHowItWorks4", "escrowFees", "escrowWhoPays", "atomSellerTerms5", "dynadotMarket"],
+    },
+    {
+      name: "5. Transfer the name",
+      cells: [
+        `Push it to the buyer's account at the same registrar, or give the buyer the AuthInfo code for a registrar transfer; ${lc(T.icannAuthInfo4.value)}`,
+        `The registry completes a registrar transfer unless the current registrar rejects it within ${fmt("icannNackDays")} calendar days; after a change of registrant the name can be locked against registrar transfers for ${fmt("icannCorLockDays")} days`,
+      ],
+      sources: ["icannRegistrantFaq4", "icannTransferPolicy4"],
+    },
+    {
+      name: "6. Optional: a seller broker",
+      cells: [
+        `A broker prices the name, finds buyers and negotiates. ${T.moExclusive5.value}, and Sedo's seller brokerage starts with an exclusive agreement of at least six months`,
+        `MediaOptions ${fmt("moSellerPct5")} (${fmt("moSellerMin5")} minimum); Sedo ${fmt("sedoBrokerSeller5")}; Dynadot ${fmt("dynadotSellerPct")} on inbound offers (${fmt("dynadotSellerMin")} minimum) and ${fmt("dynadotOutboundPct")} outbound; Saw.com premium brokerage ${fmt("sawPremium")} (${fmt("sawPremiumMin")} minimum)`,
+      ],
+      sources: ["mediaOptionsSell5", "sedoCost5", "sedoBrokerTerms", "dynadotSellBroker", "sawFeeSchedule"],
+    },
+  ] as { name: string; cells: string[]; sources: SrcId[] }[]
+).map((r, i) => ({ ...r, sortValue: i + 1 }));
+const SELL_NUMS = [B5_COM2.median, B5_COM2.p25, B5_COM2.p75, B5_COM2.n];
+
+/* How much is my domain worth: the checks in order, each with the 2026 reported-sales evidence or the company's own words. */
+const VALUE_ROWS: EvidenceRow[] = (
+  [
+    {
+      name: "1. Extension",
+      cells: [
+        "The extension sets the range before anything else; medians differ several times over between extensions",
+        `Median sale: .ai ${usd0(EXT.ai.median)} (${nf(EXT.ai.n)} sales), .com ${usd0(EXT.com.median)} (${nf(EXT.com.n)}), .net ${usd0(EXT.net.median)}, .org ${usd0(EXT.org.median)}, .de ${usd0(EXT.de.median)}`,
+      ],
+      sources: ["dnjArchive"],
+    },
+    {
+      name: "2. Length",
+      cells: [`Shorter names sell higher; Brannans says ${T.brannansShorter.value}`, `.com median by length: 3 characters ${usd0(COM_LEN["3"].median)} (${nf(COM_LEN["3"].n)} sales), 4 characters ${usd0(COM_LEN["4"].median)}, 5 to 6 ${usd0(COM_LEN["5-6"].median)}, 7 to 8 ${usd0(COM_LEN["7-8"].median)}, 15 or more ${usd0(COM_LEN["15+"].median)}`],
+      sources: ["dnjArchive", "brannansValue5"],
+    },
+    {
+      name: "3. Word type",
+      cells: [
+        "One dictionary word sits far above two words, an acronym or an invented brand",
+        `.com median by type: one word ${usd0(COM_TYPE["dictionary-1"].median)} (${nf(COM_TYPE["dictionary-1"].n)} sales), acronym ${usd0(COM_TYPE.acronym.median)}, two words ${usd0(B5_COM2.median)}, brandable ${usd0(COM_TYPE.brandable.median)}`,
+      ],
+      sources: ["dnjArchive"],
+    },
+    {
+      name: "4. A buyer who needs it",
+      cells: [`Dynadot says ${T.dynadotBuyerGroups.value}. Brannans says ${T.brannansBuyer.value}`, T.dynadotMedian.value],
+      sources: ["dynadotValueGuide", "brannansValue5"],
+    },
+    {
+      name: "5. Comparable sales",
+      cells: [
+        `Find sales of names with the same extension, length and word type, and note the date and venue. ${T.dnjNotComplete.value}`,
+        `Half of all ${nf(VAL.n)} sales sold between ${usd0(VAL_ALL.p25)} and ${usd0(VAL_ALL.p75)}; ${VAL_ALL.share10kPlus}% sold for $10,000 or more; the smallest was ${usd0(VAL_MIN)}`,
+      ],
+      sources: ["dnjArchive", "dnjLatest5"],
+    },
+    {
+      name: "6. Automated appraisal",
+      cells: [`${T.godaddyMethod.value}. ${T.dynadotToolInputs.value}. Saw.com reports its free estimate comes from its own valuation model`, `In NameMog's test on ${AT_ROWS.length} reported sales, a comparable-sales estimate missed by a median ${AT_SEG.miss}% and landed within 50% on ${AT_SEG.within}. Dynadot notes ${T.dynadotNoBuyer.value}`],
+      sources: ["godaddyAppraisal", "dynadotAppraisalTool", "sawAppraisals", "dynadotValueGuide", "dnjArchive"],
+    },
+    {
+      name: "7. A broker's opinion",
+      cells: [
+        `Brannans says ${T.brannansToolAlone.value}. Saw.com reports that ${T.sawPriceAdvice.value}`,
+        `Saw.com: ${fmt("sawFreeAppraisals")} free automated appraisals a day, or a written appraisal for ${fmt("sawWrittenAppraisal")}; DomainAgents: ${fmt("daConsult")} for a ${fmt("daConsultMinutes")}-minute consultation with market-based price guidance from real offer and sale data; MediaOptions: appraisal reports with comparable sales data`,
+      ],
+      sources: ["brannansValue5", "sawFaq", "sawFeeSchedule", "domainAgentsConsulting", "mediaOptionsSell5"],
+    },
+  ] as { name: string; cells: string[]; sources: SrcId[] }[]
+).map((r, i) => ({ ...r, sortValue: i + 1 }));
+const VALUE_NUMS = [
+  EXT.ai.median, EXT.ai.n, EXT.com.median, EXT.com.n, EXT.net.median, EXT.org.median, EXT.de.median,
+  ...(["3", "4", "5-6", "7-8", "15+"] as const).map((k) => COM_LEN[k].median), COM_LEN["3"].n, 3, 4, 5, 6, 7, 8, 15,
+  COM_TYPE["dictionary-1"].median, COM_TYPE["dictionary-1"].n, COM_TYPE.acronym.median, COM_TYPE.brandable.median,
+  B5_COM2.median, B5_COM2.p25, B5_COM2.p75, VAL.n, VAL_ALL.p25, VAL_ALL.p75, VAL_ALL.median, VAL_ALL.share10kPlus, VAL_MIN, 10000,
+  AT_ROWS.length, AT_SEG.miss, AT_SEG.within, 50,
+];
+
+/* List of domain brokers: who each works for, its published fee and how to engage it (rows alphabetical). */
+const BROKER_ROWS: EvidenceRow[] = [
+  {
+    name: "Atom",
+    cells: [
+      "Buyers, and sellers on Premium listings, where Atom's team assists with the negotiation",
+      `Buyers: ${fmt("atomBrokerFee5")} to start, plus ${fmt("atomBrokerPct5")} if Atom lands the domain. Sellers: Premium listings ${fmt("atomPlus5")} to ${fmt("atomPremiumHigh5")}`,
+      T.atomBrokerStart5.value,
+    ],
+    sources: ["atomBroker5", "atomOffers", "atomSellerTerms5"],
+  },
+  {
+    name: "Brannans",
+    cells: [
+      "Buyers and sellers; Brannans handles outreach, negotiation and transfer",
+      `Buyers: ${fmt("brannansFee5")} per domain plus ${fmt("brannansPct5")} commission; ${T.brannansEscrowFees5.value}. Sellers: no fee to submit a domain`,
+      `Buyers: ${lc(T.brannansRequest5.value)}. Sellers: ${lc(T.brannansSubmit.value)}`,
+    ],
+    sources: ["brannansHome5", "brannansBuy5"],
+  },
+  {
+    name: "DomainAgents",
+    cells: [
+      `Buyers and sellers, on a negotiation platform where ${T.daSellerDirect.value}`,
+      `Buyers: ${fmt("daCredit")} offer credit, then ${fmt("daPct")} up to ${fmt("daTier")}, or ${fmt("daOverBase")} plus ${fmt("daOverPct")} of the amount above it. Sellers: ${fmt("daSellerPct")}; the buyer assumes all fees. Escrow and transfer help alone: ${fmt("daAssist")} plus cost per domain`,
+      T.daOffer.value,
+    ],
+    sources: ["domainAgentsBuyers", "domainAgentsSellers", "domainAgentsAssist"],
+  },
+  {
+    name: "Dynadot",
+    cells: [
+      "Buyers and sellers",
+      `Buyers: ${fmt("dynadotBrokerFee")} non-refundable, plus ${fmt("dynadotBrokerPct")} on success (${fmt("dynadotBrokerMin")} minimum). Sellers: ${fmt("dynadotSellerPct")} on inbound offers (${fmt("dynadotSellerMin")} minimum); ${fmt("dynadotOutboundPct")} outbound, for names typically valued at $200,000 or more`,
+      `Buyers order the broker service for the domain; ${lc(T.dynadotAnon.value)}`,
+    ],
+    sources: ["dynadotBuyBroker", "dynadotSellBroker"],
+  },
+  {
+    name: "GoDaddy and Afternic",
+    cells: [
+      "Buyers through GoDaddy's Domain Broker Service; sellers through Afternic's brokers (Afternic is a GoDaddy brand)",
+      `Buyers: ${fmt("godaddyBrokerFee")} per domain, non-refundable, plus ${fmt("godaddyBrokerPct")} commission`,
+      `Buyers purchase the service for the domain, and ${T.godaddyDedicated.value}. ${T.afternicBrokers5.value}`,
+    ],
+    sources: ["godaddyBrokerService", "afternicBroker5", "afternicAbout"],
+  },
+  {
+    name: "Grit Brokerage",
+    cells: [
+      "Buyers (a stealth acquisition service: Grit reaches out to the owner for you) and sellers (outbound sales and a monthly newsletter to over 8,000 domain buyers and end users)",
+      NOT_VERIFIED,
+      `${T.gritContact.value}; all sales go through a third-party escrow company`,
+    ],
+    sources: ["gritBuying", "gritSelling"],
+  },
+  { name: "Lumis", cells: [T.lumisBuyerOnly.value, T.lumisFee.value, T.lumisStart.value], sources: ["lumisFaq", "lumisAbout"] },
+  {
+    name: "MediaOptions",
+    cells: [
+      "Buyers and sellers",
+      `Buyers: typically ${fmt("moBrokerPct5")}, ${fmt("moBrokerMin5")} minimum, nothing upfront. Sellers: ${fmt("moSellerPct5")}, ${fmt("moSellerMin5")} minimum, on an exclusive agreement`,
+      `${T.moPayOnSuccess5.value}`,
+    ],
+    sources: ["mediaOptionsBuy5", "mediaOptionsSell5"],
+  },
+  {
+    name: "Saw.com",
+    cells: [
+      "Buyers and sellers",
+      `Buyers: ${fmt("sawBuyer")} plus a ${fmt("sawBuyerFee")} consultative fee, or ${fmt("sawBuyerMin")} plus that fee if higher. Sellers: ${fmt("sawSelf")} self brokerage (${fmt("sawSelfMin")} minimum) or ${fmt("sawPremium")} premium brokerage (${fmt("sawPremiumMin")} minimum)`,
+      `Saw.com reports that it can research ownership and begin outreach without disclosing your identity, and that ${T.sawSelfOrRep.value}`,
+    ],
+    sources: ["sawFeeSchedule", "sawBuyDomain", "sawFaq"],
+  },
+  {
+    name: "Sedo",
+    cells: [
+      "Buyers and sellers",
+      `Buyers: ${fmt("sedoBuyerBrokerPct")} on top of the agreed price, plus a ${fmt("sedoBuyerBrokerFee")} fee that is not refunded. Sellers: ${fmt("sedoBrokerSeller5")} commission`,
+      "Buyers apply for the buyer-side brokerage service; sellers are presented with an exclusive brokerage agreement of at least six months",
+    ],
+    sources: ["sedoBuyerCost", "sedoBrokerService", "sedoCost5", "sedoBrokerTerms"],
+  },
+];
+
 export const ANSWERS: Answer[] = [
   {
     slug: "where-can-i-sell-my-domain-name",
@@ -1475,7 +1723,7 @@ export const ANSWERS: Answer[] = [
         a: `A payment link avoids the listing rate: Dynadot's Pay Link is ${fmt("dynadotPayLink")} and Atom's seller terms put AtomPay at ${fmt("atomPay")}. Escrow.com is another route at ${fmt("escrowT1Pct")} (minimum ${fmt("escrowT1Min")}) up to ${fmt("escrowT1Max")}, paid by whichever side the two agree.`,
       },
     ],
-    related: ["where-can-i-sell-my-domain-name", "sedo-vs-dynadot-vs-afternic", "is-the-namesilo-marketplace-any-good"],
+    related: ["where-can-i-sell-my-domain-name", "sedo-vs-dynadot-vs-afternic", "is-the-namesilo-marketplace-any-good", HOW_SELL_SLUG],
     datePublished: ANSWERS_PUBLISHED,
     dateModified: ANSWERS_CHECKED,
   },
@@ -2385,7 +2633,7 @@ export const ANSWERS: Answer[] = [
     ],
     ahead: { heading: AHEAD_HEADING, items: CMP_AHEAD },
     paysFor: PAYS_BOTH,
-    related: [H2H_SLUG.godaddy, "cost-to-buy-a-domain-someone-already-owns", "which-marketplace-has-the-lowest-commission-for-selling-domains", "is-a-domain-buyer-broker-worth-it"],
+    related: [H2H_SLUG.godaddy, "cost-to-buy-a-domain-someone-already-owns", BROKERS_SLUG, "is-a-domain-buyer-broker-worth-it"],
     datePublished: RENDERED_CHECKED,
     dateModified: RENDERED_CHECKED,
   },
@@ -2594,7 +2842,7 @@ export const ANSWERS: Answer[] = [
         a: `${AT_ROWS.length} names with public sale prices from DNJournal, Domain Name Wire and DSAD, each re-read on ${B3_DATE}. Each estimate is the median price of similar names reported in 2026 (same extension and word type, at least ${FACTS.appraisalTest.minSegment} sales, the tested name left out); the miss is the gap between estimate and sale as a share of the sale.`,
       },
     ],
-    related: [PRICE_RANGES_SLUG, "where-can-i-sell-my-domain-name", "cost-to-buy-a-domain-someone-already-owns", NEGOTIATE_SLUG],
+    related: [PRICE_RANGES_SLUG, "where-can-i-sell-my-domain-name", WORTH_SLUG, NEGOTIATE_SLUG],
     datePublished: BATCH3_CHECKED,
     dateModified: BATCH3_CHECKED,
   },
@@ -2862,6 +3110,176 @@ export const ANSWERS: Answer[] = [
     datePublished: BATCH4_CHECKED,
     dateModified: BATCH4_CHECKED,
   },
+  /* ---------------------------------------------------------------- answers batch 5 (1 January 2027) */
+  {
+    slug: HOW_SELL_SLUG,
+    question: "How do you sell a domain name?",
+    metaTitle: "How to Sell a Domain Name, Step by Step",
+    metaDescription: "Price it from comparable sales, list it where you pay a commission only on a sale, pick Buy Now or offers, close through escrow, then transfer the name.",
+    pillar: "sell",
+    promptIds: [],
+    checked: BATCH5_CHECKED,
+    checkedNote: B5_NOTE,
+    uses: ["atomStandard5", "sawSelf", "spaceshipSeller", "sedoStandard", "afternicBasicNs5", "afternicBoost5"],
+    tableDerived: SELL_NUMS,
+    answer: `Checked ${D5}: price the name from comparable reported sales, then list it on marketplaces that take a commission when it sells (Atom Standard ${fmt("atomStandard5")}, Saw.com ${fmt("sawSelf")}, Dynadot and Spaceship ${fmt("spaceshipSeller")}, Sedo ${fmt("sedoStandard")}, Afternic ${fmt("afternicBasicNs5")} to ${fmt("afternicBoost5")}). Add a Buy Now price, close through the marketplace or escrow, transfer the name, and the payout follows.`,
+    tableHeading: "Each step of selling a domain, and what the marketplaces say",
+    tableCaption: `Checked ${D5} (Saw.com: fee schedule read 9 December 2026 and its site source, 12 December 2026; Dynadot: 13 December 2026; Spaceship: rendered capture, 29 December 2026). Sorted by step: price, sale format, listing (marketplaces alphabetical), a private buyer, the transfer, then a seller broker.`,
+    rowHeader: "Step",
+    rowOrder: "Sorted by step: price, sale format, listing (marketplaces alphabetical), a private buyer, the transfer, then a seller broker.",
+    columns: ["What happens", "Cost or timing"],
+    rows: SELL_ROWS,
+    steps: {
+      heading: "Steps",
+      items: [
+        "Price the name from comparable reported sales: the same extension, length and word type. The answer on what a domain is worth, under Related answers, walks through it.",
+        "Pick a sale format: a Buy Now price for a quick sale, Make Offer to negotiate, or lease to own to reach buyers who pay monthly.",
+        "List it on one or more marketplaces whose terms allow it, and point the domain to a for-sale page so visitors can buy or make an offer.",
+        "Answer offers and counteroffers inside the marketplace, so payment and transfer stay protected.",
+        "If you found the buyer yourself, close through escrow or a payment link, and transfer only after the payment is secured.",
+        "Transfer the name by a push at the same registrar or with the AuthInfo code; the payout follows the completed transfer.",
+      ],
+    },
+    notes: [
+      "Which marketplace charges least and how each pays out are set side by side in the full comparison linked above and in the answers under Related answers; this page covers the order of the steps.",
+      `Listing in several places works only where the terms allow it: at Atom, ${lc(T.atomExclusive5.value)}. MediaOptions and Sedo's seller brokerage work on exclusive agreements.`,
+      `When a seller broker is worth it: for a name with identifiable buyers, where outreach earns the commission. Dynadot's outbound brokerage is for names typically valued at $200,000 or more; Grit Brokerage says its researchers identify potential buyers and its monthly newsletter reaches over 8,000 domain buyers and end users; Saw.com reports that ${T.sawSellOutreach.value}.`,
+      "Getting paid: the payout follows the transfer. Afternic releases payment once the domain reaches the buyer, Sedo sends the money once it confirms the change of ownership, and an escrow service releases funds after the buyer's inspection period.",
+    ],
+    noteSources: ["gritSelling", "atomSellerTerms5"],
+    faqs: [
+      {
+        q: "How do I sell my domain name fast?",
+        a: `Set a Buy Now price near comparable sales and list it where the name can move at once. Afternic says a Buy it Now price can raise the chance of selling by up to ${fmt("afternicBuyNowLift")}, Sedo says Buy Now names sell up to three times faster, and with Afternic's Fast Transfer a sold name moves to the buyer instantly.`,
+      },
+      {
+        q: "How much does it cost to sell a domain?",
+        a: `A commission taken from the price when it sells: ${fmt("atomStandard5")} on an Atom Standard listing, ${fmt("sawSelf")} with Saw.com self brokerage, ${fmt("spaceshipSeller")} at Spaceship and Dynadot, ${fmt("sedoStandard")} at Sedo and ${fmt("afternicBasicNs5")} to ${fmt("afternicBoost5")} at Afternic, which also has a ${fmt("afternicMin5")} minimum. A seller broker takes ${fmt("dynadotSellerPct")} to ${fmt("moSellerPct5")}.`,
+      },
+      {
+        q: "How do I get paid when I sell a domain?",
+        a: "After the transfer. Afternic releases payment once the domain reaches the buyer, Sedo pays by PayPal, wire or ACH once it confirms the change of ownership, Dynadot credits your Sales Balance for a payout request, and Atom pays the sale price less its commission. In escrow, funds are released after the buyer's inspection period.",
+      },
+      {
+        q: "Do I need a broker to sell my domain?",
+        a: `Not for most names: a marketplace listing at a fair price does the selling. A seller broker earns its fee on names with identifiable buyers: MediaOptions charges ${fmt("moSellerPct5")} with a ${fmt("moSellerMin5")} minimum, Sedo ${fmt("sedoBrokerSeller5")} and Saw.com premium brokerage ${fmt("sawPremium")}, and Dynadot's outbound service is for names typically valued at $200,000 or more.`,
+      },
+      {
+        q: "How do I transfer a domain to the buyer?",
+        a: `Once payment is secured, either push the name to the buyer's account at the same registrar or give the buyer the AuthInfo code for a registrar transfer. The registry completes that transfer unless the current registrar rejects it within ${fmt("icannNackDays")} calendar days. With Afternic's Fast Transfer a sold name moves to the buyer instantly.`,
+      },
+    ],
+    paysFor: PAYS_SELL,
+    related: ["where-can-i-sell-my-domain-name", "which-marketplace-has-the-lowest-commission-for-selling-domains", WORTH_SLUG, BROKERS_SLUG],
+    datePublished: BATCH5_CHECKED,
+    dateModified: BATCH5_CHECKED,
+  },
+  {
+    slug: WORTH_SLUG,
+    question: "How much is my domain worth?",
+    metaTitle: "How Much Is My Domain Worth? A Method",
+    metaDescription: `Start from reported sales of similar names (median ${usd0(VAL_ALL.median)} across ${nf(VAL.n)} sales), adjust for extension, length and word type, then ask who would buy it.`,
+    pillar: "sell",
+    promptIds: [],
+    checked: BATCH5_CHECKED,
+    checkedNote: B5_NOTE,
+    uses: ["dynadotMedianSale"],
+    derived: [VAL.n, VAL_ALL.median, B5_COM2.median],
+    tableDerived: VALUE_NUMS,
+    answer: `Checked ${D5}: start from reported sales of names like yours. Across ${nf(VAL.n)} sales DNJournal reported in 2026 the median was ${usd0(VAL_ALL.median)}, and two-word .com names sold for a median ${usd0(B5_COM2.median)}; on Dynadot's own marketplace the median sale from April to June was ${fmt("dynadotMedianSale")}. What matters most is whether a specific buyer needs the name.`,
+    tableHeading: "What to check, and what the evidence shows",
+    tableCaption: `Medians from ${nf(VAL.n)} sales DNJournal reported in 2026 (22 December 2025 to 29 November 2026), read 30 December 2026; company statements checked ${D5} (Saw.com: its site source, 12 December 2026; Dynadot and GoDaddy: rendered captures, 29 December 2026). Sorted by step, in the order to check them.`,
+    rowHeader: "Check",
+    rowOrder: "Sorted by step, in the order to check them.",
+    columns: ["What to check", "What the evidence shows"],
+    rows: VALUE_ROWS,
+    steps: {
+      heading: "Steps",
+      items: [
+        "Classify the name: its extension, its length in characters, and its word type (one dictionary word, two or three words, an acronym or an invented brand).",
+        "Find your group's median and middle half in the price ranges by name type, under Related answers, built from the sales DNJournal reported in 2026.",
+        "Look for the closest comparables: the same extension, length and type. DNJournal's biweekly reports and Sedo's published sales list names with prices; note the date and the venue.",
+        "Name the buyer: an end user who would build on it, an investor who resells, or nobody yet. Without an identifiable buyer, price toward the low end of the range.",
+        "Cross-check with an automated appraisal, then get a broker's opinion or a written appraisal before pricing a name you expect to sell for $10,000 or more.",
+      ],
+    },
+    notes: [
+      `The reported-sales medians describe names that sold for enough to be reported: the smallest sale in the data was ${usd0(VAL_MIN)}. Dynadot says most domains sell cheaply, with a median sale of ${fmt("dynadotMedianSale")} on its marketplace, so treat the medians as the price of names that found a buyer.`,
+      `A range, not a point: a quarter of two-word .com sales came in above ${usd0(B5_COM2.p75)} and a quarter below ${usd0(B5_COM2.p25)}. Asking prices on marketplaces are what owners hope for, not what names sold for.`,
+      `Appraisal tools estimate without knowing the buyer, which is where they miss: Brannans says ${T.brannansToolGap.value}. Use a tool's number as one data point beside the comparables.`,
+      `When to get a broker's opinion: before listing a name you expect to sell for $10,000 or more, when a buyer approaches you first, or when no close comparables exist. ${T.sawOutbound.value}.`,
+    ],
+    noteSources: ["sedoPublicity"],
+    faqs: [
+      {
+        q: "Is my domain name worth anything?",
+        a: `Often less than owners hope. Dynadot says most domains sell cheaply, with a median sale of ${fmt("dynadotMedianSale")} on its marketplace from April to June. Names in the public sales reports are the exceptions: the smallest sale DNJournal listed in 2026 was ${usd0(VAL_MIN)}. Value comes from a buyer who needs the name.`,
+      },
+      {
+        q: "How accurate are free domain appraisal tools?",
+        a: `Rough. In NameMog's test on ${AT_ROWS.length} reported sales, an estimate from the median price of similar names missed by a median ${AT_SEG.miss}% and landed within 50% of the price on ${AT_SEG.within}. Brannans says it has bought names for clients at a third of GoDaddy's appraisal value and sold others at multiples of it.`,
+      },
+      {
+        q: "What makes a domain name valuable?",
+        a: `The extension, the length, the words and a buyer who needs it. In sales reported in 2026, one-word .com names had a median of ${usd0(COM_TYPE["dictionary-1"].median)}, two-word .com ${usd0(B5_COM2.median)} and brandable .com ${usd0(COM_TYPE.brandable.median)}; three-character .com names ${usd0(COM_LEN["3"].median)}, against ${usd0(COM_LEN["15+"].median)} for 15 characters or more.`,
+      },
+      {
+        q: "Should I pay for a domain appraisal?",
+        a: `Only when real money is at stake: Brannans says not to rely on a valuation tool alone above $10,000. Saw.com offers ${fmt("sawFreeAppraisals")} free automated appraisals a day and a written appraisal for ${fmt("sawWrittenAppraisal")}; DomainAgents sells a ${fmt("daConsultMinutes")}-minute consultation for ${fmt("daConsult")}; MediaOptions' appraisals include comparable sales data.`,
+      },
+    ],
+    paysFor: PAYS_SELL,
+    related: [APPRAISAL_TEST_SLUG, PRICE_RANGES_SLUG, HOW_SELL_SLUG, BROKERS_SLUG],
+    seeAlso: { href: "/appraisal", label: "NameMog domain appraisal", lead: "Appraisal tool" },
+    datePublished: BATCH5_CHECKED,
+    dateModified: BATCH5_CHECKED,
+  },
+  {
+    slug: BROKERS_SLUG,
+    question: "List of domain brokers: who they work for, fees and how to engage",
+    metaTitle: "List of Domain Brokers: Fees and Services",
+    metaDescription: "Ten domain brokers with published services: who each works for (buyers, sellers or both), its published fee or commission, and how to start a deal.",
+    pillar: "buy",
+    promptIds: [],
+    checked: BATCH5_CHECKED,
+    checkedNote: B5_NOTE,
+    uses: ["dynadotBrokerPct", "godaddyBrokerPct", "dynadotSellerPct", "moSellerPct5"],
+    answer: `Checked ${D5}, ten domain brokers publish what they do: Atom, Brannans, DomainAgents, Dynadot, GoDaddy with Afternic, Grit Brokerage, Lumis, MediaOptions, Saw.com and Sedo. Most charge buyers a commission of ${fmt("dynadotBrokerPct")} to ${fmt("godaddyBrokerPct")} of the price, often with a fee to start; seller brokers take ${fmt("dynadotSellerPct")} to ${fmt("moSellerPct5")} of the sale.`,
+    tableHeading: "Domain brokers: who they work for, published fees and how to engage",
+    tableCaption: `Checked ${D5} (Saw.com: fee schedule read 9 December 2026 and its site source, 12 December 2026; Dynadot's buyer page and Sedo's broker pages: 11 to 13 December 2026; GoDaddy and Dynadot's seller page: rendered captures, 29 December 2026). Rows alphabetical.`,
+    rowHeader: "Broker",
+    columns: ["Works for", "Published fee or commission", "How to engage"],
+    rows: BROKER_ROWS,
+    notes: [
+      "Buyer or seller side: a buyer broker works to lower the price and a seller broker to raise it. Lumis works only for buyers; Atom brokers purchases and negotiates on its Premium listings; the other eight here work on both sides.",
+      `Upfront or only on success: MediaOptions and Lumis charge nothing before success, while Atom (${fmt("atomBrokerFee5")}), Brannans (${fmt("brannansFee5")}), DomainAgents (a ${fmt("daCredit")} credit), Dynadot (${fmt("dynadotBrokerFee")}), GoDaddy (${fmt("godaddyBrokerFee")}) and Sedo (${fmt("sedoBuyerBrokerFee")}) charge buyers a fee to start.`,
+      `Exclusivity for sellers: MediaOptions requires an exclusive brokerage agreement for every name it represents, Sedo's seller brokerage runs on an exclusive agreement of at least six months, and at Atom ${lc(T.atomExclusive5.value)}.`,
+      `How the deal closes: Brannans closes through Escrow.com, DomainAgents sets up a licensed escrow transaction, Grit Brokerage sends all sales through a third-party escrow company, and Saw.com lists ${T.sawEscrowCoord.value} among the reasons buyers use it.`,
+      "Fees side by side at set prices, and the discount a buyer broker must win to pay for itself, are in the fee comparison and the buyer-broker answer under Related answers.",
+    ],
+    faqs: [
+      {
+        q: "What does a domain broker do?",
+        a: "A broker finds the other side, negotiates and closes the deal through escrow. For a buyer that means finding and approaching the owner, often without naming you; for a seller, pricing the name and finding buyers. Saw.com reports that its brokers advise on price so a buyer does not overpay and a seller is not underpaid.",
+      },
+      {
+        q: "How much do domain brokers charge?",
+        a: `Buyers usually pay ${fmt("dynadotBrokerPct")} to ${fmt("godaddyBrokerPct")} of the price on top, often with a start fee: Atom ${fmt("atomBrokerFee5")} plus ${fmt("atomBrokerPct5")}, Brannans ${fmt("brannansFee5")} plus ${fmt("brannansPct5")}, Saw.com ${fmt("sawBuyer")} plus ${fmt("sawBuyerFee")}, GoDaddy ${fmt("godaddyBrokerFee")} plus ${fmt("godaddyBrokerPct")}. Sellers pay ${fmt("dynadotSellerPct")} to ${fmt("moSellerPct5")} of the sale; DomainAgents charges sellers ${fmt("daSellerPct")}.`,
+      },
+      {
+        q: "Which domain brokers help sellers?",
+        a: "Brannans, DomainAgents, Dynadot, Grit Brokerage, MediaOptions, Saw.com and Sedo all work with sellers, and Afternic's brokers negotiate for sellers. Atom's team negotiates on its Premium listings. Lumis is the exception in this list: it works only for buyers.",
+      },
+      {
+        q: "How do I choose a domain broker?",
+        a: "Match the side and the size of the deal: a buyer broker for a name you want, a seller broker for one you own. Compare the upfront fee, the commission and any minimum at your price, ask whether the agreement is exclusive, and check that the deal closes through escrow.",
+      },
+    ],
+    paysFor: PAYS_BOTH,
+    related: [FEES_COMPARED_SLUG, "is-a-domain-buyer-broker-worth-it", HOW_SELL_SLUG, NEGOTIATE_SLUG],
+    datePublished: BATCH5_CHECKED,
+    dateModified: BATCH5_CHECKED,
+  },
 ];
 
 /* ------------------------------------------------------------------ row tags (TAGS-SPEC, 11 December 2026) */
@@ -2946,7 +3364,7 @@ for (const a of ANSWERS) {
 
 /* ------------------------------------------------------------------ broker comparison link (11 December 2026) */
 const brokersPost = BLOG_POSTS.find((p) => p.slug === "premium-domain-brokers-compared")!;
-for (const slug of ["where-can-i-sell-my-domain-name", "which-marketplace-has-the-lowest-commission-for-selling-domains", "how-do-i-buy-a-domain-that-is-already-registered"]) {
+for (const slug of ["where-can-i-sell-my-domain-name", "which-marketplace-has-the-lowest-commission-for-selling-domains", "how-do-i-buy-a-domain-that-is-already-registered", BROKERS_SLUG]) {
   const a = ANSWERS.find((x) => x.slug === slug)!;
   a.seeAlso = { href: blogPostPath(brokersPost.slug), label: brokersPost.title };
 }

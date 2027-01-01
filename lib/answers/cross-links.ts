@@ -4,17 +4,17 @@
  * Indexing fix 2026-12-14: GSC URL Inspection showed most answers and the selling/broker posts as "Discovered - currently
  * not indexed" or unknown; these maps give each one contextual links from related, already-indexed pages.
  */
-import { ANON_SLUG, APPRAISAL_TEST_SLUG, FEES_COMPARED_SLUG, H2H_SLUG, NEGOTIATE_SLUG, PLAN_COST_SLUG, PRICE_RANGES_SLUG, TIMELINE_SLUG, answersForPath, getAnswer, pillar, type Answer } from "./answers";
+import { ANON_SLUG, APPRAISAL_TEST_SLUG, BROKERS_SLUG, FEES_COMPARED_SLUG, H2H_SLUG, HOW_SELL_SLUG, NEGOTIATE_SLUG, PLAN_COST_SLUG, PRICE_RANGES_SLUG, TIMELINE_SLUG, WORTH_SLUG, answersForPath, getAnswer, pillar, type Answer } from "./answers";
 import { BLOG_POSTS, blogPostPath, listPosts } from "@/lib/blog/posts";
 
 /** Page path (blog post or guide) -> answers that answer a question the page raises, most relevant first. */
 export const PAGE_ANSWERS: Record<string, string[]> = {
-  "/blog/premium-domain-brokers-compared": ["where-can-i-sell-my-domain-name", "how-do-i-buy-a-domain-that-is-already-registered", NEGOTIATE_SLUG, ANON_SLUG, "domain-escrow-services-compared", "which-marketplace-has-the-lowest-commission-for-selling-domains", "domain-buyer-broker-agreement-terms", "how-brokers-verify-domain-ownership", H2H_SLUG.sedo, H2H_SLUG.brannans, H2H_SLUG.mediaOptions, H2H_SLUG.godaddy, FEES_COMPARED_SLUG],
-  "/blog/domain-broker-fees-buyer-and-seller": ["how-do-i-buy-a-domain-that-is-already-registered", "domain-payment-services-for-a-private-sale", "which-marketplace-has-the-lowest-commission-for-selling-domains", "where-can-i-sell-my-domain-name", "which-marketplaces-sell-domain-names", "is-a-domain-buyer-broker-worth-it", "cost-to-buy-a-domain-someone-already-owns", H2H_SLUG.sedo, H2H_SLUG.brannans, H2H_SLUG.mediaOptions, H2H_SLUG.godaddy, FEES_COMPARED_SLUG],
-  "/blog/domain-flipping-sell-through-break-even": ["which-marketplace-has-the-lowest-commission-for-selling-domains", "sedo-vs-dynadot-vs-afternic", "where-can-i-sell-my-domain-name", "sedo-alternatives", "afternic-and-dan-com-alternatives"],
-  "/blog/what-a-domain-is-worth-2026-reported-sales": ["where-can-i-sell-my-domain-name", "sedo-vs-dynadot-vs-afternic", "which-marketplaces-sell-domain-names", "sedo-alternatives", PRICE_RANGES_SLUG, APPRAISAL_TEST_SLUG],
+  "/blog/premium-domain-brokers-compared": ["where-can-i-sell-my-domain-name", "how-do-i-buy-a-domain-that-is-already-registered", NEGOTIATE_SLUG, ANON_SLUG, "domain-escrow-services-compared", "which-marketplace-has-the-lowest-commission-for-selling-domains", "domain-buyer-broker-agreement-terms", "how-brokers-verify-domain-ownership", H2H_SLUG.sedo, H2H_SLUG.brannans, H2H_SLUG.mediaOptions, H2H_SLUG.godaddy, FEES_COMPARED_SLUG, BROKERS_SLUG],
+  "/blog/domain-broker-fees-buyer-and-seller": ["how-do-i-buy-a-domain-that-is-already-registered", "domain-payment-services-for-a-private-sale", "which-marketplace-has-the-lowest-commission-for-selling-domains", "where-can-i-sell-my-domain-name", "which-marketplaces-sell-domain-names", "is-a-domain-buyer-broker-worth-it", "cost-to-buy-a-domain-someone-already-owns", H2H_SLUG.sedo, H2H_SLUG.brannans, H2H_SLUG.mediaOptions, H2H_SLUG.godaddy, FEES_COMPARED_SLUG, BROKERS_SLUG],
+  "/blog/domain-flipping-sell-through-break-even": ["which-marketplace-has-the-lowest-commission-for-selling-domains", "sedo-vs-dynadot-vs-afternic", "where-can-i-sell-my-domain-name", "sedo-alternatives", "afternic-and-dan-com-alternatives", HOW_SELL_SLUG],
+  "/blog/what-a-domain-is-worth-2026-reported-sales": ["where-can-i-sell-my-domain-name", "sedo-vs-dynadot-vs-afternic", "which-marketplaces-sell-domain-names", "sedo-alternatives", PRICE_RANGES_SLUG, APPRAISAL_TEST_SLUG, WORTH_SLUG],
   "/blog/premium-domain-price-renewal-10-year-cost": ["which-marketplaces-sell-domain-names", "how-do-i-buy-a-domain-that-is-already-registered", PRICE_RANGES_SLUG],
-  "/blog/parked-domain-meaning-for-sale-parking-revenue": ["how-do-i-buy-a-domain-that-is-already-registered", "where-can-i-buy-expired-or-aged-domains", "where-can-i-sell-my-domain-name"],
+  "/blog/parked-domain-meaning-for-sale-parking-revenue": ["how-do-i-buy-a-domain-that-is-already-registered", "where-can-i-buy-expired-or-aged-domains", "where-can-i-sell-my-domain-name", HOW_SELL_SLUG],
   "/blog/domain-taken-which-route-to-take": ["how-do-i-buy-a-domain-that-is-already-registered", "where-can-i-buy-expired-or-aged-domains", "which-marketplaces-sell-domain-names", PRICE_RANGES_SLUG, TIMELINE_SLUG, NEGOTIATE_SLUG],
   "/blog/buy-listed-domain-buy-now-lease-to-own-or-broker": ["domain-lease-to-own-and-payment-plans-compared", PLAN_COST_SLUG, "afternic-and-dan-com-alternatives", "domain-escrow-services-compared", "which-marketplaces-sell-domain-names", "how-do-i-buy-a-domain-that-is-already-registered"],
   "/blog/paying-for-a-domain-through-escrow": ["domain-escrow-services-compared", "domain-payment-services-for-a-private-sale", "domain-lease-to-own-and-payment-plans-compared", PLAN_COST_SLUG, "how-do-i-buy-a-domain-that-is-already-registered", "which-marketplaces-sell-domain-names", TIMELINE_SLUG],
@@ -23,7 +23,7 @@ export const PAGE_ANSWERS: Record<string, string[]> = {
   "/blog/who-owns-this-domain-what-a-lookup-shows": ["how-do-i-buy-a-domain-that-is-already-registered"],
   "/guides/alternatives-when-the-domain-name-you-want-is-taken": ["where-can-i-buy-expired-or-aged-domains"],
   "/guides/how-to-find-out-who-owns-a-domain": ["how-do-i-buy-a-domain-that-is-already-registered"],
-  "/guides/what-signals-make-a-domain-name-valuable": ["where-can-i-sell-my-domain-name", "which-marketplace-has-the-lowest-commission-for-selling-domains", APPRAISAL_TEST_SLUG, PRICE_RANGES_SLUG],
+  "/guides/what-signals-make-a-domain-name-valuable": ["where-can-i-sell-my-domain-name", "which-marketplace-has-the-lowest-commission-for-selling-domains", APPRAISAL_TEST_SLUG, PRICE_RANGES_SLUG, WORTH_SLUG],
   "/guides/how-to-check-a-used-domains-history-before-buying": ["which-marketplaces-sell-domain-names"],
 };
 
@@ -62,6 +62,10 @@ export const ANSWER_POSTS: Record<string, string[]> = {
   [TIMELINE_SLUG]: ["domain-taken-which-route-to-take", "paying-for-a-domain-through-escrow"],
   [NEGOTIATE_SLUG]: ["domain-taken-which-route-to-take", "reach-a-domain-owner-when-whois-is-redacted", "premium-domain-brokers-compared"],
   [ANON_SLUG]: ["reach-a-domain-owner-when-whois-is-redacted", "premium-domain-brokers-compared"],
+  // Answers batch 5 (1 January 2027).
+  [HOW_SELL_SLUG]: ["domain-flipping-sell-through-break-even", "parked-domain-meaning-for-sale-parking-revenue", "paying-for-a-domain-through-escrow"],
+  [WORTH_SLUG]: ["what-a-domain-is-worth-2026-reported-sales", "why-premium-domains-are-so-expensive"],
+  [BROKERS_SLUG]: ["premium-domain-brokers-compared", "domain-broker-fees-buyer-and-seller"],
 };
 
 /**
