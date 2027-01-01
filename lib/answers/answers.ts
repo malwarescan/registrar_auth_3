@@ -5,7 +5,7 @@
  * sentence may only use the numbers its `uses` list names (plus `derived` values computed here from them).
  * Rows are alphabetical. NameSilo (the operator) gets the same rule as everyone else, Not-verified cells included.
  */
-import { N, NOT_VERIFIED, SRC, T, ANSWERS_CHECKED, ANSWERS_PUBLISHED, BATCH3_CHECKED, BATCH4_CHECKED, BATCH5_CHECKED, BROKER_GAPS_CHECKED, RENDERED_CHECKED, SAW_COMPARE_CHECKED, SAW_SOURCE_CHECKED, fmt, fmtDate, type NumKey, type SrcId } from "./facts";
+import { N, NOT_VERIFIED, SRC, T, ANSWERS_CHECKED, ANSWERS_PUBLISHED, BATCH3_CHECKED, BATCH4_CHECKED, BATCH5_CHECKED, BROKER_GAPS_CHECKED, SELLCALC_CHECKED, RENDERED_CHECKED, SAW_COMPARE_CHECKED, SAW_SOURCE_CHECKED, fmt, fmtDate, type NumKey, type SrcId } from "./facts";
 import { alwaysBelow, assertBrokerInputsAgree, breakEven, crossings } from "./broker-math";
 import { buyerCost, cheaperThanSawBelow, godaddyBuyerCost, minimumCeiling, sawBelowMediaOptionsMinimum } from "@/lib/blog/brokers";
 import { FACTS } from "@/lib/blog/facts";
@@ -15,6 +15,7 @@ import { BLOG_POSTS, blogPostPath } from "@/lib/blog/posts";
 import { ALTERNATIVES_GUIDE } from "@/lib/guides/content/alternatives";
 import { HISTORY_SLUG, GUIDES } from "@/lib/guides/guides";
 import { appraise } from "@/lib/appraisal/appraise";
+import { OPTIONS as SC_OPTIONS, PRESET_PRICES as SC_PRICES, planProceeds, proceeds as scProceeds } from "@/lib/seller-proceeds/venues";
 
 export const ANSWERS_PATH = "/answers";
 export const answerPath = (slug: string) => `${ANSWERS_PATH}/${slug}`;
@@ -790,7 +791,7 @@ const SAW_AFTERNIC_SELL = sellCrossing("Saw.com", "Afternic");
 const UNDER_SAW = SELL_ALTS.map((x) => x.name).filter((n) => n !== "Saw.com" && sellAlwaysBelow(n, "Saw.com"));
 /** What Saw.com's seller fees cover, in Saw.com's own words (FAQ and About page, site source 67e3e18). */
 const SAW_SELL_COVERS = `Saw.com's ${fmt("sawSelf")} self brokerage lets an owner run the sale on Saw.com's platform, and its ${fmt("sawPremium")} premium brokerage adds brokers who qualify inquiries, present serious offers and manage negotiations, backed by what Saw.com reports as more than ${N.sawYears.n} years of brokerage experience and more than $${N.sawSalesMillions.n} million in domain sales`;
-const PAYS_SELL = {
+export const PAYS_SELL = {
   heading: "What Saw.com's fee pays for",
   items: [
     `Two ways to sell: Saw.com says ${T.sawSelfOrRep.value}, at ${fmt("sawSelf")} for self brokerage (${fmt("sawSelfMin")} minimum) or ${fmt("sawPremium")} for premium brokerage (${fmt("sawPremiumMin")} minimum).`,
@@ -1582,6 +1583,100 @@ const BROKER_ROWS: EvidenceRow[] = [
       "Buyers apply for the buyer-side brokerage service; sellers are presented with an exclusive brokerage agreement of at least six months",
     ],
     sources: ["sedoBuyerCost", "sedoBrokerService", "sedoCost5", "sedoBrokerTerms"],
+  },
+];
+
+/* ------------------------------------------------------------------ Afternic vs Saw.com, seller side (1 January 2027) */
+
+export const AFTERNIC_SAW_SLUG = "afternic-fees-vs-saw-com";
+const SC_DATE = fmtDate(SELLCALC_CHECKED);
+const scOpt = (id: string) => SC_OPTIONS.find((o) => o.id === id)!;
+const scKeep = (id: string, p: number) => scProceeds(scOpt(id), p).keeps;
+const AS_IDS = ["afternic-basic-ns", "afternic-boost-ns", "afternic-basic", "afternic-boost", "saw-self", "saw-premium"];
+const AS_COMPARE = ["atom-standard", "dynadot-listing", "sedo-offer"];
+const AS_KEY = 10000;
+const AS_SELF_KEY = scKeep("saw-self", AS_KEY);
+const AS_AFN_KEY = scKeep("afternic-basic-ns", AS_KEY);
+/** Price from which Saw.com Self Brokerage leaves more than every Afternic rate paid in full (scan-confirmed, one crossing). */
+const AS_SELF_FROM = (() => {
+  const afn = AS_IDS.filter((x) => x.startsWith("afternic"));
+  const ahead = (p: number) => afn.every((x) => scKeep("saw-self", p) > scKeep(x, p));
+  let last = 0;
+  for (let p = 1; p <= 100000; p++) if (!ahead(p)) last = p;
+  for (let p = last + 1; p <= 300000; p += 7) if (!ahead(p)) throw new Error("Afternic vs Saw.com: more than one crossing");
+  return last + 1;
+})();
+/** Saw.com Premium Brokerage and Afternic Basic on GoDaddy nameservers leave the same amount from this price up. */
+const AS_SAME_FROM = Math.ceil((N.sawPremiumMin.n / N.sawPremium.n) * 100);
+if (N.sawPremium.n !== N.afternicBasicNsSc.n || scKeep("saw-premium", AS_SAME_FROM) !== scKeep("afternic-basic-ns", AS_SAME_FROM)) throw new Error("Afternic vs Saw.com: premium and Basic-NS no longer match");
+// Build guards for the sentences below: Atom Standard leaves more than every option here, Dynadot more than every Afternic rate.
+for (const p of SC_PRICES) {
+  if (!AS_IDS.every((x) => scKeep("atom-standard", p) > scKeep(x, p))) throw new Error("Afternic vs Saw.com: Atom Standard no longer leaves the most");
+  if (!AS_IDS.filter((x) => x.startsWith("afternic")).every((x) => scKeep("dynadot-listing", p) > scKeep(x, p))) throw new Error("Afternic vs Saw.com: Dynadot no longer leaves more than Afternic");
+}
+const AS_LTO_TERM = 60 as const;
+const asPlan = (p: number) => planProceeds(p, AS_LTO_TERM);
+const AS_LTO_ZERO = asPlan(50000).find((r) => r.option.id === "afternic-basic-ns")!;
+if (AS_LTO_ZERO.ratePct !== 0) throw new Error("Afternic vs Saw.com: Basic on GoDaddy nameservers over 37-60 months is no longer 0%");
+const asName = (id: string) => `${scOpt(id).venue} ${scOpt(id).option}`;
+const AS_PAID_TABLE: AnswerTable = {
+  heading: "What the seller keeps, paid in full",
+  caption: `Each option's published rate and minimum applied to the same sale prices, before payout and transfer costs; Atom, Dynadot and Sedo from their own fee pages for comparison. Checked ${SC_DATE}.`,
+  rowHeader: "Option",
+  columns: SC_PRICES.map((p) => `${money2(p)} sale`),
+  rows: [...AS_IDS, ...AS_COMPARE].map((id) => ({ name: asName(id), cells: SC_PRICES.map((p) => money2(scKeep(id, p))) })),
+};
+const AS_PLAN_TABLE: AnswerTable = {
+  heading: "What the seller keeps over 37 to 60 months",
+  caption: "Afternic lease to own, with its 15-point discount for 37 to 60 months (never below 0%, $15 minimum), and Saw.com's payment-plan commissions; Saw.com Self Brokerage amounts are before the domain transfer cost.",
+  rowHeader: "Option",
+  columns: SC_PRICES.map((p) => `${money2(p)} sale`),
+  rows: asPlan(SC_PRICES[0]).map((r, i) => ({ name: `${r.option.venue} ${r.option.option}${r.option.venue === "Afternic" ? ", lease to own" : ""}`, cells: SC_PRICES.map((p) => money2(asPlan(p)[i].keeps)) })),
+};
+const AS_NUMS = [
+  AS_KEY, AS_SELF_KEY, AS_AFN_KEY, AS_SELF_FROM, AS_SAME_FROM, AS_LTO_ZERO.keeps, 50000, 2, 12, 13, 24, 25, 36, 37, 60, 2026, 29,
+  ...SC_PRICES,
+  ...[AS_PAID_TABLE, AS_PLAN_TABLE].flatMap((t) => t.rows.flatMap((r) => r.cells.map((c) => Number(c.replace(/[$,]/g, ""))))),
+];
+const AS_ROWS: EvidenceRow[] = [
+  {
+    name: "Afternic Basic, default rate",
+    cells: [`${fmt("afternicBasicSc")} of the sale price`, fmt("afternicMinSc"), `${fmt("afternicBasicSc")} less the lease-to-own term discount`],
+    sources: ["afternicSellSc", "afternicLtoSc"],
+  },
+  {
+    name: "Afternic Basic, GoDaddy Aftermarket nameservers",
+    cells: [`${fmt("afternicBasicNsSc")} of the sale price`, fmt("afternicMinSc"), `${fmt("afternicBasicNsSc")} less the term discount: ${fmt("afternicLtoFloor")} for 37 to 60 months`],
+    sources: ["afternicSellSc", "afternicLtoSc"],
+  },
+  {
+    name: "Afternic Boost, default rate",
+    cells: [`${fmt("afternicBoostSc")} of the sale price. ${T.afternicBoostAccount.value}`, fmt("afternicMinSc"), `${fmt("afternicBoostSc")} less the term discount`],
+    sources: ["afternicSellSc", "afternicLtoBlog"],
+  },
+  {
+    name: "Afternic Boost, GoDaddy Aftermarket nameservers",
+    cells: [`${fmt("afternicBoostNsSc")} of the sale price`, fmt("afternicMinSc"), `${fmt("afternicBoostNsSc")} less the term discount: ${fmt("afternicLto13")} for 37 to 60 months`],
+    sources: ["afternicSellSc", "afternicLtoBlog"],
+  },
+  {
+    name: "Afternic lease to own",
+    cells: [
+      `The rate less ${N.afternicLto13.n} points for 13 to 24 months, ${N.afternicLto25.n} for 25 to 36 and ${N.afternicLto37.n} for 37 to 60; no discount for 2 to 12; never below ${fmt("afternicLtoFloor")}`,
+      `${fmt("afternicMinSc")} on all sales`,
+      cap(T.afternicDownPayment.value),
+    ],
+    sources: ["afternicLtoSc", "afternicLtoBlog", "afternicSellSc"],
+  },
+  {
+    name: "Saw.com Premium Brokerage",
+    cells: [`${fmt("sawPremium")} of the sale price, as Saw.com reports; its brokers qualify inquiries, present offers and negotiate`, fmt("sawPremiumMin"), `Minimum payment-plan commission ${fmt("sawPlanMinNote")}`],
+    sources: ["sawFeeSchedule", "sawFaq"],
+  },
+  {
+    name: "Saw.com Self Brokerage",
+    cells: [`${fmt("sawSelf")} of the sale price, as Saw.com reports; the owner runs the sale on Saw.com's platform`, fmt("sawSelfMin"), `${fmt("sawPlanPct")} of the sale price or ${fmt("sawPlanMin")}, plus the domain transfer cost`],
+    sources: ["sawFeeSchedule", "sawFaq"],
   },
 ];
 
@@ -2743,7 +2838,7 @@ export const ANSWERS: Answer[] = [
       },
     ],
     paysFor: PAYS_SELL,
-    related: ["sedo-alternatives", "domain-lease-to-own-and-payment-plans-compared", "sedo-vs-dynadot-vs-afternic", "where-can-i-sell-my-domain-name"],
+    related: ["sedo-alternatives", "domain-lease-to-own-and-payment-plans-compared", "sedo-vs-dynadot-vs-afternic", AFTERNIC_SAW_SLUG],
     datePublished: GAP_PUBLISHED,
     dateModified: GAP_PUBLISHED,
   },
@@ -3170,7 +3265,7 @@ export const ANSWERS: Answer[] = [
       },
     ],
     paysFor: PAYS_SELL,
-    related: ["where-can-i-sell-my-domain-name", "which-marketplace-has-the-lowest-commission-for-selling-domains", WORTH_SLUG, BROKERS_SLUG],
+    related: ["where-can-i-sell-my-domain-name", "which-marketplace-has-the-lowest-commission-for-selling-domains", AFTERNIC_SAW_SLUG, BROKERS_SLUG],
     datePublished: BATCH5_CHECKED,
     dateModified: BATCH5_CHECKED,
   },
@@ -3279,6 +3374,61 @@ export const ANSWERS: Answer[] = [
     related: [FEES_COMPARED_SLUG, "is-a-domain-buyer-broker-worth-it", HOW_SELL_SLUG, NEGOTIATE_SLUG],
     datePublished: BATCH5_CHECKED,
     dateModified: BATCH5_CHECKED,
+  },
+  /* ---------------------------------------------------------------- Afternic vs Saw.com, seller side (1 January 2027) */
+  {
+    slug: AFTERNIC_SAW_SLUG,
+    question: "Afternic fees vs Saw.com: what a seller keeps",
+    metaTitle: "Afternic Fees vs Saw.com: What a Seller Keeps",
+    metaDescription: `Afternic takes ${fmt("afternicBasicNsSc")} to ${fmt("afternicBoostSc")} of a sale with a ${fmt("afternicMinSc")} minimum; Saw.com reports ${fmt("sawSelf")} and ${fmt("sawPremium")}. What a seller keeps at four prices, lease to own included.`,
+    pillar: "sell",
+    promptIds: [],
+    checked: SELLCALC_CHECKED,
+    uses: ["afternicBasicSc", "afternicBoostSc", "afternicBasicNsSc", "afternicBoostNsSc", "afternicMinSc", "sawSelf", "sawPremium"],
+    derived: [AS_KEY, AS_SELF_KEY, AS_AFN_KEY],
+    tableDerived: AS_NUMS,
+    answer: `Checked ${SC_DATE}: Afternic takes ${fmt("afternicBasicSc")} (Basic) or ${fmt("afternicBoostSc")} (Boost) of a sale, or ${fmt("afternicBasicNsSc")} and ${fmt("afternicBoostNsSc")} on GoDaddy Aftermarket nameservers, with a ${fmt("afternicMinSc")} minimum. Saw.com reports ${fmt("sawSelf")} for Self Brokerage and ${fmt("sawPremium")} for Premium Brokerage. On ${money2(AS_KEY)}, a seller keeps ${money2(AS_SELF_KEY)} with Saw.com Self Brokerage and ${money2(AS_AFN_KEY)} with Afternic Basic on GoDaddy nameservers.`,
+    checkedNote: `Each value comes from the company's own page, fetched with one plain request on the date shown beside each source (most on ${SC_DATE}). Saw.com's figures are as Saw.com reports them on its fee schedule and in its own site source, dated ${fmtDate(SAW_SOURCE_CHECKED)}.`,
+    tableHeading: "Afternic and Saw.com seller options",
+    tableCaption: `Checked ${SC_DATE} (Saw.com: fee schedule read ${fmtDate(SRC.sawFeeSchedule.checked)} and its site source, ${fmtDate(SAW_SOURCE_CHECKED)}). Rows alphabetical.`,
+    rowHeader: "Option",
+    columns: ["Seller commission", "Minimum fee", "Payment plan or lease to own"],
+    rows: AS_ROWS,
+    extraTables: [AS_PAID_TABLE, AS_PLAN_TABLE],
+    notes: [
+      `Paid in full, Saw.com Self Brokerage leaves the seller more than every Afternic rate at any price from ${money2(AS_SELF_FROM)} up, and Saw.com Premium Brokerage leaves the same as Afternic Basic on GoDaddy Aftermarket nameservers from ${money2(AS_SAME_FROM)} up. Over 37 to 60 months, Afternic Basic on those nameservers comes to ${fmt("afternicLtoFloor")}, so on ${money2(50000)} the seller keeps ${money2(AS_LTO_ZERO.keeps)}, more than any Saw.com option.`,
+      `At the same four prices, an Atom Standard listing at ${fmt("atomStandardSc")} leaves the seller more than any option here, and Dynadot's and Spaceship's ${fmt("dynadotListing")} listings leave more than every Afternic rate. Saw.com's ${fmt("sawSelf")} Self Brokerage lets the owner run the sale on Saw.com's platform, and its ${fmt("sawPremium")} Premium Brokerage adds brokers who qualify inquiries, present serious offers and manage negotiations, as Saw.com reports.`,
+      `Afternic's reduced rates apply to names on GoDaddy Aftermarket nameservers. ${T.afternicNameservers.value}. ${T.afternicBoostAccount.value}, so the Boost rate covers every listing in it.`,
+      `${T.afternicLtoPosted.value}: ${T.afternicDownPayment.value}. The same post gives the base as ${fmt("afternicBasicNsSc")} with Afternic nameservers or ${fmt("afternicBasicSc")} with others, plus ${fmt("afternicBoostAdds")} with Boost.`,
+    ],
+    noteSources: ["atomListingsSc", "dynadotMarket", "spaceshipSellerHub", "sedoPriceListSc"],
+    faqs: [
+      {
+        q: "What is Afternic's seller commission?",
+        a: `Afternic's sell page gives ${fmt("afternicBasicSc")} of the sale price on Afternic Basic and ${fmt("afternicBoostSc")} on Boost by default, and ${fmt("afternicBasicNsSc")} or ${fmt("afternicBoostNsSc")} for names pointed to GoDaddy Aftermarket nameservers, with a ${fmt("afternicMinSc")} minimum commission on every sale. ${T.afternicBoostAccount.value}.`,
+      },
+      {
+        q: "What does Saw.com charge to sell a domain?",
+        a: `Saw.com reports ${fmt("sawSelf")} of the price or ${fmt("sawSelfMin")}, whichever is higher, for Self Brokerage, and ${fmt("sawPremium")} or ${fmt("sawPremiumMin")} for Premium Brokerage, where its brokers qualify inquiries, present serious offers and manage negotiations. On a payment plan it reports ${fmt("sawPlanPct")} or ${fmt("sawPlanMin")} plus the transfer cost on Self Brokerage, and a ${fmt("sawPlanMinNote")} minimum on Premium.`,
+      },
+      {
+        q: "Does lease to own lower Afternic's commission?",
+        a: `Yes, on longer terms. Afternic takes ${N.afternicLto13.n} points off the rate for 13 to 24 months, ${N.afternicLto25.n} for 25 to 36 and ${N.afternicLto37.n} for 37 to 60, never below ${fmt("afternicLtoFloor")}; 2 to 12 months get no discount. Basic on GoDaddy Aftermarket nameservers over 37 months or more comes to ${fmt("afternicLtoFloor")}, so a seller keeps ${money2(AS_LTO_ZERO.keeps)} of ${money2(50000)}.`,
+      },
+      {
+        q: "Which leaves a seller more, Afternic or Saw.com?",
+        a: `Paid in full, Saw.com Self Brokerage: from ${money2(AS_SELF_FROM)} up it leaves more than every Afternic rate, ${money2(AS_SELF_KEY)} of ${money2(AS_KEY)} against ${money2(AS_AFN_KEY)} with Afternic Basic on GoDaddy nameservers. Premium Brokerage and that Afternic rate leave the same from ${money2(AS_SAME_FROM)} up. On a 37- to 60-month lease to own, Afternic Basic leaves more.`,
+      },
+      {
+        q: "What changed at Afternic on October 29, 2026?",
+        a: `${T.afternicLtoPosted.value}: ${T.afternicDownPayment.value}. The post restates the rates as a ${fmt("afternicBasicNsSc")} base with Afternic nameservers or ${fmt("afternicBasicSc")} with others, plus ${fmt("afternicBoostAdds")} with Boost, the same ${fmt("afternicBasicNsSc")} to ${fmt("afternicBoostSc")} range the sell page gives.`,
+      },
+    ],
+    paysFor: PAYS_SELL,
+    related: [HOW_SELL_SLUG, "afternic-and-dan-com-alternatives", "sedo-vs-dynadot-vs-afternic", FEES_COMPARED_SLUG],
+    seeAlso: { href: "/seller-proceeds", label: "Domain sale proceeds calculator", lead: "Calculator" },
+    datePublished: SELLCALC_CHECKED,
+    dateModified: SELLCALC_CHECKED,
   },
 ];
 

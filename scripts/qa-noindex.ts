@@ -12,7 +12,7 @@ import { AI_ROBOTS_TAG } from "../lib/ai/headers";
 const hit = (p: string) => NOINDEX_SOURCES.some((source) => pathToRegexp(source, [], { strict: true }).test(p));
 for (const p of ["/data/what-a-domain-is-worth-2026-reported-sales.csv", "/data/what-a-domain-is-worth-2026-reported-sales.json", "/api/domain/example.com"])
   assert.ok(hit(p), `${p} is noindexed`);
-for (const p of ["/", "/answers", "/answers/domain-escrow-services-compared", "/blog/what-a-domain-is-worth-2026-reported-sales", "/guides", "/es/guides/x", "/appraisal"])
+for (const p of ["/", "/answers", "/answers/domain-escrow-services-compared", "/blog/what-a-domain-is-worth-2026-reported-sales", "/guides", "/es/guides/x", "/appraisal", "/seller-proceeds"])
   assert.ok(!hit(p), `${p} stays indexable`);
 // The AI layer is kept out of Google's index only (other engines and AI crawlers may still fetch and use it).
 assert.equal(AI_ROBOTS_TAG, "googlebot: noindex");

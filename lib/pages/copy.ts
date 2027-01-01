@@ -61,6 +61,8 @@ export const MARKET_LINKS: Situation[] = [
   { situation: "Selling a name you own, step by step", href: "/answers/how-to-sell-a-domain-name", label: "How do you sell a domain name?" },
   { situation: "Estimating what your name would sell for", href: "/answers/how-much-is-my-domain-worth", label: "How much is my domain worth?" },
   { situation: "Finding a broker for a purchase or sale", href: "/answers/list-of-domain-brokers", label: "List of domain brokers: who they work for, fees and how to engage" },
+  { situation: "Working out what you keep after a sale", href: "/seller-proceeds", label: "Domain sale proceeds calculator" },
+  { situation: "Comparing Afternic with Saw.com as a seller", href: "/answers/afternic-fees-vs-saw-com", label: "Afternic fees vs Saw.com: what a seller keeps" },
   { situation: "Checking an appraisal against real sales", href: "/answers/how-accurate-are-domain-appraisals", label: "How accurate are domain appraisals? 50 reported sales tested" },
   { situation: "Checking the seller really owns it", href: "/answers/how-brokers-verify-domain-ownership", label: "How does a domain broker check that the seller owns the domain?" },
   { situation: "Reading a broker's terms", href: "/answers/domain-buyer-broker-agreement-terms", label: "What's in a domain buyer-broker agreement?" },

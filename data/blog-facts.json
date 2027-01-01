@@ -1385,6 +1385,62 @@
       "method": "Rendered-page capture (Firecrawl scrape, HTTP 200), 29 December 2026",
       "quote": "Our exclusive algorithm combines machine learning with real-market sales data compiled from our 20+ years of experience.",
       "evidence": "citations/competitor-content-2026-12-29/raw/firecrawl/godaddy/www_godaddy_com_domain_value_appraisal.md (sha256 fd5614d3e47c0c098be4bef108bfa1f3b394127500038b067387fee30ac1b343)"
+    },
+    "afternicSellSc": {
+      "url": "https://www.afternic.com/sell-domains",
+      "label": "Afternic: Sell your domains (Basic 25% / Boost 30% by default; 15% / 20% on GoDaddy Aftermarket nameservers; $15 minimum)",
+      "checked": "2027-01-01",
+      "quote": "By default, domain sales are charged at a standard commission rate of 30% of the Sale Price with the Afternic Boost plan, or 25% of the Sale Price with Afternic Basic. By pointing your domain names to GoDaddy Aftermarket nameservers, sales are charged at a reduced commission rate of 20% of the Sale price with the Afternic Boost plan or 15% of the Sale Price with Afternic Basic. There is a $15 minimum commission fee with all sales.",
+      "evidence": "citations/namemog-sellercalc-2027-01-01/raw/www.afternic.com_sell-domains.html (sha256 3a59fc101c0b10e30e011e84373376df692e9832fcfc71df4c4082b3e8ee8b71)"
+    },
+    "afternicLtoSc": {
+      "url": "https://www.afternic.com/lease-to-own",
+      "label": "Afternic: Lease to Own (seller commission discount by term length: 0/5/10/15 points)",
+      "checked": "2027-01-01",
+      "quote": "Seller commission discount by term length: 2–12 months: no commission discount 13–24 months: 5% discount 25–36 months: 10% discount 37–60 months: 15% discount",
+      "evidence": "citations/namemog-sellercalc-2027-01-01/raw/www.afternic.com_lease-to-own.html (sha256 19d880901af01c30d7ef549f73a3245536d773b62b14affd6e4ea108c686f7fa)"
+    },
+    "afternicLtoBlog": {
+      "url": "https://blog.afternic.com/lease-to-own-down-payments/",
+      "label": "Afternic blog: Introducing Lease to Own down payments (29 October 2026; base rate, Boost +5%, term discount, never below 0%)",
+      "checked": "2027-01-01",
+      "quote": "Base commission is 15% with Afternic nameservers or 25% with other nameservers, plus 5% if Boost is on.",
+      "evidence": "citations/namemog-sellercalc-2027-01-01/raw/blog.afternic.com_lease-to-own-down-payments.html (sha256 b796830fd7c11aae2670afa0360bc82ee3b32d0967156b9c84371ebcb5ff925c)"
+    },
+    "sedoPriceListSc": {
+      "url": "https://sedo.com/us/what-we-offer/price-list/",
+      "label": "Sedo: Price list (10% parked Buy Now, 15% marketplace, 20% SedoMLS, 15% seller brokerage; Category I no minimum fee)",
+      "checked": "2027-01-01",
+      "quote": "If your domain is sold directly through the Sedo Marketplace from a Make Offer listing or auction, 15% commission will apply.",
+      "evidence": "citations/namemog-sellercalc-2027-01-01/raw/sedo.com_us_what-we-offer_price-list.html (sha256 cfd3f4e013e7a8493e3726ce07addea0d728c86050239b260cfb0c21222adad2)"
+    },
+    "sedoCostSc": {
+      "url": "https://faq-us.sedo.com/app/answers/detail/a_id/593",
+      "label": "Sedo FAQ: What is the cost to sell a domain through Sedo? (brokerage 15%)",
+      "checked": "2027-01-01",
+      "quote": "Should you sell a domain using our brokerage service, the commission fee is 15%.",
+      "evidence": "citations/namemog-sellercalc-2027-01-01/raw/faq-us.sedo.com_app_answers_detail_a_id_593.html (sha256 59e4bd0e8b3084b05342b6b6e232137502defa1733b291e822a8c90ca8d769cc)"
+    },
+    "atomListingsSc": {
+      "url": "https://www.atom.com/help/article/what-are-standard-plus-and-premium-listings",
+      "label": "Atom help: Standard, Plus and Premium listings (7.5% Standard, 15% Plus; updated 1 January 2027)",
+      "checked": "2027-01-01",
+      "quote": "pay 7.5% commission when one of your Standard domains sells",
+      "evidence": "citations/namemog-sellercalc-2027-01-01/raw/www.atom.com_help_article_what-are-standard-plus-and-premium-listings.html (sha256 842efdbdb8caf76e257e4e82718c40645e843f219c8a4d96fc1cfbd877aa1b80)"
+    },
+    "atomCommissionSc": {
+      "url": "https://www.atom.com/help/article/atom-com-marketplace-commission-structure",
+      "label": "Atom: Marketplace commission structure (Premium 30% / 25% / 20% / 15% by price; updated 1 January 2027)",
+      "checked": "2027-01-01",
+      "quote": "$4999 to $49,999: 25% $50,000 to $74,999: 20% Above $75,000: 15%",
+      "evidence": "citations/namemog-sellercalc-2027-01-01/raw/www.atom.com_help_article_atom-com-marketplace-commission-structure.html (sha256 e11d2df70fb4c8d8e5d55259889fc13e1041efdc8424d5526624a78d3e531a94)"
+    },
+    "mediaOptionsSellSc": {
+      "url": "https://mediaoptions.com/domain-broker/",
+      "label": "MediaOptions: Domain brokerage services (15% seller commission, $1,000 minimum)",
+      "checked": "2027-01-01",
+      "quote": "Our commission is 15% of the final sale price, with a $1,000 minimum.",
+      "evidence": "citations/namemog-sellercalc-2027-01-01/raw/mediaoptions.com_domain-broker.html (sha256 b8ee7cd2acd0390ce784456650dbae2e59725ea04fa4df7992912c12a778e887)"
     }
   },
   "escrow": {

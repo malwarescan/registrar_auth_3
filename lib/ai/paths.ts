@@ -4,7 +4,7 @@
  */
 
 /** Non-article English pages whose Markdown copy lives at /<page>.md (app/pages-md/[page]/route.ts). */
-export const PAGE_MD = ["index", "about", "methodology", "compare", "appraisal", "guides", "blog", "answers"] as const;
+export const PAGE_MD = ["index", "about", "methodology", "compare", "appraisal", "seller-proceeds", "guides", "blog", "answers"] as const;
 export type PageMd = (typeof PAGE_MD)[number];
 
 /** "/" → "/index.md"; "/answers/x" → "/answers/x.md"; "/es" → "/es/index.md". */

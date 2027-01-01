@@ -1438,5 +1438,11 @@
  "<g0>How much is my domain worth?</g0>": "<g0>¿Cuánto vale mi dominio?</g0>",
  "Finding a broker for a purchase or sale": "Encontrar un bróker para comprar o vender",
  "List of domain brokers: who they work for, fees and how to engage": "Lista de brókeres de dominios: para quién trabajan, tarifas y cómo contratarlos",
- "<g0>List of domain brokers: who they work for, fees and how to engage</g0>": "<g0>Lista de brókeres de dominios: para quién trabajan, tarifas y cómo contratarlos</g0>"
+ "<g0>List of domain brokers: who they work for, fees and how to engage</g0>": "<g0>Lista de brókeres de dominios: para quién trabajan, tarifas y cómo contratarlos</g0>",
+ "Working out what you keep after a sale": "Calcular cuánto te queda tras una venta",
+ "Domain sale proceeds calculator": "Calculadora de lo que recibes al vender un dominio",
+ "<g0>Domain sale proceeds calculator</g0>": "<g0>Calculadora de lo que recibes al vender un dominio</g0>",
+ "Comparing {n0} with {n1} as a seller": "Comparar {n0} con {n1} como vendedor",
+ "{n0} fees vs {n1}: what a seller keeps": "Comisiones de {n0} frente a {n1}: cuánto recibe el vendedor",
+ "<g0>{n0} fees vs {n1}: what a seller keeps</g0>": "<g0>Comisiones de {n0} frente a {n1}: cuánto recibe el vendedor</g0>"
 }

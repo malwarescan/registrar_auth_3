@@ -7,6 +7,7 @@ import { markdownUrlFor } from "@/lib/ai/paths";
 import { englishMarkdownFor, englishMarkdownPages } from "@/lib/ai/markdown";
 import { appraisalIntro, exampleAppraisals } from "@/lib/appraisal/page-copy";
 import * as C from "@/lib/pages/copy";
+import { INTRO } from "@/lib/seller-proceeds/page-copy";
 
 /** Inline Markdown → plain text: [label](url) → label, **bold** → bold. */
 const plain = (text: string) => text.replace(/\[([^\]]+)\]\([^)\s]+\)/g, "$1").replace(/\*\*([^*]+)\*\*/g, "$1").replace(/\s+/g, " ").trim();
@@ -62,6 +63,7 @@ export function buildLlmsTxt(includeDrafts?: boolean): string {
     "## Tools",
     "",
     `- [Free domain appraisal](${mdUrl("/appraisal")}): ${appraisalLine()}`,
+    `- [Domain seller proceeds calculator](${mdUrl("/seller-proceeds")}): ${oneLine(INTRO)}`,
     `- [${C.COMPARE_H1}](${mdUrl("/compare")}): ${C.COMPARE_DESCRIPTION}`,
     `- [Domain name search and scoring](${mdUrl("/")}): ${oneLine(C.HOME_INTRO)}`,
     "",

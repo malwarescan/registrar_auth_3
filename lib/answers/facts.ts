@@ -97,6 +97,17 @@ const b4 = (url: string, label: string): AnswerSource => ({ url, label, checked:
  */
 export const BATCH5_CHECKED = "2027-01-01";
 const b5 = (url: string, label: string): AnswerSource => ({ url, label, checked: BATCH5_CHECKED, status: 200 });
+/**
+ * Seller proceeds calculator and the Afternic vs Saw.com answer (1 January 2027): one plain curl GET per page on this date
+ * (default user agent, no retry), raw HTML, a text extract and sha256 per page in
+ * citations/namemog-sellercalc-2027-01-01/manifest.jsonl. Dynadot's marketplace and help pages and Spaceship's SellerHub
+ * answered HTTP 403 on this date; nothing was retried and no value comes from those responses (Dynadot's and Spaceship's
+ * values keep their 13 and 29 December reads). Saw.com's fees are read from Saw.com's own site source at its latest commit,
+ * 2baede0 (12 December 2026), whose fee schedule, FAQ and About page match commit 67e3e18 word for word; copies with sha256
+ * in the same folder. Every quote below is copied from that day's capture (verify_quotes.ts there).
+ */
+export const SELLCALC_CHECKED = "2027-01-01";
+const sc = (url: string, label: string): AnswerSource => ({ url, label, checked: SELLCALC_CHECKED, status: 200 });
 
 export const SRC = {
   afternicSell: s("https://www.afternic.com/sell-domains", "Afternic: Sell your domains (commission rates, $15 minimum)"),
@@ -256,6 +267,15 @@ export const SRC = {
   dynadotValueGuide: rc("https://www.dynadot.com/hub/domain-investing/how-to-determine-domain-value", "Dynadot: How to determine domain value (median marketplace sale; three buyer groups)"),
   dynadotAppraisalTool: rc("https://www.dynadot.com/domain/appraisal", "Dynadot: Free domain appraisal tool (what it analyzes)"),
   godaddyAppraisal: rc("https://www.godaddy.com/domain-value-appraisal", "GoDaddy: Domain appraisal (machine learning with sales data)"),
+  // Seller proceeds calculator (SELLCALC_CHECKED, 1 January 2027).
+  afternicSellSc: sc("https://www.afternic.com/sell-domains", "Afternic: Sell your domains (Basic and Boost commission rates, GoDaddy Aftermarket nameservers, $15 minimum)"),
+  afternicLtoSc: sc("https://www.afternic.com/lease-to-own", "Afternic: Lease to Own (seller commission discount by term length)"),
+  afternicLtoBlog: sc("https://blog.afternic.com/lease-to-own-down-payments/", "Afternic blog: Introducing Lease to Own down payments (29 October 2026; how commissions are worked out)"),
+  sedoPriceListSc: sc("https://sedo.com/us/what-we-offer/price-list/", "Sedo: Price list (10% parked Buy Now, 15% marketplace, 20% SedoMLS, 15% seller brokerage, minimum fees)"),
+  sedoCostSc: sc("https://faq-us.sedo.com/app/answers/detail/a_id/593", "Sedo FAQ: What is the cost to sell a domain through Sedo?"),
+  atomListingsSc: sc("https://www.atom.com/help/article/what-are-standard-plus-and-premium-listings", "Atom help: Standard, Plus and Premium listings (7.5% Standard, 15% Plus)"),
+  atomCommissionSc: sc("https://www.atom.com/help/article/atom-com-marketplace-commission-structure", "Atom: Marketplace commission structure (Premium listing commission by price)"),
+  mediaOptionsSellSc: sc("https://mediaoptions.com/domain-broker/", "MediaOptions: Domain brokerage services (15% seller commission, $1,000 minimum)"),
 } as const satisfies Record<string, AnswerSource>;
 
 export type SrcId = keyof typeof SRC;
@@ -342,6 +362,18 @@ const DA_CREDIT = "Show buyers you are serious by qualifying your offer and enga
 const DA_FEES = "Domain Price $25,000 USD & Under DomainAgents Fee 10% Escrow.com Fee 2.6% - 2.4% (Min. $50) Domain Price $25,001+ DomainAgents Fee $2,500 +7.5% on the amount over $25,000";
 const DA_SELLER = "Domain Negotiated Sales Price 0% Date Buyer Assumes All Fees Domain Buy-It-Now / Fixed Price Sale Price 0% Date Buyer Assumes All Fees";
 const DD_MEDIAN = "Most domains sell cheaply: the median sale on Dynadot's marketplace in Q2 2026 was $18.87.";
+
+/* Seller proceeds calculator (1 January 2027): quotes from that day's captures (citations/namemog-sellercalc-2027-01-01/text/). */
+const AFTERNIC_LTO_TABLE =
+  "Seller commission discount by term length: 2–12 months: no commission discount 13–24 months: 5% discount 25–36 months: 10% discount 37–60 months: 15% discount";
+const AFTERNIC_LTO_ZERO = "In this instance, the seller would receive a 15% commission discount, which would result in a 0% commission rate.";
+const AFTERNIC_BLOG_RULE =
+  "Base commission is 15% with Afternic nameservers or 25% with other nameservers, plus 5% if Boost is on. The monthly payments split the rest of the price (price minus down payment) evenly. Their commission rate is your base rate minus the term discount in the table, and never less than 0%.";
+const SEDO_PL_PARKED = "If your domain is then sold directly through the Sedo marketplace, we only charge 10% of the gross sale price as a sales fee.";
+const SEDO_PL_OFFER = "If your domain is sold directly through the Sedo Marketplace from a Make Offer listing or auction, 15% commission will apply.";
+const SEDO_PL_MLS = "If your domain is sold or auctioned to a buyer from the SedoMLS network, we charge a fee of 20% of the gross sale price.";
+const SEDO_PL_BROKER = "Sedo does not charge its fee of 15% of the gross selling price (note the minimum fee) until your domain has been successfully sold";
+const ATOM_PREMIUM_TIERS = "Premium Listing Commissions: $4998 and below: 30% ... $4999 to $49,999: 25% $50,000 to $74,999: 20% Above $75,000: 15%";
 
 /** Every number an answer may print. Keys are referenced by each answer's `uses` list (qa-answers checks parity). */
 export const N = {
@@ -520,6 +552,32 @@ export const N = {
   // Saw.com, from its site source at commit 67e3e18 (SAW_SOURCE_CHECKED): the fee schedule (src/routes/fee-schedule/+page.svelte).
   sawWrittenAppraisal: { n: 499, unit: "$", src: "sawFeeSchedule", quote: "Written Single Appraisal $499.00" },
   sawFreeAppraisals: { n: 5, unit: "count", src: "sawFeeSchedule", quote: "5 Per day Automated Free" },
+  // Seller proceeds calculator (SELLCALC_CHECKED, 1 January 2027).
+  afternicBasicSc: { n: 25, unit: "%", src: "afternicSellSc", quote: AFTERNIC_RATES },
+  afternicBoostSc: { n: 30, unit: "%", src: "afternicSellSc", quote: AFTERNIC_RATES },
+  afternicBasicNsSc: { n: 15, unit: "%", src: "afternicSellSc", quote: AFTERNIC_RATES },
+  afternicBoostNsSc: { n: 20, unit: "%", src: "afternicSellSc", quote: AFTERNIC_RATES },
+  afternicMinSc: { n: 15, unit: "$", src: "afternicSellSc", quote: AFTERNIC_RATES },
+  afternicLto13: { n: 5, unit: "%", src: "afternicLtoSc", quote: AFTERNIC_LTO_TABLE },
+  afternicLto25: { n: 10, unit: "%", src: "afternicLtoSc", quote: AFTERNIC_LTO_TABLE },
+  afternicLto37: { n: 15, unit: "%", src: "afternicLtoSc", quote: AFTERNIC_LTO_TABLE },
+  afternicLtoFloor: { n: 0, unit: "%", src: "afternicLtoSc", quote: AFTERNIC_LTO_ZERO },
+  afternicBoostAdds: { n: 5, unit: "%", src: "afternicLtoBlog", quote: AFTERNIC_BLOG_RULE },
+  sedoParkedSc: { n: 10, unit: "%", src: "sedoPriceListSc", quote: SEDO_PL_PARKED },
+  sedoOfferSc: { n: 15, unit: "%", src: "sedoPriceListSc", quote: SEDO_PL_OFFER },
+  sedoMlsSc: { n: 20, unit: "%", src: "sedoPriceListSc", quote: SEDO_PL_MLS },
+  sedoBrokerSc: { n: 15, unit: "%", src: "sedoPriceListSc", quote: SEDO_PL_BROKER },
+  atomStandardSc: { n: 7.5, unit: "%", src: "atomListingsSc", quote: "pay 7.5% commission when one of your Standard domains sells" },
+  atomPlusSc: { n: 15, unit: "%", src: "atomListingsSc", quote: "No listing fees & a flat 15% commission when one of your Plus domains sell" },
+  atomPremium1: { n: 30, unit: "%", src: "atomCommissionSc", quote: ATOM_PREMIUM_TIERS },
+  atomPremium2: { n: 25, unit: "%", src: "atomCommissionSc", quote: ATOM_PREMIUM_TIERS },
+  atomPremium3: { n: 20, unit: "%", src: "atomCommissionSc", quote: ATOM_PREMIUM_TIERS },
+  atomPremium4: { n: 15, unit: "%", src: "atomCommissionSc", quote: ATOM_PREMIUM_TIERS },
+  atomPremiumTo1: { n: 4998, unit: "$", src: "atomCommissionSc", quote: ATOM_PREMIUM_TIERS },
+  atomPremiumTo2: { n: 49999, unit: "$", src: "atomCommissionSc", quote: ATOM_PREMIUM_TIERS },
+  atomPremiumTo3: { n: 74999, unit: "$", src: "atomCommissionSc", quote: ATOM_PREMIUM_TIERS },
+  moSellerPctSc: { n: 15, unit: "%", src: "mediaOptionsSellSc", quote: MO_SELL },
+  moSellerMinSc: { n: 1000, unit: "$", src: "mediaOptionsSellSc", quote: MO_SELL },
 } as const satisfies Record<string, Num>;
 
 export type NumKey = keyof typeof N;
@@ -1095,6 +1153,17 @@ export const T = {
     src: "sawFaq",
     quote: "Brokers can provide advice on the pricing of the domain you are buying or selling, ensuring you do not overpay as a buyer or get under paid as a seller.",
   },
+  // Seller proceeds calculator (SELLCALC_CHECKED, 1 January 2027).
+  afternicBoostAccount: { value: "Boost is set for the whole account", src: "afternicLtoBlog", quote: "Boost is set for your whole account." },
+  afternicNameservers: { value: "Afternic's nameservers are ns1.afternic.com and ns2.afternic.com", src: "afternicLtoBlog", quote: "Afternic nameservers are ns1.afternic.com and ns2.afternic.com." },
+  afternicDownPayment: {
+    value: "a lease-to-own down payment carries the Buy it Now commission, and the monthly payments the lease-to-own rate",
+    src: "afternicLtoBlog",
+    quote: "Down payments have the same commission structure as a Buy it Now sale, and the monthly payments follow our standard Lease to Own commission structure.",
+  },
+  afternicLtoPosted: { value: "Afternic's blog post of 29 October 2026 introduced lease-to-own down payments", src: "afternicLtoBlog", quote: "Introducing Lease to Own down payments: bigger commitment, same flexibility By Afternic | October 29, 2026" },
+  sedoUnparkedBuyNow: { value: "15% also applies to a Buy Now sale from a listing that is not parked with Sedo", src: "sedoPriceListSc", quote: "15% also applies if your domain sells from a Buy Now or Buy Now Best Offer listing that is not parked or using the sales landing page." },
+  sedoComNoMin: { value: "No minimum fee on Category I extensions, which include .com", src: "sedoPriceListSc", quote: "Top Level Domains (TLD) - Category I No minimum fee" },
 } as const satisfies Record<string, TextFact>;
 
 /** "9 December 2026" from "2026-12-09". */
